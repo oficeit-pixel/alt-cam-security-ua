@@ -19,6 +19,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - run: node --test tests/catalog-payload.test.mjs
       - name: Check complete built sitemap and SEO metadata
         run: |
           python3 tests/seo-check-test.py

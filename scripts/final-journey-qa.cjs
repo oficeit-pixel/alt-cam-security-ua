@@ -6,12 +6,19 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
  try {for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
   const context=await browser.newContext({viewport,reducedMotion:'reduce'}),requests=[],errors=[],missing=[];
   await context.addInitScript(()=>localStorage.setItem('altcam-analytics-consent','no'));
+  let descriptionRequests=0;
   await context.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.pathname==='/api/lead'){requests.push(route.request().postDataJSON());return route.fulfill({json:{ok:true,lead_id:'QA',order_number:'QA-OFFLINE'}});}
    if(u.origin!=='http://final.test')return route.fulfill({status:200,body:'',contentType:u.pathname.endsWith('.css')?'text/css':'application/json'});
    const name=decodeURIComponent(u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname),file=path.resolve('_site','.'+name);
    if(!file.startsWith(path.resolve('_site')+path.sep))return route.abort();
+   if(/catalog-descriptions-.*\.json$/.test(name)){
+    descriptionRequests++;
+    if(descriptionRequests===1)return route.fulfill({status:503,body:'Offline QA'});
+    const rows=JSON.parse(await fs.readFile(file,'utf8'));rows[0][1]+=' qa-tail-characteristic';
+    return route.fulfill({json:rows});
+   }
    try{await route.fulfill({path:file});}catch{missing.push(name);await route.fulfill({status:404,body:''});}
   });
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
@@ -42,6 +49,13 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   assert.equal(requests.length,quizBefore+1);assert.equal(requests.at(-1).source_form,'quiz');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.goto('http://final.test/catalog.html',{waitUntil:'networkidle'});
+  assert.equal(descriptionRequests,0,'Initial listing does not download full descriptions');
+  await page.locator('#catalog-search').fill('qa-tail-characteristic');
+  await page.locator('#result-count button').waitFor();
+  await page.locator('#result-count button').click();
+  await page.waitForFunction(()=>document.querySelector('#result-count').textContent==='Знайдено: 1 товар');
+  assert.equal(descriptionRequests,2,'Failed fetch is retried and full-text search works');
+  await page.locator('#catalog-search').fill('');
   assert(await page.locator('.catalog-header nav').isVisible(),'Catalog navigation stays available on mobile');
   const selectedId=await page.locator('[data-add]').first().getAttribute('data-add');
   for(let i=0;i<3;i++){await page.locator('[data-add]').nth(i).click();await page.locator('#cart-close').click();}
