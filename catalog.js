@@ -83,7 +83,39 @@ function hoverFeatures(item){const values=[...(item.features||[])];if(values.len
 // Supplier snapshots are not a real-time stock guarantee; match static product pages.
 function availability(item){return{label:'Уточнюйте наявність',schema:'https://schema.org/PreOrder',className:'is-order'};}
 function productWord(count){const lastTwo=count%100,last=count%10;if(lastTwo>=11&&lastTwo<=14)return'товарів';if(last===1)return'товар';if(last>=2&&last<=4)return'товари';return'товарів';}
+let descriptionsLoaded=!window.ALTCAM_CATALOG_DESCRIPTIONS, descriptionsRequest=null;
+function loadDescriptions(){
+  if(descriptionsLoaded)return Promise.resolve();
+  if(descriptionsRequest)return descriptionsRequest;
+  descriptionsRequest=(async()=>{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+    try{
+      const response=await fetch(window.ALTCAM_CATALOG_DESCRIPTIONS,{signal:controller.signal});
+      if(!response.ok)throw new Error('Catalog descriptions unavailable');
+      const rows=await response.json();
+      if(!Array.isArray(rows)||rows.length!==window.ALTCAM_CATALOG.length)throw new Error('Incomplete catalog descriptions');
+      const map=new Map(rows);
+      if(window.ALTCAM_CATALOG.some(p=>typeof map.get(p.id)!=='string'))throw new Error('Invalid catalog descriptions');
+      window.ALTCAM_CATALOG.forEach(p=>{p.description=map.get(p.id);searchTextCache.delete(p);});
+      cleanCache.clear();descriptionsLoaded=true;
+    }finally{clearTimeout(timer);}
+  })().finally(()=>{descriptionsRequest=null;});
+  return descriptionsRequest;
+}
+let pendingCatalogRender=false;
 function renderProducts(){
+  const needsDescriptions=search.value.trim()||type.value||resolution.value||connection.value||placement.value||capability.value;
+  if(!descriptionsLoaded&&needsDescriptions){
+    if(pendingCatalogRender)return;
+    pendingCatalogRender=true;grid.hidden=true;grid.setAttribute('aria-busy','true');
+    $('#result-count').textContent='Завантажуємо характеристики для точного пошуку…';
+    loadDescriptions().then(()=>{pendingCatalogRender=false;renderProducts();}).catch(()=>{
+      pendingCatalogRender=false;grid.removeAttribute('aria-busy');
+      const status=$('#result-count');status.textContent='Не вдалося завантажити характеристики. ';
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Повторити';retry.onclick=renderProducts;status.append(retry);
+    });return;
+  }
+  grid.hidden=false;grid.removeAttribute('aria-busy');
   renderCategoryIntro();
   const query=search.value.trim().toLowerCase();
   let list=products.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||textOf(item).includes(query))&&matchesAdvanced(item));

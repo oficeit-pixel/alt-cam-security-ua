@@ -10,6 +10,7 @@ import { buildHomepage } from './build-homepage.mjs';
 import { buildLegalPages } from './build-legal-pages.mjs';
 import { buildBlog } from './build-blog.mjs';
 import { buildTravelPages } from './build-travel-pages.mjs';
+import { catalogPayload } from './catalog-payload.mjs';
 
 const root = process.cwd();
 const out = path.join(root, '_site');
@@ -83,7 +84,9 @@ await buildTravelPages(out);
 await buildProductPages(out, data);
 const catalogScript=await fs.readFile(path.join(out,'catalog.js'),'utf8');
 await fs.writeFile(path.join(out,'catalog.js'),catalogScript.replace('<button class="product-more" data-details="${item.id}">Докладніше</button>','<a class="product-more" href="${item.page_url}">Докладніше</a>'));
-const compact = `window.ALTCAM_CATALOG=${JSON.stringify(data)};`;
+const payload = catalogPayload(data);
+const compact = payload.script;
+await fs.writeFile(path.join(out,'data',payload.file),payload.descriptions);
 await fs.writeFile(path.join(out, 'catalog-data.js'), compact);
 await fs.mkdir(path.join(out, 'admin'), { recursive: true });
 const admin = await fs.readFile('admin.html', 'utf8');
