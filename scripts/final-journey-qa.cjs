@@ -6,7 +6,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
  try {for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
   const context=await browser.newContext({viewport,reducedMotion:'reduce'}),requests=[],errors=[],missing=[];
   await context.addInitScript(()=>localStorage.setItem('altcam-analytics-consent','no'));
-  let descriptionRequests=0;
+  let descriptionRequests=0,searchProductId='';
   await context.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.pathname==='/api/lead'){requests.push(route.request().postDataJSON());return route.fulfill({json:{ok:true,lead_id:'QA',order_number:'QA-OFFLINE'}});}
@@ -16,7 +16,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
    if(/catalog-descriptions-.*\.json$/.test(name)){
     descriptionRequests++;
     if(descriptionRequests===1)return route.fulfill({status:503,body:'Offline QA'});
-    const rows=JSON.parse(await fs.readFile(file,'utf8'));rows[0][1]+=' qa-tail-characteristic';
+    const rows=JSON.parse(await fs.readFile(file,'utf8'));rows.find(row=>String(row[0])===searchProductId)[1]+=' qa-tail-characteristic';
     return route.fulfill({json:rows});
    }
    try{await route.fulfill({path:file});}catch{missing.push(name);await route.fulfill({status:404,body:''});}
@@ -50,6 +50,7 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.goto('http://final.test/catalog.html',{waitUntil:'networkidle'});
   assert.equal(descriptionRequests,0,'Initial listing does not download full descriptions');
+  searchProductId=await page.locator('[data-product-id]').first().getAttribute('data-product-id');
   await page.locator('#catalog-search').fill('qa-tail-characteristic');
   await page.locator('#result-count button').waitFor();
   await page.locator('#result-count button').click();
