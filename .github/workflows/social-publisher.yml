@@ -82,7 +82,9 @@ jobs:
         run: python social-posts/meta-automation/check_setup.py
 
       - name: Check publisher regressions
-        run: python social-posts/meta-automation/test_publisher.py
+        run: |
+          python social-posts/meta-automation/test_publisher.py
+          python social-posts/meta-automation/test_setup.py
 
       - name: Publish due posts
         if: env.PUBLISHING_PAUSED != 'true'

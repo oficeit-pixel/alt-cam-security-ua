@@ -153,7 +153,9 @@ def main() -> int:
     else:
         print("FACEBOOK_PAGE_ACCESS_TOKEN is empty; skipping Page check.")
 
-    if ig_user_id and ig_token:
+    if {"instagram", "instagram_story"}.issubset(disabled_platforms):
+        print("Instagram is disabled in this workflow; skipping token check.")
+    elif ig_user_id and ig_token:
         print()
         print("Checking Instagram token...")
         try:
@@ -169,7 +171,9 @@ def main() -> int:
     else:
         print("INSTAGRAM_USER_ID or INSTAGRAM_ACCESS_TOKEN is empty; skipping Instagram check.")
 
-    if threads_user_id and threads_token:
+    if "threads" in disabled_platforms:
+        print("Threads is disabled in this workflow; skipping token check.")
+    elif threads_user_id and threads_token:
         print()
         print("Checking Threads token...")
         try:
@@ -182,7 +186,9 @@ def main() -> int:
     else:
         print("THREADS_USER_ID or THREADS_ACCESS_TOKEN is empty; skipping Threads check.")
 
-    if telegram_bot_token and telegram_chat_id:
+    if "telegram" in disabled_platforms:
+        print("Telegram is disabled in this workflow; skipping token check.")
+    elif telegram_bot_token and telegram_chat_id:
         print()
         print("Checking Telegram bot token...")
         try:
@@ -205,7 +211,9 @@ def main() -> int:
     else:
         print("TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is empty; skipping Telegram check.")
 
-    if tiktok_token:
+    if "tiktok" in disabled_platforms:
+        print("TikTok is disabled in this workflow; skipping token check.")
+    elif tiktok_token:
         print()
         print("Checking TikTok Content Posting token...")
         try:
