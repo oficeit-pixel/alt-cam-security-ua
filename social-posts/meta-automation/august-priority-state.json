@@ -24617,6 +24617,153 @@
           "id": "122145020307226993",
           "post_id": "962902993572061_122145020325226993"
         }
+      },
+      "telegram": {
+        "published_at": "2026-11-29T22:42:02.575112+00:00",
+        "result": {
+          "photo": {
+            "ok": true,
+            "result": {
+              "message_id": 291,
+              "sender_chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "date": 1795992122,
+              "photo": [
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACASNrDKo5Bd63jQRAD_-Pupd8k9-ZaQACeSBrGw1uaEhXc2zqQnDU1QEAAwIAA3MAAz0E",
+                  "file_unique_id": "AQADeSBrGw1uaEh4",
+                  "file_size": 1752,
+                  "width": 72,
+                  "height": 90
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACASNrDKo5Bd63jQRAD_-Pupd8k9-ZaQACeSBrGw1uaEhXc2zqQnDU1QEAAwIAA20AAz0E",
+                  "file_unique_id": "AQADeSBrGw1uaEhy",
+                  "file_size": 28863,
+                  "width": 256,
+                  "height": 320
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACASNrDKo5Bd63jQRAD_-Pupd8k9-ZaQACeSBrGw1uaEhXc2zqQnDU1QEAAwIAA3gAAz0E",
+                  "file_unique_id": "AQADeSBrGw1uaEh9",
+                  "file_size": 124952,
+                  "width": 640,
+                  "height": 800
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACASNrDKo5Bd63jQRAD_-Pupd8k9-ZaQACeSBrGw1uaEhXc2zqQnDU1QEAAwIAA3kAAz0E",
+                  "file_unique_id": "AQADeSBrGw1uaEh-",
+                  "file_size": 261210,
+                  "width": 1024,
+                  "height": 1280
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACASNrDKo5Bd63jQRAD_-Pupd8k9-ZaQACeSBrGw1uaEhXc2zqQnDU1QEAAwIAA3cAAz0E",
+                  "file_unique_id": "AQADeSBrGw1uaEh8",
+                  "file_size": 271363,
+                  "width": 1080,
+                  "height": 1350
+                }
+              ],
+              "caption": "⚡ Енергія під контролем — від будинку до бізнесу\n\nПотрібне резервне або автономне живлення, яке можна адаптувати під ваші навантаження, акумулятори та сонячні панелі?\n\nУ лінійці Felicity Solar є рішення для різних масштабів — від компактної домашньої системи до потужного трифазного інвертора для бізнесу.\n\nFelicity IVEM3024PRO — 3000 ВА / 24 В\nПідходить для будинку, дачі, офісу та невеликої автономної системи. Працює від мережі, АКБ і сонячних панелей, має MPPT 30–120 В, чисту синусоїду та RS485.\n\nFelicity IVEM8048-II — 8 кВт / 48 В\nДля потужніших систем резервного живлення. MPPT 90–450 В, контролер до 150 А, типове перемикання на батарею близько 10 мс, підтримка паралельної роботи.\n\nFelicity IVGM20KLP3G1 — 20 кВт / 3 фази / 48 В\nРішення для об’єктів із високим і нерівномірним споживанням. Підтримує 100% розбалансоване навантаження по фазах, 2 MPPT, до 32 кВт PV, EPS, генератор і паралельну роботу до 10 інверторів.\n\n📲 А за допомогою Felicity IOTH2407 Smart WiFi DTU-S можна організувати…"
+            }
+          },
+          "message": {
+            "ok": true,
+            "result": {
+              "message_id": 292,
+              "sender_chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "date": 1795992122,
+              "text": "⚡ Енергія під контролем — від будинку до бізнесу\n\nПотрібне резервне або автономне живлення, яке можна адаптувати під ваші навантаження, акумулятори та сонячні панелі?\n\nУ лінійці Felicity Solar є рішення для різних масштабів — від компактної домашньої системи до потужного трифазного інвертора для бізнесу.\n\nFelicity IVEM3024PRO — 3000 ВА / 24 В\nПідходить для будинку, дачі, офісу та невеликої автономної системи. Працює від мережі, АКБ і сонячних панелей, має MPPT 30–120 В, чисту синусоїду та RS485.\n\nFelicity IVEM8048-II — 8 кВт / 48 В\nДля потужніших систем резервного живлення. MPPT 90–450 В, контролер до 150 А, типове перемикання на батарею близько 10 мс, підтримка паралельної роботи.\n\nFelicity IVGM20KLP3G1 — 20 кВт / 3 фази / 48 В\nРішення для об’єктів із високим і нерівномірним споживанням. Підтримує 100% розбалансоване навантаження по фазах, 2 MPPT, до 32 кВт PV, EPS, генератор і паралельну роботу до 10 інверторів.\n\n📲 А за допомогою Felicity IOTH2407 Smart WiFi DTU-S можна організувати дистанційний моніторинг через Wi-Fi 2,4 ГГц та застосунок Fsolar.\n\nНе знаєте, який інвертор підійде саме під ваш будинок, офіс або комерційний об’єкт?\n\nНапишіть «ІНВЕРТОР» у повідомлення ALT-CAM Security UA — допоможемо підібрати конфігурацію під ваші задачі.\n\n🌐 https://alt-cam.net.ua\n\n#ALTCAM #ALTCAMSecurityUA #FelicitySolar #Felicity #ГібриднийІнвертор #СонячнаЕнергетика #РезервнеЖивлення #АвтономнеЖивлення #MPPT #Fsolar\n\n🤖 https://t.me/AltCamSecurityUaBot",
+              "entities": [
+                {
+                  "offset": 1265,
+                  "length": 22,
+                  "type": "url"
+                },
+                {
+                  "offset": 1289,
+                  "length": 7,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1297,
+                  "length": 17,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1315,
+                  "length": 14,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1330,
+                  "length": 9,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1340,
+                  "length": 18,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1359,
+                  "length": 18,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1378,
+                  "length": 17,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1396,
+                  "length": 18,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1415,
+                  "length": 5,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1421,
+                  "length": 7,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 1433,
+                  "length": 32,
+                  "type": "url"
+                }
+              ],
+              "link_preview_options": {
+                "is_disabled": true
+              }
+            }
+          }
+        }
       }
     }
   }
