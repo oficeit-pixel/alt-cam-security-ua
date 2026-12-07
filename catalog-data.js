@@ -1364,6 +1364,28 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-22687",
+    "sku": "99-10039750",
+    "category": "Ajax та охоронна сигналізація",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Ajax HomeSiren Plus Jeweller (8EU) ASP black",
+    "model": "Бездротова внутрішня сирена",
+    "description": "● Тип тривогизвуковий;● Гучність сигналу тривоги від 80 до 100 дБ на відстані 1 м;● Тривалість сигналу тривоги від 3 с до 3 хв;● 2 × літієва батарея CR123A 3 В⎓;● 92 × 92 × 38 мм",
+    "features": [
+      "Живлення: 2 × літієва батарея CR123A 3 В⎓",
+      "IP50",
+      "38 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/Ajax-HomeSiren-Plus-blck7.webp",
+    "images": [
+      "https://viatec.ua/upload/2/Ajax-HomeSiren-Plus-blck7.webp"
+    ],
+    "available": true,
+    "price": 3349.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "yugtorg-42815",
     "sku": "Internal Battery (24h) Wh",
     "category": "Ajax та охоронна сигналізація",
@@ -2463,27 +2485,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-32338",
-    "sku": "FireProtect 2 SB",
-    "category": "Ajax та охоронна сигналізація",
-    "subcategory": "",
-    "brand": "Ajax",
-    "name": "Бездротовий датчик детектування диму та температури з незмінною батареєю FireProtect 2 SB (Heat / Smoke) black",
-    "model": "FireProtect 2 SB",
-    "description": "Точність виявлення крізь пару, пил та час FireProtect 2 — пристрій нового покоління для миттєвого виявлення пожежі. Унікальна димова камера не потребує регулярного чищення, двоспектральний сенсор відрізняє дим від пари, термістор швидко реагує на горіння синтетичних матеріалів, а розумні програмні алгоритми зводять до мінімуму ймовірність хибних тривог. Все це відповідає сучасним стандартам пожежної безпеки. Завдяки продуманому дизайну, монтажу та налаштуванню у додатку датчик встановлюється просто та швидко. Принцип роботи Виявлення диму FireProtect 2 виявляє дим і не реагує на водяну пару завдяки біспектральному оптичному сенсору з синім та інфрачервоним світлодіодами. Світлодіоди випромінюють світло з різною довжиною хвилі, що дозволяє датчику визначити розмір летких частинок та реагувати лише на дим. Димова камера датчика захищена від пилу, бруду та комах. Навіть якщо пил потрапить і осяде в димарі - це не загрожує детектування і не погіршує його. Оптична система спроектована таким чином, що нелеткі частинки або комахи не можуть виявитися одночасно у двох променях і спровокувати несправжню тривогу. Виявлення стрімкого підвищення температури За реакцію на підвищення температури відповідають два вбудовані термістори. Термістори знаходяться зовні датчика для швидшого виявлення загроз. Якщо температура в приміщенні перевищує 64°C або зростає зі швидкістю від 10°C за хвилину, датчик розпізнає це як стрімке підвищення температури та піднімає тривогу. Тривога за температурою може спрацювати, навіть якщо у приміщенні немає диму. Синхронна тривога пожежних датчиків Датчик підтримує синхронні пожежні тривоги. Функція активує вбудовані сирени всіх пожежних датчиків Ajax у системі при спрацьовуванні хоча б одного з них. У разі пожежі це дозволяє сповістити якнайбільше людей на об`єкті. Датчики FireProtect 2 мають удосконалений алгоритм роботи синхронної тривоги, який активує сирени всіх пожежних датчиків за 20 секунд. Функція працює лише під час роботи датчиків з хабом. Робота без хаба Датчики FireProtect 2 можна використовувати без підключення до хабу Ajax. У цьому випадку датчик повідомляє про пожежні тривоги вбудованою сиреною та світлодіодною індикацією, але не надсилає повідомлення на смартфон користувача, Ajax Translator або PRO Desktop. Ручне та автоматичне тестування FireProtect 2 регулярно перевіряє стан батарей та сенсорів. Якщо несправність виявиться, хаб миттєво надішле повідомлення користувачам та пульту моніторингу. А сам датчик включить відповідне світлозвукове сповіщення вбудованою сиреною та світлодіодами. Усі стани датчика у будь-який момент можна перевірити у програмах Ajax. Датчик підтримує режим тестування. Режим активується при натисканні на передню панель датчика. Фронтальна панель оснащена механічною кнопкою, тому її можна натиснути як рукою, так і шваброю. Під час тесту запускається вбудована сирена та тестування сенсорів. Це дозволяє інженеру монтажу протестувати пристрій у будь-який момент, а також продемонструвати клієнту світлозвукову індикацію датчика при різних типах тривог. Jeweller технологія зв`язку Jeweller – це радіопротокол для швидкого та надійного двостороннього зв`язку між хабом та підключеними пристроями. Протокол забезпечує дальність бездротового зв`язку із FireProtect 2 до 1700 метрів. Така дальність зв`язку дозволяє встановлювати датчики навіть дуже великих об`єктах. Jeweller відповідає за передачу тривог та подій. Радіопротокол також забезпечує активацію синхронної тривоги пожежних датчиків за 20 секунд у системі з будь-якою кількістю FireProtect 2. Завдяки Jeweller користувачі та пульт моніторингу завжди можуть бачити актуальні стани датчиків у програмах Ajax. Швидкий монтаж та підключення Для встановлення FireProtect 2 не потрібно розбирати корпус датчика. Змінні або незмінні батареї встановлено, а кріплення SmartBracket знімається з датчика без інструментів. Кріпильна панель SmartBracket має ступінь свободи 90°. Це дозволяє інженеру монтажу вирівняти положення датчика після установки. Датчик підключається до системи безпеки Ajax менш ніж за хвилину. Достатньо відкрити програму Ajax, просканувати QR-код і додати пристрій до кімнати та групи охорони. Виробник Ajax Бренд Ajax Тип датчика Бездротовий Вид датчика Комбінований датчик Модель FireProtect 2 SB (Heat / Smoke) Спосіб підключення до ППКП Бездротовий Дальність передачі бездротового сигналу 1700 м Газ, що детектується Ні Сумісність Hub Plus, Hub 2 (2G), Hub 2 (4G), Hub 2 Plus, Hub Hybrid (2G), Hub Hybrid (4G), ReX, ReX 2 Зв`язок Технологія зв`язку Jeweller Пропрієтарна бездротова технологія для передачі сигналів тривог та подій. Функції: - Двосторонній зв`язок. - Захист від підміни пристрою. - Блокове шифрування з плаваючим ключем. - Миттєві повідомлення. - Віддалене налаштування через Ajax. Діапазони радіочастот 866.0 – 866.5 МГц Максимальна ефективна випромінювана потужність (ERP) до 20 мВт Автоматичне регулювання потужності для зменшення енергоспоживання та радіоперешкод. Модуляція радіосигналу GFSK Дальність ра",
-    "features": [
-      "IP20",
-      "44,7 мм"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/32338.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/32338.png"
-    ],
-    "available": true,
-    "price": 3399.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-14529",
     "sku": "FireProtect Plus black",
     "category": "Ajax та охоронна сигналізація",
@@ -3195,6 +3196,26 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-4581",
+    "sku": "99-00005116",
+    "category": "Ajax та охоронна сигналізація",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Безконтактний брелок управління",
+    "model": "Ajax Tag Black (10pcs)",
+    "description": "підтримується клавіатурою KeyPad Plus; DESFire; до 13 хабів; 45 &times; 32 &times; 6 мм",
+    "features": [
+      "6 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/Ajax-Tag-01-600x600.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/Ajax-Tag-01-600x600.jpg"
+    ],
+    "available": true,
+    "price": 1999.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-4582",
     "sku": "99-00005106",
     "category": "Ajax та охоронна сигналізація",
@@ -3212,6 +3233,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 1999.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-5318",
+    "sku": "99-00005182",
+    "category": "Ajax та охоронна сигналізація",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Безконтактний брелок управління",
+    "model": "Ajax Tag black RFID (3pcs)",
+    "description": "підтримується клавіатурою KeyPad Plus; DESFire; до 13 хабів; 45 &times; 32 &times; 6 мм",
+    "features": [
+      "6 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/ajax_tag_-_01_2.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/ajax_tag_-_01_2.webp"
+    ],
+    "available": true,
+    "price": 689.0,
     "source_supplier": "viatec"
   },
   {
@@ -4290,29 +4331,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 6999.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-5305",
-    "sku": "99-00006334",
-    "category": "Ajax та охоронна сигналізація",
-    "subcategory": "",
-    "brand": "Ajax",
-    "name": "Охоронна централь",
-    "model": "Ajax Hub 2 (8EU) UA black",
-    "description": "Класифікація: Інтелектуальна централь системи безпеки з підтримкою датчиків з фотофіксацією; Тип установки Усередині приміщень; Пристроїв, що підключаються 100; Відеоспостереження До 25 камер або відеореєстраторів; Користувачів 50; Кімнат 50; Охоронних груп 9; Підключаються ReX 5; Підключаються сирен до 10; Сценаріїв 32; Підтримка датчиків MotionCam; Канали зв'язку Ethernet, Дві 2G SIM-карти; Операційна система OS Malevich; Вбудований резервний акумулятор Li-Ion 2 А &middot; год Забезпечує до 16 годин автономної роботи при використанні тільки SIM-карти",
-    "features": [
-      "Живлення: 110-240 В з передвстановленим блоком живлення, 12 В з альтернативним блоком живлення 12V PSU, 6 У з альтернативним блоко",
-      "Потужність споживання: 10 Вт",
-      "36 мм",
-      "10 Вт"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/hub2.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/hub2.webp"
-    ],
-    "available": true,
-    "price": 8799.0,
     "source_supplier": "viatec"
   },
   {
@@ -5406,6 +5424,50 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-9309",
+    "sku": "99-00012917",
+    "category": "Ajax та охоронна сигналізація",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Сповіщувач",
+    "model": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) black диму та температури",
+    "description": "Бездротовий датчик диму та температури. Оснащений вбудованою сиреною для оповіщення про тривоги та події. Може працювати у складі системи безпеки Ajax та автономно без хаба. FireProtect 2 &mdash; пристрій нового покоління для миттєвого виявлення пожежі. Унікальна димова камера не потребує регулярного чищення, двоспектральний сенсор відрізняє дим від пари, термістор швидко реагує на горіння синтетичних матеріалів, а розумні програмні алгоритми зводять до мінімуму ймовірність хибних тривог. Все це відповідає сучасним стандартам пожежної безпеки. Завдяки продуманому дизайну, монтажу та налаштуванню у додатку датчик встановлюється просто та швидко.",
+    "features": [
+      "Живлення: 2х CR123A",
+      "IP20",
+      "45 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2b.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2b.webp"
+    ],
+    "available": true,
+    "price": 2899.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-9310",
+    "sku": "99-00012918",
+    "category": "Ajax та охоронна сигналізація",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Сповіщувач",
+    "model": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) white диму та температури",
+    "description": "Бездротовий датчик диму та температури. Оснащений вбудованою сиреною для оповіщення про тривоги та події. Може працювати у складі системи безпеки Ajax та автономно без хаба. FireProtect 2 &mdash; пристрій нового покоління для миттєвого виявлення пожежі. Унікальна димова камера не потребує регулярного чищення, двоспектральний сенсор відрізняє дим від пари, термістор швидко реагує на горіння синтетичних матеріалів, а розумні програмні алгоритми зводять до мінімуму ймовірність хибних тривог. Все це відповідає сучасним стандартам пожежної безпеки. Завдяки продуманому дизайну, монтажу та налаштуванню у додатку датчик встановлюється просто та швидко.",
+    "features": [
+      "Живлення: 2х CR123A",
+      "IP20",
+      "45 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2w1.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2w1.webp"
+    ],
+    "available": true,
+    "price": 2899.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-9313",
     "sku": "99-00012919",
     "category": "Ajax та охоронна сигналізація",
@@ -5422,6 +5484,28 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2b.webp",
     "images": [
       "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2b.webp"
+    ],
+    "available": true,
+    "price": 4399.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-9314",
+    "sku": "99-00012920",
+    "category": "Ajax та охоронна сигналізація",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Сповіщувач",
+    "model": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) white диму, температури, чадного газу безпровідний",
+    "description": "Бездротовий датчик диму, температури та чадного газу. Оснащений вбудованою сиреною для оповіщення про тривоги та події. Може працювати у складі системи безпеки Ajax та автономно без хаба. За детектування небезпечної концентрації чадного газу FireProtect 2 відповідає вбудований хімічний сенсор з терміном роботи від 10 років. За реакцію на підвищення температури відповідають два вбудовані термістори. Термістори знаходяться зовні датчика для швидшого виявлення загроз. FireProtect 2 виявляє дим і не реагує на водяну пару завдяки біспектральному оптичному сенсору з синім та інфрачервоним світлодіодами.",
+    "features": [
+      "Живлення: 2х CR123A",
+      "IP20",
+      "45 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2w1.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-03/Ajax_FireProtect_2w1.webp"
     ],
     "available": true,
     "price": 4399.0,
@@ -5677,24 +5761,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 8799.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-25027",
-    "sku": "Hub 2 (4G) white",
-    "category": "Ajax та охоронна сигналізація",
-    "subcategory": "",
-    "brand": "Ajax",
-    "name": "Централь системи безпеки Ajax Hub 2 (4G) white",
-    "model": "Hub 2 (4G) white",
-    "description": "Приємно-контрольний прилад Ajax Hub 2 (4G) Інтелектуальна централь Ajax Hub 2 (4G) - приймально-контрольний прилад для організації автономної або пультової сигналізації на базі бездротових датчиків та інших пристроїв із застосуванням мережі Ethernet та 2 SIM-карт стандарту GSM (850 / 900 / 1800 / 1900 МГц). Сигналізація Ajax на базі централі Ajax Hub 2 (4G) підтримує максимальну кількість: підключених пристроїв – 100; користувачів, які мають доступ до хабу – 50; сценаріїв роботи – 32; кімнат під охороною – 50; груп охорони для керування пристроями – 9; відеокамер або відеореєстраторів – 25; ретрансляторів сигналу Ajax ReX – 5 Налаштування та керування пристроєм легко відбувається за допомогою програми для мобільного гаджета на iOS або Android. Централь Ajax Hub 2 взаємодіє з датчиками та іншими складовими охоронної системи за допомогою технології Jeweller на частоті 868-868.6 МГц, а також перевіряє їхню працездатність пінгами з проміжком від 12 секунд. Зв`язок із пультом охорони за протоколом Contact ID, SIA. А завдяки спеціальному радіопротоколу Wings, за допомогою якого передаються знімки, фотоверифікація тривог у рази швидше за відео. Корпус виготовлений із білого або чорного пластику. Електропостачання від внутрішнього блоку живлення AC 110-240В або резервного Li-Ion акумулятора ємністю 2 А / год. Основне призначення Ajax Hub 2 (4G) Ajax Hub 2 (4G) є головним пристроєм у системі охоронної сигналізації будинку, квартири, дачі чи офісу. Централь призначена для координації роботи всіх елементів системи безпеки Ajax Systems, автоматичного інтелектуального управління охоронними процесами та моментальними оповіщеннями тривоги. Основні можливості Ajax Hub 2 (4G) Підключені до центра детектори визначають появу витоку води, диму, газу, руху людини, відкриття вікон або дверей. Для відеоспостереження використовують камери сторонніх виробників. Попередження про виникнення тривожних ситуацій надсилаються push-повідомленнями, SMS або дзвінками на телефон власника, а також можливе пряме підключення на пульт охорони спеціалізованої організації Резервні канали зв`язку GSM-модуль Hub 2 (4G) підтримує дві SIM-картки. Використання карток різних операторів забезпечує хаб зв`язком навіть у випадку, коли одна з мереж зникає – автоматично активується друга SIM-картка. Забезпечення безперебійності інтернет-підключення здійснюється можливістю використовувати послуги різних інтернет-провайдерів, використовуючи Ethernet для підключення до одного, стільниковий зв`язок - до другого. Навіть якщо відбудеться збій надання послуг провайдера і зникне підключення до Ethernet, Hub 2 (4G) почне використовувати мережу 4G для виходу в інтернет. При втраті покриття одного оператора зв`язку, хаб вмить переключиться на другу SIM-карту. На відміну від відеоспостереження, Ajax Hub 2 (4G) здатний передавати фотопідтвердження через мережу 2G і доставляти серію знімків навіть якщо швидкість підключення буде всього 0.5 Кбіт / с Легка інсталяція та налаштування Ajax Hub 2 (4G) повністю готовий до роботи відразу після вилучення з коробки. Монтаж здійснюється за лічені хвилини завдяки кріпленню SmartBracket. А вбудований блок живлення дозволяє підключити пристрій безпосередньо до електромережі без встановлення розетки. Датчики підключаються в один клік, а всі налаштування виконуються через зручну безкоштовну програму для телефону (iOS або Android). Також можливе керування брелоком Ajax із 4 кнопками. Датчики встановлюються в зоні прямої видимості до 2 км або в межах кількох поверхів будівлі. Завдяки безвідмовній та енергоефективній радіотехнології Jewelle, датчики Ajax при щохвилинних пінгах працюють без підзарядки до 7 років. Надійне підключення датчиків, відеокамер, ретрансляторів сигналу Централь Ajax Hub 2 приймає інформацію від датчиків у зашифрованому вигляді та працює на OS Malevich, яка захищена від вірусів та кібератак. Використовуючи двосторонній зв`язок, хаб здійснює постійну перевірку працездатності детектора кожні 12-300 секунд (частота перевірки налаштовується). Ajax Hub 2 у разі виявлення глушіння його сигналів переводить роботу системи на інші частоти. На програмному рівні хаб повністю захищений від вірусів. Інтернет-підключення дозволяє хабу цілодобово здійснювати зв`язок зашифрованим каналом з хмарним сервером Ajax Cloud, що гарантує безпечний доступ до пристрою, зберігання його налаштувань та оперативне отримання оновлень. Фотоверифікація тривог Відмінною особливістю Ajax Hub 2 від його молодших братів централів Hub, Hub Plus, є суттєве розширення можливостей завдяки радіопротоколу Wings для передачі графічної інформації та підключення датчиків руху Ajax MotionCam із вбудованою фотокамерою. MotionCam надає більше ніж просто фото - це анімована серія з 1-5 знімків, яка передається за 9 секунд після виявлення і підняття тривоги. Завдяки радіопротоколу Wings, фотоверифікація гарантована навіть при перебоях зв`язку та нестабільності",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/25027.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/25027.png"
-    ],
-    "available": true,
-    "price": 11499.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -9072,8 +9138,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44333.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44333.png",
-      "https://b2b.yugtorg.com/image/data/44333_2.png",
-      "https://b2b.yugtorg.com/image/data/44333_1.png"
+      "https://b2b.yugtorg.com/image/data/44333_1.png",
+      "https://b2b.yugtorg.com/image/data/44333_2.png"
     ],
     "available": true,
     "price": 930.0,
@@ -9096,8 +9162,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44336.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44336.png",
-      "https://b2b.yugtorg.com/image/data/44336_1.png",
-      "https://b2b.yugtorg.com/image/data/44336_2.png"
+      "https://b2b.yugtorg.com/image/data/44336_2.png",
+      "https://b2b.yugtorg.com/image/data/44336_1.png"
     ],
     "available": true,
     "price": 1100.0,
@@ -9142,8 +9208,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30289.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30289.png",
-      "https://b2b.yugtorg.com/image/data/30289_2.png",
-      "https://b2b.yugtorg.com/image/data/30289_1.png"
+      "https://b2b.yugtorg.com/image/data/30289_1.png",
+      "https://b2b.yugtorg.com/image/data/30289_2.png"
     ],
     "available": true,
     "price": 368.0,
@@ -9291,8 +9357,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47297.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47297.png",
-      "https://b2b.yugtorg.com/image/data/47297_2.png",
-      "https://b2b.yugtorg.com/image/data/47297_1.png"
+      "https://b2b.yugtorg.com/image/data/47297_1.png",
+      "https://b2b.yugtorg.com/image/data/47297_2.png"
     ],
     "available": true,
     "price": 528.0,
@@ -13073,9 +13139,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/24126.png",
       "https://b2b.yugtorg.com/image/data/24126_2.png",
-      "https://b2b.yugtorg.com/image/data/24126_3.png",
       "https://b2b.yugtorg.com/image/data/24126_1.png",
-      "https://b2b.yugtorg.com/image/data/24126_4.png"
+      "https://b2b.yugtorg.com/image/data/24126_4.png",
+      "https://b2b.yugtorg.com/image/data/24126_3.png"
     ],
     "available": true,
     "price": 965.0,
@@ -13094,8 +13160,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26521.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26521.png",
-      "https://b2b.yugtorg.com/image/data/26521_4.png",
       "https://b2b.yugtorg.com/image/data/26521_3.png",
+      "https://b2b.yugtorg.com/image/data/26521_4.png",
       "https://b2b.yugtorg.com/image/data/26521_2.png",
       "https://b2b.yugtorg.com/image/data/26521_1.png"
     ],
@@ -13116,9 +13182,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/41264.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/41264.png",
-      "https://b2b.yugtorg.com/image/data/41264_3.png",
+      "https://b2b.yugtorg.com/image/data/41264_1.png",
       "https://b2b.yugtorg.com/image/data/41264_2.png",
-      "https://b2b.yugtorg.com/image/data/41264_1.png"
+      "https://b2b.yugtorg.com/image/data/41264_3.png"
     ],
     "available": true,
     "price": 590.0,
@@ -13137,8 +13203,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/41319.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/41319.png",
-      "https://b2b.yugtorg.com/image/data/41319_1.png",
       "https://b2b.yugtorg.com/image/data/41319_3.png",
+      "https://b2b.yugtorg.com/image/data/41319_1.png",
       "https://b2b.yugtorg.com/image/data/41319_2.png"
     ],
     "available": true,
@@ -13160,11 +13226,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47447.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47447.png",
-      "https://b2b.yugtorg.com/image/data/47447_1.png",
-      "https://b2b.yugtorg.com/image/data/47447_4.png",
       "https://b2b.yugtorg.com/image/data/47447_5.png",
-      "https://b2b.yugtorg.com/image/data/47447_3.png",
-      "https://b2b.yugtorg.com/image/data/47447_2.png"
+      "https://b2b.yugtorg.com/image/data/47447_4.png",
+      "https://b2b.yugtorg.com/image/data/47447_1.png",
+      "https://b2b.yugtorg.com/image/data/47447_2.png",
+      "https://b2b.yugtorg.com/image/data/47447_3.png"
     ],
     "available": true,
     "price": 350.0,
@@ -13185,12 +13251,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47448.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47448.png",
+      "https://b2b.yugtorg.com/image/data/47448_1.png",
       "https://b2b.yugtorg.com/image/data/47448_6.png",
       "https://b2b.yugtorg.com/image/data/47448_4.png",
-      "https://b2b.yugtorg.com/image/data/47448_5.png",
       "https://b2b.yugtorg.com/image/data/47448_3.png",
       "https://b2b.yugtorg.com/image/data/47448_2.png",
-      "https://b2b.yugtorg.com/image/data/47448_1.png"
+      "https://b2b.yugtorg.com/image/data/47448_5.png"
     ],
     "available": true,
     "price": 499.0,
@@ -13209,9 +13275,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/14246.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/14246.png",
+      "https://b2b.yugtorg.com/image/data/14246_1.png",
       "https://b2b.yugtorg.com/image/data/14246_2.png",
       "https://b2b.yugtorg.com/image/data/14246_4.png",
-      "https://b2b.yugtorg.com/image/data/14246_1.png",
       "https://b2b.yugtorg.com/image/data/14246_3.png"
     ],
     "available": true,
@@ -13336,7 +13402,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/images/prod/2023-05/KRAUSE_Dopplo_2%D1%853.webp"
     ],
     "available": true,
-    "price": 2670.0,
+    "price": 2912.0,
     "source_supplier": "viatec"
   },
   {
@@ -13354,7 +13420,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/2/KRAUSESecuryMultiGrip6.webp"
     ],
     "available": true,
-    "price": 5760.0,
+    "price": 6188.0,
     "source_supplier": "viatec"
   },
   {
@@ -13375,7 +13441,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/images/prod/2023-04/KRAUSE_Corda_5.webp"
     ],
     "available": true,
-    "price": 2941.0,
+    "price": 3276.0,
     "source_supplier": "viatec"
   },
   {
@@ -13395,7 +13461,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/2/safety4d-500x500.webp"
     ],
     "available": true,
-    "price": 3330.0,
+    "price": 3595.0,
     "source_supplier": "viatec"
   },
   {
@@ -13415,7 +13481,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/images/prod/2024-04/KRAUSESafety5.webp"
     ],
     "available": true,
-    "price": 3901.0,
+    "price": 4232.0,
     "source_supplier": "viatec"
   },
   {
@@ -13453,7 +13519,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/images/prod/2024-04/KRAUSEDopplo26.webp"
     ],
     "available": true,
-    "price": 4830.0,
+    "price": 5233.0,
     "source_supplier": "viatec"
   },
   {
@@ -13473,27 +13539,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/images/prod/2023-04/KRAUSE_Corda38.webp"
     ],
     "available": true,
-    "price": 8941.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-9501",
-    "sku": "99-00012947",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "Krause",
-    "name": "Сходи",
-    "model": "KRAUSE Corda 3х11",
-    "description": "Алюмінієві трисекційні сходи універсального застосування можуть використовуватися як звичайні приставні сходи, висувні сходи або як драбини. Є незамінним помічником для робіт з упорядкування фасадів офісів, магазинів, ресторанів, а також для побутових потреб у приватних котеджах та дачах. Трисекційні сходи серії KRAUSE Corda відповідають європейським нормам безпеки, бюджетні за ціною. Робоча висота (мах): 7,25 м. Вага сходів: 18 кг.",
-    "features": [
-      "Матеріал: алюміній/сталь"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-04/corda311.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-04/corda311.webp"
-    ],
-    "available": true,
-    "price": 12901.0,
+    "price": 10329.0,
     "source_supplier": "viatec"
   },
   {
@@ -13635,9 +13681,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/02089.png",
       "https://b2b.yugtorg.com/image/data/02089_4.png",
+      "https://b2b.yugtorg.com/image/data/02089_3.png",
       "https://b2b.yugtorg.com/image/data/02089_1.png",
-      "https://b2b.yugtorg.com/image/data/02089_2.png",
-      "https://b2b.yugtorg.com/image/data/02089_3.png"
+      "https://b2b.yugtorg.com/image/data/02089_2.png"
     ],
     "available": true,
     "price": 425.0,
@@ -14534,8 +14580,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/08132.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/08132.png",
-      "https://b2b.yugtorg.com/image/data/08132_1.png",
-      "https://b2b.yugtorg.com/image/data/08132_2.png"
+      "https://b2b.yugtorg.com/image/data/08132_2.png",
+      "https://b2b.yugtorg.com/image/data/08132_1.png"
     ],
     "available": true,
     "price": 281.0,
@@ -14574,8 +14620,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/04991.png",
       "https://b2b.yugtorg.com/image/data/04991_1.png",
-      "https://b2b.yugtorg.com/image/data/04991_4.png",
       "https://b2b.yugtorg.com/image/data/04991_3.png",
+      "https://b2b.yugtorg.com/image/data/04991_4.png",
       "https://b2b.yugtorg.com/image/data/04991_2.png"
     ],
     "available": true,
@@ -14595,8 +14641,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/08131.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/08131.png",
-      "https://b2b.yugtorg.com/image/data/08131_1.png",
-      "https://b2b.yugtorg.com/image/data/08131_2.png"
+      "https://b2b.yugtorg.com/image/data/08131_2.png",
+      "https://b2b.yugtorg.com/image/data/08131_1.png"
     ],
     "available": true,
     "price": 226.0,
@@ -14615,9 +14661,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/01301.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/01301.png",
+      "https://b2b.yugtorg.com/image/data/01301_2.png",
       "https://b2b.yugtorg.com/image/data/01301_3.png",
-      "https://b2b.yugtorg.com/image/data/01301_1.png",
-      "https://b2b.yugtorg.com/image/data/01301_2.png"
+      "https://b2b.yugtorg.com/image/data/01301_1.png"
     ],
     "available": true,
     "price": 323.0,
@@ -14672,9 +14718,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/04661.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/04661.png",
-      "https://b2b.yugtorg.com/image/data/04661_1.png",
       "https://b2b.yugtorg.com/image/data/04661_3.png",
-      "https://b2b.yugtorg.com/image/data/04661_2.png"
+      "https://b2b.yugtorg.com/image/data/04661_2.png",
+      "https://b2b.yugtorg.com/image/data/04661_1.png"
     ],
     "available": true,
     "price": 300.0,
@@ -14693,9 +14739,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/04939.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/04939.png",
-      "https://b2b.yugtorg.com/image/data/04939_3.png",
       "https://b2b.yugtorg.com/image/data/04939_2.png",
-      "https://b2b.yugtorg.com/image/data/04939_1.png"
+      "https://b2b.yugtorg.com/image/data/04939_1.png",
+      "https://b2b.yugtorg.com/image/data/04939_3.png"
     ],
     "available": true,
     "price": 120.0,
@@ -14866,10 +14912,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/14210.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/14210.png",
-      "https://b2b.yugtorg.com/image/data/14210_4.png",
+      "https://b2b.yugtorg.com/image/data/14210_3.png",
       "https://b2b.yugtorg.com/image/data/14210_2.png",
       "https://b2b.yugtorg.com/image/data/14210_1.png",
-      "https://b2b.yugtorg.com/image/data/14210_3.png"
+      "https://b2b.yugtorg.com/image/data/14210_4.png"
     ],
     "available": true,
     "price": 190.0,
@@ -15339,31 +15385,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-10951",
-    "sku": "99-00015415",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "Metabo",
-    "name": "Комплект свердл",
-    "model": "Metabo HSS-G, SP (626695000)",
-    "description": "Свердло по металу HSS-G, шліфоване, циліндричне, DIN 338, тип N, 135&deg; хрестоподібне заточування, поверхня без фарбування. Опір розриву до 900 Н/мм&sup2;. Придатне для свердління отворів сталі та сталевого литва, легованого та нелегованого, чавуну, ковкого чавуну, чавуну із сферичним графітом, металокераміки, нейзільбера, графіту, кольорових металів, пластиків. Зміст: 1x &Oslash; 2 x 49 мм, 1x &Oslash; 3 x 61 мм, 1x &Oslash; 4 x 75 мм, 1x &Oslash; 5 x 86 мм, 2x &Oslash; 6 x 93 мм, 1x &Oslash; 7 x 109 мм, 1x &Oslash; 8 x 117 мм. 8 предм, у високоякісній міцній пластиковій касеті спеціального дизайну Metabo, кріплення з отворами євростандарту. У разі купівлі наборів з 12 свердлами HSS-G автоматичне постачання в демонстраційній коробці!",
-    "features": [
-      "49 мм",
-      "61 мм",
-      "75 мм",
-      "86 мм",
-      "93 мм",
-      "109 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-08/2669500s_50.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-08/2669500s_50.webp"
-    ],
-    "available": true,
-    "price": 508.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-11318",
     "sku": "99-00016046",
     "category": "Інструменти",
@@ -15552,29 +15573,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-10972",
-    "sku": "99-00015431",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "Metabo",
-    "name": "Сумка для інструментів",
-    "model": "Metabo (657006000)",
-    "description": "Міцна та компактна сумка для інструментів Metabo. Всередині знаходяться три відділення з ременями на липучках для двох комплектів акумуляторів та зарядного пристрою. На зовнішній стороні знаходиться простора кишеня на змійці і ще дві маленькі кишені з лівого та правого боку на липучках для швидкого доступу. Комфортні бокові м&#39;які ручки та ремінь для носіння на плечі з м&#39;якою накладкою. Три світловідбивні логотипи Metabo для оптимальної видимості на будівельному майданчику. Міцна вшита пластина дна з насадженими ніжками-планками для захисту вмісту сумки. Матеріал: водонепроникний та міцний поліестер 600D. Розміри (ДxШxВ): 460 мм x 260 мм x 280 мм.",
-    "features": [
-      "Матеріал: поліестер 600D",
-      "460 мм",
-      "260 мм",
-      "280 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-08/5700600s_51.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-08/5700600s_51.webp"
-    ],
-    "available": true,
-    "price": 1121.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-10879",
     "sku": "99-00015352",
     "category": "Інструменти",
@@ -15594,24 +15592,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 4079.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-11582",
-    "sku": "99-00016741",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "Metabo",
-    "name": "Універсальний складаний ніж",
-    "model": "Metabo 657049000",
-    "description": "Складаний ніж з добре продуманою пластиковою рукояткоюМаксимальний контактний тиск завдяки спеціальному місцю для великого пальцяУніверсальне застосування завдяки чотирьом видам лезЗручна скоба для кріплення на поясПрактичний тканинний футляр для зберіганняУ комплекті йде 19 лез (стандартних 10 шт, гачкових лез 5 шт, леза для лінолеуму 2 шт, обдирні леза 2 шт)",
-    "features": [],
-    "image": "https://viatec.ua/upload/images/prod/2023-12/metabo/Metabo657049000.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-12/metabo/Metabo657049000.jpg"
-    ],
-    "available": true,
-    "price": 1969.0,
     "source_supplier": "viatec"
   },
   {
@@ -16245,29 +16225,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-15010",
-    "sku": "99-00021554",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "Pro'sKit",
-    "name": "Кусачки",
-    "model": "Pro'sKit 1PK-5101-E 120мм",
-    "description": "● Довжина 125 мм;● Тип мікро;● Перекусуюча здатність мідний провід до 2,0 мм;● Тип ріжучої кромки без фаски;● Тип зворотного механізму пружина;● Тип рукояток недіелектричний;● Тип сталі конструкційна",
-    "features": [
-      "Матеріал: конструкційна сталь",
-      "120мм",
-      "125 мм",
-      "2,0 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-10/1PK-5101-E.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-10/1PK-5101-E.webp"
-    ],
-    "available": true,
-    "price": 443.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-9544",
     "sku": "99-00013351",
     "category": "Інструменти",
@@ -16674,11 +16631,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/03560.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/03560.png",
-      "https://b2b.yugtorg.com/image/data/03560_1.png",
-      "https://b2b.yugtorg.com/image/data/03560_4.png",
-      "https://b2b.yugtorg.com/image/data/03560_5.png",
       "https://b2b.yugtorg.com/image/data/03560_2.png",
-      "https://b2b.yugtorg.com/image/data/03560_3.png"
+      "https://b2b.yugtorg.com/image/data/03560_1.png",
+      "https://b2b.yugtorg.com/image/data/03560_3.png",
+      "https://b2b.yugtorg.com/image/data/03560_4.png",
+      "https://b2b.yugtorg.com/image/data/03560_5.png"
     ],
     "available": true,
     "price": 1060.0,
@@ -16700,8 +16657,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/23594.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/23594.png",
-      "https://b2b.yugtorg.com/image/data/23594_1.png",
-      "https://b2b.yugtorg.com/image/data/23594_2.png"
+      "https://b2b.yugtorg.com/image/data/23594_2.png",
+      "https://b2b.yugtorg.com/image/data/23594_1.png"
     ],
     "available": true,
     "price": 1638.0,
@@ -16720,8 +16677,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46581.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46581.png",
-      "https://b2b.yugtorg.com/image/data/46581_1.png",
-      "https://b2b.yugtorg.com/image/data/46581_2.png"
+      "https://b2b.yugtorg.com/image/data/46581_2.png",
+      "https://b2b.yugtorg.com/image/data/46581_1.png"
     ],
     "available": true,
     "price": 370.0,
@@ -16744,10 +16701,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02065.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02065.png",
-      "https://b2b.yugtorg.com/image/data/02065_4.png",
-      "https://b2b.yugtorg.com/image/data/02065_3.png",
+      "https://b2b.yugtorg.com/image/data/02065_1.png",
       "https://b2b.yugtorg.com/image/data/02065_2.png",
-      "https://b2b.yugtorg.com/image/data/02065_1.png"
+      "https://b2b.yugtorg.com/image/data/02065_3.png",
+      "https://b2b.yugtorg.com/image/data/02065_4.png"
     ],
     "available": true,
     "price": 1692.0,
@@ -16776,32 +16733,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-2070",
-    "sku": "UT107+",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "UNI-T",
-    "name": "Мультиметр UNI-T UT107+: автомобільний True RMS. 1000V / 10A, VFC, вимірювання V,A,Ω,C,Гц,температури, обороти двигуна. 183x88x56 мм. 348 г.",
-    "model": "UT107+",
-    "description": "Мультиметр UNI-T UT107+ – це високоточний інструмент для вимірювання різних параметрів електричних кіл. Маючи широкий спектр функцій і точних вимірювань, він стане незамінним помічником як для професіоналів, так і для любителів електроніки. особливості: - Функція вимірювання True RMS. - Підтримка вимірювання постійної та змінної напруги до 1000 В. - Вимірювання змінного та постійного струму до 10 А (макс. 20 А протягом 10 с). - перетворювач напруга-частота (VFC) до 1000 В. - Вимірювання кута випередження запалення до 8 циліндрів. - Вимірювання частоти обертання колінчастого валу: 2STR / 4STR. - Вимірювання температури. - Вимір опору та ємності. - функція тестування батарей. - Підсвічування дисплея для роботи в умовах недостатнього освітлення. - Автоматичне вимкнення для економії заряду батареї. Технічні характеристики: - Постійна напруга: до 1000 В, точність ±(0.5%+3) - змінна напруга: до 1000 В, точність ±(0.8%+3) - Змінний струм: до 10 А, точність ±(1.0%+8) - Постійний струм: до 10 А, точність ±(0.8%+8) - Опір: до 60 МОм, точність ±(0.8%+3) - Місткість: до 100 мФ, точність ±(3%+10) - Частота: від 10 Гц до 10 МГц, точність ±(0.1%+5) - Температура: від -40°C до 1000°C / -40°F до 1832°F, точність ±(1.0%+3) / ±(1.5%+5) - Перетворювач напруга-частота (VFC): до 1000 В, точність ±(2.0%+10) - Індикація низького заряду батареї: <2.4 В - Дисплей: 6000-розрядний - Автоматичне вимкнення: приблизно через 15 хвилин - Живлення: 2 батареї AAA 1.5 В - Габарити: 183 мм × 88 мм × 56 мм - Вага: 348 г (з батареями) Мультиметр UNI-T UT107+ забезпечує надійні та точні вимірювання, що робить його незамінним інструментом для вирішення широкого спектру завдань у галузі електроніки та електрики.",
-    "features": [
-      "183 мм",
-      "88 мм",
-      "56 мм"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/02070.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/02070.png",
-      "https://b2b.yugtorg.com/image/data/02070_4.png",
-      "https://b2b.yugtorg.com/image/data/02070_2.png",
-      "https://b2b.yugtorg.com/image/data/02070_1.png",
-      "https://b2b.yugtorg.com/image/data/02070_3.png"
-    ],
-    "available": true,
-    "price": 2031.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-8155",
     "sku": "UT120A",
     "category": "Інструменти",
@@ -16817,8 +16748,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/08155.png",
       "https://b2b.yugtorg.com/image/data/08155_3.png",
-      "https://b2b.yugtorg.com/image/data/08155_2.png",
-      "https://b2b.yugtorg.com/image/data/08155_1.png"
+      "https://b2b.yugtorg.com/image/data/08155_1.png",
+      "https://b2b.yugtorg.com/image/data/08155_2.png"
     ],
     "available": true,
     "price": 1044.0,
@@ -16839,10 +16770,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/08154.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/08154.png",
-      "https://b2b.yugtorg.com/image/data/08154_2.png",
       "https://b2b.yugtorg.com/image/data/08154_3.png",
       "https://b2b.yugtorg.com/image/data/08154_4.png",
-      "https://b2b.yugtorg.com/image/data/08154_1.png"
+      "https://b2b.yugtorg.com/image/data/08154_1.png",
+      "https://b2b.yugtorg.com/image/data/08154_2.png"
     ],
     "available": true,
     "price": 1246.0,
@@ -16864,9 +16795,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21835.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21835.png",
+      "https://b2b.yugtorg.com/image/data/21835_1.png",
       "https://b2b.yugtorg.com/image/data/21835_3.png",
-      "https://b2b.yugtorg.com/image/data/21835_2.png",
-      "https://b2b.yugtorg.com/image/data/21835_1.png"
+      "https://b2b.yugtorg.com/image/data/21835_2.png"
     ],
     "available": true,
     "price": 1246.0,
@@ -16915,8 +16846,8 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/21825.png",
       "https://b2b.yugtorg.com/image/data/21825_4.png",
       "https://b2b.yugtorg.com/image/data/21825_3.png",
-      "https://b2b.yugtorg.com/image/data/21825_2.png",
-      "https://b2b.yugtorg.com/image/data/21825_1.png"
+      "https://b2b.yugtorg.com/image/data/21825_1.png",
+      "https://b2b.yugtorg.com/image/data/21825_2.png"
     ],
     "available": true,
     "price": 908.0,
@@ -16935,9 +16866,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21826.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21826.png",
-      "https://b2b.yugtorg.com/image/data/21826_3.png",
       "https://b2b.yugtorg.com/image/data/21826_1.png",
       "https://b2b.yugtorg.com/image/data/21826_2.png",
+      "https://b2b.yugtorg.com/image/data/21826_3.png",
       "https://b2b.yugtorg.com/image/data/21826_4.png"
     ],
     "available": true,
@@ -16981,10 +16912,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02042.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02042.png",
-      "https://b2b.yugtorg.com/image/data/02042_3.png",
       "https://b2b.yugtorg.com/image/data/02042_2.png",
+      "https://b2b.yugtorg.com/image/data/02042_4.png",
       "https://b2b.yugtorg.com/image/data/02042_1.png",
-      "https://b2b.yugtorg.com/image/data/02042_4.png"
+      "https://b2b.yugtorg.com/image/data/02042_3.png"
     ],
     "available": true,
     "price": 1440.0,
@@ -17006,10 +16937,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02038.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02038.png",
-      "https://b2b.yugtorg.com/image/data/02038_2.png",
       "https://b2b.yugtorg.com/image/data/02038_3.png",
-      "https://b2b.yugtorg.com/image/data/02038_4.png",
-      "https://b2b.yugtorg.com/image/data/02038_1.png"
+      "https://b2b.yugtorg.com/image/data/02038_1.png",
+      "https://b2b.yugtorg.com/image/data/02038_2.png",
+      "https://b2b.yugtorg.com/image/data/02038_4.png"
     ],
     "available": true,
     "price": 1584.0,
@@ -17033,9 +16964,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/08148.png",
       "https://b2b.yugtorg.com/image/data/08148_2.png",
+      "https://b2b.yugtorg.com/image/data/08148_1.png",
       "https://b2b.yugtorg.com/image/data/08148_3.png",
-      "https://b2b.yugtorg.com/image/data/08148_4.png",
-      "https://b2b.yugtorg.com/image/data/08148_1.png"
+      "https://b2b.yugtorg.com/image/data/08148_4.png"
     ],
     "available": true,
     "price": 2484.0,
@@ -17057,10 +16988,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19580.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19580.png",
-      "https://b2b.yugtorg.com/image/data/19580_4.png",
-      "https://b2b.yugtorg.com/image/data/19580_3.png",
       "https://b2b.yugtorg.com/image/data/19580_2.png",
-      "https://b2b.yugtorg.com/image/data/19580_1.png"
+      "https://b2b.yugtorg.com/image/data/19580_1.png",
+      "https://b2b.yugtorg.com/image/data/19580_3.png",
+      "https://b2b.yugtorg.com/image/data/19580_4.png"
     ],
     "available": true,
     "price": 3161.0,
@@ -17079,9 +17010,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02052.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02052.png",
-      "https://b2b.yugtorg.com/image/data/02052_4.png",
       "https://b2b.yugtorg.com/image/data/02052_3.png",
       "https://b2b.yugtorg.com/image/data/02052_2.png",
+      "https://b2b.yugtorg.com/image/data/02052_4.png",
       "https://b2b.yugtorg.com/image/data/02052_1.png"
     ],
     "available": true,
@@ -17108,8 +17039,8 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/02054.png",
       "https://b2b.yugtorg.com/image/data/02054_4.png",
       "https://b2b.yugtorg.com/image/data/02054_2.png",
-      "https://b2b.yugtorg.com/image/data/02054_3.png",
-      "https://b2b.yugtorg.com/image/data/02054_1.png"
+      "https://b2b.yugtorg.com/image/data/02054_1.png",
+      "https://b2b.yugtorg.com/image/data/02054_3.png"
     ],
     "available": true,
     "price": 2484.0,
@@ -17131,8 +17062,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02055.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02055.png",
-      "https://b2b.yugtorg.com/image/data/02055_2.png",
       "https://b2b.yugtorg.com/image/data/02055_1.png",
+      "https://b2b.yugtorg.com/image/data/02055_2.png",
       "https://b2b.yugtorg.com/image/data/02055_3.png"
     ],
     "available": true,
@@ -17178,8 +17109,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/08159.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/08159.png",
-      "https://b2b.yugtorg.com/image/data/08159_4.png",
       "https://b2b.yugtorg.com/image/data/08159_3.png",
+      "https://b2b.yugtorg.com/image/data/08159_4.png",
       "https://b2b.yugtorg.com/image/data/08159_2.png",
       "https://b2b.yugtorg.com/image/data/08159_1.png"
     ],
@@ -17228,8 +17159,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/26099.png",
       "https://b2b.yugtorg.com/image/data/26099_3.png",
-      "https://b2b.yugtorg.com/image/data/26099_1.png",
       "https://b2b.yugtorg.com/image/data/26099_2.png",
+      "https://b2b.yugtorg.com/image/data/26099_1.png",
       "https://b2b.yugtorg.com/image/data/26099_4.png"
     ],
     "available": true,
@@ -17254,9 +17185,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/08151.png",
       "https://b2b.yugtorg.com/image/data/08151_2.png",
-      "https://b2b.yugtorg.com/image/data/08151_1.png",
       "https://b2b.yugtorg.com/image/data/08151_3.png",
-      "https://b2b.yugtorg.com/image/data/08151_4.png"
+      "https://b2b.yugtorg.com/image/data/08151_4.png",
+      "https://b2b.yugtorg.com/image/data/08151_1.png"
     ],
     "available": true,
     "price": 1354.0,
@@ -17278,11 +17209,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/07953.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/07953.png",
+      "https://b2b.yugtorg.com/image/data/07953_2.png",
       "https://b2b.yugtorg.com/image/data/07953_1.png",
-      "https://b2b.yugtorg.com/image/data/07953_3.png",
       "https://b2b.yugtorg.com/image/data/07953_4.png",
       "https://b2b.yugtorg.com/image/data/07953_5.png",
-      "https://b2b.yugtorg.com/image/data/07953_2.png"
+      "https://b2b.yugtorg.com/image/data/07953_3.png"
     ],
     "available": true,
     "price": 850.0,
@@ -17302,8 +17233,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/46582.png",
       "https://b2b.yugtorg.com/image/data/46582_2.png",
-      "https://b2b.yugtorg.com/image/data/46582_1.png",
-      "https://b2b.yugtorg.com/image/data/46582_3.png"
+      "https://b2b.yugtorg.com/image/data/46582_3.png",
+      "https://b2b.yugtorg.com/image/data/46582_1.png"
     ],
     "available": true,
     "price": 1073.0,
@@ -17325,9 +17256,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43463.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43463.png",
-      "https://b2b.yugtorg.com/image/data/43463_2.png",
+      "https://b2b.yugtorg.com/image/data/43463_1.png",
       "https://b2b.yugtorg.com/image/data/43463_3.png",
-      "https://b2b.yugtorg.com/image/data/43463_1.png"
+      "https://b2b.yugtorg.com/image/data/43463_2.png"
     ],
     "available": true,
     "price": 1354.0,
@@ -17348,8 +17279,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02072.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02072.png",
-      "https://b2b.yugtorg.com/image/data/02072_1.png",
-      "https://b2b.yugtorg.com/image/data/02072_2.png"
+      "https://b2b.yugtorg.com/image/data/02072_2.png",
+      "https://b2b.yugtorg.com/image/data/02072_1.png"
     ],
     "available": true,
     "price": 1750.0,
@@ -17368,8 +17299,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02071.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02071.png",
-      "https://b2b.yugtorg.com/image/data/02071_2.png",
-      "https://b2b.yugtorg.com/image/data/02071_1.png"
+      "https://b2b.yugtorg.com/image/data/02071_1.png",
+      "https://b2b.yugtorg.com/image/data/02071_2.png"
     ],
     "available": true,
     "price": 1923.0,
@@ -17391,8 +17322,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/02064.png",
       "https://b2b.yugtorg.com/image/data/02064_1.png",
-      "https://b2b.yugtorg.com/image/data/02064_3.png",
-      "https://b2b.yugtorg.com/image/data/02064_2.png"
+      "https://b2b.yugtorg.com/image/data/02064_2.png",
+      "https://b2b.yugtorg.com/image/data/02064_3.png"
     ],
     "available": true,
     "price": 2600.0,
@@ -17414,9 +17345,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02069.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02069.png",
-      "https://b2b.yugtorg.com/image/data/02069_3.png",
       "https://b2b.yugtorg.com/image/data/02069_1.png",
-      "https://b2b.yugtorg.com/image/data/02069_2.png"
+      "https://b2b.yugtorg.com/image/data/02069_2.png",
+      "https://b2b.yugtorg.com/image/data/02069_3.png"
     ],
     "available": true,
     "price": 2750.0,
@@ -17458,10 +17389,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02049.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02049.png",
-      "https://b2b.yugtorg.com/image/data/02049_2.png",
-      "https://b2b.yugtorg.com/image/data/02049_3.png",
       "https://b2b.yugtorg.com/image/data/02049_4.png",
-      "https://b2b.yugtorg.com/image/data/02049_1.png"
+      "https://b2b.yugtorg.com/image/data/02049_2.png",
+      "https://b2b.yugtorg.com/image/data/02049_1.png",
+      "https://b2b.yugtorg.com/image/data/02049_3.png"
     ],
     "available": true,
     "price": 2175.0,
@@ -17482,10 +17413,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21830.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21830.png",
-      "https://b2b.yugtorg.com/image/data/21830_1.png",
-      "https://b2b.yugtorg.com/image/data/21830_4.png",
       "https://b2b.yugtorg.com/image/data/21830_2.png",
-      "https://b2b.yugtorg.com/image/data/21830_3.png"
+      "https://b2b.yugtorg.com/image/data/21830_3.png",
+      "https://b2b.yugtorg.com/image/data/21830_4.png",
+      "https://b2b.yugtorg.com/image/data/21830_1.png"
     ],
     "available": true,
     "price": 2633.0,
@@ -17505,9 +17436,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/21831.png",
       "https://b2b.yugtorg.com/image/data/21831_1.png",
-      "https://b2b.yugtorg.com/image/data/21831_2.png",
+      "https://b2b.yugtorg.com/image/data/21831_4.png",
       "https://b2b.yugtorg.com/image/data/21831_3.png",
-      "https://b2b.yugtorg.com/image/data/21831_4.png"
+      "https://b2b.yugtorg.com/image/data/21831_2.png"
     ],
     "available": true,
     "price": 2686.0,
@@ -17551,8 +17482,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/02068.png",
       "https://b2b.yugtorg.com/image/data/02068_2.png",
-      "https://b2b.yugtorg.com/image/data/02068_1.png",
-      "https://b2b.yugtorg.com/image/data/02068_3.png"
+      "https://b2b.yugtorg.com/image/data/02068_3.png",
+      "https://b2b.yugtorg.com/image/data/02068_1.png"
     ],
     "available": true,
     "price": 3190.0,
@@ -17571,9 +17502,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46275.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46275.png",
+      "https://b2b.yugtorg.com/image/data/46275_1.png",
       "https://b2b.yugtorg.com/image/data/46275_2.png",
-      "https://b2b.yugtorg.com/image/data/46275_3.png",
-      "https://b2b.yugtorg.com/image/data/46275_1.png"
+      "https://b2b.yugtorg.com/image/data/46275_3.png"
     ],
     "available": true,
     "price": 2490.0,
@@ -17644,8 +17575,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02045.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02045.png",
-      "https://b2b.yugtorg.com/image/data/02045_2.png",
       "https://b2b.yugtorg.com/image/data/02045_3.png",
+      "https://b2b.yugtorg.com/image/data/02045_2.png",
       "https://b2b.yugtorg.com/image/data/02045_1.png"
     ],
     "available": true,
@@ -17691,9 +17622,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02057.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02057.png",
-      "https://b2b.yugtorg.com/image/data/02057_1.png",
       "https://b2b.yugtorg.com/image/data/02057_3.png",
-      "https://b2b.yugtorg.com/image/data/02057_2.png"
+      "https://b2b.yugtorg.com/image/data/02057_2.png",
+      "https://b2b.yugtorg.com/image/data/02057_1.png"
     ],
     "available": true,
     "price": 4119.0,
@@ -17714,8 +17645,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42169.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42169.png",
-      "https://b2b.yugtorg.com/image/data/42169_3.png",
       "https://b2b.yugtorg.com/image/data/42169_2.png",
+      "https://b2b.yugtorg.com/image/data/42169_3.png",
       "https://b2b.yugtorg.com/image/data/42169_1.png"
     ],
     "available": true,
@@ -17735,8 +17666,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21832.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21832.png",
-      "https://b2b.yugtorg.com/image/data/21832_1.png",
-      "https://b2b.yugtorg.com/image/data/21832_2.png"
+      "https://b2b.yugtorg.com/image/data/21832_2.png",
+      "https://b2b.yugtorg.com/image/data/21832_1.png"
     ],
     "available": true,
     "price": 9425.0,
@@ -17755,11 +17686,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46958.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46958.png",
-      "https://b2b.yugtorg.com/image/data/46958_5.png",
-      "https://b2b.yugtorg.com/image/data/46958_4.png",
+      "https://b2b.yugtorg.com/image/data/46958_1.png",
       "https://b2b.yugtorg.com/image/data/46958_3.png",
-      "https://b2b.yugtorg.com/image/data/46958_2.png",
-      "https://b2b.yugtorg.com/image/data/46958_1.png"
+      "https://b2b.yugtorg.com/image/data/46958_4.png",
+      "https://b2b.yugtorg.com/image/data/46958_5.png",
+      "https://b2b.yugtorg.com/image/data/46958_2.png"
     ],
     "available": true,
     "price": 11283.0,
@@ -17779,10 +17710,10 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/46960.png",
       "https://b2b.yugtorg.com/image/data/46960_1.png",
-      "https://b2b.yugtorg.com/image/data/46960_5.png",
+      "https://b2b.yugtorg.com/image/data/46960_2.png",
       "https://b2b.yugtorg.com/image/data/46960_3.png",
       "https://b2b.yugtorg.com/image/data/46960_4.png",
-      "https://b2b.yugtorg.com/image/data/46960_2.png"
+      "https://b2b.yugtorg.com/image/data/46960_5.png"
     ],
     "available": true,
     "price": 13256.0,
@@ -17802,10 +17733,10 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/46959.png",
       "https://b2b.yugtorg.com/image/data/46959_2.png",
-      "https://b2b.yugtorg.com/image/data/46959_4.png",
-      "https://b2b.yugtorg.com/image/data/46959_5.png",
       "https://b2b.yugtorg.com/image/data/46959_1.png",
-      "https://b2b.yugtorg.com/image/data/46959_3.png"
+      "https://b2b.yugtorg.com/image/data/46959_5.png",
+      "https://b2b.yugtorg.com/image/data/46959_3.png",
+      "https://b2b.yugtorg.com/image/data/46959_4.png"
     ],
     "available": true,
     "price": 15516.0,
@@ -17827,11 +17758,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21833.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21833.png",
+      "https://b2b.yugtorg.com/image/data/21833_1.png",
       "https://b2b.yugtorg.com/image/data/21833_2.png",
-      "https://b2b.yugtorg.com/image/data/21833_5.png",
-      "https://b2b.yugtorg.com/image/data/21833_4.png",
       "https://b2b.yugtorg.com/image/data/21833_3.png",
-      "https://b2b.yugtorg.com/image/data/21833_1.png"
+      "https://b2b.yugtorg.com/image/data/21833_4.png",
+      "https://b2b.yugtorg.com/image/data/21833_5.png"
     ],
     "available": true,
     "price": 16090.0,
@@ -17853,11 +17784,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/03664.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/03664.png",
-      "https://b2b.yugtorg.com/image/data/03664_4.png",
-      "https://b2b.yugtorg.com/image/data/03664_5.png",
-      "https://b2b.yugtorg.com/image/data/03664_2.png",
       "https://b2b.yugtorg.com/image/data/03664_1.png",
-      "https://b2b.yugtorg.com/image/data/03664_3.png"
+      "https://b2b.yugtorg.com/image/data/03664_5.png",
+      "https://b2b.yugtorg.com/image/data/03664_4.png",
+      "https://b2b.yugtorg.com/image/data/03664_3.png",
+      "https://b2b.yugtorg.com/image/data/03664_2.png"
     ],
     "available": true,
     "price": 15905.0,
@@ -17878,9 +17809,9 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/02073.png",
       "https://b2b.yugtorg.com/image/data/02073_4.png",
       "https://b2b.yugtorg.com/image/data/02073_1.png",
-      "https://b2b.yugtorg.com/image/data/02073_2.png",
       "https://b2b.yugtorg.com/image/data/02073_3.png",
-      "https://b2b.yugtorg.com/image/data/02073_5.png"
+      "https://b2b.yugtorg.com/image/data/02073_5.png",
+      "https://b2b.yugtorg.com/image/data/02073_2.png"
     ],
     "available": true,
     "price": 16920.0,
@@ -17946,27 +17877,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 730.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-43635",
-    "sku": "V-E113",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "VEGGIEG",
-    "name": "Інструмент VegGieg V-E113 для обтискання RJ-45 (8P8C) та RJ-12 / 11 (6P6C) 4P4C, Чорно / Зелені",
-    "model": "V-E113",
-    "description": "Характеристики уточнюються.",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/43635.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/43635.png",
-      "https://b2b.yugtorg.com/image/data/43635_3.png",
-      "https://b2b.yugtorg.com/image/data/43635_2.png",
-      "https://b2b.yugtorg.com/image/data/43635_1.png"
-    ],
-    "available": true,
-    "price": 660.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -18143,9 +18053,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46918.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46918.png",
-      "https://b2b.yugtorg.com/image/data/46918_3.png",
+      "https://b2b.yugtorg.com/image/data/46918_2.png",
       "https://b2b.yugtorg.com/image/data/46918_1.png",
-      "https://b2b.yugtorg.com/image/data/46918_2.png"
+      "https://b2b.yugtorg.com/image/data/46918_3.png"
     ],
     "available": true,
     "price": 130.0,
@@ -18164,9 +18074,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42219.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42219.png",
+      "https://b2b.yugtorg.com/image/data/42219_3.png",
       "https://b2b.yugtorg.com/image/data/42219_2.png",
-      "https://b2b.yugtorg.com/image/data/42219_1.png",
-      "https://b2b.yugtorg.com/image/data/42219_3.png"
+      "https://b2b.yugtorg.com/image/data/42219_1.png"
     ],
     "available": true,
     "price": 135.0,
@@ -18206,8 +18116,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43478.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43478.png",
-      "https://b2b.yugtorg.com/image/data/43478_2.png",
       "https://b2b.yugtorg.com/image/data/43478_3.png",
+      "https://b2b.yugtorg.com/image/data/43478_2.png",
       "https://b2b.yugtorg.com/image/data/43478_1.png"
     ],
     "available": true,
@@ -18348,12 +18258,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/01162.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/01162.png",
-      "https://b2b.yugtorg.com/image/data/01162_3.png",
-      "https://b2b.yugtorg.com/image/data/01162_2.png",
-      "https://b2b.yugtorg.com/image/data/01162_1.png",
       "https://b2b.yugtorg.com/image/data/01162_6.png",
+      "https://b2b.yugtorg.com/image/data/01162_5.png",
       "https://b2b.yugtorg.com/image/data/01162_4.png",
-      "https://b2b.yugtorg.com/image/data/01162_5.png"
+      "https://b2b.yugtorg.com/image/data/01162_2.png",
+      "https://b2b.yugtorg.com/image/data/01162_3.png",
+      "https://b2b.yugtorg.com/image/data/01162_1.png"
     ],
     "available": true,
     "price": 807.0,
@@ -18393,8 +18303,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17278.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17278.png",
-      "https://b2b.yugtorg.com/image/data/17278_1.png",
-      "https://b2b.yugtorg.com/image/data/17278_2.png"
+      "https://b2b.yugtorg.com/image/data/17278_2.png",
+      "https://b2b.yugtorg.com/image/data/17278_1.png"
     ],
     "available": true,
     "price": 158.0,
@@ -18413,8 +18323,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/23726.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/23726.png",
-      "https://b2b.yugtorg.com/image/data/23726_1.png",
-      "https://b2b.yugtorg.com/image/data/23726_2.png"
+      "https://b2b.yugtorg.com/image/data/23726_2.png",
+      "https://b2b.yugtorg.com/image/data/23726_1.png"
     ],
     "available": true,
     "price": 790.0,
@@ -18436,10 +18346,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18151.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18151.png",
-      "https://b2b.yugtorg.com/image/data/18151_2.png",
-      "https://b2b.yugtorg.com/image/data/18151_1.png",
+      "https://b2b.yugtorg.com/image/data/18151_4.png",
       "https://b2b.yugtorg.com/image/data/18151_3.png",
-      "https://b2b.yugtorg.com/image/data/18151_4.png"
+      "https://b2b.yugtorg.com/image/data/18151_1.png",
+      "https://b2b.yugtorg.com/image/data/18151_2.png"
     ],
     "available": true,
     "price": 1658.0,
@@ -18483,9 +18393,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02093.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02093.png",
-      "https://b2b.yugtorg.com/image/data/02093_2.png",
       "https://b2b.yugtorg.com/image/data/02093_4.png",
       "https://b2b.yugtorg.com/image/data/02093_1.png",
+      "https://b2b.yugtorg.com/image/data/02093_2.png",
       "https://b2b.yugtorg.com/image/data/02093_5.png",
       "https://b2b.yugtorg.com/image/data/02093_3.png"
     ],
@@ -18611,8 +18521,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/06687.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/06687.png",
-      "https://b2b.yugtorg.com/image/data/06687_1.png",
-      "https://b2b.yugtorg.com/image/data/06687_2.png"
+      "https://b2b.yugtorg.com/image/data/06687_2.png",
+      "https://b2b.yugtorg.com/image/data/06687_1.png"
     ],
     "available": true,
     "price": 381.0,
@@ -18733,9 +18643,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/06544.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/06544.png",
-      "https://b2b.yugtorg.com/image/data/06544_3.png",
+      "https://b2b.yugtorg.com/image/data/06544_1.png",
       "https://b2b.yugtorg.com/image/data/06544_2.png",
-      "https://b2b.yugtorg.com/image/data/06544_1.png"
+      "https://b2b.yugtorg.com/image/data/06544_3.png"
     ],
     "available": true,
     "price": 123.0,
@@ -18796,8 +18706,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/01693.png",
       "https://b2b.yugtorg.com/image/data/01693_3.png",
-      "https://b2b.yugtorg.com/image/data/01693_2.png",
-      "https://b2b.yugtorg.com/image/data/01693_1.png"
+      "https://b2b.yugtorg.com/image/data/01693_1.png",
+      "https://b2b.yugtorg.com/image/data/01693_2.png"
     ],
     "available": true,
     "price": 339.0,
@@ -18817,8 +18727,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/01694.png",
       "https://b2b.yugtorg.com/image/data/01694_1.png",
-      "https://b2b.yugtorg.com/image/data/01694_3.png",
-      "https://b2b.yugtorg.com/image/data/01694_2.png"
+      "https://b2b.yugtorg.com/image/data/01694_2.png",
+      "https://b2b.yugtorg.com/image/data/01694_3.png"
     ],
     "available": true,
     "price": 270.0,
@@ -18837,9 +18747,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/01455.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/01455.png",
+      "https://b2b.yugtorg.com/image/data/01455_1.png",
       "https://b2b.yugtorg.com/image/data/01455_3.png",
-      "https://b2b.yugtorg.com/image/data/01455_2.png",
-      "https://b2b.yugtorg.com/image/data/01455_1.png"
+      "https://b2b.yugtorg.com/image/data/01455_2.png"
     ],
     "available": true,
     "price": 599.0,
@@ -18858,9 +18768,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/01695.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/01695.png",
-      "https://b2b.yugtorg.com/image/data/01695_1.png",
       "https://b2b.yugtorg.com/image/data/01695_3.png",
-      "https://b2b.yugtorg.com/image/data/01695_2.png"
+      "https://b2b.yugtorg.com/image/data/01695_2.png",
+      "https://b2b.yugtorg.com/image/data/01695_1.png"
     ],
     "available": true,
     "price": 550.0,
@@ -18879,9 +18789,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02619.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02619.png",
-      "https://b2b.yugtorg.com/image/data/02619_3.png",
       "https://b2b.yugtorg.com/image/data/02619_2.png",
-      "https://b2b.yugtorg.com/image/data/02619_1.png"
+      "https://b2b.yugtorg.com/image/data/02619_1.png",
+      "https://b2b.yugtorg.com/image/data/02619_3.png"
     ],
     "available": true,
     "price": 400.0,
@@ -18901,9 +18811,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/26500.png",
       "https://b2b.yugtorg.com/image/data/26500_4.png",
-      "https://b2b.yugtorg.com/image/data/26500_1.png",
+      "https://b2b.yugtorg.com/image/data/26500_3.png",
       "https://b2b.yugtorg.com/image/data/26500_2.png",
-      "https://b2b.yugtorg.com/image/data/26500_3.png"
+      "https://b2b.yugtorg.com/image/data/26500_1.png"
     ],
     "available": true,
     "price": 1160.0,
@@ -19030,9 +18940,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02622.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02622.png",
-      "https://b2b.yugtorg.com/image/data/02622_2.png",
       "https://b2b.yugtorg.com/image/data/02622_3.png",
-      "https://b2b.yugtorg.com/image/data/02622_1.png"
+      "https://b2b.yugtorg.com/image/data/02622_1.png",
+      "https://b2b.yugtorg.com/image/data/02622_2.png"
     ],
     "available": true,
     "price": 656.0,
@@ -19112,10 +19022,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02092.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02092.png",
-      "https://b2b.yugtorg.com/image/data/02092_1.png",
       "https://b2b.yugtorg.com/image/data/02092_2.png",
       "https://b2b.yugtorg.com/image/data/02092_3.png",
-      "https://b2b.yugtorg.com/image/data/02092_4.png"
+      "https://b2b.yugtorg.com/image/data/02092_4.png",
+      "https://b2b.yugtorg.com/image/data/02092_1.png"
     ],
     "available": true,
     "price": 585.0,
@@ -19137,10 +19047,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/01684.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/01684.png",
-      "https://b2b.yugtorg.com/image/data/01684_1.png",
-      "https://b2b.yugtorg.com/image/data/01684_2.png",
       "https://b2b.yugtorg.com/image/data/01684_4.png",
-      "https://b2b.yugtorg.com/image/data/01684_3.png"
+      "https://b2b.yugtorg.com/image/data/01684_3.png",
+      "https://b2b.yugtorg.com/image/data/01684_2.png",
+      "https://b2b.yugtorg.com/image/data/01684_1.png"
     ],
     "available": true,
     "price": 339.0,
@@ -19181,8 +19091,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46757.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46757.png",
-      "https://b2b.yugtorg.com/image/data/46757_1.png",
       "https://b2b.yugtorg.com/image/data/46757_2.png",
+      "https://b2b.yugtorg.com/image/data/46757_1.png",
       "https://b2b.yugtorg.com/image/data/46757_3.png",
       "https://b2b.yugtorg.com/image/data/46757_4.png"
     ],
@@ -19205,11 +19115,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46758.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46758.png",
-      "https://b2b.yugtorg.com/image/data/46758_4.png",
-      "https://b2b.yugtorg.com/image/data/46758_3.png",
       "https://b2b.yugtorg.com/image/data/46758_1.png",
       "https://b2b.yugtorg.com/image/data/46758_2.png",
-      "https://b2b.yugtorg.com/image/data/46758_5.png"
+      "https://b2b.yugtorg.com/image/data/46758_3.png",
+      "https://b2b.yugtorg.com/image/data/46758_5.png",
+      "https://b2b.yugtorg.com/image/data/46758_4.png"
     ],
     "available": true,
     "price": 2599.0,
@@ -19303,9 +19213,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/01375.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/01375.png",
-      "https://b2b.yugtorg.com/image/data/01375_2.png",
       "https://b2b.yugtorg.com/image/data/01375_3.png",
-      "https://b2b.yugtorg.com/image/data/01375_1.png"
+      "https://b2b.yugtorg.com/image/data/01375_1.png",
+      "https://b2b.yugtorg.com/image/data/01375_2.png"
     ],
     "available": true,
     "price": 702.0,
@@ -19577,8 +19487,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/10085.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/10085.png",
-      "https://b2b.yugtorg.com/image/data/10085_2.png",
-      "https://b2b.yugtorg.com/image/data/10085_1.png"
+      "https://b2b.yugtorg.com/image/data/10085_1.png",
+      "https://b2b.yugtorg.com/image/data/10085_2.png"
     ],
     "available": true,
     "price": 100.0,
@@ -19619,9 +19529,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/10097.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/10097.png",
+      "https://b2b.yugtorg.com/image/data/10097_3.png",
       "https://b2b.yugtorg.com/image/data/10097_2.png",
-      "https://b2b.yugtorg.com/image/data/10097_1.png",
-      "https://b2b.yugtorg.com/image/data/10097_3.png"
+      "https://b2b.yugtorg.com/image/data/10097_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -19783,8 +19693,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/05210.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/05210.png",
-      "https://b2b.yugtorg.com/image/data/05210_1.png",
-      "https://b2b.yugtorg.com/image/data/05210_2.png"
+      "https://b2b.yugtorg.com/image/data/05210_2.png",
+      "https://b2b.yugtorg.com/image/data/05210_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -19881,9 +19791,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/11520.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/11520.png",
+      "https://b2b.yugtorg.com/image/data/11520_3.png",
       "https://b2b.yugtorg.com/image/data/11520_1.png",
-      "https://b2b.yugtorg.com/image/data/11520_2.png",
-      "https://b2b.yugtorg.com/image/data/11520_3.png"
+      "https://b2b.yugtorg.com/image/data/11520_2.png"
     ],
     "available": true,
     "price": 440.0,
@@ -19902,10 +19812,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21717.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21717.png",
-      "https://b2b.yugtorg.com/image/data/21717_3.png",
+      "https://b2b.yugtorg.com/image/data/21717_2.png",
       "https://b2b.yugtorg.com/image/data/21717_1.png",
       "https://b2b.yugtorg.com/image/data/21717_4.png",
-      "https://b2b.yugtorg.com/image/data/21717_2.png"
+      "https://b2b.yugtorg.com/image/data/21717_3.png"
     ],
     "available": true,
     "price": 250.0,
@@ -19927,10 +19837,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48054.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48054.png",
-      "https://b2b.yugtorg.com/image/data/48054_1.png",
       "https://b2b.yugtorg.com/image/data/48054_4.png",
+      "https://b2b.yugtorg.com/image/data/48054_3.png",
       "https://b2b.yugtorg.com/image/data/48054_2.png",
-      "https://b2b.yugtorg.com/image/data/48054_3.png"
+      "https://b2b.yugtorg.com/image/data/48054_1.png"
     ],
     "available": true,
     "price": 26000.0,
@@ -19955,11 +19865,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48055.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48055.png",
-      "https://b2b.yugtorg.com/image/data/48055_5.png",
-      "https://b2b.yugtorg.com/image/data/48055_3.png",
       "https://b2b.yugtorg.com/image/data/48055_1.png",
-      "https://b2b.yugtorg.com/image/data/48055_4.png",
-      "https://b2b.yugtorg.com/image/data/48055_2.png"
+      "https://b2b.yugtorg.com/image/data/48055_5.png",
+      "https://b2b.yugtorg.com/image/data/48055_2.png",
+      "https://b2b.yugtorg.com/image/data/48055_3.png",
+      "https://b2b.yugtorg.com/image/data/48055_4.png"
     ],
     "available": true,
     "price": 45123.0,
@@ -19985,8 +19895,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47987.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47987.png",
-      "https://b2b.yugtorg.com/image/data/47987_3.png",
       "https://b2b.yugtorg.com/image/data/47987_4.png",
+      "https://b2b.yugtorg.com/image/data/47987_3.png",
       "https://b2b.yugtorg.com/image/data/47987_2.png",
       "https://b2b.yugtorg.com/image/data/47987_1.png"
     ],
@@ -20014,10 +19924,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44700.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44700.png",
-      "https://b2b.yugtorg.com/image/data/44700_4.png",
       "https://b2b.yugtorg.com/image/data/44700_1.png",
       "https://b2b.yugtorg.com/image/data/44700_2.png",
-      "https://b2b.yugtorg.com/image/data/44700_3.png"
+      "https://b2b.yugtorg.com/image/data/44700_3.png",
+      "https://b2b.yugtorg.com/image/data/44700_4.png"
     ],
     "available": true,
     "price": 16920.0,
@@ -20043,13 +19953,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44702.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44702.png",
-      "https://b2b.yugtorg.com/image/data/44702_2.png",
-      "https://b2b.yugtorg.com/image/data/44702_7.png",
-      "https://b2b.yugtorg.com/image/data/44702_6.png",
+      "https://b2b.yugtorg.com/image/data/44702_3.png",
       "https://b2b.yugtorg.com/image/data/44702_1.png",
-      "https://b2b.yugtorg.com/image/data/44702_5.png",
+      "https://b2b.yugtorg.com/image/data/44702_2.png",
       "https://b2b.yugtorg.com/image/data/44702_4.png",
-      "https://b2b.yugtorg.com/image/data/44702_3.png"
+      "https://b2b.yugtorg.com/image/data/44702_5.png",
+      "https://b2b.yugtorg.com/image/data/44702_6.png",
+      "https://b2b.yugtorg.com/image/data/44702_7.png"
     ],
     "available": true,
     "price": 38000.0,
@@ -20072,10 +19982,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45857.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45857.png",
-      "https://b2b.yugtorg.com/image/data/45857_1.png",
       "https://b2b.yugtorg.com/image/data/45857_3.png",
+      "https://b2b.yugtorg.com/image/data/45857_4.png",
       "https://b2b.yugtorg.com/image/data/45857_2.png",
-      "https://b2b.yugtorg.com/image/data/45857_4.png"
+      "https://b2b.yugtorg.com/image/data/45857_1.png"
     ],
     "available": true,
     "price": 31000.0,
@@ -20129,10 +20039,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44703.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44703.png",
-      "https://b2b.yugtorg.com/image/data/44703_1.png",
+      "https://b2b.yugtorg.com/image/data/44703_4.png",
       "https://b2b.yugtorg.com/image/data/44703_3.png",
       "https://b2b.yugtorg.com/image/data/44703_2.png",
-      "https://b2b.yugtorg.com/image/data/44703_4.png"
+      "https://b2b.yugtorg.com/image/data/44703_1.png"
     ],
     "available": true,
     "price": 51000.0,
@@ -20159,8 +20069,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/44704.png",
       "https://b2b.yugtorg.com/image/data/44704_4.png",
-      "https://b2b.yugtorg.com/image/data/44704_3.png",
       "https://b2b.yugtorg.com/image/data/44704_2.png",
+      "https://b2b.yugtorg.com/image/data/44704_3.png",
       "https://b2b.yugtorg.com/image/data/44704_1.png"
     ],
     "available": true,
@@ -20187,11 +20097,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44705.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44705.png",
-      "https://b2b.yugtorg.com/image/data/44705_5.png",
       "https://b2b.yugtorg.com/image/data/44705_4.png",
       "https://b2b.yugtorg.com/image/data/44705_3.png",
+      "https://b2b.yugtorg.com/image/data/44705_1.png",
       "https://b2b.yugtorg.com/image/data/44705_2.png",
-      "https://b2b.yugtorg.com/image/data/44705_1.png"
+      "https://b2b.yugtorg.com/image/data/44705_5.png"
     ],
     "available": true,
     "price": 93060.0,
@@ -20354,11 +20264,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49061.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49061.png",
-      "https://b2b.yugtorg.com/image/data/49061_4.png",
       "https://b2b.yugtorg.com/image/data/49061_5.png",
-      "https://b2b.yugtorg.com/image/data/49061_1.png",
+      "https://b2b.yugtorg.com/image/data/49061_4.png",
       "https://b2b.yugtorg.com/image/data/49061_3.png",
-      "https://b2b.yugtorg.com/image/data/49061_2.png"
+      "https://b2b.yugtorg.com/image/data/49061_2.png",
+      "https://b2b.yugtorg.com/image/data/49061_1.png"
     ],
     "available": true,
     "price": 109028.0,
@@ -20384,10 +20294,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48899.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48899.png",
-      "https://b2b.yugtorg.com/image/data/48899_1.png",
       "https://b2b.yugtorg.com/image/data/48899_3.png",
-      "https://b2b.yugtorg.com/image/data/48899_2.png",
-      "https://b2b.yugtorg.com/image/data/48899_4.png"
+      "https://b2b.yugtorg.com/image/data/48899_4.png",
+      "https://b2b.yugtorg.com/image/data/48899_1.png",
+      "https://b2b.yugtorg.com/image/data/48899_2.png"
     ],
     "available": true,
     "price": 37000.0,
@@ -20413,11 +20323,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45465.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45465.png",
-      "https://b2b.yugtorg.com/image/data/45465_2.png",
-      "https://b2b.yugtorg.com/image/data/45465_1.png",
       "https://b2b.yugtorg.com/image/data/45465_5.png",
       "https://b2b.yugtorg.com/image/data/45465_4.png",
-      "https://b2b.yugtorg.com/image/data/45465_3.png"
+      "https://b2b.yugtorg.com/image/data/45465_3.png",
+      "https://b2b.yugtorg.com/image/data/45465_2.png",
+      "https://b2b.yugtorg.com/image/data/45465_1.png"
     ],
     "available": true,
     "price": 38588.0,
@@ -20441,11 +20351,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48136.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48136.png",
-      "https://b2b.yugtorg.com/image/data/48136_1.png",
-      "https://b2b.yugtorg.com/image/data/48136_5.png",
       "https://b2b.yugtorg.com/image/data/48136_4.png",
+      "https://b2b.yugtorg.com/image/data/48136_3.png",
       "https://b2b.yugtorg.com/image/data/48136_2.png",
-      "https://b2b.yugtorg.com/image/data/48136_3.png"
+      "https://b2b.yugtorg.com/image/data/48136_1.png",
+      "https://b2b.yugtorg.com/image/data/48136_5.png"
     ],
     "available": true,
     "price": 50760.0,
@@ -20472,8 +20382,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45757.png",
       "https://b2b.yugtorg.com/image/data/45757_3.png",
-      "https://b2b.yugtorg.com/image/data/45757_2.png",
       "https://b2b.yugtorg.com/image/data/45757_1.png",
+      "https://b2b.yugtorg.com/image/data/45757_2.png",
       "https://b2b.yugtorg.com/image/data/45757_4.png"
     ],
     "available": true,
@@ -20500,11 +20410,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45464.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45464.png",
+      "https://b2b.yugtorg.com/image/data/45464_4.png",
       "https://b2b.yugtorg.com/image/data/45464_3.png",
-      "https://b2b.yugtorg.com/image/data/45464_5.png",
-      "https://b2b.yugtorg.com/image/data/45464_1.png",
       "https://b2b.yugtorg.com/image/data/45464_2.png",
-      "https://b2b.yugtorg.com/image/data/45464_4.png"
+      "https://b2b.yugtorg.com/image/data/45464_5.png",
+      "https://b2b.yugtorg.com/image/data/45464_1.png"
     ],
     "available": true,
     "price": 106035.0,
@@ -20530,8 +20440,8 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/45406_1.png",
       "https://b2b.yugtorg.com/image/data/45406_2.png",
       "https://b2b.yugtorg.com/image/data/45406_3.png",
-      "https://b2b.yugtorg.com/image/data/45406_5.png",
-      "https://b2b.yugtorg.com/image/data/45406_4.png"
+      "https://b2b.yugtorg.com/image/data/45406_4.png",
+      "https://b2b.yugtorg.com/image/data/45406_5.png"
     ],
     "available": true,
     "price": 15863.0,
@@ -20554,9 +20464,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45470.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45470.png",
+      "https://b2b.yugtorg.com/image/data/45470_1.png",
       "https://b2b.yugtorg.com/image/data/45470_3.png",
-      "https://b2b.yugtorg.com/image/data/45470_2.png",
-      "https://b2b.yugtorg.com/image/data/45470_1.png"
+      "https://b2b.yugtorg.com/image/data/45470_2.png"
     ],
     "available": true,
     "price": 47775.0,
@@ -20579,9 +20489,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13219.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13219.png",
+      "https://b2b.yugtorg.com/image/data/13219_3.png",
       "https://b2b.yugtorg.com/image/data/13219_1.png",
-      "https://b2b.yugtorg.com/image/data/13219_2.png",
-      "https://b2b.yugtorg.com/image/data/13219_3.png"
+      "https://b2b.yugtorg.com/image/data/13219_2.png"
     ],
     "available": true,
     "price": 8440.0,
@@ -20654,11 +20564,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46262.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46262.png",
-      "https://b2b.yugtorg.com/image/data/46262_5.png",
-      "https://b2b.yugtorg.com/image/data/46262_4.png",
       "https://b2b.yugtorg.com/image/data/46262_3.png",
+      "https://b2b.yugtorg.com/image/data/46262_4.png",
       "https://b2b.yugtorg.com/image/data/46262_2.png",
-      "https://b2b.yugtorg.com/image/data/46262_1.png"
+      "https://b2b.yugtorg.com/image/data/46262_1.png",
+      "https://b2b.yugtorg.com/image/data/46262_5.png"
     ],
     "available": true,
     "price": 102375.0,
@@ -20684,11 +20594,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46260.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46260.png",
-      "https://b2b.yugtorg.com/image/data/46260_1.png",
-      "https://b2b.yugtorg.com/image/data/46260_4.png",
-      "https://b2b.yugtorg.com/image/data/46260_5.png",
       "https://b2b.yugtorg.com/image/data/46260_3.png",
-      "https://b2b.yugtorg.com/image/data/46260_2.png"
+      "https://b2b.yugtorg.com/image/data/46260_5.png",
+      "https://b2b.yugtorg.com/image/data/46260_4.png",
+      "https://b2b.yugtorg.com/image/data/46260_2.png",
+      "https://b2b.yugtorg.com/image/data/46260_1.png"
     ],
     "available": true,
     "price": 39825.0,
@@ -20714,11 +20624,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46263.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46263.png",
-      "https://b2b.yugtorg.com/image/data/46263_1.png",
-      "https://b2b.yugtorg.com/image/data/46263_3.png",
       "https://b2b.yugtorg.com/image/data/46263_4.png",
+      "https://b2b.yugtorg.com/image/data/46263_3.png",
+      "https://b2b.yugtorg.com/image/data/46263_2.png",
       "https://b2b.yugtorg.com/image/data/46263_5.png",
-      "https://b2b.yugtorg.com/image/data/46263_2.png"
+      "https://b2b.yugtorg.com/image/data/46263_1.png"
     ],
     "available": true,
     "price": 76630.0,
@@ -20903,8 +20813,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45885.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45885.png",
-      "https://b2b.yugtorg.com/image/data/45885_1.png",
       "https://b2b.yugtorg.com/image/data/45885_2.png",
+      "https://b2b.yugtorg.com/image/data/45885_1.png",
       "https://b2b.yugtorg.com/image/data/45885_3.png"
     ],
     "available": true,
@@ -20928,15 +20838,15 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46129.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46129.png",
+      "https://b2b.yugtorg.com/image/data/46129_4.png",
       "https://b2b.yugtorg.com/image/data/46129_1.png",
       "https://b2b.yugtorg.com/image/data/46129_2.png",
       "https://b2b.yugtorg.com/image/data/46129_3.png",
-      "https://b2b.yugtorg.com/image/data/46129_4.png",
-      "https://b2b.yugtorg.com/image/data/46129_5.png",
-      "https://b2b.yugtorg.com/image/data/46129_6.png",
-      "https://b2b.yugtorg.com/image/data/46129_7.png",
+      "https://b2b.yugtorg.com/image/data/46129_9.png",
       "https://b2b.yugtorg.com/image/data/46129_8.png",
-      "https://b2b.yugtorg.com/image/data/46129_9.png"
+      "https://b2b.yugtorg.com/image/data/46129_7.png",
+      "https://b2b.yugtorg.com/image/data/46129_6.png",
+      "https://b2b.yugtorg.com/image/data/46129_5.png"
     ],
     "available": true,
     "price": 81785.0,
@@ -20995,6 +20905,78 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "yugtorg-45628",
+    "sku": "MSER 10000 VA-V2",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Conter",
+    "name": "Стабілізатор напруги Conter MSER 10000 VA-V2 / 7500W однофазний, сервопривід, монтажу підлоги, LED дисплей, діапазон 130-260V, AC230±3%, клемна колодка, 220x335x230mm, 19.1kg",
+    "model": "MSER 10000 VA-V2",
+    "description": "Однофазний стабілізатор напруги з серводвигуном Conter MSER 10000 – сучасний однофазний пристрій, призначений для регулювання електричної напруги та забезпечення повного захисту підключених приладів. Ця модель ідеально підходить для додатків, де коливання напруги можуть впливати на роботу чутливого обладнання, такого як електроніка, побутова техніка або промислове обладнання. Принцип работы В цьому стабілізаторі використовується високоточний серводвигун, який постійно регулює положення трансформатора автотрансформатора, щоб підтримувати вихідну напругу в заданих межах. Таким чином, він забезпечує плавне і постійне регулювання, повністю виключаючи різьбові коливання. Особливості А. Точне регулювання напруги Діапазон вхідної напруги: 130 В – 260 В. Стабілізоване вихідне напруга: 230 В ±3%, незалежно від значущих змін вхідної напруги. Час затримки: 6 секунд Номінальна потужність: Доступна в різних моделях (наприклад: 500 Вт, 1000 Вт, 2000 Вт, 3000 Вт, 5000 Вт, 8000 Вт, 10000 Вт, 15000 Вт). Б. Інтегровані захисту Захист від перенапруження: Автоматично замикає цепь, якщо вхідна напруга вище безпечного предела. Захист від зниженої напруги: припините, якщо напруга впаде нижче мінімального порога, щоб запобігти пошкодженню пристроїв. Захист від перевантаження: обнаруживает і перериває їжу в разі надмірного споживання. Захист від короткого замикання: Автоматична система безпеки, що предотвращает серьезные сбои короткого замыкания. Теплова захист: припиняє роботу, якщо внутрішня температура вище порогу безпеки. С. Компактні розміри та ергономічний дизайн Фізичні розміри: Компактний корпус, який дозволяє розмістити його в обмеженому просторі. Легкий вес: легка конструкція для облегчения установки і портативності. Прочний корпус: Виготовлений з вогнестійких і зносостійких матеріалів. Інтегрована система вентиляції: для ефективного розсіювання тепла. д. Інтуїтивно зрозумілий інтерфейс користувача Цифровий дисплей: моніторинг вхідної напруги, вихідної напруги та робочого стану в режимі реального часу. Светодиодные индикаторы: Візуальна сигналізація про стан активного захисту. Кнопка 'Пуск / Остановка': легко доступна користувачеві. Операционные преимущества Підвищена безпека: підключене обладнання повністю захищено від проблем з електросетями. Повищення швидкої дії: Забезпечує оптимальну роботу чутливих пристроїв, знижуючи ризик появи несправностей. Продлений термін служби: захищає внутрішні компоненти приладів від пошкоджень, викликаних перенапруженням або зниженим напругою. Низкое енергоспоживання: Висока ефективність пристрою для економічної роботи. Приложения Корпус: Побутова техніка (холодильник, телевізори, стиральні машини). Офіси: ІТ-обладнання (комп`ютери, принтери, сервери). Легкая промышленность: Лабораторное оборудование, мелкие станки. Системы освещения: Захист складних електроустановок. Однофазний стабілізатор напруги з серводвигуном Conter MSER 10000 – ідеальне рішення для будь-якого користувача, який хоче захистити своє електрообладнання і забезпечити його безпечну і непереривну роботу. Завдяки компактному дизайну, розширеним функціям і безлічі засобів захисту цей пристрій забезпечує безпрецедентну продуктивність в різних умовах використання ВАЖНО: Стабілізатор напруги з серводвигуном забезпечує дуже високу точність відповідно ± 3% Потужність: 10000ВА Дисплей: Графічний світлодіод Номінальна потужність: 7500Вт Вхідна напруга: 130В~260В Вихідна напруга: 230V±3% Частота: 50~60Гц Режим стабілізації: З серводвигуном Температура навколишнього середовища: 0 °C ~ 40 °C Час підтримки вихідної напруги: 6 сек",
+    "features": [
+      "7500W",
+      "500 Вт",
+      "1000 Вт",
+      "2000 Вт",
+      "3000 Вт",
+      "5000 Вт"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/45628.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/45628.png",
+      "https://b2b.yugtorg.com/image/data/45628_1.png",
+      "https://b2b.yugtorg.com/image/data/45628_2.png"
+    ],
+    "available": true,
+    "price": 25725.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-45630",
+    "sku": "MSER 15000 VA-V2",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Conter",
+    "name": "Стабілізатор напруги Conter MSER 15000 VA-V2 / 12000W однофазний, сервопривід, монтажу підлоги, LED дисплей, діапазон 130-260V, AC230±3%, клемна колодка, 220x335x230mm, 19.1kg",
+    "model": "MSER 15000 VA-V2",
+    "description": "Однофазный стабилизатор напряжения с серводвигателем Conter MSER 15000 – однофазное современное устройство, предназначенное для регулирования электрического напряжения и обеспечения полной защиты подключенных приборов. Эта модель идеально подходит для приложений, где колебания напряжения могут повлиять на работу чувствительного оборудования, такого как электроника, бытовая техника или промышленное оборудование. Принцип работы В этом стабилизаторе используется высокоточный серводвигатель, который непрерывно регулирует положение трансформатора автотрансформатора, чтобы поддерживать выходное напряжение в заданных пределах. Таким образом, она обеспечивает плавное и постоянное регулирование, полностью исключающее резкие колебания. Особенности А. Точное регулирование напряжения Диапазон входного напряжения: 130 В – 260 В. Стабилизированное выходное напряжение: 230 В ±3% независимо от значительных изменений входного напряжения. Время задержки: 6 секунд Доступна в различных моделях (например: 500 Вт, 1000 Вт, 2000 Вт, 3000 Вт, 5000 Вт, 8000 Вт, 10000 Вт, 15000 Вт). Б. Интегрированные защиты Автоматически замыкает цепь, если входное напряжение превышает безопасный предел. Защита от пониженного напряжения: прекратите питание, если напряжение упадет ниже минимального порога, чтобы предотвратить повреждение устройств. Защита от перегрузки: обнаруживает и прерывает питание в случае чрезмерного потребления. Автоматическая система безопасности, предотвращающая серьезные сбои короткого замыкания. Тепловая защита: прекращает работу, если внутренняя температура превосходит порог сохранности. Компактные размеры и эргономичный дизайн Физические размеры: Компактный корпус, позволяющий размещать его в ограниченном пространстве. Легкая вес: легкая конструкция для облегчения установки и портативности. Прочный корпус: Изготовлен из огнестойких и износостойких материалов. Интегрированная система вентиляции: для эффективного рассеивания тепла. Д. Интуитивно понятный пользовательский интерфейс Цифровой дисплей: мониторинг входного напряжения, выходного напряжения и рабочего состояния в режиме реального времени. Светодиодные индикаторы: Визуальная сигнализация о состоянии активной защиты. Кнопка 'Пуск / Остановка': легко доступна пользователю. Операционные преимущества Подключенное оборудование полностью защищено от проблем с электросетями. Повышение быстродействия: обеспечивает оптимальную работу чувствительных устройств, снижая риск возникновения неисправностей. Продолжающийся срок службы: защищает внутренние компоненты приборов от повреждений, вызванных перенапряжением или пониженным напряжением. Низкое энергопотребление: высокая эффективность устройства для экономической работы. Приложения Корпус: Бытовая техника (холодильник, телевизоры, стиральные машины). Офисы: ИТ-оборудование (компьютеры, принтеры, серверы). Легкая промышленность: Лабораторное оборудование, мелкие станки. Защита сложных электроустановок. Однофазный стабилизатор напряжения с серводвигателем Conter MSER 15000 – это идеальное решение для любого пользователя, который хочет защитить свое электрооборудование и обеспечить его безопасную и непрерывную работу. Благодаря компактному дизайну, расширенным функциям и множеству средств ВАЖНО: Стабилизатор напряжения с серводвигателем обеспечивает очень высокую точность соответственно ± 3%. Мощность: 15000ВА Дисплей: Графический светодиод Номинальная мощность: 11250 Вт. Входное напряжение: 130В~260В Выходное напряжение: 230V±3% Частота: 50~60Гц Режим стабилизации: С серводвигателем Температура окружающей среды: 0 °C~ 40°C Время задержки выходного напряжения: 6 сек.",
+    "features": [
+      "12000W",
+      "500 Вт",
+      "1000 Вт",
+      "2000 Вт",
+      "3000 Вт",
+      "5000 Вт"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/45630.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/45630.png",
+      "https://b2b.yugtorg.com/image/data/45630_1.png"
+    ],
+    "available": true,
+    "price": 35528.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-45635",
+    "sku": "MSER-30KVA / 24KW- 400V-V2",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Conter",
+    "name": "Стабілізатор напруги Conter MSER-30KVA / 24KW- 400V-V2 трифазний, сервопривід, монтажу підлоги, LED дисплей, діапазон 225-450V, AC400±3%, колодка, 302x542x415 mm, 58kg",
+    "model": "MSER-30KVA / 24KW- 400V-V2",
+    "description": "Характеристики уточнюються.",
+    "features": [],
+    "image": "https://b2b.yugtorg.com/image/data/45635.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/45635.png",
+      "https://b2b.yugtorg.com/image/data/45635_1.png"
+    ],
+    "available": true,
+    "price": 73500.0,
+    "source_supplier": "yugtorg"
+  },
+  {
     "id": "yugtorg-49343",
     "sku": "MSER-45KVA / 36KW- 400V-V2",
     "category": "Аварійне електроживлення",
@@ -21015,6 +20997,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "yugtorg-49342",
+    "sku": "MSER-60KVA / 48KW- 400V-V2",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Conter",
+    "name": "Стабілізатор напруги Conter MSER-60KVA / 48KW-400V-V2 трифазний, сервопривід, монтажу підлоги, LED дисплей, діап242-520V, AC400±3%, колодка, 702x390x1097mm 127kg",
+    "model": "MSER-60KVA / 48KW- 400V-V2",
+    "description": "Специфікації Опис продукту Трифазний стабілізатор напруги з серводвигуном Conter MSER 60 кВА, 48 кВт, вхідна напруга 242 В-520 В, вихідна 400 В + / -3%, тороїдальний трансформатор Вхідна напруга (В) 242-520 Модель MSER 60 кВА 400 В Вихідна напруга (В) 400 Тип стабілізації серводвигуна Відображення напруги: так Тороїдальний трансформатор типу CRGO Розміри ДхШхВ (мм) 702 x 390 x 1097 Захист від перегріву: Так Частота (Гц) 50-60 Режим охолодження вентилятором Потужність (ВА / Вт) 60000 / 48000 Захист від перегріву: так Тип світлодіодного екрана Робоча температура (градуси Цельсія) від 0 до 40 градусів Цельсія Захист від перевантаження: Так Робоча вологість (%) 10%-90% відносної вологості, без конденсації Захист від зниженої напруги: Так Захист від перевантаження: так Захист ланцюга: так Час затримки 6 / 180 с Вага нетто / брутто (кг): 127 / 148,6 Трифазний стабілізатор напруги із серводвигуном 60 кВА / 48 кВт від Conter – це електричний пристрій, який підтримує відносно постійні значення електричної напруги на елементі кола. Вхідна напруга може змінюватися в межах від 242 до 520 В, але вихідна напруга становитиме 400 В з точністю стабілізації ±3%. Електрообладнання та прилади залежать від електричної енергії. Якщо електрична напруга змінюється, багато з цих пристроїв не працюватимуть за нормальних параметрів або вийдуть з ладу за відсутності стабілізатора напруги. Тому для їх захисту рекомендується такий пристрій. Ідеальний стабілізатор напруги – це той, який забезпечує вихідну напругу, незалежну від вхідної напруги, струму навантаження або температури. Трифазний стабілізатор із серводвигуном потужністю 60 кВА оснащений світлодіодною графікою та системою охолодження вентилятором. Цей стабілізатор забезпечує захист від: перевантаження; висока температура; низька напруга; коротке замикання.",
+    "features": [],
+    "image": "https://b2b.yugtorg.com/image/data/49342.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/49342.png"
+    ],
+    "available": true,
+    "price": 152393.0,
+    "source_supplier": "yugtorg"
+  },
+  {
     "id": "yugtorg-49345",
     "sku": "IVR 15KVA / 9KW",
     "category": "Аварійне електроживлення",
@@ -21032,6 +21032,33 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 79013.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-45633",
+    "sku": "MSER 2000 VA-V2B",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Conter",
+    "name": "Стабілізатор напруги Westech MSER 2000 VA-V2 / 1600W однофазний, сервопривід, монтажу підлоги, LED дисплей, діапазон130-260V, AC230±3%, 2*Shuko, 146x237x170mm, 5.2kg",
+    "model": "MSER 2000 VA-V2B",
+    "description": "Однофазний стабілізатор напруги з серводвигуном Westec MSER 2000 – сучасний однофазний пристрій, призначений для регулювання електричної напруги і забезпечення повного захисту підключених приладів. Ця модель ідеально підходить для додатків, де коливання напруги можуть впливати на роботу чутливого обладнання, такого як електроніка, побутова техніка або промислове обладнання. Принцип работы В цьому стабілізаторі використовується високоточний серводвигун, який постійно регулює положення трансформатора автотрансформатора, щоб підтримувати вихідну напругу в заданих межах. Таким чином, він забезпечує плавне і постійне регулювання, повністю виключаючи різьбові коливання. Особливості А. Точне регулювання напруги Діапазон вхідної напруги: 130 В – 260 В. Стабілізоване вихідне напруга: 230 В ±3%, незалежно від значущих змін вхідної напруги. Час затримки: 6 секунд Номінальна потужність: Доступна в різних моделях (наприклад: 500 Вт, 1000 Вт, 2000 Вт, 3000 Вт, 5000 Вт, 8000 Вт, 10000 Вт, 15000 Вт). Б. Інтегровані захисту Захист від перенапруження: Автоматично замикає цепь, якщо вхідна напруга вище безпечного предела. Захист від зниженої напруги: припините, якщо напруга впаде нижче мінімального порога, щоб запобігти пошкодженню пристроїв. Захист від перевантаження: обнаруживает і перериває їжу в разі надмірного споживання. Захист від короткого замикання: Автоматична система безпеки, що предотвращает серьезные сбои короткого замыкания. Теплова захист: припиняє роботу, якщо внутрішня температура вище порогу безпеки. С. Компактні розміри та ергономічний дизайн Фізичні розміри: Компактний корпус, який дозволяє розмістити його в обмеженому просторі. Легкий вес: легка конструкція для облегчения установки і портативності. Прочний корпус: Виготовлений з вогнестійких і зносостійких матеріалів. Інтегрована система вентиляції: для ефективного розсіювання тепла. д. Інтуїтивно зрозумілий інтерфейс користувача Цифровий дисплей: моніторинг вхідної напруги, вихідної напруги та робочого стану в режимі реального часу. Светодиодные индикаторы: Візуальна сигналізація про стан активного захисту. Кнопка 'Пуск / Остановка': легко доступна користувачеві. Операционные преимущества Підвищена безпека: підключене обладнання повністю захищено від проблем з електросетями. Повищення швидкої дії: Забезпечує оптимальну роботу чутливих пристроїв, знижуючи ризик появи несправностей. Продлений термін служби: захищає внутрішні компоненти приладів від пошкоджень, викликаних перенапруженням або зниженим напругою. Низьке енергоспоживання: висока ефективність засобів для економічної роботи. Приложения Корпус: Побутова техніка (холодильник, телевізори, стиральні машини). Офіси: ІТ-обладнання (комп`ютери, принтери, сервери). Легкая промышленность: Лабораторное оборудование, мелкие станки. Системы освещения: Захист складних електроустановок. Однофазний стабілізатор напруги з серводвигуном Westec MSER 2000 – це ідеальне рішення для будь-якого користувача, який хоче захистити своє електрообладнання і забезпечити його безпечну і непереривну роботу. Завдяки компактному дизайну, розширеним функціям і безлічі засобів захисту цей пристрій забезпечує безпрецедентну продуктивність в різних умовах використання ВАЖНО: Стабілізатор напруги з серводвигуном забезпечує дуже високу точність відповідно ± 3% Потужність: 2000ВА Дисплей: Графічний світлодіод Номінальна потужність: 1500 Вт Вхідна напруга: 130В~260В Вихідна напруга: 230V±3% Частота: 50~60Гц Режим стабілізації: З серводвигуном Температура навколишнього середовища: 0 °C ~ 40 °C Час підтримки вихідної напруги: 6 сек",
+    "features": [
+      "1600W",
+      "500 Вт",
+      "1000 Вт",
+      "2000 Вт",
+      "3000 Вт",
+      "5000 Вт"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/45633.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/45633.png",
+      "https://b2b.yugtorg.com/image/data/45633_2.png",
+      "https://b2b.yugtorg.com/image/data/45633_1.png"
+    ],
+    "available": true,
+    "price": 8580.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -21094,12 +21121,12 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45511.png",
       "https://b2b.yugtorg.com/image/data/45511_2.png",
+      "https://b2b.yugtorg.com/image/data/45511_4.png",
       "https://b2b.yugtorg.com/image/data/45511_3.png",
-      "https://b2b.yugtorg.com/image/data/45511_1.png",
-      "https://b2b.yugtorg.com/image/data/45511_4.png"
+      "https://b2b.yugtorg.com/image/data/45511_1.png"
     ],
     "available": true,
-    "price": 2820.0,
+    "price": 2940.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -21121,7 +21148,29 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/28942_1.png"
     ],
     "available": true,
-    "price": 7050.0,
+    "price": 7350.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-28943",
+    "sku": "CR-SVRS-5000",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Conter",
+    "name": "Стабілізатор напруги релейний Conter SVRS-5000VA / 3750W однофазний, напольного монтажу, LED дисплей, DC150-270V, AC230±8%, 2*Shuko",
+    "model": "CR-SVRS-5000",
+    "description": "Стабілізатор забезпечує: • захист від високої вихідної напруги • захист від низької вихідної напруги • захист від короткого замикання • захист від перегріву Технічні характеристики: • Повна потужність: 5000 ВА • Номінальна потужність: 3750 Вт • Вхідна напруга: 150-270 В змінного струму • Вихідна напруга: 230 В • Релейний тип стабілізації • Частота: 50 / 60 Гц • Вихід 2-х розетки • Робоча температура: від 0 до +40 °C",
+    "features": [
+      "3750W",
+      "3750 Вт"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/28943.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/28943.png",
+      "https://b2b.yugtorg.com/image/data/28943_1.png"
+    ],
+    "available": true,
+    "price": 8273.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -21140,13 +21189,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13955.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13955.png",
-      "https://b2b.yugtorg.com/image/data/13955_1.png",
-      "https://b2b.yugtorg.com/image/data/13955_2.png",
       "https://b2b.yugtorg.com/image/data/13955_3.png",
-      "https://b2b.yugtorg.com/image/data/13955_4.png"
+      "https://b2b.yugtorg.com/image/data/13955_4.png",
+      "https://b2b.yugtorg.com/image/data/13955_1.png",
+      "https://b2b.yugtorg.com/image/data/13955_2.png"
     ],
     "available": true,
-    "price": 2513.0,
+    "price": 2700.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -21164,9 +21213,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45596.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45596.png",
+      "https://b2b.yugtorg.com/image/data/45596_3.png",
       "https://b2b.yugtorg.com/image/data/45596_1.png",
       "https://b2b.yugtorg.com/image/data/45596_2.png",
-      "https://b2b.yugtorg.com/image/data/45596_3.png",
       "https://b2b.yugtorg.com/image/data/45596_4.png"
     ],
     "available": true,
@@ -21209,10 +21258,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45590.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45590.png",
-      "https://b2b.yugtorg.com/image/data/45590_2.png",
       "https://b2b.yugtorg.com/image/data/45590_4.png",
-      "https://b2b.yugtorg.com/image/data/45590_1.png",
-      "https://b2b.yugtorg.com/image/data/45590_3.png"
+      "https://b2b.yugtorg.com/image/data/45590_3.png",
+      "https://b2b.yugtorg.com/image/data/45590_2.png",
+      "https://b2b.yugtorg.com/image/data/45590_1.png"
     ],
     "available": true,
     "price": 52850.0,
@@ -21234,9 +21283,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45592.png",
       "https://b2b.yugtorg.com/image/data/45592_2.png",
-      "https://b2b.yugtorg.com/image/data/45592_4.png",
       "https://b2b.yugtorg.com/image/data/45592_3.png",
-      "https://b2b.yugtorg.com/image/data/45592_1.png"
+      "https://b2b.yugtorg.com/image/data/45592_1.png",
+      "https://b2b.yugtorg.com/image/data/45592_4.png"
     ],
     "available": true,
     "price": 54088.0,
@@ -21255,10 +21304,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48338.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48338.png",
-      "https://b2b.yugtorg.com/image/data/48338_4.png",
-      "https://b2b.yugtorg.com/image/data/48338_3.png",
       "https://b2b.yugtorg.com/image/data/48338_2.png",
-      "https://b2b.yugtorg.com/image/data/48338_1.png"
+      "https://b2b.yugtorg.com/image/data/48338_4.png",
+      "https://b2b.yugtorg.com/image/data/48338_1.png",
+      "https://b2b.yugtorg.com/image/data/48338_3.png"
     ],
     "available": true,
     "price": 79999.0,
@@ -21277,9 +21326,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48352.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48352.png",
+      "https://b2b.yugtorg.com/image/data/48352_1.png",
       "https://b2b.yugtorg.com/image/data/48352_2.png",
-      "https://b2b.yugtorg.com/image/data/48352_3.png",
-      "https://b2b.yugtorg.com/image/data/48352_1.png"
+      "https://b2b.yugtorg.com/image/data/48352_3.png"
     ],
     "available": true,
     "price": 69999.0,
@@ -21300,8 +21349,8 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/45582.png",
       "https://b2b.yugtorg.com/image/data/45582_1.png",
       "https://b2b.yugtorg.com/image/data/45582_2.png",
-      "https://b2b.yugtorg.com/image/data/45582_4.png",
       "https://b2b.yugtorg.com/image/data/45582_5.png",
+      "https://b2b.yugtorg.com/image/data/45582_4.png",
       "https://b2b.yugtorg.com/image/data/45582_3.png"
     ],
     "available": true,
@@ -21322,10 +21371,10 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45579.png",
       "https://b2b.yugtorg.com/image/data/45579_4.png",
-      "https://b2b.yugtorg.com/image/data/45579_5.png",
-      "https://b2b.yugtorg.com/image/data/45579_1.png",
       "https://b2b.yugtorg.com/image/data/45579_3.png",
-      "https://b2b.yugtorg.com/image/data/45579_2.png"
+      "https://b2b.yugtorg.com/image/data/45579_1.png",
+      "https://b2b.yugtorg.com/image/data/45579_2.png",
+      "https://b2b.yugtorg.com/image/data/45579_5.png"
     ],
     "available": true,
     "price": 69888.0,
@@ -21345,10 +21394,10 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45586.png",
       "https://b2b.yugtorg.com/image/data/45586_3.png",
-      "https://b2b.yugtorg.com/image/data/45586_6.png",
       "https://b2b.yugtorg.com/image/data/45586_5.png",
-      "https://b2b.yugtorg.com/image/data/45586_1.png",
+      "https://b2b.yugtorg.com/image/data/45586_6.png",
       "https://b2b.yugtorg.com/image/data/45586_4.png",
+      "https://b2b.yugtorg.com/image/data/45586_1.png",
       "https://b2b.yugtorg.com/image/data/45586_2.png"
     ],
     "available": true,
@@ -21369,10 +21418,10 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45574.png",
       "https://b2b.yugtorg.com/image/data/45574_5.png",
-      "https://b2b.yugtorg.com/image/data/45574_2.png",
       "https://b2b.yugtorg.com/image/data/45574_4.png",
-      "https://b2b.yugtorg.com/image/data/45574_1.png",
-      "https://b2b.yugtorg.com/image/data/45574_3.png"
+      "https://b2b.yugtorg.com/image/data/45574_2.png",
+      "https://b2b.yugtorg.com/image/data/45574_3.png",
+      "https://b2b.yugtorg.com/image/data/45574_1.png"
     ],
     "available": true,
     "price": 16380.0,
@@ -21384,7 +21433,7 @@ window.ALTCAM_CATALOG = [
     "category": "Аварійне електроживлення",
     "subcategory": "",
     "brand": "COVAX",
-    "name": "Генератор інверторний бензин COVAX CGO7300i, 4.5kW, однофазний 220V, 50Hz, 4-stroke, бак 9L, 375х375х448mm, 27kg",
+    "name": "Генератор інверторний бензин COVAX CGO7300i, 4kW, однофазний 220V, 50Hz, 4-stroke, бак 9L, 375х375х448mm, 27kg",
     "model": "CGO7300i",
     "description": "Інверторний генератор COVAX CGO7300i потужністю 4,5 кВт — це портативна і високотехнологічна електростанція, розроблена для забезпечення якісного потоку чутливої електроніки. Завдяки інверторній технології та малому весу, ця модель ідеально підходить для кемпінгу, виїзних заходів або використання в якості резервного джерела живлення для маломощних побутових приладів. Характеристики: 1. Мощностные и электрические показатели Максимальна потужність: 4,5 кВт (для короткочасних пускових токів). Номінальна потужність: 4.0 кВт (стабільна робоча навантаження). Вбудований інвертор забезпечує чисту синусоїду і стабільну частоту (отклонения <3%). Це критично важливо для харчування ноутбуків, смартфонів, телевізорів, котів і медичних приладів. Напруга / Частота: 220 В / 50 Гц. Вихід DC 12V: Присутствует (обычно 5-8 А) для зарядки автомобільних акумуляторів. 2. Двигатель і генератор Двігатель: 4-тактний бензиновий двигун з верхнім розташуванням клапанів (OHV), оптимізований для інверторних систем. Економічність: Завдяки системі Smart Throttle (інтелектуальне управління оборотами), двигун автоматично знижує обороти при низькій навантаженні, економить паливо і знижує рівень шуму. Охлаждение: Воздушное, принудительное. 3. Система запуску і паливний бак Тип запуску: Ручний стартер (легкий пуск за рахунок декомпресійної системи). Топливний бак: Об`єм зазвичай становить 8 літрів (в залежності від ревізії моделі), що забезпечує автономну роботу протягом 5-8 годин при середній навантаженні. Вага: 25 кг Розетки: Оснащен 1 розетка 220В, вихід DC 12V . захист: Автоматична установка при низькому рівні масла. Захист від перевантаження по току. Індикатори рівня палива і стану роботи. Для чого підходить цей генератор? Завдяки інверторній технології та потужності 3,5 кВт, він може одночасно забезпечити роботу: Домашня електроніка: Телевізори, комп`ютери, Wi-Fi роутери. Освітлення і побутової техніки: Светодиодные лампы, холодильники, вентиляторы. Кемпінг: Зарядка акумуляторів дронів, камер, мобільних пристроїв, харчування портативних холодильників.",
     "features": [
@@ -21393,10 +21442,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45576.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45576.png",
-      "https://b2b.yugtorg.com/image/data/45576_4.png",
       "https://b2b.yugtorg.com/image/data/45576_3.png",
-      "https://b2b.yugtorg.com/image/data/45576_2.png",
-      "https://b2b.yugtorg.com/image/data/45576_1.png"
+      "https://b2b.yugtorg.com/image/data/45576_4.png",
+      "https://b2b.yugtorg.com/image/data/45576_1.png",
+      "https://b2b.yugtorg.com/image/data/45576_2.png"
     ],
     "available": true,
     "price": 33418.0,
@@ -21422,10 +21471,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49072.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49072.png",
-      "https://b2b.yugtorg.com/image/data/49072_3.png",
-      "https://b2b.yugtorg.com/image/data/49072_4.png",
+      "https://b2b.yugtorg.com/image/data/49072_1.png",
       "https://b2b.yugtorg.com/image/data/49072_2.png",
-      "https://b2b.yugtorg.com/image/data/49072_1.png"
+      "https://b2b.yugtorg.com/image/data/49072_3.png",
+      "https://b2b.yugtorg.com/image/data/49072_4.png"
     ],
     "available": true,
     "price": 39203.0,
@@ -21448,11 +21497,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45636.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45636.png",
-      "https://b2b.yugtorg.com/image/data/45636_3.png",
       "https://b2b.yugtorg.com/image/data/45636_2.png",
+      "https://b2b.yugtorg.com/image/data/45636_1.png",
       "https://b2b.yugtorg.com/image/data/45636_4.png",
-      "https://b2b.yugtorg.com/image/data/45636_5.png",
-      "https://b2b.yugtorg.com/image/data/45636_1.png"
+      "https://b2b.yugtorg.com/image/data/45636_3.png",
+      "https://b2b.yugtorg.com/image/data/45636_5.png"
     ],
     "available": true,
     "price": 52680.0,
@@ -21479,9 +21528,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45766.png",
       "https://b2b.yugtorg.com/image/data/45766_4.png",
+      "https://b2b.yugtorg.com/image/data/45766_3.png",
       "https://b2b.yugtorg.com/image/data/45766_1.png",
-      "https://b2b.yugtorg.com/image/data/45766_2.png",
-      "https://b2b.yugtorg.com/image/data/45766_3.png"
+      "https://b2b.yugtorg.com/image/data/45766_2.png"
     ],
     "available": true,
     "price": 15930.0,
@@ -21507,10 +21556,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49075.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49075.png",
-      "https://b2b.yugtorg.com/image/data/49075_2.png",
       "https://b2b.yugtorg.com/image/data/49075_4.png",
       "https://b2b.yugtorg.com/image/data/49075_3.png",
-      "https://b2b.yugtorg.com/image/data/49075_1.png"
+      "https://b2b.yugtorg.com/image/data/49075_1.png",
+      "https://b2b.yugtorg.com/image/data/49075_2.png"
     ],
     "available": true,
     "price": 39203.0,
@@ -21536,9 +21585,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49081.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49081.png",
+      "https://b2b.yugtorg.com/image/data/49081_4.png",
       "https://b2b.yugtorg.com/image/data/49081_3.png",
       "https://b2b.yugtorg.com/image/data/49081_2.png",
-      "https://b2b.yugtorg.com/image/data/49081_4.png",
       "https://b2b.yugtorg.com/image/data/49081_1.png"
     ],
     "available": true,
@@ -22023,8 +22072,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/14824.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/14824.png",
-      "https://b2b.yugtorg.com/image/data/14824_2.png",
-      "https://b2b.yugtorg.com/image/data/14824_1.png"
+      "https://b2b.yugtorg.com/image/data/14824_1.png",
+      "https://b2b.yugtorg.com/image/data/14824_2.png"
     ],
     "available": true,
     "price": 9029.0,
@@ -22089,8 +22138,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02137.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02137.png",
-      "https://b2b.yugtorg.com/image/data/02137_2.png",
-      "https://b2b.yugtorg.com/image/data/02137_1.png"
+      "https://b2b.yugtorg.com/image/data/02137_1.png",
+      "https://b2b.yugtorg.com/image/data/02137_2.png"
     ],
     "available": true,
     "price": 16359.0,
@@ -22225,8 +22274,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02569.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02569.png",
-      "https://b2b.yugtorg.com/image/data/02569_2.png",
-      "https://b2b.yugtorg.com/image/data/02569_1.png"
+      "https://b2b.yugtorg.com/image/data/02569_1.png",
+      "https://b2b.yugtorg.com/image/data/02569_2.png"
     ],
     "available": true,
     "price": 9872.0,
@@ -22249,8 +22298,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/14820.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/14820.png",
-      "https://b2b.yugtorg.com/image/data/14820_1.png",
-      "https://b2b.yugtorg.com/image/data/14820_2.png"
+      "https://b2b.yugtorg.com/image/data/14820_2.png",
+      "https://b2b.yugtorg.com/image/data/14820_1.png"
     ],
     "available": true,
     "price": 5249.0,
@@ -22338,8 +22387,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46078.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46078.png",
-      "https://b2b.yugtorg.com/image/data/46078_3.png",
       "https://b2b.yugtorg.com/image/data/46078_1.png",
+      "https://b2b.yugtorg.com/image/data/46078_3.png",
       "https://b2b.yugtorg.com/image/data/46078_2.png"
     ],
     "available": true,
@@ -22361,9 +22410,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46075.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46075.png",
-      "https://b2b.yugtorg.com/image/data/46075_4.png",
-      "https://b2b.yugtorg.com/image/data/46075_3.png",
       "https://b2b.yugtorg.com/image/data/46075_2.png",
+      "https://b2b.yugtorg.com/image/data/46075_3.png",
+      "https://b2b.yugtorg.com/image/data/46075_4.png",
       "https://b2b.yugtorg.com/image/data/46075_1.png"
     ],
     "available": true,
@@ -22386,8 +22435,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/00509.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/00509.png",
-      "https://b2b.yugtorg.com/image/data/00509_1.png",
-      "https://b2b.yugtorg.com/image/data/00509_2.png"
+      "https://b2b.yugtorg.com/image/data/00509_2.png",
+      "https://b2b.yugtorg.com/image/data/00509_1.png"
     ],
     "available": true,
     "price": 1170.0,
@@ -22455,8 +22504,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46105.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46105.png",
-      "https://b2b.yugtorg.com/image/data/46105_1.png",
-      "https://b2b.yugtorg.com/image/data/46105_2.png"
+      "https://b2b.yugtorg.com/image/data/46105_2.png",
+      "https://b2b.yugtorg.com/image/data/46105_1.png"
     ],
     "available": true,
     "price": 2820.0,
@@ -22501,9 +22550,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46077.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46077.png",
+      "https://b2b.yugtorg.com/image/data/46077_2.png",
       "https://b2b.yugtorg.com/image/data/46077_4.png",
       "https://b2b.yugtorg.com/image/data/46077_3.png",
-      "https://b2b.yugtorg.com/image/data/46077_2.png",
       "https://b2b.yugtorg.com/image/data/46077_1.png"
     ],
     "available": true,
@@ -22605,9 +22654,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47647.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47647.png",
-      "https://b2b.yugtorg.com/image/data/47647_1.png",
-      "https://b2b.yugtorg.com/image/data/47647_2.png",
       "https://b2b.yugtorg.com/image/data/47647_3.png",
+      "https://b2b.yugtorg.com/image/data/47647_2.png",
+      "https://b2b.yugtorg.com/image/data/47647_1.png",
       "https://b2b.yugtorg.com/image/data/47647_4.png",
       "https://b2b.yugtorg.com/image/data/47647_5.png"
     ],
@@ -22661,9 +22710,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/47902.png",
       "https://b2b.yugtorg.com/image/data/47902_1.png",
-      "https://b2b.yugtorg.com/image/data/47902_2.png",
       "https://b2b.yugtorg.com/image/data/47902_4.png",
-      "https://b2b.yugtorg.com/image/data/47902_3.png"
+      "https://b2b.yugtorg.com/image/data/47902_3.png",
+      "https://b2b.yugtorg.com/image/data/47902_2.png"
     ],
     "available": true,
     "price": 34305.0,
@@ -22689,13 +22738,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44917.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44917.png",
-      "https://b2b.yugtorg.com/image/data/44917_4.png",
       "https://b2b.yugtorg.com/image/data/44917_2.png",
-      "https://b2b.yugtorg.com/image/data/44917_1.png",
       "https://b2b.yugtorg.com/image/data/44917_3.png",
-      "https://b2b.yugtorg.com/image/data/44917_5.png",
+      "https://b2b.yugtorg.com/image/data/44917_4.png",
+      "https://b2b.yugtorg.com/image/data/44917_1.png",
       "https://b2b.yugtorg.com/image/data/44917_7.png",
-      "https://b2b.yugtorg.com/image/data/44917_6.png"
+      "https://b2b.yugtorg.com/image/data/44917_6.png",
+      "https://b2b.yugtorg.com/image/data/44917_5.png"
     ],
     "available": true,
     "price": 45900.0,
@@ -22719,10 +22768,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45765.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45765.png",
+      "https://b2b.yugtorg.com/image/data/45765_4.png",
       "https://b2b.yugtorg.com/image/data/45765_1.png",
       "https://b2b.yugtorg.com/image/data/45765_2.png",
       "https://b2b.yugtorg.com/image/data/45765_3.png",
-      "https://b2b.yugtorg.com/image/data/45765_4.png",
       "https://b2b.yugtorg.com/image/data/45765_5.png"
     ],
     "available": true,
@@ -22777,11 +22826,11 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/44932_8.png",
       "https://b2b.yugtorg.com/image/data/44932_7.png",
       "https://b2b.yugtorg.com/image/data/44932_5.png",
-      "https://b2b.yugtorg.com/image/data/44932_4.png",
-      "https://b2b.yugtorg.com/image/data/44932_6.png",
       "https://b2b.yugtorg.com/image/data/44932_1.png",
+      "https://b2b.yugtorg.com/image/data/44932_2.png",
       "https://b2b.yugtorg.com/image/data/44932_3.png",
-      "https://b2b.yugtorg.com/image/data/44932_2.png"
+      "https://b2b.yugtorg.com/image/data/44932_4.png",
+      "https://b2b.yugtorg.com/image/data/44932_6.png"
     ],
     "available": true,
     "price": 104130.0,
@@ -22807,12 +22856,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44934.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44934.png",
+      "https://b2b.yugtorg.com/image/data/44934_5.png",
       "https://b2b.yugtorg.com/image/data/44934_6.png",
+      "https://b2b.yugtorg.com/image/data/44934_4.png",
       "https://b2b.yugtorg.com/image/data/44934_3.png",
       "https://b2b.yugtorg.com/image/data/44934_2.png",
-      "https://b2b.yugtorg.com/image/data/44934_1.png",
-      "https://b2b.yugtorg.com/image/data/44934_5.png",
-      "https://b2b.yugtorg.com/image/data/44934_4.png"
+      "https://b2b.yugtorg.com/image/data/44934_1.png"
     ],
     "available": true,
     "price": 165375.0,
@@ -22836,16 +22885,16 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45764.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45764.png",
-      "https://b2b.yugtorg.com/image/data/45764_4.png",
+      "https://b2b.yugtorg.com/image/data/45764_10.png",
+      "https://b2b.yugtorg.com/image/data/45764_9.png",
+      "https://b2b.yugtorg.com/image/data/45764_8.png",
       "https://b2b.yugtorg.com/image/data/45764_2.png",
       "https://b2b.yugtorg.com/image/data/45764_1.png",
-      "https://b2b.yugtorg.com/image/data/45764_10.png",
+      "https://b2b.yugtorg.com/image/data/45764_3.png",
+      "https://b2b.yugtorg.com/image/data/45764_4.png",
       "https://b2b.yugtorg.com/image/data/45764_5.png",
       "https://b2b.yugtorg.com/image/data/45764_6.png",
-      "https://b2b.yugtorg.com/image/data/45764_7.png",
-      "https://b2b.yugtorg.com/image/data/45764_8.png",
-      "https://b2b.yugtorg.com/image/data/45764_9.png",
-      "https://b2b.yugtorg.com/image/data/45764_3.png"
+      "https://b2b.yugtorg.com/image/data/45764_7.png"
     ],
     "available": true,
     "price": 105000.0,
@@ -22869,16 +22918,16 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45405.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45405.png",
-      "https://b2b.yugtorg.com/image/data/45405_1.png",
+      "https://b2b.yugtorg.com/image/data/45405_3.png",
+      "https://b2b.yugtorg.com/image/data/45405_4.png",
+      "https://b2b.yugtorg.com/image/data/45405_5.png",
+      "https://b2b.yugtorg.com/image/data/45405_6.png",
       "https://b2b.yugtorg.com/image/data/45405_7.png",
-      "https://b2b.yugtorg.com/image/data/45405_8.png",
       "https://b2b.yugtorg.com/image/data/45405_9.png",
       "https://b2b.yugtorg.com/image/data/45405_10.png",
-      "https://b2b.yugtorg.com/image/data/45405_6.png",
-      "https://b2b.yugtorg.com/image/data/45405_5.png",
-      "https://b2b.yugtorg.com/image/data/45405_4.png",
       "https://b2b.yugtorg.com/image/data/45405_2.png",
-      "https://b2b.yugtorg.com/image/data/45405_3.png"
+      "https://b2b.yugtorg.com/image/data/45405_1.png",
+      "https://b2b.yugtorg.com/image/data/45405_8.png"
     ],
     "available": true,
     "price": 78000.0,
@@ -23291,26 +23340,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-45474",
-    "sku": "FDL9000SC3",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "FULL",
-    "name": "Генератор дизельний FULL FDL9000SC3, трехфазный 220V, 50Hz, 8,5KVA",
-    "model": "FDL9000SC3",
-    "description": "Дизельний генератор FULL FDL9000SC3 — автономне джерело електроенергії для резервного живлення та роботи на об’єктах без підключення до електромережі. Підходить для приватного будинку, майстерні, невеликого підприємства або будівельного майданчика за умови правильного підбору навантаження. Номінальна потужність трифазного генератора становить 6,3 кВт / 7,9 кВА, максимальна — 6,8 кВт / 8,5 кВА. Його можна використовувати для живлення освітлення, електроінструментів, насосів та іншого сумісного обладнання. Під час підключення необхідно враховувати пускові струми споживачів і розподіляти навантаження між фазами. Особливості - Дизельний двигун із повітряним охолодженням для автономного вироблення електроенергії. - Електричний і ручний запуск для вибору зручного способу запуску двигуна. - Цифровий дисплей для відображення робочої інформації. - Паливний бак об’ємом 25 л для роботи між дозаправленнями. - Використання для резервного електропостачання та робіт на об’єктах без електромережі. - Живлення сумісних однофазних і трифазних споживачів у межах допустимого навантаження. Технічні характеристики • Бренд: FULL. • Модель: FDL9000SC3. • Тип генератора: дизельний. • Кількість фаз: 3. • Позначення напруги в назві товару: 220 В. • Вихідна напруга за даними виробника: 230 / 400 В. • Частота: 50 Гц. • Номінальна потужність: 6,3 кВт / 7,9 кВА. • Максимальна потужність: 6,8 кВт / 8,5 кВА. • Номінальний струм: 11,4 А. • Дисплей: цифровий. • Модель двигуна: 192F. • Кількість циліндрів: 1. • Система охолодження: повітряна. • Потужність двигуна: 12 к. с. • Робочий об’єм двигуна: 499 см³. • Система запуску: ручна / електрична. • Тип пального: дизельне. • Об’єм паливного бака: 25 л. • Заявлена витрата пального: 2 л / год; фактична залежить від навантаження та умов роботи. • Об’єм мастильної системи: 1,65 л. • Тип моторної оливи: 15W40. • Рівень шуму на відстані 7 м: 71 дБА. • Габарити, Д × Ш × В: 900 × 520 × 700 мм. • Маса: 160 кг.",
-    "features": [
-      "700 мм"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/45474.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/45474.png"
-    ],
-    "available": true,
-    "price": 87423.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-43574",
     "sku": "FDK10000LE",
     "category": "Аварійне електроживлення",
@@ -23500,29 +23529,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 1105.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-4607",
-    "sku": "99-00005174",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Full Energy",
-    "name": "Блок безперебійного живлення",
-    "model": "Full Energy BBGP-125 12В 5А",
-    "description": "Безперебійний блок живлення імпульсний, одноканальний. Живлення AC100 - 240В/50-60 Гц клемник, вихідна напруга DC12...14В/5A, клемник. Захист від перенапруження, КЗ, перевантаження по струму, а також захист заряду/розряду акумулятора. Корпус пластиковий з кришкою. Розміри: 210 х 155 х 90 мм",
-    "features": [
-      "Вхідна напруга: 220В АС",
-      "Вихідна напруга: DC 12-14В",
-      "Сила струму на виході: 5 А",
-      "90 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/BBGP-123.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/BBGP-123.jpg"
-    ],
-    "available": true,
-    "price": 1363.0,
     "source_supplier": "viatec"
   },
   {
@@ -23834,24 +23840,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-7262",
-    "sku": "99-00008299",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Full Energy",
-    "name": "Джерело безперебійного живлення",
-    "model": "Full Energy BBG-123 12В 3А",
-    "description": "Безперебійний блок живлення імпульсний, вихід: 12В/3А, клемник; вхід: ~100-240В, клемник; металевий корпус з кришкою і замком; стабілізація напруги, захист від глибокого розряду. Можливе встановлення акумулятора 7А&bull;г.",
-    "features": [],
-    "image": "https://viatec.ua/upload/images/prod/Full_Energy_BBG-123.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/Full_Energy_BBG-123.webp"
-    ],
-    "available": true,
-    "price": 1175.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "yugtorg-13785",
     "sku": "BBGP-123",
     "category": "Аварійне електроживлення",
@@ -23980,9 +23968,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44516.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44516.png",
+      "https://b2b.yugtorg.com/image/data/44516_3.png",
       "https://b2b.yugtorg.com/image/data/44516_2.png",
-      "https://b2b.yugtorg.com/image/data/44516_1.png",
-      "https://b2b.yugtorg.com/image/data/44516_3.png"
+      "https://b2b.yugtorg.com/image/data/44516_1.png"
     ],
     "available": true,
     "price": 14625.0,
@@ -24067,10 +24055,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45491.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45491.png",
-      "https://b2b.yugtorg.com/image/data/45491_1.png",
       "https://b2b.yugtorg.com/image/data/45491_2.png",
       "https://b2b.yugtorg.com/image/data/45491_3.png",
-      "https://b2b.yugtorg.com/image/data/45491_4.png"
+      "https://b2b.yugtorg.com/image/data/45491_4.png",
+      "https://b2b.yugtorg.com/image/data/45491_1.png"
     ],
     "available": true,
     "price": 102125.0,
@@ -24091,8 +24079,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45618.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45618.png",
-      "https://b2b.yugtorg.com/image/data/45618_1.png",
       "https://b2b.yugtorg.com/image/data/45618_2.png",
+      "https://b2b.yugtorg.com/image/data/45618_1.png",
       "https://b2b.yugtorg.com/image/data/45618_3.png"
     ],
     "available": true,
@@ -24114,10 +24102,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45485.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45485.png",
-      "https://b2b.yugtorg.com/image/data/45485_2.png",
       "https://b2b.yugtorg.com/image/data/45485_1.png",
       "https://b2b.yugtorg.com/image/data/45485_4.png",
-      "https://b2b.yugtorg.com/image/data/45485_3.png"
+      "https://b2b.yugtorg.com/image/data/45485_3.png",
+      "https://b2b.yugtorg.com/image/data/45485_2.png"
     ],
     "available": true,
     "price": 27051.0,
@@ -24138,10 +24126,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45486.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45486.png",
-      "https://b2b.yugtorg.com/image/data/45486_3.png",
-      "https://b2b.yugtorg.com/image/data/45486_1.png",
       "https://b2b.yugtorg.com/image/data/45486_2.png",
-      "https://b2b.yugtorg.com/image/data/45486_4.png"
+      "https://b2b.yugtorg.com/image/data/45486_4.png",
+      "https://b2b.yugtorg.com/image/data/45486_3.png",
+      "https://b2b.yugtorg.com/image/data/45486_1.png"
     ],
     "available": true,
     "price": 32573.0,
@@ -24162,9 +24150,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45487.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45487.png",
+      "https://b2b.yugtorg.com/image/data/45487_1.png",
       "https://b2b.yugtorg.com/image/data/45487_2.png",
       "https://b2b.yugtorg.com/image/data/45487_3.png",
-      "https://b2b.yugtorg.com/image/data/45487_1.png",
       "https://b2b.yugtorg.com/image/data/45487_4.png"
     ],
     "available": true,
@@ -24186,10 +24174,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45488.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45488.png",
-      "https://b2b.yugtorg.com/image/data/45488_2.png",
+      "https://b2b.yugtorg.com/image/data/45488_4.png",
       "https://b2b.yugtorg.com/image/data/45488_1.png",
-      "https://b2b.yugtorg.com/image/data/45488_3.png",
-      "https://b2b.yugtorg.com/image/data/45488_4.png"
+      "https://b2b.yugtorg.com/image/data/45488_2.png",
+      "https://b2b.yugtorg.com/image/data/45488_3.png"
     ],
     "available": true,
     "price": 37541.0,
@@ -24210,10 +24198,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45497.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45497.png",
-      "https://b2b.yugtorg.com/image/data/45497_2.png",
-      "https://b2b.yugtorg.com/image/data/45497_3.png",
       "https://b2b.yugtorg.com/image/data/45497_1.png",
-      "https://b2b.yugtorg.com/image/data/45497_4.png"
+      "https://b2b.yugtorg.com/image/data/45497_4.png",
+      "https://b2b.yugtorg.com/image/data/45497_3.png",
+      "https://b2b.yugtorg.com/image/data/45497_2.png"
     ],
     "available": true,
     "price": 60725.0,
@@ -24529,29 +24517,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "yugtorg-42064",
-    "sku": "HOCO QS5",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "HOCO",
-    "name": "Пусковий прилад для акумулятора автомобіля JUMP STARTER HOCO QS5, Power Bank 6000mAh, Box",
-    "model": "HOCO QS5",
-    "description": "Характеристики уточнюються.",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/42064.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/42064.png",
-      "https://b2b.yugtorg.com/image/data/42064_1.png",
-      "https://b2b.yugtorg.com/image/data/42064_2.png",
-      "https://b2b.yugtorg.com/image/data/42064_3.png",
-      "https://b2b.yugtorg.com/image/data/42064_4.png",
-      "https://b2b.yugtorg.com/image/data/42064_5.png"
-    ],
-    "available": true,
-    "price": 1890.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-44971",
     "sku": "RQF80B-6.5",
     "category": "Аварійне електроживлення",
@@ -24567,9 +24532,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44971.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44971.png",
-      "https://b2b.yugtorg.com/image/data/44971_1.png",
+      "https://b2b.yugtorg.com/image/data/44971_3.png",
       "https://b2b.yugtorg.com/image/data/44971_2.png",
-      "https://b2b.yugtorg.com/image/data/44971_3.png"
+      "https://b2b.yugtorg.com/image/data/44971_1.png"
     ],
     "available": true,
     "price": 1950.0,
@@ -24687,15 +24652,44 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45830.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45830.png",
-      "https://b2b.yugtorg.com/image/data/45830_1.png",
       "https://b2b.yugtorg.com/image/data/45830_3.png",
+      "https://b2b.yugtorg.com/image/data/45830_4.png",
+      "https://b2b.yugtorg.com/image/data/45830_2.png",
       "https://b2b.yugtorg.com/image/data/45830_6.png",
       "https://b2b.yugtorg.com/image/data/45830_5.png",
-      "https://b2b.yugtorg.com/image/data/45830_2.png",
-      "https://b2b.yugtorg.com/image/data/45830_4.png"
+      "https://b2b.yugtorg.com/image/data/45830_1.png"
     ],
     "available": true,
     "price": 49000.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-45825",
+    "sku": "IEET Singo3000",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "IEETek",
+    "name": "Зарядна станція IEETek Singo3000, 3200(max6400)W / 2048Wh LiFePO4, MPPT VOC 12-85V / 1000W, DC12V, 4×AC230V, USB-12W / 2*18W, 2*USB-C-100W, 25kg",
+    "model": "IEET Singo3000",
+    "description": "Singo3000 – високоефективна портативна електростанція нового покоління, призначена для професійних завдань, автономних систем та побутового резервного живлення. Завдяки потужності 3200 Вт, піковому навантаженню до 6400 Вт, збільшеній ємності 5018 Wh та інтелектуальній системі керування станція забезпечує стабільне живлення навіть для обладнання з високим споживанням енергії. У пристрій інтегрований LiFePO4-акумулятор із ресурсом понад 4000 циклів, що гарантує тривалий термін служби, підвищену безпеку та надійність під час роботи. Високоточний MPPT-контролер забезпечує ефективне сонячне заряджання, а технологія AC-зарядки до 2500 Вт (паралельно) дозволяє значно скоротити час відновлення енергоресурсу в будь-яких умовах. Singo3000 підтримує масштабування батарей до 8,2 кВтг, оснащена широким набором вихідних інтерфейсів (DC / USB / AC), модулями Wi-Fi та Bluetooth, а також повним комплексом захисту. Це робить станцію універсальним рішенням для майстерень, кемпінгу, автономних об`єктів, будинків та робочих майданчиків. Технічні характеристики: • Модель Singo3000 • Тип Портативна зарядна станція • Тип акумулятора LiFePO4 • Місткість 2048Wh • Номінальна напруга АКБ 51.2 В • Діапазон напруги АКБ 44.8–57.6 В • Номінальний струм заряджання 40 А • Номінальний струм розрядки 40 А • Максимальний струм розрядки 60 А • Кількість циклів 4000+ • AC потужність заряджання (Single) 1800 Вт • AC потужність заряджання (Parallel) 2500 Вт • Діапазон входу AC 220–240 В • Частота входу AC 50 / 60 Гц • PF (коефіцієнт потужності) >0.99 • MPPT діапазон 45–55 В (220–240 В мод.) • Максимальна потужність PV 1800 Вт • Максимальний PV струм 30 А • Максимальна напруга PV 150 В • Номінальна потужність AC 3200 Вт. • Пікова AC потужність 6400 Вт • Вихідна напруга 220 / 230 / 240 В • Частота виходу 50 / 60 Гц • THD <1.5% • Порти USB-A 12 Вт, 5В2.4А • Порти USB-C PD 100 Вт. • DC5521 12.3В⎓10А • XT60 12.3В10А • Автомобільний вихід 12.3В10А • Ефективність AC→AC 93% • Ефективність DC→DC 94% • Захист КЗ, перегрів, перенавантаження, перенапруга / занижена напруга, захист АКБ • Габарити 355×328×329 мм • Вага 37.4 кг • Примусове охолодження (вентилятор) • Температура підзарядки 0…45°C • Температура розрядки –6…45°C • Вологість 5-95% без конденсації • Комунікації Wi-Fi / Bluetooth • LED індикація Так Основні особливості 1. Потужність 3200 Вт + пікова 6400 Вт Підтримує запуск компресорів, електроінструментів, насосів, холодильних установок, обігрівачів та інших енергоємних пристроїв. 2. LiFePO4-акумулятор 5018 Wh (4000+ циклів) Безпечний, довговічний, стійкий до інтенсивних навантажень та забезпечує стабільну роботу у широкому діапазоні умов. 3. Сонячна зарядка до 1800 Вт із високоточним MPPT Максимізує використання сонячної енергії, збільшуючи ефективність автономної роботи. 4. Прискорена AC-зарядка до 2500 Вт При паралельній зарядці станція відновлює енергію значно швидше, ніж більшість подібних пристроїв. 5. Розширення батарей до 8,2 кВтг Оптимальне рішення для тривалих автономних подорожей або повноцінного резервного харчування будинку. 6. Розумна система BMS та захисту Контролює температуру, перенапругу, коротке замикання, перевантаження, баланс елементів та інші важливі параметри. 7. Управління через Wi-Fi та Bluetooth Зручний моніторинг у реальному часі через мобільний додаток. 8. Ефективне охолодження та продумана конструкція Високопродуктивний вентилятор забезпечує стабільну роботу під величезними навантаженнями.",
+    "features": [
+      "Wi-Fi",
+      "329 мм",
+      "1000W",
+      "12W",
+      "18W",
+      "100W"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/45825.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/45825.png",
+      "https://b2b.yugtorg.com/image/data/45825_1.png",
+      "https://b2b.yugtorg.com/image/data/45825_2.png",
+      "https://b2b.yugtorg.com/image/data/45825_3.png",
+      "https://b2b.yugtorg.com/image/data/45825_4.png"
+    ],
+    "available": true,
+    "price": 48000.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -24866,10 +24860,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46119.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46119.png",
-      "https://b2b.yugtorg.com/image/data/46119_2.png",
-      "https://b2b.yugtorg.com/image/data/46119_3.png",
       "https://b2b.yugtorg.com/image/data/46119_1.png",
-      "https://b2b.yugtorg.com/image/data/46119_4.png"
+      "https://b2b.yugtorg.com/image/data/46119_4.png",
+      "https://b2b.yugtorg.com/image/data/46119_3.png",
+      "https://b2b.yugtorg.com/image/data/46119_2.png"
     ],
     "available": true,
     "price": 44280.0,
@@ -25001,10 +24995,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48532.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48532.png",
-      "https://b2b.yugtorg.com/image/data/48532_3.png",
       "https://b2b.yugtorg.com/image/data/48532_4.png",
-      "https://b2b.yugtorg.com/image/data/48532_2.png",
-      "https://b2b.yugtorg.com/image/data/48532_1.png"
+      "https://b2b.yugtorg.com/image/data/48532_3.png",
+      "https://b2b.yugtorg.com/image/data/48532_1.png",
+      "https://b2b.yugtorg.com/image/data/48532_2.png"
     ],
     "available": true,
     "price": 60699.0,
@@ -25043,8 +25037,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49455.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49455.png",
-      "https://b2b.yugtorg.com/image/data/49455_2.png",
-      "https://b2b.yugtorg.com/image/data/49455_1.png"
+      "https://b2b.yugtorg.com/image/data/49455_1.png",
+      "https://b2b.yugtorg.com/image/data/49455_2.png"
     ],
     "available": true,
     "price": 93499.0,
@@ -25063,12 +25057,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49286.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49286.png",
-      "https://b2b.yugtorg.com/image/data/49286_2.png",
       "https://b2b.yugtorg.com/image/data/49286_1.png",
+      "https://b2b.yugtorg.com/image/data/49286_2.png",
       "https://b2b.yugtorg.com/image/data/49286_3.png",
+      "https://b2b.yugtorg.com/image/data/49286_4.png",
       "https://b2b.yugtorg.com/image/data/49286_6.png",
-      "https://b2b.yugtorg.com/image/data/49286_5.png",
-      "https://b2b.yugtorg.com/image/data/49286_4.png"
+      "https://b2b.yugtorg.com/image/data/49286_5.png"
     ],
     "available": true,
     "price": 1475599.0,
@@ -25087,9 +25081,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49347.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49347.png",
+      "https://b2b.yugtorg.com/image/data/49347_1.png",
       "https://b2b.yugtorg.com/image/data/49347_2.png",
-      "https://b2b.yugtorg.com/image/data/49347_3.png",
-      "https://b2b.yugtorg.com/image/data/49347_1.png"
+      "https://b2b.yugtorg.com/image/data/49347_3.png"
     ],
     "available": true,
     "price": 165399.0,
@@ -25109,9 +25103,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/48533.png",
       "https://b2b.yugtorg.com/image/data/48533_2.png",
-      "https://b2b.yugtorg.com/image/data/48533_1.png",
       "https://b2b.yugtorg.com/image/data/48533_3.png",
-      "https://b2b.yugtorg.com/image/data/48533_4.png"
+      "https://b2b.yugtorg.com/image/data/48533_4.png",
+      "https://b2b.yugtorg.com/image/data/48533_1.png"
     ],
     "available": true,
     "price": 60999.0,
@@ -25155,39 +25149,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49463.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49463.png",
-      "https://b2b.yugtorg.com/image/data/49463_3.png",
       "https://b2b.yugtorg.com/image/data/49463_1.png",
-      "https://b2b.yugtorg.com/image/data/49463_2.png"
+      "https://b2b.yugtorg.com/image/data/49463_2.png",
+      "https://b2b.yugtorg.com/image/data/49463_3.png"
     ],
     "available": true,
     "price": 274599.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-48529",
-    "sku": "KS 2000i S",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Konner&amp;amp;Sohnen",
-    "name": "Генератор інверторний БЕНЗИНОВИЙ Konner&Sohnen KS 2000i S, 1,8kW (2kW), однофазний, 220V, 50Hz, об'єм 5л",
-    "model": "KS 2000i S",
-    "description": "Напруга, B 230 Максимальна потужність, кВт 2.0 Номінальна потужність, кВт 1.8 Коефіцієнт потужності, cosφ 1 Частота, Гц 50 Максимальний струм, А 8.7 Розетки 1 x Schuko 230 В Тип запуску ручний Ємність паливного баку, л 5 Час роботи при навантаженні 50%, год*** 5.5 LED-дисплей Частота, вольтаж, лічильник мотогодин Рівень шуму, LpA (7m) / LwA, дБ 62 / 90 Вихід 12В, А - USB-виходи USB QC3.0 + Type C Модель двигуна KS 100i Об’єм двигуна, см3 79.8 Тип двигуна бензиновий 1-циліндровий, 4-тактний, з повітряним охолодженням Потужність двигуна, к.с. 2.5 Можливість паралельного підключення + Ємність масляного картера, л 0.35 Ємність акумулятора, А·год — Обмотка альтернатора Мідь Клас захисту IP23M Комплектація Генератор, Упаковка, Інструкція, Ключ свічковий, Викрутка РН2 6,0 мм, Чохол для аксесуарів Габарити нетто, мм 500x285x460 Габарити брутто, мм 555х335х540 Вага нетто, кг 19 Вага брутто, кг 21.0",
-    "features": [
-      "6,0 мм"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/48529.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/48529.png",
-      "https://b2b.yugtorg.com/image/data/48529_1.png",
-      "https://b2b.yugtorg.com/image/data/48529_7.png",
-      "https://b2b.yugtorg.com/image/data/48529_6.png",
-      "https://b2b.yugtorg.com/image/data/48529_5.png",
-      "https://b2b.yugtorg.com/image/data/48529_4.png",
-      "https://b2b.yugtorg.com/image/data/48529_3.png",
-      "https://b2b.yugtorg.com/image/data/48529_2.png"
-    ],
-    "available": true,
-    "price": 26799.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -25205,14 +25172,14 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47605.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47605.png",
-      "https://b2b.yugtorg.com/image/data/47605_6.png",
-      "https://b2b.yugtorg.com/image/data/47605_4.png",
-      "https://b2b.yugtorg.com/image/data/47605_5.png",
-      "https://b2b.yugtorg.com/image/data/47605_8.png",
       "https://b2b.yugtorg.com/image/data/47605_3.png",
+      "https://b2b.yugtorg.com/image/data/47605_4.png",
+      "https://b2b.yugtorg.com/image/data/47605_6.png",
+      "https://b2b.yugtorg.com/image/data/47605_7.png",
+      "https://b2b.yugtorg.com/image/data/47605_8.png",
       "https://b2b.yugtorg.com/image/data/47605_2.png",
-      "https://b2b.yugtorg.com/image/data/47605_1.png",
-      "https://b2b.yugtorg.com/image/data/47605_7.png"
+      "https://b2b.yugtorg.com/image/data/47605_5.png",
+      "https://b2b.yugtorg.com/image/data/47605_1.png"
     ],
     "available": true,
     "price": 124999.0,
@@ -25233,12 +25200,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47599.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47599.png",
+      "https://b2b.yugtorg.com/image/data/47599_4.png",
+      "https://b2b.yugtorg.com/image/data/47599_1.png",
       "https://b2b.yugtorg.com/image/data/47599_6.png",
       "https://b2b.yugtorg.com/image/data/47599_5.png",
-      "https://b2b.yugtorg.com/image/data/47599_4.png",
-      "https://b2b.yugtorg.com/image/data/47599_2.png",
-      "https://b2b.yugtorg.com/image/data/47599_1.png",
-      "https://b2b.yugtorg.com/image/data/47599_3.png"
+      "https://b2b.yugtorg.com/image/data/47599_3.png",
+      "https://b2b.yugtorg.com/image/data/47599_2.png"
     ],
     "available": true,
     "price": 32199.0,
@@ -25257,13 +25224,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47602.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47602.png",
+      "https://b2b.yugtorg.com/image/data/47602_1.png",
+      "https://b2b.yugtorg.com/image/data/47602_3.png",
+      "https://b2b.yugtorg.com/image/data/47602_2.png",
       "https://b2b.yugtorg.com/image/data/47602_5.png",
       "https://b2b.yugtorg.com/image/data/47602_6.png",
       "https://b2b.yugtorg.com/image/data/47602_7.png",
-      "https://b2b.yugtorg.com/image/data/47602_2.png",
-      "https://b2b.yugtorg.com/image/data/47602_3.png",
-      "https://b2b.yugtorg.com/image/data/47602_4.png",
-      "https://b2b.yugtorg.com/image/data/47602_1.png"
+      "https://b2b.yugtorg.com/image/data/47602_4.png"
     ],
     "available": true,
     "price": 74999.0,
@@ -25282,11 +25249,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48841.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48841.png",
-      "https://b2b.yugtorg.com/image/data/48841_1.png",
+      "https://b2b.yugtorg.com/image/data/48841_3.png",
       "https://b2b.yugtorg.com/image/data/48841_5.png",
       "https://b2b.yugtorg.com/image/data/48841_4.png",
-      "https://b2b.yugtorg.com/image/data/48841_3.png",
-      "https://b2b.yugtorg.com/image/data/48841_2.png"
+      "https://b2b.yugtorg.com/image/data/48841_2.png",
+      "https://b2b.yugtorg.com/image/data/48841_1.png"
     ],
     "available": true,
     "price": 117099.0,
@@ -25307,9 +25274,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49454.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49454.png",
-      "https://b2b.yugtorg.com/image/data/49454_2.png",
+      "https://b2b.yugtorg.com/image/data/49454_1.png",
       "https://b2b.yugtorg.com/image/data/49454_3.png",
-      "https://b2b.yugtorg.com/image/data/49454_1.png"
+      "https://b2b.yugtorg.com/image/data/49454_2.png"
     ],
     "available": true,
     "price": 167699.0,
@@ -25334,11 +25301,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49202.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49202.png",
-      "https://b2b.yugtorg.com/image/data/49202_6.png",
-      "https://b2b.yugtorg.com/image/data/49202_4.png",
       "https://b2b.yugtorg.com/image/data/49202_2.png",
-      "https://b2b.yugtorg.com/image/data/49202_5.png",
       "https://b2b.yugtorg.com/image/data/49202_3.png",
+      "https://b2b.yugtorg.com/image/data/49202_4.png",
+      "https://b2b.yugtorg.com/image/data/49202_5.png",
+      "https://b2b.yugtorg.com/image/data/49202_6.png",
       "https://b2b.yugtorg.com/image/data/49202_1.png"
     ],
     "available": true,
@@ -25365,8 +25332,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49200.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49200.png",
-      "https://b2b.yugtorg.com/image/data/49200_1.png",
-      "https://b2b.yugtorg.com/image/data/49200_2.png"
+      "https://b2b.yugtorg.com/image/data/49200_2.png",
+      "https://b2b.yugtorg.com/image/data/49200_1.png"
     ],
     "available": true,
     "price": 49499.0,
@@ -25533,8 +25500,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20453.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20453.png",
-      "https://b2b.yugtorg.com/image/data/20453_4.png",
       "https://b2b.yugtorg.com/image/data/20453_1.png",
+      "https://b2b.yugtorg.com/image/data/20453_4.png",
       "https://b2b.yugtorg.com/image/data/20453_3.png",
       "https://b2b.yugtorg.com/image/data/20453_2.png"
     ],
@@ -25555,8 +25522,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20454.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20454.png",
-      "https://b2b.yugtorg.com/image/data/20454_1.png",
       "https://b2b.yugtorg.com/image/data/20454_3.png",
+      "https://b2b.yugtorg.com/image/data/20454_1.png",
       "https://b2b.yugtorg.com/image/data/20454_2.png"
     ],
     "available": true,
@@ -25634,10 +25601,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48068.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48068.png",
+      "https://b2b.yugtorg.com/image/data/48068_1.png",
       "https://b2b.yugtorg.com/image/data/48068_4.png",
       "https://b2b.yugtorg.com/image/data/48068_3.png",
-      "https://b2b.yugtorg.com/image/data/48068_2.png",
-      "https://b2b.yugtorg.com/image/data/48068_1.png"
+      "https://b2b.yugtorg.com/image/data/48068_2.png"
     ],
     "available": true,
     "price": 35000.0,
@@ -25658,8 +25625,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48070.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48070.png",
-      "https://b2b.yugtorg.com/image/data/48070_4.png",
       "https://b2b.yugtorg.com/image/data/48070_3.png",
+      "https://b2b.yugtorg.com/image/data/48070_4.png",
       "https://b2b.yugtorg.com/image/data/48070_2.png",
       "https://b2b.yugtorg.com/image/data/48070_1.png"
     ],
@@ -25680,10 +25647,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45700.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45700.png",
-      "https://b2b.yugtorg.com/image/data/45700_1.png",
       "https://b2b.yugtorg.com/image/data/45700_4.png",
+      "https://b2b.yugtorg.com/image/data/45700_3.png",
       "https://b2b.yugtorg.com/image/data/45700_2.png",
-      "https://b2b.yugtorg.com/image/data/45700_3.png"
+      "https://b2b.yugtorg.com/image/data/45700_1.png"
     ],
     "available": true,
     "price": 29000.0,
@@ -25702,10 +25669,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45703.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45703.png",
+      "https://b2b.yugtorg.com/image/data/45703_1.png",
       "https://b2b.yugtorg.com/image/data/45703_3.png",
       "https://b2b.yugtorg.com/image/data/45703_4.png",
-      "https://b2b.yugtorg.com/image/data/45703_2.png",
-      "https://b2b.yugtorg.com/image/data/45703_1.png"
+      "https://b2b.yugtorg.com/image/data/45703_2.png"
     ],
     "available": true,
     "price": 31000.0,
@@ -25757,28 +25724,34 @@ window.ALTCAM_CATALOG = [
     ],
     "image": "https://b2b.yugtorg.com/image/data/45622.png",
     "images": [
-      "https://b2b.yugtorg.com/image/data/45622.png"
+      "https://b2b.yugtorg.com/image/data/45622.png",
+      "https://b2b.yugtorg.com/image/data/45622_6.png",
+      "https://b2b.yugtorg.com/image/data/45622_2.png",
+      "https://b2b.yugtorg.com/image/data/45622_4.png",
+      "https://b2b.yugtorg.com/image/data/45622_5.png",
+      "https://b2b.yugtorg.com/image/data/45622_3.png",
+      "https://b2b.yugtorg.com/image/data/45622_1.png"
     ],
     "available": true,
     "price": 82688.0,
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-33659",
-    "sku": "MMH-11",
+    "id": "yugtorg-33660",
+    "sku": "MMX-14000E",
     "category": "Аварійне електроживлення",
     "subcategory": "",
     "brand": "Matari",
-    "name": "Бензиновий генератор Matari MH11000EA (8 кВт), однофазний 220V, 50Hz , об'єм бака 23л, стартер (без АКБ)",
-    "model": "MMH-11",
-    "description": "Технічні характеристики Виконання - Без кожуха Резервна потужність (кВт): 8,5 кВт Номінальна потужність, 8 кВт Тип альтернатора: Синхронний Кількість фаз Однофазний (220В) Напруга: 220 В Частота: 50 Гц Автоматика Ні Охолодження: Повітряне Лічильник мото-годин: Є Технічні характеристики двигуна Двигун Matari M440F Тип двигуна: Одноциліндровий, 4-тактний, повітряного охолодження Об`єм паливного бака (л): 23 л Витрата палива при 60% навантаженні (л / год): 2.3 л / год Частота обертання (про / хв): 3000 про / хв Ємність масла в двигуні (л) 1.1 л Тип запуску Ручний + електростарт (акумулятор в комплект не входить) Фізичні характеристики Габаритні розміри (ДхШхВ мм): 790*575*605 Маса, кг 105 кг Рівень шуму (дБа): 72 дБа",
+    "name": "Бензиновий генератор Matari MХ14000E (10 кВт), однофазний 220V, 50Hz, об'єм бака 50л, стартер (без АКБ)",
+    "model": "MMX-14000E",
+    "description": "Технічні характеристики Виконання - Без кожуха Резервна потужність (кВт): 11 кВт Номінальна потужність, 10 кВт Тип альтернатора: Синхронний Кількість фаз Однофазний (220В) Напруга: 220 В Частота: 50 Гц Автоматика Ні Охолодження: Повітряне Лічильник мото-годин: Є Технічні характеристики двигуна Двигун Matari M2V78F Тип двигуна: Бензиновий, двоциліндровий, 4-хтактний, повітряного охолодження Об`єм паливного бака (л): 50 л Витрата палива при 60% навантаженні (л / год): 4 л / год Частота обертання (про / хв): 3000 про / хв Ємність масла в двигуні (л) 1.5 л Тип запуску електростарт (акумулятор в комплект не входить) Фізичні характеристики Габаритні розміри (ДхШхВ мм): 797*705*825 Маса, кг 150 кг Рівень шуму (дБа): 72 дБа",
     "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/33659.png",
+    "image": "https://b2b.yugtorg.com/image/data/33660.png",
     "images": [
-      "https://b2b.yugtorg.com/image/data/33659.png"
+      "https://b2b.yugtorg.com/image/data/33660.png"
     ],
     "available": true,
-    "price": 53900.0,
+    "price": 125000.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -25818,21 +25791,21 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-36245",
-    "sku": "M3800IO",
+    "id": "yugtorg-47342",
+    "sku": "M4200і",
     "category": "Аварійне електроживлення",
     "subcategory": "",
     "brand": "Matari",
-    "name": "Генератор інверторний БЕНЗИНОВИЙ Matari M3800IO (3.5 kW), однофазний, 220V, 50Hz, об'єм бака 10л, електростартер (без АКБ)",
-    "model": "M3800IO",
-    "description": "Технические характеристики Исполнение - Без кожуха Тип генератора - Инверторный Резервная мощность (кВт): 3.8 кВт Номинальная мощность, кВт -3.5 кВт Количество фаз - Однофазный (220В) Напряжение: 220 В Частота: 50 Гц Номинальная сила тока - 15.2 А Охлаждение: Воздушное Технические характеристики двигателя Двигатель - MGB 225 Тип двигателя: 4-тактный OHV Объем топливного бака (л): 10 л. Расход топлива при 60% нагрузке (л / час): 1.4 л / час Частота вращения (об / мин): 3000 об / мин Ëмкость масла в двигателе (л) - 0.6 л Тип запуска - Электростарт Физические характеристики Габаритные размеры (ДхШхВ мм): 530x350x490мм Масса, кг - 34 кг Уровень шума (дБа): 68 дБа",
+    "name": "Генератор інверторний БЕНЗИНОВИЙ Matari M4200і (3.8 kW), однофазний, 220V, 50Hz, об'єм бака 12л, стартер",
+    "model": "M4200і",
+    "description": "Технічні характеристики Виконання У кожусі Тип генератора Інверторний Резервна потужність (кВт): 4.2 кВт Номінальна потужність, квт 3.8 квт Кількість фаз Однофазний (220В) Напруга: 220 В Частота: 50 Гц Охолодження: Повітряне Номінальна сила струму 16.5 А Технічні характеристики двигуна Двигун GB225CVE-2 Тип двигуна: 4-тактний OHV Об`єм паливного бака (л): 12 л. Витрата палива при 60% навантаженні (л / год): 1.4 л / год Частота обертання (про / хв): 3600 про / хв Ємність масла в двигуні (л) 0.78 л Тип запуску Електростарт Фізичні характеристики Габаритні розміри (ДхШхВ мм): 660*505*580 Маса, кг 42.5 кг Рівень шуму (дБа): 66 дБа",
     "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/36245.png",
+    "image": "https://b2b.yugtorg.com/image/data/47342.png",
     "images": [
-      "https://b2b.yugtorg.com/image/data/36245.png"
+      "https://b2b.yugtorg.com/image/data/47342.png"
     ],
     "available": true,
-    "price": 37200.0,
+    "price": 47900.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -26420,11 +26393,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45769.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45769.png",
-      "https://b2b.yugtorg.com/image/data/45769_1.png",
+      "https://b2b.yugtorg.com/image/data/45769_5.png",
       "https://b2b.yugtorg.com/image/data/45769_2.png",
       "https://b2b.yugtorg.com/image/data/45769_3.png",
-      "https://b2b.yugtorg.com/image/data/45769_4.png",
-      "https://b2b.yugtorg.com/image/data/45769_5.png"
+      "https://b2b.yugtorg.com/image/data/45769_1.png",
+      "https://b2b.yugtorg.com/image/data/45769_4.png"
     ],
     "available": true,
     "price": 32000.0,
@@ -26646,10 +26619,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48047.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48047.png",
-      "https://b2b.yugtorg.com/image/data/48047_4.png",
-      "https://b2b.yugtorg.com/image/data/48047_3.png",
       "https://b2b.yugtorg.com/image/data/48047_1.png",
-      "https://b2b.yugtorg.com/image/data/48047_2.png"
+      "https://b2b.yugtorg.com/image/data/48047_2.png",
+      "https://b2b.yugtorg.com/image/data/48047_4.png",
+      "https://b2b.yugtorg.com/image/data/48047_3.png"
     ],
     "available": true,
     "price": 36663.0,
@@ -26676,9 +26649,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/48146.png",
       "https://b2b.yugtorg.com/image/data/48146_1.png",
-      "https://b2b.yugtorg.com/image/data/48146_2.png",
+      "https://b2b.yugtorg.com/image/data/48146_3.png",
       "https://b2b.yugtorg.com/image/data/48146_4.png",
-      "https://b2b.yugtorg.com/image/data/48146_3.png"
+      "https://b2b.yugtorg.com/image/data/48146_2.png"
     ],
     "available": true,
     "price": 43992.0,
@@ -26727,9 +26700,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48044.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48044.png",
-      "https://b2b.yugtorg.com/image/data/48044_4.png",
-      "https://b2b.yugtorg.com/image/data/48044_3.png",
       "https://b2b.yugtorg.com/image/data/48044_2.png",
+      "https://b2b.yugtorg.com/image/data/48044_3.png",
+      "https://b2b.yugtorg.com/image/data/48044_4.png",
       "https://b2b.yugtorg.com/image/data/48044_1.png"
     ],
     "available": true,
@@ -26809,8 +26782,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45772.png",
       "https://b2b.yugtorg.com/image/data/45772_3.png",
-      "https://b2b.yugtorg.com/image/data/45772_2.png",
-      "https://b2b.yugtorg.com/image/data/45772_1.png"
+      "https://b2b.yugtorg.com/image/data/45772_1.png",
+      "https://b2b.yugtorg.com/image/data/45772_2.png"
     ],
     "available": true,
     "price": 58045.0,
@@ -26898,8 +26871,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46597.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46597.png",
-      "https://b2b.yugtorg.com/image/data/46597_2.png",
-      "https://b2b.yugtorg.com/image/data/46597_1.png"
+      "https://b2b.yugtorg.com/image/data/46597_1.png",
+      "https://b2b.yugtorg.com/image/data/46597_2.png"
     ],
     "available": true,
     "price": 1466400.0,
@@ -26920,13 +26893,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45545.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45545.png",
-      "https://b2b.yugtorg.com/image/data/45545_7.png",
-      "https://b2b.yugtorg.com/image/data/45545_6.png",
-      "https://b2b.yugtorg.com/image/data/45545_5.png",
-      "https://b2b.yugtorg.com/image/data/45545_4.png",
+      "https://b2b.yugtorg.com/image/data/45545_1.png",
       "https://b2b.yugtorg.com/image/data/45545_3.png",
-      "https://b2b.yugtorg.com/image/data/45545_2.png",
-      "https://b2b.yugtorg.com/image/data/45545_1.png"
+      "https://b2b.yugtorg.com/image/data/45545_4.png",
+      "https://b2b.yugtorg.com/image/data/45545_5.png",
+      "https://b2b.yugtorg.com/image/data/45545_6.png",
+      "https://b2b.yugtorg.com/image/data/45545_7.png",
+      "https://b2b.yugtorg.com/image/data/45545_2.png"
     ],
     "available": true,
     "price": 806523.0,
@@ -26947,11 +26920,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45538.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45538.png",
-      "https://b2b.yugtorg.com/image/data/45538_2.png",
-      "https://b2b.yugtorg.com/image/data/45538_1.png",
-      "https://b2b.yugtorg.com/image/data/45538_3.png",
       "https://b2b.yugtorg.com/image/data/45538_5.png",
-      "https://b2b.yugtorg.com/image/data/45538_4.png"
+      "https://b2b.yugtorg.com/image/data/45538_4.png",
+      "https://b2b.yugtorg.com/image/data/45538_3.png",
+      "https://b2b.yugtorg.com/image/data/45538_2.png",
+      "https://b2b.yugtorg.com/image/data/45538_1.png"
     ],
     "available": true,
     "price": 456840.0,
@@ -26972,8 +26945,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46004.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46004.png",
-      "https://b2b.yugtorg.com/image/data/46004_2.png",
-      "https://b2b.yugtorg.com/image/data/46004_1.png"
+      "https://b2b.yugtorg.com/image/data/46004_1.png",
+      "https://b2b.yugtorg.com/image/data/46004_2.png"
     ],
     "available": true,
     "price": 490680.0,
@@ -26994,11 +26967,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46062.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46062.png",
-      "https://b2b.yugtorg.com/image/data/46062_4.png",
       "https://b2b.yugtorg.com/image/data/46062_2.png",
-      "https://b2b.yugtorg.com/image/data/46062_3.png",
-      "https://b2b.yugtorg.com/image/data/46062_5.png",
       "https://b2b.yugtorg.com/image/data/46062_6.png",
+      "https://b2b.yugtorg.com/image/data/46062_5.png",
+      "https://b2b.yugtorg.com/image/data/46062_4.png",
+      "https://b2b.yugtorg.com/image/data/46062_3.png",
       "https://b2b.yugtorg.com/image/data/46062_1.png"
     ],
     "available": true,
@@ -27020,13 +26993,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45543.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45543.png",
-      "https://b2b.yugtorg.com/image/data/45543_5.png",
       "https://b2b.yugtorg.com/image/data/45543_4.png",
+      "https://b2b.yugtorg.com/image/data/45543_2.png",
+      "https://b2b.yugtorg.com/image/data/45543_5.png",
+      "https://b2b.yugtorg.com/image/data/45543_6.png",
       "https://b2b.yugtorg.com/image/data/45543_3.png",
       "https://b2b.yugtorg.com/image/data/45543_7.png",
-      "https://b2b.yugtorg.com/image/data/45543_1.png",
-      "https://b2b.yugtorg.com/image/data/45543_2.png",
-      "https://b2b.yugtorg.com/image/data/45543_6.png"
+      "https://b2b.yugtorg.com/image/data/45543_1.png"
     ],
     "available": true,
     "price": 688083.0,
@@ -27074,29 +27047,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 37520.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-47914",
-    "sku": "EP3800-48V",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Pecron",
-    "name": "Акумулятор розширення Pecron EP3800-48V, Емкость 3840Wh / h. In / Out: 2*MJ32,441x312x212 мм. 30.3кг",
-    "model": "EP3800-48V",
-    "description": "Додаткова акумуляторна батарея PECRON EP3800-48V 3840Wh LiFePO₄ PECRON EP3800-48V — зовнішній акумуляторний модуль розширення, призначений для збільшення ємності сумісних зарядних станцій PECRON. Завдяки ємності 3840 Вт·год і сучасним елементам LiFePO₄, модуль дозволяє значно збільшити час автономної роботи без заміни основної станції. Він стане чудовим рішенням для резервного живлення будинку, автономних сонячних систем, кемпінгу, майстерень і професійного використання. Розширення ємності енергосистеми EP3800-48V не працює як окрема зарядна станція, а використовується виключно як додаткова батарея для сумісних моделей PECRON. Модуль підтримує підключення до таких станцій: - PECRON E3800LFP; - PECRON F3000LFP; - PECRON F5000LFP; - PECRON E2400LFP; - PECRON E1500LFP; - інших моделей PECRON із підтримкою батарей серії EP3800-48V. Надійна LiFePO₄-батарея В основі модуля використовується акумулятор LiFePO₄ (LFP) ємністю 3840 Вт·год (51,2 В / 75 А·год). Переваги технології: - понад 3500 циклів заряджання до збереження більш ніж 80% початкової ємності; - висока термічна стабільність; - підвищена пожежна безпека; - тривалий термін експлуатації навіть при щоденному використанні. Просте підключення Батарея оснащена двома портами MJ32, які використовуються для каскадного підключення до зарядної станції або інших акумуляторних модулів. Система автоматично визначає підключений модуль і керує зарядом усіх батарей як єдиною системою. Для коректної роботи необхідно використовувати оригінальні кабелі PECRON. Масштабована система живлення EP3800-48V дозволяє створювати енергосистеми великої ємності. Наприклад: - PECRON E3800LFP підтримує підключення до 6 модулів EP3800-48V; - загальна ємність системи може досягати 26 880 Вт·год; - у старших моделях PECRON можливі ще більші конфігурації залежно від сумісності. Зручний контроль стану На корпусі розташовані: - LED-індикатор рівня заряду; - індикатор статусу підключення; - перемикач відображення заряду; - регулятор номера батареї для роботи в багатомодульних системах. Таке рішення спрощує контроль і налаштування при використанні декількох акумуляторів одночасно. Основні переваги - Ємність 3840 Вт·год. - Сучасний акумулятор LiFePO₄. - Понад 3500 циклів роботи. - Напруга батареї 51,2 В. - Просте каскадне підключення. - Два порти MJ32 для розширення. - LED-індикація стану батареї. - Підтримка масштабування системи до десятків кВт·год. - Компактний корпус для зручного встановлення. Технічні характеристики - Модель: PECRON EP3800-48V - Тип: додаткова акумуляторна батарея (Expansion Battery) - Ємність: 3840 Вт·год - Номінальна напруга: 51,2 В - Ємність акумулятора: 75 А·год - Тип акумулятора: LiFePO₄ (LFP) - Ресурс батареї: понад 3500 циклів (до 80% ємності) - Максимальна висота експлуатації: 3000 м - Розміри: 441 × 312 × 223 мм - Вага: близько 30,3 кг Інтерфейси - Порти розширення: 2 × MJ32 - LED-індикатор заряду: так - Індикатор каскадного підключення: так - Перемикач індикації: так - Регулятор номера батареї: так Робочі умови - Температура заряджання: 0…+45 °C - Температура експлуатації: −20…+45 °C - Температура зберігання: −20…+45 °C Комплектація - Додаткова акумуляторна батарея PECRON EP3800-48V - Документація користувача - Кабель підключення (залежить від комплектації постачання)",
-    "features": [
-      "223 мм",
-      "3840 Вт",
-      "75 А·год",
-      "880 Вт"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/47914.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/47914.png"
-    ],
-    "available": true,
-    "price": 54713.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -27204,12 +27154,12 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/47624.png",
       "https://b2b.yugtorg.com/image/data/47624_5.png",
-      "https://b2b.yugtorg.com/image/data/47624_6.png",
-      "https://b2b.yugtorg.com/image/data/47624_4.png",
-      "https://b2b.yugtorg.com/image/data/47624_3.png",
       "https://b2b.yugtorg.com/image/data/47624_7.png",
       "https://b2b.yugtorg.com/image/data/47624_2.png",
-      "https://b2b.yugtorg.com/image/data/47624_1.png"
+      "https://b2b.yugtorg.com/image/data/47624_1.png",
+      "https://b2b.yugtorg.com/image/data/47624_3.png",
+      "https://b2b.yugtorg.com/image/data/47624_4.png",
+      "https://b2b.yugtorg.com/image/data/47624_6.png"
     ],
     "available": true,
     "price": 90245.0,
@@ -27270,35 +27220,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-44512",
-    "sku": "F3000LFP",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Pecron",
-    "name": "Зарядна станція Pecron F3000LFP, 3600(max4500)W / 3072Wh LiFePO4, MPPT VOC 25-120V / 1600W, DC12V, 4×AC220-240V, 2*USB-18W, USB-C-100W / 18W, 28,7kg",
-    "model": "F3000LFP",
-    "description": "Зарядна станція Pecron F3000LFP – це професійне рішення для автономного та резервного енергопостачання з високою ємністю та потужністю. Станція оснащена літій-залізо-фосфатним (LiFePO4) акумулятором ємністю 3072 Вт·год, який забезпечує номінальну потужність 3600 Вт та пікову – 4500 Вт. Блок має компактні розміри 489×295×282 мм та оснащений інформаційним дисплеєм для контролю параметрів роботи. Дана зарядна станція призначена для забезпечення електроенергією побутових приладів, електроінструментів та цифрових пристроїв за умов відсутності централізованого енергопостачання. Вона ефективно вирішує завдання резервного харчування будинку, організацію електроживлення на виїзних заходах та забезпечення енергією професійного обладнання на будівельних майданчиках. Функція наскрізної зарядки дозволяє одночасно заряджати акумулятор станції та підключати зовнішні пристрої. - Довговічний акумулятор LiFePO4 з терміном служби 10 років - Швидка зарядка від мережі (2 години) та сонячних панелей (2.3 години при 1600 Вт) - Безліч виходів для підключення різного обладнання - Функція UPS для безперебійного живлення критично важливих пристроїв - Інформативний дисплей для контролю усіх параметрів роботи Основні характеристики: • Місткість: 3072 Вт·ч • Номінальна потужність: 3600 Вт • Пікова потужність: 4500 Вт • Виходи змінного струму: 4×AC 220V • Вихід постійного струму: 2×DC 12V / 5A • Автомобільний порт: 1×12V / 10A • USB Type-A: 2×18W QC • USB Type-C: 2×100W PD • Тип акумулятора: LiFePO4 • Час заряджання від мережі: ~2 години • Час заряджання від сонячних панелей: ~2.3 години (1600 Вт) • Робоча температура: 0...+45°C • Габарити: 489×295×282 мм • Вага: 28.7 кг Функціональні можливості: - Живлення побутових приладів через розетки 220 В - Заряджання ноутбуків та потужних пристроїв через USB-C PD 100 Вт - Підключення автомобільних пристроїв через порт 12 В - Використання як ДБЖ для критично важливого обладнання - Швидка підзарядка від сонячних батарей Зарядна станція призначена для власників заміської нерухомості, мандрівників на автобудинках, організаторів заходів, будівельників та фотографів. Пристрій є оптимальним для використання в якості резервного джерела живлення будинку, основного джерела енергії на виїзних роботах та для забезпечення електроенергією в кемпінгах. Професійні характеристики та надійність роблять станцію універсальним рішенням для будь-яких завдань енергопостачання.",
-    "features": [
-      "282 мм",
-      "1600W",
-      "18W",
-      "100W",
-      "3072 Вт",
-      "3600 Вт"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/44512.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/44512.png",
-      "https://b2b.yugtorg.com/image/data/44512_2.png",
-      "https://b2b.yugtorg.com/image/data/44512_1.png",
-      "https://b2b.yugtorg.com/image/data/44512_3.png",
-      "https://b2b.yugtorg.com/image/data/44512_4.png"
-    ],
-    "available": true,
-    "price": 67568.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-47913",
     "sku": "F5000LFP",
     "category": "Аварійне електроживлення",
@@ -27321,26 +27242,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 129723.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-45986",
-    "sku": "PS12-XT120-M",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Pecron",
-    "name": "Каскадний кабель для підключення акумулятора розширення Pecron EP3000-48V до станції F3000LFP",
-    "model": "PS12-XT120-M",
-    "description": "Характеристики уточнюються.",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/45986.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/45986.png",
-      "https://b2b.yugtorg.com/image/data/45986_2.png",
-      "https://b2b.yugtorg.com/image/data/45986_1.png"
-    ],
-    "available": true,
-    "price": 288.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -27422,8 +27323,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18041.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18041.png",
-      "https://b2b.yugtorg.com/image/data/18041_2.png",
       "https://b2b.yugtorg.com/image/data/18041_1.png",
+      "https://b2b.yugtorg.com/image/data/18041_2.png",
+      "https://b2b.yugtorg.com/image/data/18041_4.png",
+      "https://b2b.yugtorg.com/image/data/18041_5.png",
+      "https://b2b.yugtorg.com/image/data/18041_6.png",
+      "https://b2b.yugtorg.com/image/data/18041_3.png",
       "https://b2b.yugtorg.com/image/data/18041_14.png",
       "https://b2b.yugtorg.com/image/data/18041_13.png",
       "https://b2b.yugtorg.com/image/data/18041_12.png",
@@ -27431,11 +27336,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/18041_10.png",
       "https://b2b.yugtorg.com/image/data/18041_9.png",
       "https://b2b.yugtorg.com/image/data/18041_8.png",
-      "https://b2b.yugtorg.com/image/data/18041_7.png",
-      "https://b2b.yugtorg.com/image/data/18041_6.png",
-      "https://b2b.yugtorg.com/image/data/18041_5.png",
-      "https://b2b.yugtorg.com/image/data/18041_3.png",
-      "https://b2b.yugtorg.com/image/data/18041_4.png"
+      "https://b2b.yugtorg.com/image/data/18041_7.png"
     ],
     "available": true,
     "price": 154970.0,
@@ -27458,9 +27359,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45253.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45253.png",
+      "https://b2b.yugtorg.com/image/data/45253_1.png",
       "https://b2b.yugtorg.com/image/data/45253_2.png",
       "https://b2b.yugtorg.com/image/data/45253_3.png",
-      "https://b2b.yugtorg.com/image/data/45253_1.png",
       "https://b2b.yugtorg.com/image/data/45253_4.png"
     ],
     "available": true,
@@ -27484,10 +27385,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45254.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45254.png",
-      "https://b2b.yugtorg.com/image/data/45254_4.png",
-      "https://b2b.yugtorg.com/image/data/45254_2.png",
+      "https://b2b.yugtorg.com/image/data/45254_3.png",
       "https://b2b.yugtorg.com/image/data/45254_1.png",
-      "https://b2b.yugtorg.com/image/data/45254_3.png"
+      "https://b2b.yugtorg.com/image/data/45254_4.png",
+      "https://b2b.yugtorg.com/image/data/45254_2.png"
     ],
     "available": true,
     "price": 26511.0,
@@ -27509,15 +27410,15 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/18048.png",
       "https://b2b.yugtorg.com/image/data/18048_1.png",
-      "https://b2b.yugtorg.com/image/data/18048_5.png",
-      "https://b2b.yugtorg.com/image/data/18048_6.png",
-      "https://b2b.yugtorg.com/image/data/18048_4.png",
-      "https://b2b.yugtorg.com/image/data/18048_8.png",
-      "https://b2b.yugtorg.com/image/data/18048_9.png",
-      "https://b2b.yugtorg.com/image/data/18048_10.png",
+      "https://b2b.yugtorg.com/image/data/18048_2.png",
       "https://b2b.yugtorg.com/image/data/18048_3.png",
-      "https://b2b.yugtorg.com/image/data/18048_7.png",
-      "https://b2b.yugtorg.com/image/data/18048_2.png"
+      "https://b2b.yugtorg.com/image/data/18048_4.png",
+      "https://b2b.yugtorg.com/image/data/18048_5.png",
+      "https://b2b.yugtorg.com/image/data/18048_10.png",
+      "https://b2b.yugtorg.com/image/data/18048_9.png",
+      "https://b2b.yugtorg.com/image/data/18048_8.png",
+      "https://b2b.yugtorg.com/image/data/18048_6.png",
+      "https://b2b.yugtorg.com/image/data/18048_7.png"
     ],
     "available": true,
     "price": 518883.0,
@@ -27558,20 +27459,20 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18050.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18050.png",
-      "https://b2b.yugtorg.com/image/data/18050_12.png",
-      "https://b2b.yugtorg.com/image/data/18050_6.png",
-      "https://b2b.yugtorg.com/image/data/18050_4.png",
-      "https://b2b.yugtorg.com/image/data/18050_14.png",
       "https://b2b.yugtorg.com/image/data/18050_13.png",
-      "https://b2b.yugtorg.com/image/data/18050_5.png",
+      "https://b2b.yugtorg.com/image/data/18050_3.png",
+      "https://b2b.yugtorg.com/image/data/18050_14.png",
       "https://b2b.yugtorg.com/image/data/18050_11.png",
+      "https://b2b.yugtorg.com/image/data/18050_1.png",
       "https://b2b.yugtorg.com/image/data/18050_10.png",
       "https://b2b.yugtorg.com/image/data/18050_9.png",
       "https://b2b.yugtorg.com/image/data/18050_8.png",
       "https://b2b.yugtorg.com/image/data/18050_7.png",
+      "https://b2b.yugtorg.com/image/data/18050_6.png",
+      "https://b2b.yugtorg.com/image/data/18050_12.png",
       "https://b2b.yugtorg.com/image/data/18050_2.png",
-      "https://b2b.yugtorg.com/image/data/18050_1.png",
-      "https://b2b.yugtorg.com/image/data/18050_3.png"
+      "https://b2b.yugtorg.com/image/data/18050_4.png",
+      "https://b2b.yugtorg.com/image/data/18050_5.png"
     ],
     "available": true,
     "price": 839760.0,
@@ -27612,23 +27513,23 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18046.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18046.png",
-      "https://b2b.yugtorg.com/image/data/18046_5.png",
-      "https://b2b.yugtorg.com/image/data/18046_14.png",
+      "https://b2b.yugtorg.com/image/data/18046_13.png",
       "https://b2b.yugtorg.com/image/data/18046_9.png",
       "https://b2b.yugtorg.com/image/data/18046_10.png",
       "https://b2b.yugtorg.com/image/data/18046_11.png",
-      "https://b2b.yugtorg.com/image/data/18046_12.png",
+      "https://b2b.yugtorg.com/image/data/18046_14.png",
       "https://b2b.yugtorg.com/image/data/18046_15.png",
       "https://b2b.yugtorg.com/image/data/18046_16.png",
       "https://b2b.yugtorg.com/image/data/18046_17.png",
       "https://b2b.yugtorg.com/image/data/18046_8.png",
       "https://b2b.yugtorg.com/image/data/18046_7.png",
       "https://b2b.yugtorg.com/image/data/18046_6.png",
-      "https://b2b.yugtorg.com/image/data/18046_13.png",
       "https://b2b.yugtorg.com/image/data/18046_1.png",
       "https://b2b.yugtorg.com/image/data/18046_2.png",
       "https://b2b.yugtorg.com/image/data/18046_3.png",
-      "https://b2b.yugtorg.com/image/data/18046_4.png"
+      "https://b2b.yugtorg.com/image/data/18046_4.png",
+      "https://b2b.yugtorg.com/image/data/18046_5.png",
+      "https://b2b.yugtorg.com/image/data/18046_12.png"
     ],
     "available": true,
     "price": 334690.0,
@@ -27752,17 +27653,17 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18044.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18044.png",
-      "https://b2b.yugtorg.com/image/data/18044_11.png",
-      "https://b2b.yugtorg.com/image/data/18044_10.png",
-      "https://b2b.yugtorg.com/image/data/18044_9.png",
-      "https://b2b.yugtorg.com/image/data/18044_8.png",
-      "https://b2b.yugtorg.com/image/data/18044_3.png",
-      "https://b2b.yugtorg.com/image/data/18044_7.png",
-      "https://b2b.yugtorg.com/image/data/18044_6.png",
-      "https://b2b.yugtorg.com/image/data/18044_5.png",
-      "https://b2b.yugtorg.com/image/data/18044_4.png",
       "https://b2b.yugtorg.com/image/data/18044_1.png",
-      "https://b2b.yugtorg.com/image/data/18044_2.png"
+      "https://b2b.yugtorg.com/image/data/18044_2.png",
+      "https://b2b.yugtorg.com/image/data/18044_3.png",
+      "https://b2b.yugtorg.com/image/data/18044_4.png",
+      "https://b2b.yugtorg.com/image/data/18044_5.png",
+      "https://b2b.yugtorg.com/image/data/18044_6.png",
+      "https://b2b.yugtorg.com/image/data/18044_7.png",
+      "https://b2b.yugtorg.com/image/data/18044_8.png",
+      "https://b2b.yugtorg.com/image/data/18044_10.png",
+      "https://b2b.yugtorg.com/image/data/18044_11.png",
+      "https://b2b.yugtorg.com/image/data/18044_9.png"
     ],
     "available": true,
     "price": 216280.0,
@@ -28028,8 +27929,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/09818.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/09818.png",
-      "https://b2b.yugtorg.com/image/data/09818_2.png",
-      "https://b2b.yugtorg.com/image/data/09818_1.png"
+      "https://b2b.yugtorg.com/image/data/09818_1.png",
+      "https://b2b.yugtorg.com/image/data/09818_2.png"
     ],
     "available": true,
     "price": 2823.0,
@@ -28095,8 +27996,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/09817.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/09817.png",
-      "https://b2b.yugtorg.com/image/data/09817_2.png",
-      "https://b2b.yugtorg.com/image/data/09817_1.png"
+      "https://b2b.yugtorg.com/image/data/09817_1.png",
+      "https://b2b.yugtorg.com/image/data/09817_2.png"
     ],
     "available": true,
     "price": 3495.0,
@@ -28184,8 +28085,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/05858.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/05858.png",
-      "https://b2b.yugtorg.com/image/data/05858_1.png",
-      "https://b2b.yugtorg.com/image/data/05858_2.png"
+      "https://b2b.yugtorg.com/image/data/05858_2.png",
+      "https://b2b.yugtorg.com/image/data/05858_1.png"
     ],
     "available": true,
     "price": 4688.0,
@@ -28254,8 +28155,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/05865.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/05865.png",
-      "https://b2b.yugtorg.com/image/data/05865_1.png",
-      "https://b2b.yugtorg.com/image/data/05865_2.png"
+      "https://b2b.yugtorg.com/image/data/05865_2.png",
+      "https://b2b.yugtorg.com/image/data/05865_1.png"
     ],
     "available": true,
     "price": 12413.0,
@@ -28598,8 +28499,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/09988.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/09988.png",
-      "https://b2b.yugtorg.com/image/data/09988_2.png",
-      "https://b2b.yugtorg.com/image/data/09988_1.png"
+      "https://b2b.yugtorg.com/image/data/09988_1.png",
+      "https://b2b.yugtorg.com/image/data/09988_2.png"
     ],
     "available": true,
     "price": 2484.0,
@@ -28739,28 +28640,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-6363",
-    "sku": "RTP850L-UX-IEC",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Ritar",
-    "name": "ДБЖ Ritar RTP850L-UX-IEC (510W) Proxima-L, LED, AVR, 3st, USB, 4xIEC-320 C14, 145-290Vac, 1x12V9Ah, plastik Case",
-    "model": "RTP850L-UX-IEC",
-    "description": "Джерело безперебійного живлення з апроксимованою синусоїдою призначене для автономної роботи компьютерної техніки та переферійного обладнання у офісних та житлових приміщеннях. Технічні характеристики: Номінальна потужність: 850VA / 510 Ват Коефіцієнт потужності: 0,6 Тип вихідного сигналу: апроксимована (модифікована) синусоїда Вхідна напруга: 175 ~ 265V AC Нижні пороги перемикань : 145V ± 5V AC Верхні пороги перемикань : 290V ± 5V AC Час перемикання: 2 ≤ 6ms Стабілізація (AVR): є Частота: 50Hz / 60 Hz Час роботи від батареї при навантаженні 200W: 5хв. Захист від короткого замикання: є Захист від повного розряду батареї: є Аварійне відключення (захист від перевантаження): є Холодний старт : є Наскрізний нуль : є USB інтерфейс : є Захист ліній зв`язку: є Включення / відключення звукової індикації : - Тип індикації: Світлодіоди Normal / Overload / Backup Індикатор заміни батареї: є Герметична батарея: 12В 9 А / г Тип запобіжника: термічний Кількість розеток IEC-320 C14: 4 Тип корпуса: пластик ABS, колір чорний Робоча температура: 0 - 45 ° С Розмір упаковки (Д*Ш*В), мм: 340х140х205 Розмір пристрою (Д*Ш*В), мм: 314х97х143 Нетто, кг: 5,3 Брутто, кг: 5,8",
-    "features": [
-      "510W",
-      "200W"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/06363.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/06363.png",
-      "https://b2b.yugtorg.com/image/data/06363_1.png"
-    ],
-    "available": true,
-    "price": 3435.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-9352",
     "sku": "RS628U",
     "category": "Аварійне електроживлення",
@@ -28827,12 +28706,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02142.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02142.png",
-      "https://b2b.yugtorg.com/image/data/02142_2.png",
-      "https://b2b.yugtorg.com/image/data/02142_3.png",
       "https://b2b.yugtorg.com/image/data/02142_5.png",
+      "https://b2b.yugtorg.com/image/data/02142_4.png",
+      "https://b2b.yugtorg.com/image/data/02142_3.png",
       "https://b2b.yugtorg.com/image/data/02142_7.png",
       "https://b2b.yugtorg.com/image/data/02142_1.png",
-      "https://b2b.yugtorg.com/image/data/02142_4.png",
+      "https://b2b.yugtorg.com/image/data/02142_2.png",
       "https://b2b.yugtorg.com/image/data/02142_6.png"
     ],
     "available": true,
@@ -28883,31 +28762,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 20828.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-1980",
-    "sku": "RT-3KS-LCD",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Ritar",
-    "name": "ДБЖ з правильною синусоїдою ONLINE Ritar RT-3KS-LCD, RACK 3000VA (3700Вт), 72 В, Вбудована батарея 12V7,5 Ah х 6 шт (482*600*87)",
-    "model": "RT-3KS-LCD",
-    "description": "ДБЖ з правильною синусоїдою ONLINE Ritar RT-3KS-LCD, RACK, 3000 ВА (3700 Вт), 72 В Джерело безперебійного живлення Ritar RT-3KS-LCD призначене для розміщення в серверній стійці. Вбудована батарейна система містить 6 акумуляторів по 12 В, 7,5 А·год і використовується для резервного живлення в разі зникнення мережі. Особливості: - Правильна синусоїда для живлення чутливого обладнання. - Стійкове виконання RACK для розміщення у складі серверного обладнання. - Акумуляторна система забезпечує живлення в разі зникнення мережі. Технічні характеристики: • Технологія: Online • Повна / активна потужність: 3000 ВА / 3700 Вт • Фази, вхід / вихід: 1 / 1 • Форма вихідного сигналу: правильна синусоїда • Вхідна напруга / частота: 140–285 В / 40–70 Гц • Вихідна напруга: 220 / 230 / 240 В; точність ±1% • Напруга батарейної системи: 72 В • Акумулятори: 6 × 12 В, 7,5 А·год; вбудовані • Зарядний струм: максимум 1 А • Перевантажувальна здатність: 105–130% — вимкнення через 30 с • Індикація: LCD • Інтерфейси: RS-232, USB; SNMP — опція • Запобіжник: термічний • Встановлення: у стійку • Корпус / колір: метал, чорний • Розміри: 482 × 600 × 87 мм • Підключення зовнішніх АКБ: не передбачено • Розетки Schuko: 2 • Розміри паковання: 570 × 725 × 230 мм • Маса: 24,5 кг • Маса в пакованні: 26,8 кг",
-    "features": [
-      "87 мм",
-      "230 мм",
-      "3700Вт",
-      "5 Ah",
-      "3700 Вт",
-      "5 А·год"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/01980.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/01980.png"
-    ],
-    "available": true,
-    "price": 23280.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -29149,8 +29003,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/09356.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/09356.png",
-      "https://b2b.yugtorg.com/image/data/09356_2.png",
-      "https://b2b.yugtorg.com/image/data/09356_1.png"
+      "https://b2b.yugtorg.com/image/data/09356_1.png",
+      "https://b2b.yugtorg.com/image/data/09356_2.png"
     ],
     "available": true,
     "price": 6590.0,
@@ -29250,26 +29104,25 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-19756",
-    "sku": "99-10033108",
+    "id": "viatec-9969",
+    "sku": "99-00013815",
     "category": "Аварійне електроживлення",
     "subcategory": "",
     "brand": "RITAR",
     "name": "Джерело безперебійного живлення",
-    "model": "Ritar E-RTM-LI-550 330Вт AVR 2xSCHUKO",
-    "description": "● Повна потужність: 550 ВА;● Активна потужність: 330 Вт;● Кількість розеток (всього): 2;● Кількість розеток CEE 7: 2;● Кількість розеток з батарейною підтримкою: 2;● Інтерфейс зв'язку з ПК: USB;● Батареї: 1 &times; 12В/92А&bull;год LiFePo4;● Розміри: 210 &times; 85 &times; 140 мм;● Вага: 1.9 кг",
+    "model": "Ritar RTSWbt-500 500ВА правильна синусоїда",
+    "description": "Номінальна потужність: 500VA / 300Вт. Тип вихідного сигналу: правильна синусоїда. Час перемикання: 2 &le; 6ms. Максимальний ток заряда до 5А. Захист від короткого замикання. Аварійне відключення (захист від перевантаження). Холодний старт. Наскрізний нуль. Конструкція моделі передбачає навісне встановлення. Розміри вказані з урахуванням кріплення. Крім того є можливість підключення виносного акумулятора ємністю до 100 А * год. Але при підключенні виносного акумулятора - вбудований перестає бути активним.",
     "features": [
-      "Номінальна потужність: 330 Вт",
-      "140 мм",
-      "330Вт",
-      "330 Вт"
+      "Номінальна потужність: 500",
+      "Діапазон вхідної напруги: 220V: 175 ~ 275V AC",
+      "300Вт"
     ],
-    "image": "https://viatec.ua/upload/2/E-RTM-LI-550.webp",
+    "image": "https://viatec.ua/upload/images/prod/2023-06/RITAR_RTSWbt-500.webp",
     "images": [
-      "https://viatec.ua/upload/2/E-RTM-LI-550.webp"
+      "https://viatec.ua/upload/images/prod/2023-06/RITAR_RTSWbt-500.webp"
     ],
     "available": true,
-    "price": 4420.0,
+    "price": 5350.0,
     "source_supplier": "viatec"
   },
   {
@@ -29469,9 +29322,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44591.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44591.png",
-      "https://b2b.yugtorg.com/image/data/44591_1.png",
       "https://b2b.yugtorg.com/image/data/44591_2.png",
       "https://b2b.yugtorg.com/image/data/44591_4.png",
+      "https://b2b.yugtorg.com/image/data/44591_1.png",
       "https://b2b.yugtorg.com/image/data/44591_3.png"
     ],
     "available": true,
@@ -29498,10 +29351,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44590.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44590.png",
+      "https://b2b.yugtorg.com/image/data/44590_4.png",
       "https://b2b.yugtorg.com/image/data/44590_2.png",
       "https://b2b.yugtorg.com/image/data/44590_1.png",
-      "https://b2b.yugtorg.com/image/data/44590_3.png",
-      "https://b2b.yugtorg.com/image/data/44590_4.png"
+      "https://b2b.yugtorg.com/image/data/44590_3.png"
     ],
     "available": true,
     "price": 38000.0,
@@ -29527,9 +29380,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44651.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44651.png",
-      "https://b2b.yugtorg.com/image/data/44651_2.png",
       "https://b2b.yugtorg.com/image/data/44651_3.png",
-      "https://b2b.yugtorg.com/image/data/44651_1.png"
+      "https://b2b.yugtorg.com/image/data/44651_1.png",
+      "https://b2b.yugtorg.com/image/data/44651_2.png"
     ],
     "available": true,
     "price": 85000.0,
@@ -29555,21 +29408,39 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45771.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45771.png",
-      "https://b2b.yugtorg.com/image/data/45771_9.png",
-      "https://b2b.yugtorg.com/image/data/45771_6.png",
-      "https://b2b.yugtorg.com/image/data/45771_10.png",
-      "https://b2b.yugtorg.com/image/data/45771_7.png",
-      "https://b2b.yugtorg.com/image/data/45771_3.png",
-      "https://b2b.yugtorg.com/image/data/45771_8.png",
-      "https://b2b.yugtorg.com/image/data/45771_11.png",
-      "https://b2b.yugtorg.com/image/data/45771_12.png",
-      "https://b2b.yugtorg.com/image/data/45771_5.png",
-      "https://b2b.yugtorg.com/image/data/45771_4.png",
       "https://b2b.yugtorg.com/image/data/45771_2.png",
-      "https://b2b.yugtorg.com/image/data/45771_1.png"
+      "https://b2b.yugtorg.com/image/data/45771_3.png",
+      "https://b2b.yugtorg.com/image/data/45771_11.png",
+      "https://b2b.yugtorg.com/image/data/45771_4.png",
+      "https://b2b.yugtorg.com/image/data/45771_12.png",
+      "https://b2b.yugtorg.com/image/data/45771_1.png",
+      "https://b2b.yugtorg.com/image/data/45771_10.png",
+      "https://b2b.yugtorg.com/image/data/45771_9.png",
+      "https://b2b.yugtorg.com/image/data/45771_8.png",
+      "https://b2b.yugtorg.com/image/data/45771_5.png",
+      "https://b2b.yugtorg.com/image/data/45771_7.png",
+      "https://b2b.yugtorg.com/image/data/45771_6.png"
     ],
     "available": true,
     "price": 126900.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-49667",
+    "sku": "Luxemoto2T",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Temol",
+    "name": "Олія TEMOL LUXE MOTO 2T для двотактних бензинових двигунів (генератори 2Т, мотокоси, бензопили), каністра 1л, PEТ",
+    "model": "Luxemoto2T",
+    "description": "Характеристики уточнюються.",
+    "features": [],
+    "image": "https://b2b.yugtorg.com/image/data/49667.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/49667.png"
+    ],
+    "available": true,
+    "price": 320.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -29750,30 +29621,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "viatec-20431",
-    "sku": "99-10032980",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "Trinix",
-    "name": "Джерело безперебійного живлення",
-    "model": "Trinix PSU-1203LED(M) LiFePO4",
-    "description": "● Тип ДБЖ імпульсний;● Вихідна напруга 13.8, 14.4 В;● Вихідний струм 3 А;● Вихідна потужність 72 Вт;● Вхідна напруга 190-265 В;● Кількість каналів навантаження 1;● Тип акумулятора AGM, GEL, LiFePo4;● Місткість акумулятора 7 А&bull;год;● Струм заряду акумуляторної батареї 2 А;● Тип виконання металевий бокс із замком;● Тип захисту глибокого розряду батарей, короткого замикання, перевантаження, перенапруги;● -20 &deg;C - +50 &deg;C;● 265/195/75 мм;● 1.8 кг",
-    "features": [
-      "Потужність: 72 Вт",
-      "Вхідна напруга: 190-265В",
-      "Вихідна напруга: 13.8 В, 14.4 В",
-      "75 мм",
-      "72 Вт"
-    ],
-    "image": "https://viatec.ua/upload/2/TrinixPSU-1203LED.webp",
-    "images": [
-      "https://viatec.ua/upload/2/TrinixPSU-1203LED.webp"
-    ],
-    "available": true,
-    "price": 1782.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-15712",
     "sku": "99-00022699",
     "category": "Аварійне електроживлення",
@@ -29861,8 +29708,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/02492.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/02492.png",
-      "https://b2b.yugtorg.com/image/data/02492_2.png",
-      "https://b2b.yugtorg.com/image/data/02492_1.png"
+      "https://b2b.yugtorg.com/image/data/02492_1.png",
+      "https://b2b.yugtorg.com/image/data/02492_2.png"
     ],
     "available": true,
     "price": 2499.0,
@@ -30079,10 +29926,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48990.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48990.png",
-      "https://b2b.yugtorg.com/image/data/48990_3.png",
+      "https://b2b.yugtorg.com/image/data/48990_4.png",
       "https://b2b.yugtorg.com/image/data/48990_1.png",
-      "https://b2b.yugtorg.com/image/data/48990_2.png",
-      "https://b2b.yugtorg.com/image/data/48990_4.png"
+      "https://b2b.yugtorg.com/image/data/48990_3.png",
+      "https://b2b.yugtorg.com/image/data/48990_2.png"
     ],
     "available": true,
     "price": 30630.0,
@@ -30109,9 +29956,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45942.png",
       "https://b2b.yugtorg.com/image/data/45942_2.png",
+      "https://b2b.yugtorg.com/image/data/45942_3.png",
       "https://b2b.yugtorg.com/image/data/45942_4.png",
-      "https://b2b.yugtorg.com/image/data/45942_1.png",
-      "https://b2b.yugtorg.com/image/data/45942_3.png"
+      "https://b2b.yugtorg.com/image/data/45942_1.png"
     ],
     "available": true,
     "price": 49005.0,
@@ -30574,31 +30421,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-21121",
-    "sku": "99-10035505",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "VIA Energy",
-    "name": "Джерело безперебійного живлення",
-    "model": "PSU-1212-LFP-L(M) 12V/12A під акб LiFePO4/GEL/AGM 18Ah",
-    "description": "● Вхідна напруга 190-265, 50-60 Гц;● Номінальна вихідна напруга 13.8В/14.4В, номінальний вихідний струм 10/8/6 А;● Номінальна вихідна потужність 173 Вт;● 1 канал навантаження;● Струм заряду акумулятора 2/4/6 А;● LED-індикація;● Захист від: короткого замикання, перенапруги, перевантаження, глибокого розряду АКБ;● Металевий корпус розміром 295 x 195 x 90 мм",
-    "features": [
-      "Вихідна напруга: 13.8В/14.4В",
-      "Вихідний струм: 10/8/6",
-      "Струм заряду акумуляторної батареї: 2/4/6А",
-      "Кількість каналів навантаження: 1",
-      "90 мм",
-      "18Ah"
-    ],
-    "image": "https://viatec.ua/upload/2/lfplm1212.webp",
-    "images": [
-      "https://viatec.ua/upload/2/lfplm1212.webp"
-    ],
-    "available": true,
-    "price": 2479.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-21123",
     "sku": "99-10035491",
     "category": "Аварійне електроживлення",
@@ -30992,8 +30814,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20932.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20932.png",
-      "https://b2b.yugtorg.com/image/data/20932_1.png",
-      "https://b2b.yugtorg.com/image/data/20932_2.png"
+      "https://b2b.yugtorg.com/image/data/20932_2.png",
+      "https://b2b.yugtorg.com/image/data/20932_1.png"
     ],
     "available": true,
     "price": 90.0,
@@ -31094,10 +30916,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45103.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45103.png",
-      "https://b2b.yugtorg.com/image/data/45103_1.png",
       "https://b2b.yugtorg.com/image/data/45103_4.png",
-      "https://b2b.yugtorg.com/image/data/45103_3.png",
-      "https://b2b.yugtorg.com/image/data/45103_2.png"
+      "https://b2b.yugtorg.com/image/data/45103_1.png",
+      "https://b2b.yugtorg.com/image/data/45103_2.png",
+      "https://b2b.yugtorg.com/image/data/45103_3.png"
     ],
     "available": true,
     "price": 1990.0,
@@ -31120,11 +30942,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/29976.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/29976.png",
+      "https://b2b.yugtorg.com/image/data/29976_1.png",
       "https://b2b.yugtorg.com/image/data/29976_5.png",
       "https://b2b.yugtorg.com/image/data/29976_4.png",
-      "https://b2b.yugtorg.com/image/data/29976_3.png",
-      "https://b2b.yugtorg.com/image/data/29976_1.png",
-      "https://b2b.yugtorg.com/image/data/29976_2.png"
+      "https://b2b.yugtorg.com/image/data/29976_2.png",
+      "https://b2b.yugtorg.com/image/data/29976_3.png"
     ],
     "available": true,
     "price": 2499.0,
@@ -31193,8 +31015,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/04512.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/04512.png",
-      "https://b2b.yugtorg.com/image/data/04512_1.png",
-      "https://b2b.yugtorg.com/image/data/04512_2.png"
+      "https://b2b.yugtorg.com/image/data/04512_2.png",
+      "https://b2b.yugtorg.com/image/data/04512_1.png"
     ],
     "available": true,
     "price": 1660.0,
@@ -31237,8 +31059,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/04515.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/04515.png",
-      "https://b2b.yugtorg.com/image/data/04515_1.png",
-      "https://b2b.yugtorg.com/image/data/04515_2.png"
+      "https://b2b.yugtorg.com/image/data/04515_2.png",
+      "https://b2b.yugtorg.com/image/data/04515_1.png"
     ],
     "available": true,
     "price": 730.0,
@@ -31447,8 +31269,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/47299.png",
       "https://b2b.yugtorg.com/image/data/47299_1.png",
-      "https://b2b.yugtorg.com/image/data/47299_2.png",
-      "https://b2b.yugtorg.com/image/data/47299_3.png"
+      "https://b2b.yugtorg.com/image/data/47299_3.png",
+      "https://b2b.yugtorg.com/image/data/47299_2.png"
     ],
     "available": true,
     "price": 13000.0,
@@ -31529,8 +31351,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/12471.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/12471.png",
-      "https://b2b.yugtorg.com/image/data/12471_2.png",
-      "https://b2b.yugtorg.com/image/data/12471_1.png"
+      "https://b2b.yugtorg.com/image/data/12471_1.png",
+      "https://b2b.yugtorg.com/image/data/12471_2.png"
     ],
     "available": true,
     "price": 100.0,
@@ -32186,6 +32008,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "yugtorg-45514",
+    "sku": "WS-EAP-700(1000VA) ULTIM",
+    "category": "Аварійне електроживлення",
+    "subcategory": "",
+    "brand": "Westech",
+    "name": "ДБЖ з правильною синусоїдою Westech EAP DUAL ULTIMATE MPS-700 (1000VA), АКБ 12V (AGM / GEL / LiFePO4), заряд 5 / 10 / 15 / 20А, AVR, 337×146×170 мм",
+    "model": "WS-EAP-700(1000VA) ULTIM",
+    "description": "Westech EAP ULTIMATE EAP-700 — джерело безперебійного живлення 700 Вт / 1000 ВА для обладнання, якому потрібна синусоїдальна напруга 230 В. Модель з акумуляторною системою 12 В підходить для організації резервного живлення у приватному будинку або офісі. Можливі завдання — підтримка опалювальної автоматики, циркуляційного насоса або робочого місця за умови дотримання обмежень щодо навантаження. За наявності мережі ДБЖ працює в режимі стабілізатора, а в разі вимкнення електропостачання перемикається на акумулятор за час до 4 мс. Чиста синусоїда та вихід 230 В ±1% в інверторному режимі важливі для техніки, чутливої до форми та стабільності напруги. Особливості: - Резервне живлення навантаження до 700 Вт за повної потужності не вище 1000 ВА. - Стабілізація за вхідної напруги 150-270 В AC із виходом 230 В ±8%. - Чиста синусоїда зі спотворенням сигналу до 3%. - Робота з акумуляторною системою 12 В DC та струмами заряджання 5 / 10 / 15 А. - LED-індикація нормальної роботи, заряджання та живлення від акумулятора. - Захисти зі звуковим сповіщенням і передбачена система охолодження. Технічні характеристики: • Модель: Westech EAP ULTIMATE EAP-700 • Тип: джерело безперебійного живлення зі стабілізатором та інвертором • Повна потужність: 1000 ВА • Активна потужність: 700 Вт • Трансформатор: C.R.G.O • Інтерфейс: LED • Індикація: нормальна робота, заряджання, акумулятор • Вхідна напруга: 150-270 В AC • Вхідна частота: 50-60 Гц • Вихідна напруга в режимі інвертора: 230 В AC ±1% • Вихідна напруга в режимі стабілізатора: 230 В AC ±8% • Номінальна вихідна частота: 50 / 60 Гц ±0,3 Гц • Форма вихідного сигналу: чиста синусоїда • Спотворення сигналу: до 3% • ККД за живлення від мережі: близько 98% • ККД за живлення від акумулятора: 75-80%, залежить від навантаження • Час перемикання: до 4 мс • Напруга акумуляторної системи: 12 В DC • Напруга заряджання акумулятора: 13,6 ± 0,3 В • Гранична напруга розрядженого акумулятора: 10,9 ± 0,3 В • Поріг захисту від низької напруги акумулятора: 10,5 ± 0,3 В • Струми заряджання акумулятора: 5 / 10 / 15 А • Захисти зі звуковим сповіщенням: перевантаження, висока температура, висока та низька вихідна напруга, низька напруга акумулятора, коротке замикання, перезаряджання та надмірне розряджання • Ступінь захисту корпусу: IP20 • Система охолодження: передбачена • Робоча температура: від 0 до +40 °C • Робоча відносна вологість: 10-90%, без конденсації • Температура зберігання: від -15 до +45 °C • Маса пристрою: 7,6 кг • Розміри пристрою: 337 × 146 × 170 мм • Розміри коробки: 415 × 410 × 245 мм Під час підбору обладнання враховуйте обидва обмеження — 700 Вт і 1000 ВА, а для насосів та іншої техніки з електродвигунами також пускове споживання. Час автономної роботи залежить від ємності акумуляторної системи та фактичного навантаження.",
+    "features": [
+      "IP20",
+      "170 мм",
+      "245 мм",
+      "700 Вт"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/45514.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/45514.png",
+      "https://b2b.yugtorg.com/image/data/45514_1.png",
+      "https://b2b.yugtorg.com/image/data/45514_2.png"
+    ],
+    "available": true,
+    "price": 11025.0,
+    "source_supplier": "yugtorg"
+  },
+  {
     "id": "yugtorg-45637",
     "sku": "WS-EAP-300(500VA) ULTIM",
     "category": "Аварійне електроживлення",
@@ -32234,7 +32081,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/45515_1.png"
     ],
     "available": true,
-    "price": 7605.0,
+    "price": 9068.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -32255,11 +32102,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45517.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45517.png",
-      "https://b2b.yugtorg.com/image/data/45517_1.png",
-      "https://b2b.yugtorg.com/image/data/45517_2.png"
+      "https://b2b.yugtorg.com/image/data/45517_2.png",
+      "https://b2b.yugtorg.com/image/data/45517_1.png"
     ],
     "available": true,
-    "price": 13160.0,
+    "price": 15315.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -32304,8 +32151,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48538.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48538.png",
-      "https://b2b.yugtorg.com/image/data/48538_1.png",
-      "https://b2b.yugtorg.com/image/data/48538_2.png"
+      "https://b2b.yugtorg.com/image/data/48538_2.png",
+      "https://b2b.yugtorg.com/image/data/48538_1.png"
     ],
     "available": true,
     "price": 9310.0,
@@ -32330,8 +32177,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45519.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45519.png",
-      "https://b2b.yugtorg.com/image/data/45519_3.png",
       "https://b2b.yugtorg.com/image/data/45519_1.png",
+      "https://b2b.yugtorg.com/image/data/45519_3.png",
       "https://b2b.yugtorg.com/image/data/45519_2.png"
     ],
     "available": true,
@@ -32354,8 +32201,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48433.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48433.png",
-      "https://b2b.yugtorg.com/image/data/48433_1.png",
-      "https://b2b.yugtorg.com/image/data/48433_2.png"
+      "https://b2b.yugtorg.com/image/data/48433_2.png",
+      "https://b2b.yugtorg.com/image/data/48433_1.png"
     ],
     "available": true,
     "price": 8691.0,
@@ -32447,7 +32294,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/28939_1.png"
     ],
     "available": true,
-    "price": 2650.0,
+    "price": 2820.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -32469,7 +32316,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/28938_1.png"
     ],
     "available": true,
-    "price": 2500.0,
+    "price": 2700.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -32487,31 +32334,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46398.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46398.png",
-      "https://b2b.yugtorg.com/image/data/46398_2.png",
-      "https://b2b.yugtorg.com/image/data/46398_1.png",
       "https://b2b.yugtorg.com/image/data/46398_4.png",
-      "https://b2b.yugtorg.com/image/data/46398_3.png"
+      "https://b2b.yugtorg.com/image/data/46398_3.png",
+      "https://b2b.yugtorg.com/image/data/46398_1.png",
+      "https://b2b.yugtorg.com/image/data/46398_2.png"
     ],
     "available": true,
     "price": 1412.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-29660",
-    "sku": "2971",
-    "category": "Аварійне електроживлення",
-    "subcategory": "",
-    "brand": "YUKO",
-    "name": "Олія YUKO MOTORMIX 2T для двотактних бензинових двигунів (генератори 2Т, мотокоси, бензопили), каністра 1л, PEТ",
-    "model": "2971",
-    "description": "ОПИС Призначена для систем мастила двотактних двигунів з повітряним охолодженням мотоциклів, мопедів, генераторів, бензопил та іншої техніки. Застосовується як компонент у паливно-мастильній суміші в пропорції, згідно з рекомендаціями виробників техніки. Типовий показник введення становить 1:32 – 1:50. ПЕРЕВАГИ За рахунок утримання комплексу активних присадок забезпечує високі мастильні, протизносні, антикорозійні та миючі характеристики; Високоефективні присадки сприяють видаленню нагару з камери згоряння; можливість всесезонного використання; Забезпечує тривалу роботу свічки запалювання; Добре змішується з паливом навіть за низьких температур. ХАРАКТЕРИСТИКИ Кінематична в`язкість при 100С, мм² / с - 8.5 Щільність при 20˚С, кг / м³ - 890 Індекс в`язкості – 90 Лужне число, мг КОН / г – 0.85 Температура спалаху у відкритому тиглі, ˚С - 215 Температура застигання, ˚С - -25",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/29660.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/29660.png"
-    ],
-    "available": true,
-    "price": 220.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -32760,8 +32589,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48328.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48328.png",
-      "https://b2b.yugtorg.com/image/data/48328_2.png",
-      "https://b2b.yugtorg.com/image/data/48328_1.png"
+      "https://b2b.yugtorg.com/image/data/48328_1.png",
+      "https://b2b.yugtorg.com/image/data/48328_2.png"
     ],
     "available": true,
     "price": 273.0,
@@ -32971,8 +32800,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19364.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19364.png",
-      "https://b2b.yugtorg.com/image/data/19364_2.png",
       "https://b2b.yugtorg.com/image/data/19364_3.png",
+      "https://b2b.yugtorg.com/image/data/19364_2.png",
       "https://b2b.yugtorg.com/image/data/19364_1.png"
     ],
     "available": true,
@@ -32994,9 +32823,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19365.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19365.png",
-      "https://b2b.yugtorg.com/image/data/19365_1.png",
+      "https://b2b.yugtorg.com/image/data/19365_3.png",
       "https://b2b.yugtorg.com/image/data/19365_2.png",
-      "https://b2b.yugtorg.com/image/data/19365_3.png"
+      "https://b2b.yugtorg.com/image/data/19365_1.png"
     ],
     "available": true,
     "price": 21700.0,
@@ -33083,8 +32912,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19410.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19410.png",
-      "https://b2b.yugtorg.com/image/data/19410_1.png",
-      "https://b2b.yugtorg.com/image/data/19410_2.png"
+      "https://b2b.yugtorg.com/image/data/19410_2.png",
+      "https://b2b.yugtorg.com/image/data/19410_1.png"
     ],
     "available": true,
     "price": 31500.0,
@@ -33105,8 +32934,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19411.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19411.png",
-      "https://b2b.yugtorg.com/image/data/19411_2.png",
-      "https://b2b.yugtorg.com/image/data/19411_1.png"
+      "https://b2b.yugtorg.com/image/data/19411_1.png",
+      "https://b2b.yugtorg.com/image/data/19411_2.png"
     ],
     "available": true,
     "price": 38900.0,
@@ -33193,8 +33022,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19374.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19374.png",
-      "https://b2b.yugtorg.com/image/data/19374_1.png",
       "https://b2b.yugtorg.com/image/data/19374_2.png",
+      "https://b2b.yugtorg.com/image/data/19374_1.png",
       "https://b2b.yugtorg.com/image/data/19374_3.png"
     ],
     "available": true,
@@ -33216,8 +33045,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19375.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19375.png",
-      "https://b2b.yugtorg.com/image/data/19375_3.png",
       "https://b2b.yugtorg.com/image/data/19375_2.png",
+      "https://b2b.yugtorg.com/image/data/19375_3.png",
       "https://b2b.yugtorg.com/image/data/19375_1.png"
     ],
     "available": true,
@@ -33240,8 +33069,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/19366.png",
       "https://b2b.yugtorg.com/image/data/19366_2.png",
-      "https://b2b.yugtorg.com/image/data/19366_3.png",
-      "https://b2b.yugtorg.com/image/data/19366_1.png"
+      "https://b2b.yugtorg.com/image/data/19366_1.png",
+      "https://b2b.yugtorg.com/image/data/19366_3.png"
     ],
     "available": true,
     "price": 29200.0,
@@ -33306,8 +33135,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19378.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19378.png",
-      "https://b2b.yugtorg.com/image/data/19378_2.png",
-      "https://b2b.yugtorg.com/image/data/19378_1.png"
+      "https://b2b.yugtorg.com/image/data/19378_1.png",
+      "https://b2b.yugtorg.com/image/data/19378_2.png"
     ],
     "available": true,
     "price": 33700.0,
@@ -33328,8 +33157,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19381.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19381.png",
-      "https://b2b.yugtorg.com/image/data/19381_1.png",
-      "https://b2b.yugtorg.com/image/data/19381_2.png"
+      "https://b2b.yugtorg.com/image/data/19381_2.png",
+      "https://b2b.yugtorg.com/image/data/19381_1.png"
     ],
     "available": true,
     "price": 40700.0,
@@ -33350,8 +33179,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19382.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19382.png",
-      "https://b2b.yugtorg.com/image/data/19382_2.png",
-      "https://b2b.yugtorg.com/image/data/19382_1.png"
+      "https://b2b.yugtorg.com/image/data/19382_1.png",
+      "https://b2b.yugtorg.com/image/data/19382_2.png"
     ],
     "available": true,
     "price": 49700.0,
@@ -33379,24 +33208,25 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-22134",
-    "sku": "99-10038628",
+    "id": "viatec-22367",
+    "sku": "99-10039232",
     "category": "Аварійне електроживлення",
     "subcategory": "",
     "brand": "Інший виробник",
-    "name": "Генератор інверторний бензиновий",
-    "model": "MXR3800 3.2kW",
-    "description": "● Номінальна потужність: 3.2 кВт;● Двигун: 4-тактний, одноциліндровий, з верхнім розташуванням клапанів (OHV), об'єм 145 см&sup3;;● Система запуску: ручний стартер;● Кількість фаз: 1 (однофазний);● Об'єм паливного бака: 4.0 л;● Приблизний час роботи (при 50% навантаженні): до 7 годин;● Роз'єми: 2 х 230В 16А, 1 х 12В, 2 х USB;● 510 х 320 х 484 мм, 21 кг",
+    "name": "ДБЖ",
+    "model": "WGP 302 Optima UPS 13500 mAh",
+    "description": "● Ємність батареї: 13 500 mAh;● Тип акумулятора: літій-іонні елементи 21700;● Енергія батареї: приблизно 50 Вт&bull;год;● Номінальна вихідна потужність: до 27 Вт;● Виходи: 5 В, 9 В, 12 В (у тому числі два виходи 12 В);● Підтримка одночасного живлення декількох пристроїв;● Час резервного живлення: до &asymp;12 годин (залежно від навантаження);● Захисти: від перезаряду, глибокого розряду, короткого замикання, перевантаження;● Вага: 293 г",
     "features": [
-      "Номінальна потужність, Вт: 3 200",
-      "484 мм"
+      "Номінальна потужність: 27 Вт",
+      "50 Вт",
+      "27 Вт"
     ],
-    "image": "https://viatec.ua/upload/2/MXR3800.webp",
+    "image": "https://viatec.ua/upload/2/wpgupc302.webp",
     "images": [
-      "https://viatec.ua/upload/2/MXR3800.webp"
+      "https://viatec.ua/upload/2/wpgupc302.webp"
     ],
     "available": true,
-    "price": 36101.0,
+    "price": 2000.0,
     "source_supplier": "viatec"
   },
   {
@@ -33658,26 +33488,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "viatec-18581",
-    "sku": "99-10027551",
-    "category": "Адаптери та блоки живлення",
-    "subcategory": "",
-    "brand": "Cablexpert",
-    "name": "Док станція",
-    "model": "Cablexpert UHB-U3P1U2P3-01USB-A",
-    "description": "● Інтерфейс: USB 3.1, зворотно сумісний з інтерфейсом USB 3.0/2.0;● Вхід: 1 USB Type-A (тато), кабель 12 см;● Вихід: 3x USB 2.0, Type-A мама + 1x USB 3.1, Type-A мама;● Швидкість передачі: 5 Гбіт/с для USB 3.1, 480 Мбіт/с для USB 2.0",
-    "features": [
-      "Потужність: 5 Гбіт/с для USB 3.1, 480 Мбіт/с для USB 2.0"
-    ],
-    "image": "https://viatec.ua/upload/2/UHB-U3P1U2P3-01.webp",
-    "images": [
-      "https://viatec.ua/upload/2/UHB-U3P1U2P3-01.webp"
-    ],
-    "available": true,
-    "price": 349.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-18583",
     "sku": "99-10027553",
     "category": "Адаптери та блоки живлення",
@@ -33737,6 +33547,30 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 470.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-22362",
+    "sku": "99-10039130",
+    "category": "Адаптери та блоки живлення",
+    "subcategory": "",
+    "brand": "Choetech",
+    "name": "Повербанк",
+    "model": "Choetech B832-GY 10000 mAh PD 35 Вт",
+    "description": "● Ємність акумулятора: 10000 мА&middot;год;● Інтерфейси: USB-C порт, вбудований USB-C кабель;● Вхід (USB-C порт / вбудований USB-C кабель): 5 В 3 А, 9 В 2.22 А, 12 В 1.67 А;● Вихід (вбудований USB-C кабель): 5 В 3 А, 9 В 3 А, 12 В 2.5 А, 15 В 2.33 А, PPS 3.3-11 В 3.2 А (до 35 Вт);● Максимальна вихідна потужність:&nbsp; &nbsp; USB-C порт / USB-C кабель: 35 Вт&nbsp; &nbsp; USB-C порт + USB-C кабель: 15 Вт;● Розміри: 76 х 63 х 26 мм;● Вага: 177 г",
+    "features": [
+      "Потужність: Power Delivery (PD) 35 Вт",
+      "Ємність: 10000 мА•г",
+      "26 мм",
+      "35 Вт",
+      "15 Вт"
+    ],
+    "image": "https://viatec.ua/upload/2/B832-GY12.webp",
+    "images": [
+      "https://viatec.ua/upload/2/B832-GY12.webp"
+    ],
+    "available": true,
+    "price": 999.0,
     "source_supplier": "viatec"
   },
   {
@@ -34019,8 +33853,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40154.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40154.png",
-      "https://b2b.yugtorg.com/image/data/40154_1.png",
       "https://b2b.yugtorg.com/image/data/40154_3.png",
+      "https://b2b.yugtorg.com/image/data/40154_1.png",
       "https://b2b.yugtorg.com/image/data/40154_2.png"
     ],
     "available": true,
@@ -34045,8 +33879,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/40155.png",
       "https://b2b.yugtorg.com/image/data/40155_1.png",
-      "https://b2b.yugtorg.com/image/data/40155_3.png",
-      "https://b2b.yugtorg.com/image/data/40155_2.png"
+      "https://b2b.yugtorg.com/image/data/40155_2.png",
+      "https://b2b.yugtorg.com/image/data/40155_3.png"
     ],
     "available": true,
     "price": 792.0,
@@ -34069,9 +33903,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40156.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40156.png",
-      "https://b2b.yugtorg.com/image/data/40156_3.png",
       "https://b2b.yugtorg.com/image/data/40156_1.png",
-      "https://b2b.yugtorg.com/image/data/40156_2.png"
+      "https://b2b.yugtorg.com/image/data/40156_2.png",
+      "https://b2b.yugtorg.com/image/data/40156_3.png"
     ],
     "available": true,
     "price": 903.0,
@@ -34141,9 +33975,9 @@ window.ALTCAM_CATALOG = [
       "Довжина кабеля: 1.5 м",
       "120 Вт"
     ],
-    "image": "https://viatec.ua/upload/2/EW-DP120W-52.webp",
+    "image": "https://viatec.ua/upload/2/ewind120w5252.webp",
     "images": [
-      "https://viatec.ua/upload/2/EW-DP120W-52.webp"
+      "https://viatec.ua/upload/2/ewind120w5252.webp"
     ],
     "available": true,
     "price": 1091.0,
@@ -34831,8 +34665,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27961.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27961.png",
-      "https://b2b.yugtorg.com/image/data/27961_2.png",
-      "https://b2b.yugtorg.com/image/data/27961_1.png"
+      "https://b2b.yugtorg.com/image/data/27961_1.png",
+      "https://b2b.yugtorg.com/image/data/27961_2.png"
     ],
     "available": true,
     "price": 1053.0,
@@ -34978,6 +34812,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-15610",
+    "sku": "99-00023458",
+    "category": "Адаптери та блоки живлення",
+    "subcategory": "",
+    "brand": "Intenso",
+    "name": "Повербанк",
+    "model": "INTENSO F20000 7332054 20 000 мА•г",
+    "description": "Вихід:USB-A: 5.0 V/DC 3.0 A,USB-A QC: 5.0 V/DC 3.0 A, 9.0 V/DC 2.0 A, 12.0 V/DC 1.5 A, (max. 18.0 W),USB-C Out: 5.0 V/DC 3.0 A,USB-C PD Out: 5.0 V/DC 3.0 A, 9.0 V/DC 2.22 A, 12.0 V/DC 1.67 A,PPS: 5.0 &ndash; 5.9 V/DC 3.0 A, 5.0 &ndash; 11.0 V/DC 2.0 A (max. 20.0 W) USB-A + USB-C Out: 5.0 V/DC 3.0 AВхід:USB-C In: 5.0 V/DC 3.0 A,USB-C PD In: 5.0 V/DC 3.0 A, 9.0 V/DC 2.0 A (max. 18.0 W)и сумочку.",
+    "features": [
+      "Ємність: 20 000 мА•г",
+      "0 W"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-11/f2000-7332054.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-11/f2000-7332054.webp"
+    ],
+    "available": true,
+    "price": 1378.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-6523",
     "sku": "99-00009136",
     "category": "Адаптери та блоки живлення",
@@ -35062,8 +34917,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43830.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43830.png",
-      "https://b2b.yugtorg.com/image/data/43830_1.png",
-      "https://b2b.yugtorg.com/image/data/43830_2.png"
+      "https://b2b.yugtorg.com/image/data/43830_2.png",
+      "https://b2b.yugtorg.com/image/data/43830_1.png"
     ],
     "available": true,
     "price": 1145.0,
@@ -36474,8 +36329,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/12757.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/12757.png",
-      "https://b2b.yugtorg.com/image/data/12757_2.png",
-      "https://b2b.yugtorg.com/image/data/12757_1.png"
+      "https://b2b.yugtorg.com/image/data/12757_1.png",
+      "https://b2b.yugtorg.com/image/data/12757_2.png"
     ],
     "available": true,
     "price": 300.0,
@@ -37911,56 +37766,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-11480",
-    "sku": "99-00016942",
-    "category": "Адаптери та блоки живлення",
-    "subcategory": "",
-    "brand": "VIDEX",
-    "name": "Повербанк",
-    "model": "TITANUM 727S White 20 000 мА•г",
-    "description": "Вхідна напруга: MicroUSB &amp; Type-C: DC 5V/3A, 9V/2A, 12V/1.5A (18W)Ємність: 20000 мА&bull;гТип роз'єму: Micro USB, Type-C, 2USBВихідна напруга: USB1 &amp; USB2: DC 5V/4.5A, 5V/3A, 9V/2A, 12V/1.5A (22.5W); Type-C: DC 5V/3А, 9V/2.22А, 12V/1.67А (20W)Вага: 418гГабаритні розміри: 143 х 68 х 27 мм",
-    "features": [
-      "Потужність: 22.5 Вт",
-      "Ємність: 20 000 мА•г",
-      "27 мм",
-      "18W",
-      "5W",
-      "20W"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-11/d56d02dc-8c1b-11ed-8348-78e7d1920008.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-11/d56d02dc-8c1b-11ed-8348-78e7d1920008.webp"
-    ],
-    "available": true,
-    "price": 976.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-18966",
-    "sku": "99-10028290",
-    "category": "Адаптери та блоки живлення",
-    "subcategory": "",
-    "brand": "VIDEX",
-    "name": "Повербанк",
-    "model": "VIDEX VPB-297 22.5W Black 30000mAh",
-    "description": "● Micro USB Вхід: 5V/2A, 9V/2A (18W Max);● USB-C Вхід: 5V/3A, 9V/2A (18W Max);● USB-C Вихід: 5V/3А, 9V/2.22А, 12V/1.67А (PD20W Max);● USB-A1/2 Вихід: 5V/4.5A, 5V/3A, 9V/2A, 12V/1.5A, 4.5V/5A (22.5W Max);● Вихід USB-A1 + USB-A2: 15W Max;&nbsp;● Вихід USB-C + USB-A1 + USB-A2: 5V/3А (15W Max) &nbsp;",
-    "features": [
-      "Потужність: 22.5 Вт",
-      "Ємність: 30000 мА•г",
-      "5W",
-      "18W",
-      "15W",
-      "5 Вт"
-    ],
-    "image": "https://viatec.ua/upload/2/videx-vpb-297-225w-black2.webp",
-    "images": [
-      "https://viatec.ua/upload/2/videx-vpb-297-225w-black2.webp"
-    ],
-    "available": true,
-    "price": 1601.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "yugtorg-6350",
     "sku": "LGY-001-2A",
     "category": "Адаптери та блоки живлення",
@@ -38030,8 +37835,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43672.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43672.png",
-      "https://b2b.yugtorg.com/image/data/43672_2.png",
-      "https://b2b.yugtorg.com/image/data/43672_1.png"
+      "https://b2b.yugtorg.com/image/data/43672_1.png",
+      "https://b2b.yugtorg.com/image/data/43672_2.png"
     ],
     "available": true,
     "price": 150.0,
@@ -38051,8 +37856,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/40252.png",
       "https://b2b.yugtorg.com/image/data/40252_1.png",
-      "https://b2b.yugtorg.com/image/data/40252_2.png",
-      "https://b2b.yugtorg.com/image/data/40252_3.png"
+      "https://b2b.yugtorg.com/image/data/40252_3.png",
+      "https://b2b.yugtorg.com/image/data/40252_2.png"
     ],
     "available": true,
     "price": 350.0,
@@ -38112,8 +37917,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/42491.png",
       "https://b2b.yugtorg.com/image/data/42491_2.png",
-      "https://b2b.yugtorg.com/image/data/42491_1.png",
-      "https://b2b.yugtorg.com/image/data/42491_3.png"
+      "https://b2b.yugtorg.com/image/data/42491_3.png",
+      "https://b2b.yugtorg.com/image/data/42491_1.png"
     ],
     "available": true,
     "price": 224.0,
@@ -38221,8 +38026,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22665.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22665.png",
-      "https://b2b.yugtorg.com/image/data/22665_2.png",
-      "https://b2b.yugtorg.com/image/data/22665_1.png"
+      "https://b2b.yugtorg.com/image/data/22665_1.png",
+      "https://b2b.yugtorg.com/image/data/22665_2.png"
     ],
     "available": true,
     "price": 1550.0,
@@ -38808,8 +38613,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/34987.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/34987.png",
-      "https://b2b.yugtorg.com/image/data/34987_1.png",
-      "https://b2b.yugtorg.com/image/data/34987_2.png"
+      "https://b2b.yugtorg.com/image/data/34987_2.png",
+      "https://b2b.yugtorg.com/image/data/34987_1.png"
     ],
     "available": true,
     "price": 328.0,
@@ -39539,8 +39344,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24134.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24134.png",
-      "https://b2b.yugtorg.com/image/data/24134_2.png",
-      "https://b2b.yugtorg.com/image/data/24134_1.png"
+      "https://b2b.yugtorg.com/image/data/24134_1.png",
+      "https://b2b.yugtorg.com/image/data/24134_2.png"
     ],
     "available": true,
     "price": 231.0,
@@ -39894,8 +39699,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/03826.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/03826.png",
-      "https://b2b.yugtorg.com/image/data/03826_1.png",
-      "https://b2b.yugtorg.com/image/data/03826_2.png"
+      "https://b2b.yugtorg.com/image/data/03826_2.png",
+      "https://b2b.yugtorg.com/image/data/03826_1.png"
     ],
     "available": true,
     "price": 346.0,
@@ -39938,8 +39743,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/16567.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/16567.png",
-      "https://b2b.yugtorg.com/image/data/16567_2.png",
-      "https://b2b.yugtorg.com/image/data/16567_1.png"
+      "https://b2b.yugtorg.com/image/data/16567_1.png",
+      "https://b2b.yugtorg.com/image/data/16567_2.png"
     ],
     "available": true,
     "price": 332.0,
@@ -40049,8 +39854,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31659.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31659.png",
-      "https://b2b.yugtorg.com/image/data/31659_1.png",
-      "https://b2b.yugtorg.com/image/data/31659_2.png"
+      "https://b2b.yugtorg.com/image/data/31659_2.png",
+      "https://b2b.yugtorg.com/image/data/31659_1.png"
     ],
     "available": true,
     "price": 129.0,
@@ -40201,9 +40006,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13931.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13931.png",
-      "https://b2b.yugtorg.com/image/data/13931_2.png",
       "https://b2b.yugtorg.com/image/data/13931_1.png",
-      "https://b2b.yugtorg.com/image/data/13931_3.png"
+      "https://b2b.yugtorg.com/image/data/13931_3.png",
+      "https://b2b.yugtorg.com/image/data/13931_2.png"
     ],
     "available": true,
     "price": 936.0,
@@ -40224,9 +40029,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13932.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13932.png",
-      "https://b2b.yugtorg.com/image/data/13932_3.png",
+      "https://b2b.yugtorg.com/image/data/13932_1.png",
       "https://b2b.yugtorg.com/image/data/13932_2.png",
-      "https://b2b.yugtorg.com/image/data/13932_1.png"
+      "https://b2b.yugtorg.com/image/data/13932_3.png"
     ],
     "available": true,
     "price": 1052.0,
@@ -40247,8 +40052,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13933.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13933.png",
-      "https://b2b.yugtorg.com/image/data/13933_3.png",
       "https://b2b.yugtorg.com/image/data/13933_1.png",
+      "https://b2b.yugtorg.com/image/data/13933_3.png",
       "https://b2b.yugtorg.com/image/data/13933_2.png"
     ],
     "available": true,
@@ -40270,9 +40075,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13930.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13930.png",
+      "https://b2b.yugtorg.com/image/data/13930_2.png",
       "https://b2b.yugtorg.com/image/data/13930_3.png",
-      "https://b2b.yugtorg.com/image/data/13930_1.png",
-      "https://b2b.yugtorg.com/image/data/13930_2.png"
+      "https://b2b.yugtorg.com/image/data/13930_1.png"
     ],
     "available": true,
     "price": 569.0,
@@ -40753,8 +40558,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24343.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24343.png",
-      "https://b2b.yugtorg.com/image/data/24343_1.png",
-      "https://b2b.yugtorg.com/image/data/24343_2.png"
+      "https://b2b.yugtorg.com/image/data/24343_2.png",
+      "https://b2b.yugtorg.com/image/data/24343_1.png"
     ],
     "available": true,
     "price": 440.0,
@@ -41162,9 +40967,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/08776.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/08776.png",
+      "https://b2b.yugtorg.com/image/data/08776_3.png",
       "https://b2b.yugtorg.com/image/data/08776_2.png",
-      "https://b2b.yugtorg.com/image/data/08776_1.png",
-      "https://b2b.yugtorg.com/image/data/08776_3.png"
+      "https://b2b.yugtorg.com/image/data/08776_1.png"
     ],
     "available": true,
     "price": 610.0,
@@ -41784,8 +41589,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/16793.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/16793.png",
-      "https://b2b.yugtorg.com/image/data/16793_1.png",
-      "https://b2b.yugtorg.com/image/data/16793_2.png"
+      "https://b2b.yugtorg.com/image/data/16793_2.png",
+      "https://b2b.yugtorg.com/image/data/16793_1.png"
     ],
     "available": true,
     "price": 372.0,
@@ -41849,8 +41654,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42143.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42143.png",
-      "https://b2b.yugtorg.com/image/data/42143_2.png",
-      "https://b2b.yugtorg.com/image/data/42143_1.png"
+      "https://b2b.yugtorg.com/image/data/42143_1.png",
+      "https://b2b.yugtorg.com/image/data/42143_2.png"
     ],
     "available": true,
     "price": 677.0,
@@ -41938,8 +41743,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13500.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13500.png",
-      "https://b2b.yugtorg.com/image/data/13500_1.png",
-      "https://b2b.yugtorg.com/image/data/13500_2.png"
+      "https://b2b.yugtorg.com/image/data/13500_2.png",
+      "https://b2b.yugtorg.com/image/data/13500_1.png"
     ],
     "available": true,
     "price": 570.0,
@@ -41961,8 +41766,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/12467.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/12467.png",
-      "https://b2b.yugtorg.com/image/data/12467_1.png",
-      "https://b2b.yugtorg.com/image/data/12467_2.png"
+      "https://b2b.yugtorg.com/image/data/12467_2.png",
+      "https://b2b.yugtorg.com/image/data/12467_1.png"
     ],
     "available": true,
     "price": 620.0,
@@ -41984,8 +41789,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/12465.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/12465.png",
-      "https://b2b.yugtorg.com/image/data/12465_1.png",
-      "https://b2b.yugtorg.com/image/data/12465_2.png"
+      "https://b2b.yugtorg.com/image/data/12465_2.png",
+      "https://b2b.yugtorg.com/image/data/12465_1.png"
     ],
     "available": true,
     "price": 510.0,
@@ -42052,8 +41857,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21979.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21979.png",
-      "https://b2b.yugtorg.com/image/data/21979_2.png",
-      "https://b2b.yugtorg.com/image/data/21979_1.png"
+      "https://b2b.yugtorg.com/image/data/21979_1.png",
+      "https://b2b.yugtorg.com/image/data/21979_2.png"
     ],
     "available": true,
     "price": 500.0,
@@ -42395,8 +42200,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/10014.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/10014.png",
-      "https://b2b.yugtorg.com/image/data/10014_2.png",
-      "https://b2b.yugtorg.com/image/data/10014_1.png"
+      "https://b2b.yugtorg.com/image/data/10014_1.png",
+      "https://b2b.yugtorg.com/image/data/10014_2.png"
     ],
     "available": true,
     "price": 202.0,
@@ -43400,8 +43205,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42230.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42230.png",
-      "https://b2b.yugtorg.com/image/data/42230_2.png",
-      "https://b2b.yugtorg.com/image/data/42230_1.png"
+      "https://b2b.yugtorg.com/image/data/42230_1.png",
+      "https://b2b.yugtorg.com/image/data/42230_2.png"
     ],
     "available": true,
     "price": 569.0,
@@ -43467,9 +43272,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24204.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24204.png",
+      "https://b2b.yugtorg.com/image/data/24204_3.png",
       "https://b2b.yugtorg.com/image/data/24204_2.png",
-      "https://b2b.yugtorg.com/image/data/24204_1.png",
-      "https://b2b.yugtorg.com/image/data/24204_3.png"
+      "https://b2b.yugtorg.com/image/data/24204_1.png"
     ],
     "available": true,
     "price": 135.0,
@@ -43898,8 +43703,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/06654.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/06654.png",
-      "https://b2b.yugtorg.com/image/data/06654_2.png",
-      "https://b2b.yugtorg.com/image/data/06654_1.png"
+      "https://b2b.yugtorg.com/image/data/06654_1.png",
+      "https://b2b.yugtorg.com/image/data/06654_2.png"
     ],
     "available": true,
     "price": 1068.0,
@@ -44267,6 +44072,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-22307",
+    "sku": "99-10039213",
+    "category": "Адаптери та блоки живлення",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Адаптер мережевий",
+    "model": "ColorWay CW-AD-CRG USB-A/USB-С 3.0 - RJ45 Gigabit Ethernet",
+    "description": "● Порт RJ45 Gigabit Ethernet до 1000 Мбіт/с;● Plug &amp; Play &mdash; не потребує встановлення драйверів;● Сумісність із Windows, MacOS, Linux, Chrome OS та Android (з OTG);● Вхідний порт: USB Type-C + USB-A;● Вихідний порт: 1 x RJ45 (10/100/1000 Мбіт/с);● Довжина кабелю: 18 см;● Матеріал: алюмінієвий сплав.",
+    "features": [],
+    "image": "https://viatec.ua/upload/2/CW-AD-CRG_02.webp",
+    "images": [
+      "https://viatec.ua/upload/2/CW-AD-CRG_02.webp"
+    ],
+    "available": true,
+    "price": 599.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-16016",
     "sku": "99-00021052",
     "category": "Адаптери та блоки живлення",
@@ -44448,6 +44271,28 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-22488",
+    "sku": "99-10039343",
+    "category": "Адаптери та блоки живлення",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Зарядний пристрій",
+    "model": "Colorway 1USB Quick Charge 3.0 (18W) V2",
+    "description": "● Виходи: DC 5V⎓3A або QC 3.0 (3.6&ndash;6V⎓3A / 6&ndash;9V⎓2A / 9&ndash;12V⎓1.5A)● USB Протоколи зарядки: Auto-ID (BC1.2, Huawei Fast Charge, QC 2.0&amp;3.0, Samsung Fast Charge, Apple 2.4A)",
+    "features": [
+      "Потужність: 18 Вт",
+      "18W",
+      "18 Вт"
+    ],
+    "image": "https://viatec.ua/upload/2/CW-CHS063Q-WT_02.webp",
+    "images": [
+      "https://viatec.ua/upload/2/CW-CHS063Q-WT_02.webp"
+    ],
+    "available": true,
+    "price": 299.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-22577",
     "sku": "99-10039675",
     "category": "Адаптери та блоки живлення",
@@ -44579,6 +44424,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 259.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-22420",
+    "sku": "99-10039327",
+    "category": "Адаптери та блоки живлення",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Кабель",
+    "model": "Colorway Type-C - Type-C 100W 2м чорний",
+    "description": "● Роз'єми: Type-C - Type-C;● Максимальна сила струму: 5A;● Довжина кабеля: 2м;● Швидка зарядка Power Delivery до 100W (5A);● Посилене нейлонове обплетення 48 ниток",
+    "features": [
+      "Потужність: 100W (5A)",
+      "100W"
+    ],
+    "image": "https://viatec.ua/upload/2/CW-CBPDCC098-BK_03.webp",
+    "images": [
+      "https://viatec.ua/upload/2/CW-CBPDCC098-BK_03.webp"
+    ],
+    "available": true,
+    "price": 319.0,
     "source_supplier": "viatec"
   },
   {
@@ -45251,11 +45117,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32303.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32303.png",
-      "https://b2b.yugtorg.com/image/data/32303_5.png",
       "https://b2b.yugtorg.com/image/data/32303_4.png",
-      "https://b2b.yugtorg.com/image/data/32303_3.png",
+      "https://b2b.yugtorg.com/image/data/32303_2.png",
+      "https://b2b.yugtorg.com/image/data/32303_5.png",
       "https://b2b.yugtorg.com/image/data/32303_1.png",
-      "https://b2b.yugtorg.com/image/data/32303_2.png"
+      "https://b2b.yugtorg.com/image/data/32303_3.png"
     ],
     "available": true,
     "price": 2261.0,
@@ -45975,9 +45841,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24074.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24074.png",
+      "https://b2b.yugtorg.com/image/data/24074_1.png",
       "https://b2b.yugtorg.com/image/data/24074_2.png",
-      "https://b2b.yugtorg.com/image/data/24074_3.png",
-      "https://b2b.yugtorg.com/image/data/24074_1.png"
+      "https://b2b.yugtorg.com/image/data/24074_3.png"
     ],
     "available": true,
     "price": 173.0,
@@ -45996,9 +45862,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22712.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22712.png",
-      "https://b2b.yugtorg.com/image/data/22712_1.png",
+      "https://b2b.yugtorg.com/image/data/22712_3.png",
       "https://b2b.yugtorg.com/image/data/22712_2.png",
-      "https://b2b.yugtorg.com/image/data/22712_3.png"
+      "https://b2b.yugtorg.com/image/data/22712_1.png"
     ],
     "available": true,
     "price": 173.0,
@@ -46017,13 +45883,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26501.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26501.png",
-      "https://b2b.yugtorg.com/image/data/26501_1.png",
-      "https://b2b.yugtorg.com/image/data/26501_2.png",
       "https://b2b.yugtorg.com/image/data/26501_3.png",
+      "https://b2b.yugtorg.com/image/data/26501_2.png",
+      "https://b2b.yugtorg.com/image/data/26501_1.png",
       "https://b2b.yugtorg.com/image/data/26501_7.png",
-      "https://b2b.yugtorg.com/image/data/26501_6.png",
       "https://b2b.yugtorg.com/image/data/26501_4.png",
-      "https://b2b.yugtorg.com/image/data/26501_5.png"
+      "https://b2b.yugtorg.com/image/data/26501_5.png",
+      "https://b2b.yugtorg.com/image/data/26501_6.png"
     ],
     "available": true,
     "price": 250.0,
@@ -46114,9 +45980,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32316.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32316.png",
-      "https://b2b.yugtorg.com/image/data/32316_1.png",
+      "https://b2b.yugtorg.com/image/data/32316_3.png",
       "https://b2b.yugtorg.com/image/data/32316_2.png",
-      "https://b2b.yugtorg.com/image/data/32316_3.png"
+      "https://b2b.yugtorg.com/image/data/32316_1.png"
     ],
     "available": true,
     "price": 368.0,
@@ -46191,8 +46057,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/23368.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/23368.png",
-      "https://b2b.yugtorg.com/image/data/23368_2.png",
-      "https://b2b.yugtorg.com/image/data/23368_1.png"
+      "https://b2b.yugtorg.com/image/data/23368_1.png",
+      "https://b2b.yugtorg.com/image/data/23368_2.png"
     ],
     "available": true,
     "price": 995.0,
@@ -46229,8 +46095,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24075.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24075.png",
-      "https://b2b.yugtorg.com/image/data/24075_2.png",
-      "https://b2b.yugtorg.com/image/data/24075_1.png"
+      "https://b2b.yugtorg.com/image/data/24075_1.png",
+      "https://b2b.yugtorg.com/image/data/24075_2.png"
     ],
     "available": true,
     "price": 803.0,
@@ -46249,8 +46115,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/05301.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/05301.png",
-      "https://b2b.yugtorg.com/image/data/05301_2.png",
       "https://b2b.yugtorg.com/image/data/05301_1.png",
+      "https://b2b.yugtorg.com/image/data/05301_2.png",
       "https://b2b.yugtorg.com/image/data/05301_3.png"
     ],
     "available": true,
@@ -46270,9 +46136,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24084.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24084.png",
-      "https://b2b.yugtorg.com/image/data/24084_2.png",
       "https://b2b.yugtorg.com/image/data/24084_3.png",
-      "https://b2b.yugtorg.com/image/data/24084_1.png"
+      "https://b2b.yugtorg.com/image/data/24084_1.png",
+      "https://b2b.yugtorg.com/image/data/24084_2.png"
     ],
     "available": true,
     "price": 607.0,
@@ -46309,8 +46175,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21045.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21045.png",
-      "https://b2b.yugtorg.com/image/data/21045_1.png",
-      "https://b2b.yugtorg.com/image/data/21045_2.png"
+      "https://b2b.yugtorg.com/image/data/21045_2.png",
+      "https://b2b.yugtorg.com/image/data/21045_1.png"
     ],
     "available": true,
     "price": 714.0,
@@ -46495,9 +46361,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/10568.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/10568.png",
-      "https://b2b.yugtorg.com/image/data/10568_2.png",
+      "https://b2b.yugtorg.com/image/data/10568_3.png",
       "https://b2b.yugtorg.com/image/data/10568_1.png",
-      "https://b2b.yugtorg.com/image/data/10568_3.png"
+      "https://b2b.yugtorg.com/image/data/10568_2.png"
     ],
     "available": true,
     "price": 807.0,
@@ -46539,9 +46405,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/16469.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/16469.png",
-      "https://b2b.yugtorg.com/image/data/16469_3.png",
+      "https://b2b.yugtorg.com/image/data/16469_1.png",
       "https://b2b.yugtorg.com/image/data/16469_2.png",
-      "https://b2b.yugtorg.com/image/data/16469_1.png"
+      "https://b2b.yugtorg.com/image/data/16469_3.png"
     ],
     "available": true,
     "price": 2304.0,
@@ -46646,8 +46512,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/20150.png",
       "https://b2b.yugtorg.com/image/data/20150_1.png",
-      "https://b2b.yugtorg.com/image/data/20150_3.png",
-      "https://b2b.yugtorg.com/image/data/20150_2.png"
+      "https://b2b.yugtorg.com/image/data/20150_2.png",
+      "https://b2b.yugtorg.com/image/data/20150_3.png"
     ],
     "available": true,
     "price": 1599.0,
@@ -46764,8 +46630,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20155.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20155.png",
-      "https://b2b.yugtorg.com/image/data/20155_1.png",
-      "https://b2b.yugtorg.com/image/data/20155_2.png"
+      "https://b2b.yugtorg.com/image/data/20155_2.png",
+      "https://b2b.yugtorg.com/image/data/20155_1.png"
     ],
     "available": true,
     "price": 1317.0,
@@ -47067,11 +46933,11 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/30986.png",
       "https://b2b.yugtorg.com/image/data/30986_3.png",
-      "https://b2b.yugtorg.com/image/data/30986_1.png",
-      "https://b2b.yugtorg.com/image/data/30986_2.png"
+      "https://b2b.yugtorg.com/image/data/30986_2.png",
+      "https://b2b.yugtorg.com/image/data/30986_1.png"
     ],
     "available": true,
-    "price": 715.0,
+    "price": 750.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47094,7 +46960,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/30996_1.png"
     ],
     "available": true,
-    "price": 860.0,
+    "price": 890.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47112,12 +46978,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30987.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30987.png",
-      "https://b2b.yugtorg.com/image/data/30987_3.png",
       "https://b2b.yugtorg.com/image/data/30987_1.png",
-      "https://b2b.yugtorg.com/image/data/30987_2.png"
+      "https://b2b.yugtorg.com/image/data/30987_2.png",
+      "https://b2b.yugtorg.com/image/data/30987_3.png"
     ],
     "available": true,
-    "price": 990.0,
+    "price": 1090.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47135,12 +47001,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30997.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30997.png",
-      "https://b2b.yugtorg.com/image/data/30997_3.png",
       "https://b2b.yugtorg.com/image/data/30997_1.png",
+      "https://b2b.yugtorg.com/image/data/30997_3.png",
       "https://b2b.yugtorg.com/image/data/30997_2.png"
     ],
     "available": true,
-    "price": 1230.0,
+    "price": 1200.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47158,12 +47024,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30988.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30988.png",
-      "https://b2b.yugtorg.com/image/data/30988_1.png",
       "https://b2b.yugtorg.com/image/data/30988_3.png",
-      "https://b2b.yugtorg.com/image/data/30988_2.png"
+      "https://b2b.yugtorg.com/image/data/30988_2.png",
+      "https://b2b.yugtorg.com/image/data/30988_1.png"
     ],
     "available": true,
-    "price": 1440.0,
+    "price": 1400.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47181,8 +47047,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30998.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30998.png",
-      "https://b2b.yugtorg.com/image/data/30998_3.png",
       "https://b2b.yugtorg.com/image/data/30998_2.png",
+      "https://b2b.yugtorg.com/image/data/30998_3.png",
       "https://b2b.yugtorg.com/image/data/30998_1.png"
     ],
     "available": true,
@@ -47204,9 +47070,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30989.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30989.png",
-      "https://b2b.yugtorg.com/image/data/30989_2.png",
       "https://b2b.yugtorg.com/image/data/30989_3.png",
-      "https://b2b.yugtorg.com/image/data/30989_1.png"
+      "https://b2b.yugtorg.com/image/data/30989_1.png",
+      "https://b2b.yugtorg.com/image/data/30989_2.png"
     ],
     "available": true,
     "price": 1790.0,
@@ -47227,12 +47093,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30999.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30999.png",
-      "https://b2b.yugtorg.com/image/data/30999_3.png",
+      "https://b2b.yugtorg.com/image/data/30999_1.png",
       "https://b2b.yugtorg.com/image/data/30999_2.png",
-      "https://b2b.yugtorg.com/image/data/30999_1.png"
+      "https://b2b.yugtorg.com/image/data/30999_3.png"
     ],
     "available": true,
-    "price": 1840.0,
+    "price": 1950.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47250,12 +47116,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30990.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30990.png",
+      "https://b2b.yugtorg.com/image/data/30990_1.png",
       "https://b2b.yugtorg.com/image/data/30990_2.png",
-      "https://b2b.yugtorg.com/image/data/30990_3.png",
-      "https://b2b.yugtorg.com/image/data/30990_1.png"
+      "https://b2b.yugtorg.com/image/data/30990_3.png"
     ],
     "available": true,
-    "price": 1900.0,
+    "price": 2000.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47275,7 +47141,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/31000.png"
     ],
     "available": true,
-    "price": 2300.0,
+    "price": 2420.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47293,12 +47159,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30991.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30991.png",
+      "https://b2b.yugtorg.com/image/data/30991_2.png",
       "https://b2b.yugtorg.com/image/data/30991_1.png",
-      "https://b2b.yugtorg.com/image/data/30991_3.png",
-      "https://b2b.yugtorg.com/image/data/30991_2.png"
+      "https://b2b.yugtorg.com/image/data/30991_3.png"
     ],
     "available": true,
-    "price": 2070.0,
+    "price": 2200.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47316,8 +47182,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31001.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31001.png",
-      "https://b2b.yugtorg.com/image/data/31001_1.png",
       "https://b2b.yugtorg.com/image/data/31001_3.png",
+      "https://b2b.yugtorg.com/image/data/31001_1.png",
       "https://b2b.yugtorg.com/image/data/31001_2.png"
     ],
     "available": true,
@@ -47341,7 +47207,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/42136.png"
     ],
     "available": true,
-    "price": 2380.0,
+    "price": 2600.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -47359,9 +47225,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30992.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30992.png",
-      "https://b2b.yugtorg.com/image/data/30992_3.png",
       "https://b2b.yugtorg.com/image/data/30992_2.png",
-      "https://b2b.yugtorg.com/image/data/30992_1.png"
+      "https://b2b.yugtorg.com/image/data/30992_1.png",
+      "https://b2b.yugtorg.com/image/data/30992_3.png"
     ],
     "available": true,
     "price": 2500.0,
@@ -47382,12 +47248,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31002.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31002.png",
+      "https://b2b.yugtorg.com/image/data/31002_2.png",
       "https://b2b.yugtorg.com/image/data/31002_3.png",
-      "https://b2b.yugtorg.com/image/data/31002_1.png",
-      "https://b2b.yugtorg.com/image/data/31002_2.png"
+      "https://b2b.yugtorg.com/image/data/31002_1.png"
     ],
     "available": true,
-    "price": 3100.0,
+    "price": 3200.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -48351,27 +48217,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-16604",
-    "sku": "99-00025030",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "APRO",
-    "name": "Саморіз APRO",
-    "model": "4,2 х 70 для гіпсокартону по дереву фосфатований (пач 50шт)",
-    "description": "● Діаметр &nbsp; &nbsp; 4.2 мм;● Довжина &nbsp; &nbsp; 70 мм;● Вид та розмір шліца &nbsp; &nbsp; PH2;● До якої основи &nbsp; &nbsp; для дерева;● Покриття &nbsp; &nbsp; фосфатування;● Матеріал &nbsp; &nbsp; сталь;● Вид різьби &nbsp; &nbsp; повна;● Тип різьби &nbsp; &nbsp; саморізна однозахідна",
-    "features": [
-      "4.2 мм",
-      "70 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2025-03/samorez-dlya-gipsokartona-3-5-41.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2025-03/samorez-dlya-gipsokartona-3-5-41.webp"
-    ],
-    "available": true,
-    "price": 45.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-16608",
     "sku": "99-00025034",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -48412,28 +48257,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 47.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-19499",
-    "sku": "99-10030166",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "APRO",
-    "name": "Стержень метричний",
-    "model": "DIN 975 М8х1000 кл. міц. 4.8 цинк білий",
-    "description": "● Номінальний діаметр різьби&nbsp; &nbsp;8 мм;● Довжина &nbsp; &nbsp; 1000 мм;● Покриття &nbsp; &nbsp; цинк білий;● Стандарт &nbsp; &nbsp; DIN 975;● Матеріал &nbsp; &nbsp; сталь;● Клас міцності&nbsp; &nbsp; &nbsp;4.8",
-    "features": [
-      "Довжина: 1000 мм",
-      "8 мм",
-      "1000 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2025-03/sterzhen-metricheskiy-din-975.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2025-03/sterzhen-metricheskiy-din-975.webp"
-    ],
-    "available": true,
-    "price": 33.0,
     "source_supplier": "viatec"
   },
   {
@@ -48940,26 +48763,6 @@ window.ALTCAM_CATALOG = [
     "available": true,
     "price": 454.0,
     "source_supplier": "yugtorg"
-  },
-  {
-    "id": "viatec-15736",
-    "sku": "99-00023561",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "Atis",
-    "name": "Перехідник",
-    "model": "Passive PoE IP+DC - Extender over UTP Waterproof (вологозахищений)",
-    "description": "Passive PoE перехідник IP+DC - Extender over UTP. Вологозахищений. Призначено для живлення по UTP (витій парі) мережевих пристроїв - відеокамери, інфрачервоні прожектори, роутери та ін. мережеве обладнання. Для вуличного монтажу",
-    "features": [
-      "PoE"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-12/rozgaluzhuvach-ethernet-power.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-12/rozgaluzhuvach-ethernet-power.webp"
-    ],
-    "available": true,
-    "price": 118.0,
-    "source_supplier": "viatec"
   },
   {
     "id": "yugtorg-525",
@@ -50348,27 +50151,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-15457",
-    "sku": "99-00023194",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "HPX",
-    "name": "Стрічка двохстороння для фіксації килимків",
-    "model": "HPX CT5025 CARPET TAPE 50мм х 25м",
-    "description": "● Довжина 25м;● Ширина 50мм;● Забезпечує високоміцне з'єднання. Приклеюється моментально;● Ефективна на гладких, жорстких та грубих поверхнях;● Клеїться до плитки, дерева, бетону, пластику, ДВП, ДСП, ОСБ плит, лінолеуму;● Легко видаляється з поверхні вручну, не рветься при натягуванні та не залишає слідів клею;● Використовується тільки всередині приміщення;● Для довгострокових сполук",
-    "features": [
-      "50мм",
-      "25 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-11/carpet-tape-50m.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-11/carpet-tape-50m.webp"
-    ],
-    "available": true,
-    "price": 489.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-15450",
     "sku": "99-00023187",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -50730,6 +50512,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-12171",
+    "sku": "99-00017341",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Kingda",
+    "name": "З'єднувач витої пари UTP, кат. 5e, під забивання",
+    "model": "Krone IDC",
+    "description": "З'єднувальна розетка служить для з'єднання з мінімальним загасанням мідного сигналу кабелю категорії 5е. Є пластмасовою розбірною коробочкою, всередині знаходяться місця для жил кабелів під &laquo;забивання&raquo;. Тип контактів: Krone IDC блок із міткою колірного коду",
+    "features": [],
+    "image": "https://viatec.ua/upload/images/13-243/Krone%20IDC.webp",
+    "images": [
+      "https://viatec.ua/upload/images/13-243/Krone%20IDC.webp"
+    ],
+    "available": true,
+    "price": 86.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-12172",
     "sku": "99-00017342",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -50745,6 +50545,44 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 109.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-14794",
+    "sku": "99-00021942",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Kingda",
+    "name": "Ковпачок сірий",
+    "model": "RJ45 (100 шт)",
+    "description": "Ковпачок використовують для захисту та золяції з'єднання кабелю та конектора, допомагає запобігати перегинам проводів.",
+    "features": [],
+    "image": "https://viatec.ua/upload/images/prod/2024-09/KDPG8025.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-09/KDPG8025.webp"
+    ],
+    "available": true,
+    "price": 184.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-10644",
+    "sku": "99-00014975",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Kingda",
+    "name": "Конектор з наскрізними отворами",
+    "model": "Kingda UTP RJ45 кат. 6 (100шт.)",
+    "description": "Штекер RJ45 з наскрізними отворами, кат. 6 призначений для 4-парного кабелю витої пари 24&ndash;23 AWG, підходить одножильних провідників, з максимальним діаметром ізоляції провідника (1,07 мм). Монтаж конектора проводиться інструментом обтискання з функцією обрізання дротів. Конектор відрізняється від звичайного наявністю наскрізних отворів, крізь які вільно проходять провідники кручений пари. При цьому, пропадає необхідність попереднього обрізання проводів на задану довжину",
+    "features": [
+      "1,07 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-08/UTP_RJ45.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-08/UTP_RJ45.webp"
+    ],
+    "available": true,
+    "price": 736.0,
     "source_supplier": "viatec"
   },
   {
@@ -51142,6 +50980,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 451.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-14154",
+    "sku": "99-00018813",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "L&W",
+    "name": "Термоусаджувальна гільза",
+    "model": "LW 45 мм для захисту зварних з'єднань ВО волокон",
+    "description": "Захисні термоусаджувальні гільзи для зварних зростків волокон призначені для захисту місця зварювання волокон від довкілля.Гільза складається з термоусаджуваної трубки в якій знаходиться сталевий стрижень.",
+    "features": [
+      "45 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-07/LW-HSSP-45MM.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-07/LW-HSSP-45MM.webp"
+    ],
+    "available": true,
+    "price": 4.0,
     "source_supplier": "viatec"
   },
   {
@@ -51685,8 +51543,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44117.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44117.png",
-      "https://b2b.yugtorg.com/image/data/44117_1.png",
-      "https://b2b.yugtorg.com/image/data/44117_2.png"
+      "https://b2b.yugtorg.com/image/data/44117_2.png",
+      "https://b2b.yugtorg.com/image/data/44117_1.png"
     ],
     "available": true,
     "price": 180.0,
@@ -51707,8 +51565,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44115.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44115.png",
-      "https://b2b.yugtorg.com/image/data/44115_1.png",
-      "https://b2b.yugtorg.com/image/data/44115_2.png"
+      "https://b2b.yugtorg.com/image/data/44115_2.png",
+      "https://b2b.yugtorg.com/image/data/44115_1.png"
     ],
     "available": true,
     "price": 210.0,
@@ -51729,8 +51587,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44118.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44118.png",
-      "https://b2b.yugtorg.com/image/data/44118_2.png",
-      "https://b2b.yugtorg.com/image/data/44118_1.png"
+      "https://b2b.yugtorg.com/image/data/44118_1.png",
+      "https://b2b.yugtorg.com/image/data/44118_2.png"
     ],
     "available": true,
     "price": 225.0,
@@ -52588,26 +52446,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "viatec-8749",
-    "sku": "99-00012052",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "Pro'sKit",
-    "name": "Cтріппер (зачистка)",
-    "model": "Pro'sKit 8PK-CT001",
-    "description": "Універсальний інструмент для UTP/STP проводів. Можливість зачистки проводів 3-х різних діаметрів. Містить пристосування для установки проводів у роз&#39;єм.",
-    "features": [
-      "94 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-01/8PK-CT001.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-01/8PK-CT001.webp"
-    ],
-    "available": true,
-    "price": 141.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-9117",
     "sku": "99-00012500",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -52727,24 +52565,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 496.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-8751",
-    "sku": "99-00012050",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "Pro'sKit",
-    "name": "Паяльник",
-    "model": "Pro'sKit 8PK-S120NB-40",
-    "description": "Компактний високоякісний паяльник з довговічним жалом, незамінний для ремонту та обслуговування радіоелектронної техніки. Жало SI-S120T-4B. Нагрівальний елемент 5PK-S120NB-40H.",
-    "features": [],
-    "image": "https://viatec.ua/upload/images/prod/2023-01/8PK-S120NB-40.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-01/8PK-S120NB-40.webp"
-    ],
-    "available": true,
-    "price": 489.0,
     "source_supplier": "viatec"
   },
   {
@@ -53720,6 +53540,26 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-19582",
+    "sku": "99-10029624",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Teltonika",
+    "name": "Кабель живлення з перехідним адаптером",
+    "model": "Teltonika 4-pin PR2FK20M",
+    "description": "● Довжина, м 2;● Перетин кабелю 0,15 мм&sup2;;Teltonika PR2FK20M - це спеціалізований кабель живлення довжиною 2 метри, призначений для підключення промислових маршрутизаторів Teltonika до джерел живлення через 4-контактну гвинтову клемну колодку. Цей кабель забезпечує надійне та безпечне з'єднання, що особливо важливо в умовах промислового чи транспортного середовища.",
+    "features": [
+      "0,15 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/PR2FK20M.webp",
+    "images": [
+      "https://viatec.ua/upload/2/PR2FK20M.webp"
+    ],
+    "available": true,
+    "price": 514.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-8969",
     "sku": "99-00011586",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -54387,48 +54227,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "yugtorg-30837",
-    "sku": "022464",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "VAGO",
-    "name": "Гермобокс VAGOS 4U-A-IP54 (600х400x200) для кріплення на стіну, метал, IP54, двері петельні, поворотний замок",
-    "model": "022464",
-    "description": "Гермобокс Vagos 4U-A IP54 предназначен для размещения и защиты телекоммуникационного оборудования, степень защиты IP 54. Дверь с наливным уплотнителем. Снабжен креплениями для навешивания на ровную поверхность. Замок - поворотный, для обеспечения герметичности. Покрытие порошковое. Цвет - RAL 7035. Емкость размещения до 4U. Особенности: Герметичность корпуса обеспечивается за счёт специальных водоотводящих канавок и дверного уплотнителя нанесенного смесительно-заливным станком. Особенности и характеристики: Корпус с водоотводящими канавками Дверь с наливным уплотнителем Тип устройства: гермобокс / щит монтажный Корпус снабжен кронштейнами на задней стенке для навешивания на плоскую поверхность (стену / под анкера) Замок поворотный язычковый под один секрет для обеспечения герметичности Степень защиты IP54 Покрытие порошково-полимерное Цвет RAL 7035 Емкость размещения до 4U Габариты (В-Ш-Г): 600x400x200мм",
-    "features": [
-      "IP54"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/30837.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/30837.png"
-    ],
-    "available": true,
-    "price": 4140.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-30838",
-    "sku": "022435",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "VAGO",
-    "name": "Гермобокс VAGOS 4U-С-IP54 (600х400x200) для кріплення на опору, метал, IP54, двері петельні, поворотний замок",
-    "model": "022435",
-    "description": "Гермобокс Vago 4U-С IP54 предназначен для размещения и защиты телекоммуникационного оборудования, степень защиты IP54. Дверь с уплотнителем. Корпус снабжен кронштейном на задней стенке под монтажную ленту для навешивания на столб либо на плоскую поверхность. Замок - Поворотный ригельный под один секрет для обеспечения герметичности. Покрытие порошковое. Цвет - RAL 7035. Емкость размещения до 4U. Характеристики Цвет - RAL 7035 Степень защиты - IP54 Этажность U - 4U Габариты - 600*400*200мм",
-    "features": [
-      "IP54",
-      "200мм"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/30838.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/30838.png",
-      "https://b2b.yugtorg.com/image/data/30838_1.png"
-    ],
-    "available": true,
-    "price": 4140.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "viatec-19512",
     "sku": "99-10030036",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -54507,8 +54305,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24811.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24811.png",
-      "https://b2b.yugtorg.com/image/data/24811_2.png",
-      "https://b2b.yugtorg.com/image/data/24811_1.png"
+      "https://b2b.yugtorg.com/image/data/24811_1.png",
+      "https://b2b.yugtorg.com/image/data/24811_2.png"
     ],
     "available": true,
     "price": 144.0,
@@ -61736,24 +61534,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-22060",
-    "sku": "99-10034004",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Конектор швидкого монтажу",
-    "model": "8P8C UTP Cat-6",
-    "description": "● Тип RJ-45;● Призначення для крученої пари;● Категорія cat.6;● Конфігурація 8P8C;● Екранування UTP",
-    "features": [],
-    "image": "https://viatec.ua/upload/2/8P8CUTPCat-rozbir1.webp",
-    "images": [
-      "https://viatec.ua/upload/2/8P8CUTPCat-rozbir1.webp"
-    ],
-    "available": true,
-    "price": 84.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-21963",
     "sku": "99-00006272",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -62173,6 +61953,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-18425",
+    "sku": "99-10027309",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Металорукав ізольований оцинкований",
+    "model": "PRO-UEA 11мм з протяжкою (50м)",
+    "description": "● Матеріал оцинкована сталь ;● Внутрішній діаметр, мм 11;● З протяжкою",
+    "features": [
+      "Довжина: 50 м",
+      "11мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2025-04/otsinkovannyi-s-protiazhkoi-b.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2025-04/otsinkovannyi-s-protiazhkoi-b.webp"
+    ],
+    "available": true,
+    "price": 1313.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-21387",
     "sku": "99-10037101",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -62253,6 +62054,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-17083",
+    "sku": "99-10024928",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Наконечник втулковий для 2х проводів з ізоляцією",
+    "model": "ТЕ6-14 чорний (100шт)",
+    "description": "● Довжина, мм 26,1;● Матеріал виробів луджена мідь;● Номінальний перетин провідників 2 х 6",
+    "features": [
+      "Довжина: 26.1 мм",
+      "26.1 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2025-04/izoliatsiei-te60-14-chernyi.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2025-04/izoliatsiei-te60-14-chernyi.webp"
+    ],
+    "available": true,
+    "price": 161.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-17084",
     "sku": "99-10024929",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -62292,27 +62114,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 22.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-17086",
-    "sku": "99-10024931",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Наконечник втулковий з ізоляцією",
-    "model": "E0,75-08 червоний (100шт)",
-    "description": "● Довжина, мм 14;● Матеріал виробів луджена мідь;● Номінальний перетин провідників 0.75",
-    "features": [
-      "Довжина: 14 мм",
-      "14 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2025-04/krasnyi-uea.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2025-04/krasnyi-uea.webp"
-    ],
-    "available": true,
-    "price": 25.0,
     "source_supplier": "viatec"
   },
   {
@@ -62860,6 +62661,48 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-16875",
+    "sku": "99-10024436",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Скоба оцинкована однолапкова",
+    "model": "СMM-10 d11-12мм (пак 50шт)",
+    "description": "● Діаметр внутрішній, мм: 11-12;● Колір оболонки: сталь",
+    "features": [
+      "12мм",
+      "12 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-06/smm-21-22.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-06/smm-21-22.webp"
+    ],
+    "available": true,
+    "price": 92.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-16876",
+    "sku": "99-10024437",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Скоба оцинкована однолапкова",
+    "model": "СMM-15 d19-21мм (пак 50шт)",
+    "description": "● Діаметр внутрішній, мм: 19-21;● Колір оболонки: сталь",
+    "features": [
+      "21мм",
+      "21 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-06/smm-21-22.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-06/smm-21-22.webp"
+    ],
+    "available": true,
+    "price": 120.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-16877",
     "sku": "99-10024438",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -62944,27 +62787,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-19385",
-    "sku": "99-10029747",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Скріпа для бандажної стрічки",
-    "model": "19мм (100 шт) з нержавіючої сталі",
-    "description": "● Матеріал сталь нержавіюча SS201;● 42.5 х 25 х 1.4 мм",
-    "features": [
-      "19мм",
-      "1.4 мм"
-    ],
-    "image": "https://viatec.ua/upload/2/skripa-bandazh.webp",
-    "images": [
-      "https://viatec.ua/upload/2/skripa-bandazh.webp"
-    ],
-    "available": true,
-    "price": 668.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-19386",
     "sku": "99-10029743",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -62984,6 +62806,28 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 1001.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-19387",
+    "sku": "99-10029741",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Стрічка бандажна з нержавіючої сталі",
+    "model": "19х0,7мм (бухта 50м)",
+    "description": "● Матеріал&nbsp; сталь нержавіюча SS201;● 19 x 0.7 мм бухта 50м",
+    "features": [
+      "Довжина: 50 м",
+      "7мм",
+      "0.7 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/takel-strch.webp",
+    "images": [
+      "https://viatec.ua/upload/2/takel-strch.webp"
+    ],
+    "available": true,
+    "price": 1534.0,
     "source_supplier": "viatec"
   },
   {
@@ -63162,26 +63006,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 142.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-10793",
-    "sku": "99-00012479",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Стяжка кабельна 4х150 чорна (пач. 100 шт.)",
-    "model": "RZ CT-B4150",
-    "description": "Кріпильний елемент для з'єднання провідників, кабелів, джгутів, повітроводів гнучкого типу і т.п. Матеріал: нейлон 6.6.Вогнестійкість: самозагасаючий (відповідно до UL94V2). Діаметр обхвату (мм): 3-35 мм. Зусилля на розрив: 18 кг.",
-    "features": [
-      "35 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-08/full_tie-black.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-08/full_tie-black.webp"
-    ],
-    "available": true,
-    "price": 52.0,
     "source_supplier": "viatec"
   },
   {
@@ -63457,6 +63281,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-19958",
+    "sku": "99-10033720",
+    "category": "Аксесуари та витратні матеріали для монтажу",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Стяжка кабельна чорна (пач. 100 шт.)",
+    "model": "5х300",
+    "description": "Матеріал поліамід 6.6. Розмір 5х300 мм",
+    "features": [],
+    "image": "https://viatec.ua/upload/images/prod/CT-B3150.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/CT-B3150.webp"
+    ],
+    "available": true,
+    "price": 126.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-17417",
     "sku": "99-10025475",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -63693,6 +63535,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 45.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-4598",
+    "sku": "99-00002288",
+    "category": "Акумулятори та елементи живлення",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Батарейка",
+    "model": "CR-123А Ajax",
+    "description": "CR123A 3В; для живлення бездротових датчиків та інших пристроїв системи безпеки Ajax; 34.5x17x17 мм",
+    "features": [
+      "Вихідна напруга: 3В"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-05/ajax_cr123a_3v.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-05/ajax_cr123a_3v.webp"
+    ],
+    "available": true,
+    "price": 220.0,
     "source_supplier": "viatec"
   },
   {
@@ -64031,26 +63893,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 3723.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-31042",
-    "sku": "EVX1272F2",
-    "category": "Акумулятори та елементи живлення",
-    "subcategory": "",
-    "brand": "CSB",
-    "name": "Акумуляторна батарея CSB EVX1272, 12V 7,2Ah (151х65х100мм) 2,55кг",
-    "model": "EVX1272F2",
-    "description": "Шукаєте надійне рішення для забезпечення стабільного живлення ваших пристроїв? Представляємо акумуляторну батарею CSB EVX1272, розроблену для високоефективного використання різних додатків. Ця батарея підходить для широкого спектру завдань, від резервного живлення до використання у транспортних засобах та устаткуванні. Основні характеристики: • Напруга: 12 В • Місткість: 7,2 Ач • Розміри: 151х65х100 мм • Вага: 2,55 кг • Матеріал корпусу: ABS • Висновки: F1 / F2-Faston Tab 187 / 250 • Діапазон робочих температур: - Розряд: від -15 ° C до +50 ° C - Заряд: від -15 ° C до +40 ° C - Зберігання: від -15 ° C до +40 ° C • Максимальний струм розряду: 100 / 130A (5 сек.) • Внутрішній опір: 23,9 мОм • Саморозрядження: низький, акумулятор може зберігатися без підзаряду при 25°C більше 6 місяців Переваги та можливості використання: 1. Висока ємність та надійність: З ємністю 7,2 Ач та напругою 12 В, ця батарея забезпечує стабільне та тривале живлення для ваших пристроїв. 2. Широкий діапазон робочих температур: Можливість експлуатації за різних температурних умов робить цю батарею універсальним рішенням для використання у різних кліматичних зонах. 3. Низький саморозряд: Акумулятор може зберігатися без підзаряду при 25°C більше 6 місяців, що знижує потребу у частому обслуговуванні та підзарядці. 4. Довговічність: Збільшена кількість циклів розряду (до 400 при 100% розряді та 1800 при 30% розряді) забезпечує тривалий термін служби акумулятора. 5. Простота встановлення та використання: Компактні розміри та вага всього 2,55 кг полегшують встановлення акумулятора в різних пристроях та системах. Застосування: - Резервні джерела живлення (ДБЖ) - електротранспорт (мініелектромобілі, інвалідні коляски) - газонокосарки - Збиральне обладнання - Системи охорони та сигналізації Акумуляторна батарея CSB EVX1272 – це надійне та ефективне джерело живлення, яке забезпечить довгострокову та стабільну роботу ваших пристроїв. Будь то професійні завдання або побутове використання, цей акумулятор стане незамінним помічником.",
-    "features": [
-      "2Ah"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/31042.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/31042.png"
-    ],
-    "available": true,
-    "price": 1491.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -65408,9 +65250,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43013.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43013.png",
-      "https://b2b.yugtorg.com/image/data/43013_3.png",
       "https://b2b.yugtorg.com/image/data/43013_1.png",
-      "https://b2b.yugtorg.com/image/data/43013_2.png"
+      "https://b2b.yugtorg.com/image/data/43013_2.png",
+      "https://b2b.yugtorg.com/image/data/43013_3.png"
     ],
     "available": true,
     "price": 3390.0,
@@ -65431,9 +65273,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37837.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37837.png",
+      "https://b2b.yugtorg.com/image/data/37837_3.png",
       "https://b2b.yugtorg.com/image/data/37837_1.png",
-      "https://b2b.yugtorg.com/image/data/37837_2.png",
-      "https://b2b.yugtorg.com/image/data/37837_3.png"
+      "https://b2b.yugtorg.com/image/data/37837_2.png"
     ],
     "available": true,
     "price": 3510.0,
@@ -66517,26 +66359,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 792.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-27850",
-    "sku": "GP1290L5",
-    "category": "Акумулятори та елементи живлення",
-    "subcategory": "",
-    "brand": "MERLION",
-    "name": "Акумуляторна батарея MERLION AGM GP1290L5 12 V 9 Ah (СПЕЦ КЛЕМА) (150 x 65 x 95 (100)) Grey / 480",
-    "model": "GP1290L5",
-    "description": "Акумуляторна батарея MERLION AGM GP1290L5 – надійний електричний компаньйон для ваших пристроїв. Має герметичний міцний корпус, який прослужить довго і щасливо. Застосування: • джерела безперебійного живлення • у сонячних та вітрових установках; • у телекомунікаціях та промообладнанні; • в електростанціях; • у системах резервного освітлення • у складі систем відеоспостереження, сигналізації, контролю доступу • у мережах пожежно-охоронних автоматизованих комплексів Характеристики: • Кількість елементів: 6 • Напруга: 12 В • Номінальна ємність: 9 A / год. при 20 годинному розряді до 1,75 В на елемент при 25 °C • Внутрішній опір 16 мОм • Тип клем: Прапорцева 5.5 • Максимальний струм розряду: 134 А (5 секунд) • Максимальний зарядний струм: 2,7 A • Напруга заряду в буферному режимі: 13,7 В ~ 13,9 В при 25 ° С • Температурна компенсація: -3 мВ / °C / елемент • Напруга заряду в циклічному режимі: 14,6 В ~ 14,8 В при 25 ° С • Температурна компенсація: -4 мВ / °C / елемент • Діапазон робочих температур: - розряд: -15°C ~ 50°C - заряд: 0°C ~ 40°C - зберігання: 0 ° C ~ 40 ° C • Нормальний діапазон робочих температур: 25±5°C • Матеріал корпусу: пластик • Саморозрядження: - може зберігатися до 6 місяців при температурі 25 ° C, а потім рекомендується підзарядка. Щомісячний коефіцієнт саморозряду становить менше 3% при 25°C. • Вага: 2,175 кг (Допуск ± 5,0%) • Розміри (ДхШхВ): 150x65x95 мм",
-    "features": [
-      "9 Ah"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/27850.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/27850.png"
-    ],
-    "available": true,
-    "price": 820.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -67740,26 +67562,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-38030",
-    "sku": "GLO1290F2 GEL",
-    "category": "Акумулятори та елементи живлення",
-    "subcategory": "",
-    "brand": "MERLION",
-    "name": "Акумуляторна батарея MERLION ORBUS GLO1290F2 12 V 9 Ah (150 x 65 x 95 (100)) BLUE / 420",
-    "model": "GLO1290F2 GEL",
-    "description": "Характеристики уточнюються.",
-    "features": [
-      "9 Ah"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/38030.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/38030.png"
-    ],
-    "available": true,
-    "price": 820.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-32837",
     "sku": "GLO12V100Ah",
     "category": "Акумулятори та елементи живлення",
@@ -67859,48 +67661,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 681.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-13909",
-    "sku": "99-00020757",
-    "category": "Акумулятори та елементи живлення",
-    "subcategory": "",
-    "brand": "Merlion",
-    "name": "Свинцево-кислотна акумуляторна батарея",
-    "model": "MERLION GL12170M5 17 A•год 12В гелева",
-    "description": "● Тип клем - M5;● Тип батареї - GL (гелевий);● Напруга - 12 V;● Місткість - 17 A●год;● Максимальний струм розряду &ndash; 230 А;● Максимальний зарядний струм &ndash; 5,1 A;● Розміри 180х78x165 мм● Вага - 4,77 кг",
-    "features": [
-      "Вихідна напруга: 12В",
-      "Ємність: 17 А•г"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-07/GL12170M5.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-07/GL12170M5.webp"
-    ],
-    "available": true,
-    "price": 1630.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-14837",
-    "sku": "99-00022163",
-    "category": "Акумулятори та елементи живлення",
-    "subcategory": "",
-    "brand": "Merlion",
-    "name": "Свинцево-кислотна акумуляторна батарея",
-    "model": "MERLION GL1290F2 9А•г 12В",
-    "description": "● Тип акумулятора: &nbsp; &nbsp; GEL;● Вихідна напруга: &nbsp; &nbsp; 12 В;● Ємність акумулятора: 9 А&bull;г;● Розміри: 150х65x95 мм;● Вага: 2.5кг",
-    "features": [
-      "Вихідна напруга: 12В",
-      "Ємність: 9 А•г"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-09/GL1290F2.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-09/GL1290F2.webp"
-    ],
-    "available": true,
-    "price": 916.0,
     "source_supplier": "viatec"
   },
   {
@@ -70916,6 +70676,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-11824",
+    "sku": "99-00017043",
+    "category": "Акумулятори та елементи живлення",
+    "subcategory": "",
+    "brand": "Ultracell",
+    "name": "Свинцево-кислотна акумуляторна батарея",
+    "model": "Ultracell UL9-12 9A•г 12В",
+    "description": "● Напруга: 12 В;● Номінальна ємність: 9 A&bull;год при 20-годинному розряді до 1,75 В на елемент при 25 &deg;C;● Внутрішній опір 17 мОм;● Тип клем: F2;● Максимальний струм розряду: 135 А (5 секунд);● Максимальний зарядний струм: 2,7 A;● Напруга заряду в буферному режимі: 13,5 В ~ 13,8 В при 25 &deg; С;● Напруга заряду в циклічному режимі: 14,4 В ~ 15 В при 25 &deg; С;● Діапазон робочих температур:розряд: -15&deg;C ~ 50&deg;C, заряд: 0&deg;C ~ 40&deg;C, зберігання: -15&deg;C ~ 40&deg;C;● Нормальний діапазон робочих температур: 25 &plusmn; 5 &deg; C",
+    "features": [
+      "Вихідна напруга: 12 В",
+      "Ємність: 9 A/год при 20-годинному розряді до 1,75 В на елемент при 25 ° C"
+    ],
+    "image": "https://viatec.ua/upload/images/1-241/UL9-12%20AGM.webp",
+    "images": [
+      "https://viatec.ua/upload/images/1-241/UL9-12%20AGM.webp"
+    ],
+    "available": true,
+    "price": 1093.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-13912",
     "sku": "99-00020760",
     "category": "Акумулятори та елементи живлення",
@@ -71652,8 +71433,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39430.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39430.png",
-      "https://b2b.yugtorg.com/image/data/39430_1.png",
-      "https://b2b.yugtorg.com/image/data/39430_2.png"
+      "https://b2b.yugtorg.com/image/data/39430_2.png",
+      "https://b2b.yugtorg.com/image/data/39430_1.png"
     ],
     "available": true,
     "price": 137.0,
@@ -71674,8 +71455,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39428.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39428.png",
-      "https://b2b.yugtorg.com/image/data/39428_2.png",
-      "https://b2b.yugtorg.com/image/data/39428_1.png"
+      "https://b2b.yugtorg.com/image/data/39428_1.png",
+      "https://b2b.yugtorg.com/image/data/39428_2.png"
     ],
     "available": true,
     "price": 160.0,
@@ -71756,8 +71537,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39424.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39424.png",
-      "https://b2b.yugtorg.com/image/data/39424_2.png",
-      "https://b2b.yugtorg.com/image/data/39424_1.png"
+      "https://b2b.yugtorg.com/image/data/39424_1.png",
+      "https://b2b.yugtorg.com/image/data/39424_2.png"
     ],
     "available": true,
     "price": 87.0,
@@ -71776,8 +71557,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39422.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39422.png",
-      "https://b2b.yugtorg.com/image/data/39422_1.png",
-      "https://b2b.yugtorg.com/image/data/39422_2.png"
+      "https://b2b.yugtorg.com/image/data/39422_2.png",
+      "https://b2b.yugtorg.com/image/data/39422_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -71837,8 +71618,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/39431.png",
       "https://b2b.yugtorg.com/image/data/39431_1.png",
-      "https://b2b.yugtorg.com/image/data/39431_3.png",
-      "https://b2b.yugtorg.com/image/data/39431_2.png"
+      "https://b2b.yugtorg.com/image/data/39431_2.png",
+      "https://b2b.yugtorg.com/image/data/39431_3.png"
     ],
     "available": true,
     "price": 108.0,
@@ -72513,6 +72294,26 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-22405",
+    "sku": "99-10039312",
+    "category": "Акумулятори та елементи живлення",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Батарейки",
+    "model": "СolorWay Alkaline Power лужні 9V/6LR61 (1шт) blister",
+    "description": "● Типорозмір: 6LR61;● Кількість в упаковці: 1;● Напруга: 9B",
+    "features": [
+      "Вихідна напруга: 9V"
+    ],
+    "image": "https://viatec.ua/upload/2/CW-BA6LR61-1BL03.webp",
+    "images": [
+      "https://viatec.ua/upload/2/CW-BA6LR61-1BL03.webp"
+    ],
+    "available": true,
+    "price": 99.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-22406",
     "sku": "99-10039313",
     "category": "Акумулятори та елементи живлення",
@@ -72590,6 +72391,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 149.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-22410",
+    "sku": "99-10039317",
+    "category": "Акумулятори та елементи живлення",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Батарейки",
+    "model": "СolorWay Alkaline Power лужні AAA (24шт) plastic box",
+    "description": "● Типорозмір: AAA;● Кількість в упаковці: 24;● Напруга: 1.5В",
+    "features": [
+      "Вихідна напруга: 1.5В"
+    ],
+    "image": "https://viatec.ua/upload/2/clrw24aaa.webp",
+    "images": [
+      "https://viatec.ua/upload/2/clrw24aaa.webp"
+    ],
+    "available": true,
+    "price": 399.0,
     "source_supplier": "viatec"
   },
   {
@@ -72681,8 +72502,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45551.png",
       "https://b2b.yugtorg.com/image/data/45551_1.png",
-      "https://b2b.yugtorg.com/image/data/45551_3.png",
-      "https://b2b.yugtorg.com/image/data/45551_2.png"
+      "https://b2b.yugtorg.com/image/data/45551_2.png",
+      "https://b2b.yugtorg.com/image/data/45551_3.png"
     ],
     "available": true,
     "price": 28000.0,
@@ -72795,8 +72616,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45571.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45571.png",
-      "https://b2b.yugtorg.com/image/data/45571_1.png",
-      "https://b2b.yugtorg.com/image/data/45571_2.png"
+      "https://b2b.yugtorg.com/image/data/45571_2.png",
+      "https://b2b.yugtorg.com/image/data/45571_1.png"
     ],
     "available": true,
     "price": 17000.0,
@@ -72896,8 +72717,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/48761.png",
       "https://b2b.yugtorg.com/image/data/48761_2.png",
-      "https://b2b.yugtorg.com/image/data/48761_3.png",
       "https://b2b.yugtorg.com/image/data/48761_1.png",
+      "https://b2b.yugtorg.com/image/data/48761_3.png",
       "https://b2b.yugtorg.com/image/data/48761_4.png"
     ],
     "available": true,
@@ -72941,14 +72762,14 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36486.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36486.png",
+      "https://b2b.yugtorg.com/image/data/36486_5.png",
+      "https://b2b.yugtorg.com/image/data/36486_6.png",
       "https://b2b.yugtorg.com/image/data/36486_3.png",
       "https://b2b.yugtorg.com/image/data/36486_2.png",
+      "https://b2b.yugtorg.com/image/data/36486_1.png",
       "https://b2b.yugtorg.com/image/data/36486_4.png",
       "https://b2b.yugtorg.com/image/data/36486_8.png",
-      "https://b2b.yugtorg.com/image/data/36486_1.png",
-      "https://b2b.yugtorg.com/image/data/36486_7.png",
-      "https://b2b.yugtorg.com/image/data/36486_6.png",
-      "https://b2b.yugtorg.com/image/data/36486_5.png"
+      "https://b2b.yugtorg.com/image/data/36486_7.png"
     ],
     "available": true,
     "price": 105750.0,
@@ -72998,9 +72819,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48954.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48954.png",
+      "https://b2b.yugtorg.com/image/data/48954_1.png",
       "https://b2b.yugtorg.com/image/data/48954_3.png",
-      "https://b2b.yugtorg.com/image/data/48954_2.png",
-      "https://b2b.yugtorg.com/image/data/48954_1.png"
+      "https://b2b.yugtorg.com/image/data/48954_2.png"
     ],
     "available": true,
     "price": 105750.0,
@@ -73023,10 +72844,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37966.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37966.png",
-      "https://b2b.yugtorg.com/image/data/37966_1.png",
       "https://b2b.yugtorg.com/image/data/37966_3.png",
+      "https://b2b.yugtorg.com/image/data/37966_2.png",
       "https://b2b.yugtorg.com/image/data/37966_4.png",
-      "https://b2b.yugtorg.com/image/data/37966_2.png"
+      "https://b2b.yugtorg.com/image/data/37966_1.png"
     ],
     "available": true,
     "price": 124553.0,
@@ -73069,9 +72890,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37950.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37950.png",
+      "https://b2b.yugtorg.com/image/data/37950_3.png",
       "https://b2b.yugtorg.com/image/data/37950_2.png",
-      "https://b2b.yugtorg.com/image/data/37950_1.png",
-      "https://b2b.yugtorg.com/image/data/37950_3.png"
+      "https://b2b.yugtorg.com/image/data/37950_1.png"
     ],
     "available": true,
     "price": 152753.0,
@@ -73138,10 +72959,10 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/35647.png",
       "https://b2b.yugtorg.com/image/data/35647_1.png",
-      "https://b2b.yugtorg.com/image/data/35647_3.png",
-      "https://b2b.yugtorg.com/image/data/35647_4.png",
-      "https://b2b.yugtorg.com/image/data/35647_6.png",
       "https://b2b.yugtorg.com/image/data/35647_2.png",
+      "https://b2b.yugtorg.com/image/data/35647_6.png",
+      "https://b2b.yugtorg.com/image/data/35647_4.png",
+      "https://b2b.yugtorg.com/image/data/35647_3.png",
       "https://b2b.yugtorg.com/image/data/35647_5.png"
     ],
     "available": true,
@@ -73165,13 +72986,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31242.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31242.png",
-      "https://b2b.yugtorg.com/image/data/31242_6.png",
-      "https://b2b.yugtorg.com/image/data/31242_8.png",
-      "https://b2b.yugtorg.com/image/data/31242_4.png",
-      "https://b2b.yugtorg.com/image/data/31242_3.png",
-      "https://b2b.yugtorg.com/image/data/31242_2.png",
       "https://b2b.yugtorg.com/image/data/31242_1.png",
+      "https://b2b.yugtorg.com/image/data/31242_3.png",
+      "https://b2b.yugtorg.com/image/data/31242_4.png",
+      "https://b2b.yugtorg.com/image/data/31242_2.png",
+      "https://b2b.yugtorg.com/image/data/31242_8.png",
       "https://b2b.yugtorg.com/image/data/31242_5.png",
+      "https://b2b.yugtorg.com/image/data/31242_6.png",
       "https://b2b.yugtorg.com/image/data/31242_7.png"
     ],
     "available": true,
@@ -73198,13 +73019,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38060.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38060.png",
-      "https://b2b.yugtorg.com/image/data/38060_6.png",
       "https://b2b.yugtorg.com/image/data/38060_7.png",
-      "https://b2b.yugtorg.com/image/data/38060_4.png",
-      "https://b2b.yugtorg.com/image/data/38060_2.png",
-      "https://b2b.yugtorg.com/image/data/38060_1.png",
+      "https://b2b.yugtorg.com/image/data/38060_6.png",
+      "https://b2b.yugtorg.com/image/data/38060_5.png",
       "https://b2b.yugtorg.com/image/data/38060_3.png",
-      "https://b2b.yugtorg.com/image/data/38060_5.png"
+      "https://b2b.yugtorg.com/image/data/38060_1.png",
+      "https://b2b.yugtorg.com/image/data/38060_4.png",
+      "https://b2b.yugtorg.com/image/data/38060_2.png"
     ],
     "available": true,
     "price": 64628.0,
@@ -73229,8 +73050,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49471.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49471.png",
-      "https://b2b.yugtorg.com/image/data/49471_2.png",
       "https://b2b.yugtorg.com/image/data/49471_1.png",
+      "https://b2b.yugtorg.com/image/data/49471_2.png",
       "https://b2b.yugtorg.com/image/data/49471_3.png"
     ],
     "available": true,
@@ -73253,8 +73074,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38428.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38428.png",
-      "https://b2b.yugtorg.com/image/data/38428_2.png",
       "https://b2b.yugtorg.com/image/data/38428_3.png",
+      "https://b2b.yugtorg.com/image/data/38428_2.png",
       "https://b2b.yugtorg.com/image/data/38428_1.png"
     ],
     "available": true,
@@ -73281,9 +73102,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48512.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48512.png",
-      "https://b2b.yugtorg.com/image/data/48512_1.png",
+      "https://b2b.yugtorg.com/image/data/48512_3.png",
       "https://b2b.yugtorg.com/image/data/48512_2.png",
-      "https://b2b.yugtorg.com/image/data/48512_3.png"
+      "https://b2b.yugtorg.com/image/data/48512_1.png"
     ],
     "available": true,
     "price": 75203.0,
@@ -73305,9 +73126,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37947.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37947.png",
+      "https://b2b.yugtorg.com/image/data/37947_1.png",
       "https://b2b.yugtorg.com/image/data/37947_3.png",
-      "https://b2b.yugtorg.com/image/data/37947_2.png",
-      "https://b2b.yugtorg.com/image/data/37947_1.png"
+      "https://b2b.yugtorg.com/image/data/37947_2.png"
     ],
     "available": true,
     "price": 126315.0,
@@ -73330,11 +73151,11 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/38426.png",
       "https://b2b.yugtorg.com/image/data/38426_3.png",
-      "https://b2b.yugtorg.com/image/data/38426_1.png",
-      "https://b2b.yugtorg.com/image/data/38426_2.png"
+      "https://b2b.yugtorg.com/image/data/38426_2.png",
+      "https://b2b.yugtorg.com/image/data/38426_1.png"
     ],
     "available": true,
-    "price": 152753.0,
+    "price": 135000.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -73354,10 +73175,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46644.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46644.png",
-      "https://b2b.yugtorg.com/image/data/46644_1.png",
-      "https://b2b.yugtorg.com/image/data/46644_4.png",
       "https://b2b.yugtorg.com/image/data/46644_3.png",
-      "https://b2b.yugtorg.com/image/data/46644_2.png"
+      "https://b2b.yugtorg.com/image/data/46644_2.png",
+      "https://b2b.yugtorg.com/image/data/46644_4.png",
+      "https://b2b.yugtorg.com/image/data/46644_1.png"
     ],
     "available": true,
     "price": 461190.0,
@@ -73408,8 +73229,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38658.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38658.png",
-      "https://b2b.yugtorg.com/image/data/38658_2.png",
       "https://b2b.yugtorg.com/image/data/38658_3.png",
+      "https://b2b.yugtorg.com/image/data/38658_2.png",
       "https://b2b.yugtorg.com/image/data/38658_1.png"
     ],
     "available": true,
@@ -73683,31 +73504,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "viatec-18690",
-    "sku": "99-10027934",
-    "category": "Альтернативна енергетика",
-    "subcategory": "",
-    "brand": "Deye",
-    "name": "Інвертор",
-    "model": "Deye SUN-12K-SG05LP3-EU-SM2 трифазний чиста синусоїда",
-    "description": "● Діапазон напруги батареї (B) 40-60;● Макс. зарядний струм (А) 240;● Макс. вхідна потужність фотоелектричних модулів (Вт) 24000;● Діапазон напруги MPPT (B) 200&ndash;650;● Номінальна вхідна/вихідна потужність змінного струму (Вт) 12000;● Інтерфейс зв'язку RS485/RS232/CAN;● IP 65",
-    "features": [
-      "Вихідна потужність, Вт: 12 000",
-      "Потужність сонячних панелей, Вт: 24 000",
-      "Напруга батареї, В: 40-60",
-      "Напруга сонячних панелей, В: 200-650",
-      "Струм зарядки батареї, А: 240",
-      "Струм сонячних панелей, А: 39+39"
-    ],
-    "image": "https://viatec.ua/upload/2/sun3-4-5-6-8-10-12ksg0.webp",
-    "images": [
-      "https://viatec.ua/upload/2/sun3-4-5-6-8-10-12ksg0.webp"
-    ],
-    "available": true,
-    "price": 87825.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-22778",
     "sku": "99-10040127",
     "category": "Альтернативна енергетика",
@@ -73776,8 +73572,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/47651.png",
       "https://b2b.yugtorg.com/image/data/47651_3.png",
-      "https://b2b.yugtorg.com/image/data/47651_2.png",
-      "https://b2b.yugtorg.com/image/data/47651_1.png"
+      "https://b2b.yugtorg.com/image/data/47651_1.png",
+      "https://b2b.yugtorg.com/image/data/47651_2.png"
     ],
     "available": true,
     "price": 3660.0,
@@ -73798,8 +73594,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46216.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46216.png",
-      "https://b2b.yugtorg.com/image/data/46216_2.png",
-      "https://b2b.yugtorg.com/image/data/46216_1.png"
+      "https://b2b.yugtorg.com/image/data/46216_1.png",
+      "https://b2b.yugtorg.com/image/data/46216_2.png"
     ],
     "available": true,
     "price": 2888.0,
@@ -73966,31 +73762,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-22196",
-    "sku": "99-10038927",
-    "category": "Альтернативна енергетика",
-    "subcategory": "",
-    "brand": "Felicity",
-    "name": "Інвертор",
-    "model": "Felicity IVEM6048-II 6KVA 48V MPPT(90V-450V) однофазний чиста синусоїда",
-    "description": "● Номінальна потужність: 6000 ВА / 6000 Вт;● Напруга акумулятора: 48 В;● Максимальна вхідна потужність: 7500 Вт;● Максимальний струм заряду: 120 А;● Максимальний вхідний струм: 27 А;● Максимальний струм заряду від PV: 120 А;● Мінімальна напруга запуску: 95 В;● Паралельна робота: до 12 одиниць;● Інтерфейси: RS232, CAN, RS485, Wi-Fi (вбудований)",
-    "features": [
-      "Вихідна потужність, Вт: 6 000",
-      "Потужність сонячних панелей, Вт: 7500",
-      "Напруга батареї, В: 48",
-      "Напруга сонячних панелей, В: 90-450",
-      "Струм зарядки батареї, А: 120",
-      "Струм сонячних панелей, А: 120"
-    ],
-    "image": "https://viatec.ua/upload/2/em6048-ii.webp",
-    "images": [
-      "https://viatec.ua/upload/2/em6048-ii.webp"
-    ],
-    "available": true,
-    "price": 29895.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "yugtorg-48805",
     "sku": "IVAM6048P1G1",
     "category": "Альтернативна енергетика",
@@ -74010,8 +73781,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48805.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48805.png",
-      "https://b2b.yugtorg.com/image/data/48805_1.png",
       "https://b2b.yugtorg.com/image/data/48805_2.png",
+      "https://b2b.yugtorg.com/image/data/48805_1.png",
       "https://b2b.yugtorg.com/image/data/48805_3.png"
     ],
     "available": true,
@@ -74039,8 +73810,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/48852.png",
       "https://b2b.yugtorg.com/image/data/48852_3.png",
-      "https://b2b.yugtorg.com/image/data/48852_1.png",
-      "https://b2b.yugtorg.com/image/data/48852_2.png"
+      "https://b2b.yugtorg.com/image/data/48852_2.png",
+      "https://b2b.yugtorg.com/image/data/48852_1.png"
     ],
     "available": true,
     "price": 12638.0,
@@ -74067,8 +73838,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/44988.png",
       "https://b2b.yugtorg.com/image/data/44988_3.png",
-      "https://b2b.yugtorg.com/image/data/44988_2.png",
-      "https://b2b.yugtorg.com/image/data/44988_1.png"
+      "https://b2b.yugtorg.com/image/data/44988_1.png",
+      "https://b2b.yugtorg.com/image/data/44988_2.png"
     ],
     "available": true,
     "price": 47003.0,
@@ -74093,9 +73864,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45561.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45561.png",
-      "https://b2b.yugtorg.com/image/data/45561_3.png",
+      "https://b2b.yugtorg.com/image/data/45561_1.png",
       "https://b2b.yugtorg.com/image/data/45561_2.png",
-      "https://b2b.yugtorg.com/image/data/45561_1.png"
+      "https://b2b.yugtorg.com/image/data/45561_3.png"
     ],
     "available": true,
     "price": 22328.0,
@@ -74166,13 +73937,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46986.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46986.png",
-      "https://b2b.yugtorg.com/image/data/46986_1.png",
-      "https://b2b.yugtorg.com/image/data/46986_4.png",
-      "https://b2b.yugtorg.com/image/data/46986_3.png",
       "https://b2b.yugtorg.com/image/data/46986_6.png",
       "https://b2b.yugtorg.com/image/data/46986_2.png",
-      "https://b2b.yugtorg.com/image/data/46986_7.png",
+      "https://b2b.yugtorg.com/image/data/46986_1.png",
+      "https://b2b.yugtorg.com/image/data/46986_3.png",
       "https://b2b.yugtorg.com/image/data/46986_8.png",
+      "https://b2b.yugtorg.com/image/data/46986_7.png",
+      "https://b2b.yugtorg.com/image/data/46986_4.png",
       "https://b2b.yugtorg.com/image/data/46986_5.png"
     ],
     "available": true,
@@ -74196,13 +73967,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45461.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45461.png",
-      "https://b2b.yugtorg.com/image/data/45461_4.png",
-      "https://b2b.yugtorg.com/image/data/45461_1.png",
-      "https://b2b.yugtorg.com/image/data/45461_2.png",
-      "https://b2b.yugtorg.com/image/data/45461_3.png",
-      "https://b2b.yugtorg.com/image/data/45461_5.png",
       "https://b2b.yugtorg.com/image/data/45461_6.png",
-      "https://b2b.yugtorg.com/image/data/45461_7.png"
+      "https://b2b.yugtorg.com/image/data/45461_7.png",
+      "https://b2b.yugtorg.com/image/data/45461_5.png",
+      "https://b2b.yugtorg.com/image/data/45461_3.png",
+      "https://b2b.yugtorg.com/image/data/45461_4.png",
+      "https://b2b.yugtorg.com/image/data/45461_2.png",
+      "https://b2b.yugtorg.com/image/data/45461_1.png"
     ],
     "available": true,
     "price": 146880.0,
@@ -74221,12 +73992,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48107.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48107.png",
-      "https://b2b.yugtorg.com/image/data/48107_3.png",
       "https://b2b.yugtorg.com/image/data/48107_1.png",
-      "https://b2b.yugtorg.com/image/data/48107_6.png",
+      "https://b2b.yugtorg.com/image/data/48107_4.png",
       "https://b2b.yugtorg.com/image/data/48107_5.png",
+      "https://b2b.yugtorg.com/image/data/48107_3.png",
       "https://b2b.yugtorg.com/image/data/48107_2.png",
-      "https://b2b.yugtorg.com/image/data/48107_4.png"
+      "https://b2b.yugtorg.com/image/data/48107_6.png"
     ],
     "available": true,
     "price": 114563.0,
@@ -74245,14 +74016,14 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45783.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45783.png",
-      "https://b2b.yugtorg.com/image/data/45783_1.png",
-      "https://b2b.yugtorg.com/image/data/45783_2.png",
-      "https://b2b.yugtorg.com/image/data/45783_3.png",
-      "https://b2b.yugtorg.com/image/data/45783_4.png",
       "https://b2b.yugtorg.com/image/data/45783_6.png",
+      "https://b2b.yugtorg.com/image/data/45783_5.png",
+      "https://b2b.yugtorg.com/image/data/45783_3.png",
+      "https://b2b.yugtorg.com/image/data/45783_2.png",
+      "https://b2b.yugtorg.com/image/data/45783_1.png",
       "https://b2b.yugtorg.com/image/data/45783_7.png",
       "https://b2b.yugtorg.com/image/data/45783_8.png",
-      "https://b2b.yugtorg.com/image/data/45783_5.png"
+      "https://b2b.yugtorg.com/image/data/45783_4.png"
     ],
     "available": true,
     "price": 176250.0,
@@ -74301,10 +74072,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47728.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47728.png",
-      "https://b2b.yugtorg.com/image/data/47728_4.png",
-      "https://b2b.yugtorg.com/image/data/47728_5.png",
-      "https://b2b.yugtorg.com/image/data/47728_3.png",
       "https://b2b.yugtorg.com/image/data/47728_2.png",
+      "https://b2b.yugtorg.com/image/data/47728_4.png",
+      "https://b2b.yugtorg.com/image/data/47728_3.png",
+      "https://b2b.yugtorg.com/image/data/47728_5.png",
       "https://b2b.yugtorg.com/image/data/47728_1.png"
     ],
     "available": true,
@@ -74331,8 +74102,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37995.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37995.png",
-      "https://b2b.yugtorg.com/image/data/37995_1.png",
       "https://b2b.yugtorg.com/image/data/37995_2.png",
+      "https://b2b.yugtorg.com/image/data/37995_1.png",
       "https://b2b.yugtorg.com/image/data/37995_3.png"
     ],
     "available": true,
@@ -74360,9 +74131,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/37993.png",
       "https://b2b.yugtorg.com/image/data/37993_4.png",
-      "https://b2b.yugtorg.com/image/data/37993_1.png",
       "https://b2b.yugtorg.com/image/data/37993_3.png",
-      "https://b2b.yugtorg.com/image/data/37993_2.png"
+      "https://b2b.yugtorg.com/image/data/37993_2.png",
+      "https://b2b.yugtorg.com/image/data/37993_1.png"
     ],
     "available": true,
     "price": 51705.0,
@@ -74388,11 +74159,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45767.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45767.png",
-      "https://b2b.yugtorg.com/image/data/45767_2.png",
-      "https://b2b.yugtorg.com/image/data/45767_3.png",
       "https://b2b.yugtorg.com/image/data/45767_4.png",
-      "https://b2b.yugtorg.com/image/data/45767_1.png",
-      "https://b2b.yugtorg.com/image/data/45767_5.png"
+      "https://b2b.yugtorg.com/image/data/45767_5.png",
+      "https://b2b.yugtorg.com/image/data/45767_3.png",
+      "https://b2b.yugtorg.com/image/data/45767_2.png",
+      "https://b2b.yugtorg.com/image/data/45767_1.png"
     ],
     "available": true,
     "price": 49943.0,
@@ -74411,15 +74182,15 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46805.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46805.png",
-      "https://b2b.yugtorg.com/image/data/46805_9.png",
-      "https://b2b.yugtorg.com/image/data/46805_8.png",
-      "https://b2b.yugtorg.com/image/data/46805_7.png",
-      "https://b2b.yugtorg.com/image/data/46805_6.png",
+      "https://b2b.yugtorg.com/image/data/46805_1.png",
       "https://b2b.yugtorg.com/image/data/46805_5.png",
       "https://b2b.yugtorg.com/image/data/46805_3.png",
       "https://b2b.yugtorg.com/image/data/46805_4.png",
-      "https://b2b.yugtorg.com/image/data/46805_2.png",
-      "https://b2b.yugtorg.com/image/data/46805_1.png"
+      "https://b2b.yugtorg.com/image/data/46805_6.png",
+      "https://b2b.yugtorg.com/image/data/46805_7.png",
+      "https://b2b.yugtorg.com/image/data/46805_8.png",
+      "https://b2b.yugtorg.com/image/data/46805_9.png",
+      "https://b2b.yugtorg.com/image/data/46805_2.png"
     ],
     "available": true,
     "price": 223253.0,
@@ -75232,24 +75003,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-11010",
-    "sku": "99-00015649",
-    "category": "Альтернативна енергетика",
-    "subcategory": "",
-    "brand": "Kripter",
-    "name": "Профіль (2шт)",
-    "model": "Al Light D L3300",
-    "description": "Вимоги щодо експлуатації- Не рідше, ніж 1 раз на рік проводити візуальний огляд конструкцій, деталей, що труться, з'єднань елементів конструкцій і кріплень ФЕМ, на предмет появи корозії- У разі необхідності заміни комплектуючих, використовувати тільки елементи, що поставляються, або рекомендовані виробником",
-    "features": [],
-    "image": "https://viatec.ua/upload/images/prod/2023-09/profil.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-09/profil.webp"
-    ],
-    "available": true,
-    "price": 2669.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-11009",
     "sku": "99-00015648",
     "category": "Альтернативна енергетика",
@@ -75402,6 +75155,33 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "yugtorg-48110",
+    "sku": "PV18-2012PRO",
+    "category": "Альтернативна енергетика",
+    "subcategory": "",
+    "brand": "MUST",
+    "name": "Автономний інвертор (off-grid) MUST PV18-2012PRO, 2000W / 1600W, 12V, струм заряду 80A, RS485 / CAN, 170-280V, MPPT (80А, 30-320 Vdc), 318х369х121 мм. 6.2 кг.",
+    "model": "PV18-2012PRO",
+    "description": "Автономний інвертор MUST PV18-2012PRO — рішення для системи електроживлення off-grid з напругою 12 В. Сонячний інвертор з MPPT підходить для організації автономного живлення будинку або дачі за умови добору сумісних акумуляторів, сонячних панелей і навантаження. Модель поєднує зарядну функцію з інтерфейсами Wi-Fi, RS485 та CAN. Особливості - Формат off-grid для автономної системи електроживлення. - MPPT-контролер для роботи із сонячними панелями. - Зарядна функція із зазначеним струмом 80 А. - Інтерфейси зв’язку: Wi-Fi, RS485, CAN. Характеристики • Бренд: MUST • Модель: PV18-2012PRO • Тип: автономний інвертор (off-grid) • Потужність: 2000 / 1600 Вт (значення з назви) • Напруга: 12 В • Струм заряду: 80 A • Діапазон напруги: 170–280 В • Контролер: MPPT • Струм MPPT: 80 A • Напруга MPPT: 30–320 Vdc • Інтерфейси: Wi-Fi, RS485, CAN • Розміри: 318 × 369 × 121 мм • Маса: 6.2 кг",
+    "features": [
+      "Wi-Fi",
+      "121 мм",
+      "2000W",
+      "1600W",
+      "1600 Вт"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/48110.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/48110.png",
+      "https://b2b.yugtorg.com/image/data/48110_2.png",
+      "https://b2b.yugtorg.com/image/data/48110_3.png",
+      "https://b2b.yugtorg.com/image/data/48110_1.png"
+    ],
+    "available": true,
+    "price": 17768.0,
+    "source_supplier": "yugtorg"
+  },
+  {
     "id": "yugtorg-37156",
     "sku": "PV18-3224VPM II",
     "category": "Альтернативна енергетика",
@@ -75420,9 +75200,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37156.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37156.png",
-      "https://b2b.yugtorg.com/image/data/37156_1.png",
-      "https://b2b.yugtorg.com/image/data/37156_2.png",
       "https://b2b.yugtorg.com/image/data/37156_3.png",
+      "https://b2b.yugtorg.com/image/data/37156_2.png",
+      "https://b2b.yugtorg.com/image/data/37156_1.png",
       "https://b2b.yugtorg.com/image/data/37156_4.png"
     ],
     "available": true,
@@ -75617,9 +75397,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45505.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45505.png",
-      "https://b2b.yugtorg.com/image/data/45505_2.png",
       "https://b2b.yugtorg.com/image/data/45505_1.png",
-      "https://b2b.yugtorg.com/image/data/45505_3.png"
+      "https://b2b.yugtorg.com/image/data/45505_3.png",
+      "https://b2b.yugtorg.com/image/data/45505_2.png"
     ],
     "available": true,
     "price": 14580.0,
@@ -75708,8 +75488,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/28891.png",
       "https://b2b.yugtorg.com/image/data/28891_3.png",
-      "https://b2b.yugtorg.com/image/data/28891_2.png",
-      "https://b2b.yugtorg.com/image/data/28891_1.png"
+      "https://b2b.yugtorg.com/image/data/28891_1.png",
+      "https://b2b.yugtorg.com/image/data/28891_2.png"
     ],
     "available": true,
     "price": 14580.0,
@@ -75918,11 +75698,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/28486.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/28486.png",
+      "https://b2b.yugtorg.com/image/data/28486_6.png",
       "https://b2b.yugtorg.com/image/data/28486_4.png",
       "https://b2b.yugtorg.com/image/data/28486_3.png",
-      "https://b2b.yugtorg.com/image/data/28486_6.png",
-      "https://b2b.yugtorg.com/image/data/28486_1.png",
       "https://b2b.yugtorg.com/image/data/28486_5.png",
+      "https://b2b.yugtorg.com/image/data/28486_1.png",
       "https://b2b.yugtorg.com/image/data/28486_2.png"
     ],
     "available": true,
@@ -75967,10 +75747,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/10329.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/10329.png",
-      "https://b2b.yugtorg.com/image/data/10329_4.png",
       "https://b2b.yugtorg.com/image/data/10329_3.png",
+      "https://b2b.yugtorg.com/image/data/10329_1.png",
       "https://b2b.yugtorg.com/image/data/10329_2.png",
-      "https://b2b.yugtorg.com/image/data/10329_1.png"
+      "https://b2b.yugtorg.com/image/data/10329_4.png"
     ],
     "available": true,
     "price": 21940.0,
@@ -76014,12 +75794,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/28485.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/28485.png",
-      "https://b2b.yugtorg.com/image/data/28485_3.png",
       "https://b2b.yugtorg.com/image/data/28485_6.png",
-      "https://b2b.yugtorg.com/image/data/28485_5.png",
       "https://b2b.yugtorg.com/image/data/28485_4.png",
       "https://b2b.yugtorg.com/image/data/28485_2.png",
-      "https://b2b.yugtorg.com/image/data/28485_1.png"
+      "https://b2b.yugtorg.com/image/data/28485_3.png",
+      "https://b2b.yugtorg.com/image/data/28485_1.png",
+      "https://b2b.yugtorg.com/image/data/28485_5.png"
     ],
     "available": true,
     "price": 40000.0,
@@ -76108,9 +75888,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36714.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36714.png",
+      "https://b2b.yugtorg.com/image/data/36714_1.png",
       "https://b2b.yugtorg.com/image/data/36714_2.png",
-      "https://b2b.yugtorg.com/image/data/36714_3.png",
-      "https://b2b.yugtorg.com/image/data/36714_1.png"
+      "https://b2b.yugtorg.com/image/data/36714_3.png"
     ],
     "available": true,
     "price": 440.0,
@@ -76327,8 +76107,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33395.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33395.png",
-      "https://b2b.yugtorg.com/image/data/33395_2.png",
       "https://b2b.yugtorg.com/image/data/33395_3.png",
+      "https://b2b.yugtorg.com/image/data/33395_2.png",
       "https://b2b.yugtorg.com/image/data/33395_1.png"
     ],
     "available": true,
@@ -76351,9 +76131,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/29798.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/29798.png",
-      "https://b2b.yugtorg.com/image/data/29798_1.png",
       "https://b2b.yugtorg.com/image/data/29798_2.png",
-      "https://b2b.yugtorg.com/image/data/29798_3.png"
+      "https://b2b.yugtorg.com/image/data/29798_3.png",
+      "https://b2b.yugtorg.com/image/data/29798_1.png"
     ],
     "available": true,
     "price": 57000.0,
@@ -76446,9 +76226,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/37519.png",
       "https://b2b.yugtorg.com/image/data/37519_1.png",
-      "https://b2b.yugtorg.com/image/data/37519_2.png",
       "https://b2b.yugtorg.com/image/data/37519_4.png",
-      "https://b2b.yugtorg.com/image/data/37519_3.png"
+      "https://b2b.yugtorg.com/image/data/37519_3.png",
+      "https://b2b.yugtorg.com/image/data/37519_2.png"
     ],
     "available": true,
     "price": 52000.0,
@@ -77184,8 +76964,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21280.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21280.png",
-      "https://b2b.yugtorg.com/image/data/21280_2.png",
-      "https://b2b.yugtorg.com/image/data/21280_1.png"
+      "https://b2b.yugtorg.com/image/data/21280_1.png",
+      "https://b2b.yugtorg.com/image/data/21280_2.png"
     ],
     "available": true,
     "price": 355.0,
@@ -77250,8 +77030,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37831.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37831.png",
-      "https://b2b.yugtorg.com/image/data/37831_1.png",
-      "https://b2b.yugtorg.com/image/data/37831_2.png"
+      "https://b2b.yugtorg.com/image/data/37831_2.png",
+      "https://b2b.yugtorg.com/image/data/37831_1.png"
     ],
     "available": true,
     "price": 940.0,
@@ -77294,8 +77074,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48172.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48172.png",
-      "https://b2b.yugtorg.com/image/data/48172_1.png",
-      "https://b2b.yugtorg.com/image/data/48172_2.png"
+      "https://b2b.yugtorg.com/image/data/48172_2.png",
+      "https://b2b.yugtorg.com/image/data/48172_1.png"
     ],
     "available": true,
     "price": 4598.0,
@@ -77314,9 +77094,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31722.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31722.png",
-      "https://b2b.yugtorg.com/image/data/31722_3.png",
+      "https://b2b.yugtorg.com/image/data/31722_1.png",
       "https://b2b.yugtorg.com/image/data/31722_2.png",
-      "https://b2b.yugtorg.com/image/data/31722_1.png"
+      "https://b2b.yugtorg.com/image/data/31722_3.png"
     ],
     "available": true,
     "price": 640.0,
@@ -77336,8 +77116,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/31723.png",
       "https://b2b.yugtorg.com/image/data/31723_2.png",
-      "https://b2b.yugtorg.com/image/data/31723_1.png",
-      "https://b2b.yugtorg.com/image/data/31723_3.png"
+      "https://b2b.yugtorg.com/image/data/31723_3.png",
+      "https://b2b.yugtorg.com/image/data/31723_1.png"
     ],
     "available": true,
     "price": 700.0,
@@ -77445,8 +77225,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48849.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48849.png",
-      "https://b2b.yugtorg.com/image/data/48849_1.png",
-      "https://b2b.yugtorg.com/image/data/48849_2.png"
+      "https://b2b.yugtorg.com/image/data/48849_2.png",
+      "https://b2b.yugtorg.com/image/data/48849_1.png"
     ],
     "available": true,
     "price": 299.0,
@@ -77472,8 +77252,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/37571.png",
       "https://b2b.yugtorg.com/image/data/37571_2.png",
-      "https://b2b.yugtorg.com/image/data/37571_4.png",
       "https://b2b.yugtorg.com/image/data/37571_1.png",
+      "https://b2b.yugtorg.com/image/data/37571_4.png",
       "https://b2b.yugtorg.com/image/data/37571_3.png"
     ],
     "available": true,
@@ -77493,8 +77273,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36632.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36632.png",
-      "https://b2b.yugtorg.com/image/data/36632_1.png",
-      "https://b2b.yugtorg.com/image/data/36632_2.png"
+      "https://b2b.yugtorg.com/image/data/36632_2.png",
+      "https://b2b.yugtorg.com/image/data/36632_1.png"
     ],
     "available": true,
     "price": 1870.0,
@@ -77515,8 +77295,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36630.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36630.png",
-      "https://b2b.yugtorg.com/image/data/36630_2.png",
-      "https://b2b.yugtorg.com/image/data/36630_1.png"
+      "https://b2b.yugtorg.com/image/data/36630_1.png",
+      "https://b2b.yugtorg.com/image/data/36630_2.png"
     ],
     "available": true,
     "price": 1400.0,
@@ -77625,8 +77405,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/41234.png",
       "https://b2b.yugtorg.com/image/data/41234_1.png",
-      "https://b2b.yugtorg.com/image/data/41234_2.png",
-      "https://b2b.yugtorg.com/image/data/41234_3.png"
+      "https://b2b.yugtorg.com/image/data/41234_3.png",
+      "https://b2b.yugtorg.com/image/data/41234_2.png"
     ],
     "available": true,
     "price": 2225.0,
@@ -77685,38 +77465,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33227.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33227.png",
-      "https://b2b.yugtorg.com/image/data/33227_2.png",
+      "https://b2b.yugtorg.com/image/data/33227_3.png",
       "https://b2b.yugtorg.com/image/data/33227_4.png",
-      "https://b2b.yugtorg.com/image/data/33227_3.png"
+      "https://b2b.yugtorg.com/image/data/33227_2.png"
     ],
     "available": true,
     "price": 145.0,
     "source_supplier": "yugtorg"
-  },
-  {
-    "id": "viatec-22550",
-    "sku": "99-10039580",
-    "category": "Альтернативна енергетика",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Автономний інвертор",
-    "model": "ANENJI ANJ-HHP-II-6.2KP-WIFI 6200W 48V",
-    "description": "● Номінальна потужність &ndash; 6200 Вт;● Робота з акумуляторами 48В;● Вбудований MPPT-контролер 60-500В DC;● Максимальний зарядний струм &ndash; 80 А;● Чиста синусоїда на виході;● Інтерфейси: Wi-Fi, RS485, RS232;● Розміри: 450&times;300&times;130 мм;● Вага: 12 кг.",
-    "features": [
-      "Вихідна потужність, Вт: 6 200",
-      "Напруга батареї, В: 48",
-      "Напруга сонячних панелей, В: 60–500",
-      "Струм зарядки батареї, А: 80",
-      "WIFI",
-      "Wi-Fi"
-    ],
-    "image": "https://viatec.ua/upload/2/ANENJIANJ-HHP-II-62KP.webp",
-    "images": [
-      "https://viatec.ua/upload/2/ANENJIANJ-HHP-II-62KP.webp"
-    ],
-    "available": true,
-    "price": 28001.0,
-    "source_supplier": "viatec"
   },
   {
     "id": "viatec-21174",
@@ -77987,6 +77742,26 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-10457",
+    "sku": "99-00014688",
+    "category": "Відеореєстратори та накопичувачі",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Відеореєстратор",
+    "model": "Ajax NVR (16ch) (8EU) white",
+    "description": "Інтегруйте сторонні камери в систему Ajax без зайвого клопоту. NVR забезпечує повну синхронізацію камери з охоронними пристроями. Зручна навігація: всі події відображаються в журналі і прив&rsquo;язані до часових маркерів у відеоархіві. Налаштуйте сценарій, і камери автоматично починатимуть запис за тривогою датчиків. Одночасна підтримка 8 або 16 каналів відеопотоку з роздільною здатністю до 4K. Підтримка накопичувача до 16 ТБ. NVR має програмний розпізнавач руху, що безперервно аналізує зображення. Зона виявлення налаштовується в застосунках Ajax. Можна перемикатися між вбудованим у NVR розпізнавачем руху і стандартним розпізнавачем.",
+    "features": [
+      "Живлення: 220В АС"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-07/nvr_w.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-07/nvr_w.webp"
+    ],
+    "available": true,
+    "price": 11499.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-10659",
     "sku": "99-00015025",
     "category": "Відеореєстратори та накопичувачі",
@@ -78134,6 +77909,56 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/2/RenderAjaxSuperiorNVRH2DAI2GAC8ch_16ch_32chwhiteports2.webp",
     "images": [
       "https://viatec.ua/upload/2/RenderAjaxSuperiorNVRH2DAI2GAC8ch_16ch_32chwhiteports2.webp"
+    ],
+    "available": true,
+    "price": 15199.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-21520",
+    "sku": "99-10037683",
+    "category": "Відеореєстратори та накопичувачі",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Відеореєстратор",
+    "model": "Ajax NVR H2DAC (16ch) black HDMI 4K 16Тб",
+    "description": "● 16 каналів● H.265, H.264, JetSparrow● Декодування: макс 10 каналів 2560 &times; 1440● Вхідний потік 160 Мбіт/с● HDMI вихід 3840 &times; 2160;● Аналітика: виявлення руху;● 2 HDD до 16 Тб, гаряча заміна HDD/SSD",
+    "features": [
+      "Роздільна здатність відеовиходу: 3840 × 2160, 1920 × 1080, 1280 × 1024, 1280 × 720 пікселів",
+      "Живлення: 100–240 В, 50/60 Гц, 0,6 А",
+      "Потужність споживання: до 60 Вт",
+      "ONVIF",
+      "44 мм",
+      "60 Вт"
+    ],
+    "image": "https://viatec.ua/upload/2/RenderAjaxSuperiorNVRH2DAI2GAC8ch_16ch_32chblackports2.webp",
+    "images": [
+      "https://viatec.ua/upload/2/RenderAjaxSuperiorNVRH2DAI2GAC8ch_16ch_32chblackports2.webp"
+    ],
+    "available": true,
+    "price": 15199.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-21521",
+    "sku": "99-10037684",
+    "category": "Відеореєстратори та накопичувачі",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Відеореєстратор",
+    "model": "Ajax NVR H2D8PAC (8ch) white HDMI 4K 16Тб PoE",
+    "description": "● 8 каналів● H.265, H.264, JetSparrow● Декодування: макс 8 каналів 2880 &times; 1620● Вхідний потік 160 Мбіт/с;● 8 &times; 802.3af/at PoE RJ45;● HDMI вихід 3840 &times; 2160;● Аналітика: виявлення руху;● 2 HDD до 16 Тб, гаряча заміна HDD/SSD",
+    "features": [
+      "Роздільна здатність відеовиходу: 3840 × 2160, 1920 × 1080, 1280 × 1024, 1280 × 720 пікселів",
+      "Живлення: 100–240 В, 50/60 Гц, 5 А",
+      "Потужність споживання: до 280 Вт",
+      "PoE",
+      "ONVIF",
+      "44 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/RenderAjaxSuperiorNVRH2DAI8PAC16chwhiteports2.webp",
+    "images": [
+      "https://viatec.ua/upload/2/RenderAjaxSuperiorNVRH2DAI8PAC16chwhiteports2.webp"
     ],
     "available": true,
     "price": 15199.0,
@@ -78301,11 +78126,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32512.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32512.png",
-      "https://b2b.yugtorg.com/image/data/32512_5.png",
+      "https://b2b.yugtorg.com/image/data/32512_1.png",
       "https://b2b.yugtorg.com/image/data/32512_3.png",
       "https://b2b.yugtorg.com/image/data/32512_2.png",
-      "https://b2b.yugtorg.com/image/data/32512_1.png",
-      "https://b2b.yugtorg.com/image/data/32512_4.png"
+      "https://b2b.yugtorg.com/image/data/32512_4.png",
+      "https://b2b.yugtorg.com/image/data/32512_5.png"
     ],
     "available": true,
     "price": 11499.0,
@@ -78327,12 +78152,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32735.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32735.png",
+      "https://b2b.yugtorg.com/image/data/32735_1.png",
       "https://b2b.yugtorg.com/image/data/32735_2.png",
+      "https://b2b.yugtorg.com/image/data/32735_6.png",
       "https://b2b.yugtorg.com/image/data/32735_3.png",
       "https://b2b.yugtorg.com/image/data/32735_4.png",
-      "https://b2b.yugtorg.com/image/data/32735_5.png",
-      "https://b2b.yugtorg.com/image/data/32735_1.png",
-      "https://b2b.yugtorg.com/image/data/32735_6.png"
+      "https://b2b.yugtorg.com/image/data/32735_5.png"
     ],
     "available": true,
     "price": 7599.0,
@@ -78965,6 +78790,30 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 5215.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-46527",
+    "sku": "DH-XVR4104C-I / T",
+    "category": "Відеореєстратори та накопичувачі",
+    "subcategory": "",
+    "brand": "DAHUA",
+    "name": "4-канальний AHD / HDCVI / HDTVI / АНАЛОГ / IP відеореєстратор WizSense DH-XVR4104C-I / T",
+    "model": "DH-XVR4104C-I / T",
+    "description": "4-канальний відеореєстратор Dahua WizSense DH-XVR4104C-I / T призначений для побудови сучасних систем відеоспостереження з підтримкою різних типів камер. Пристрій підтримує формати AHD, HDCVI, HDTVI, CVBS та IP, що забезпечує гнучкість при модернізації та розширенні системи. Реєстратор оснащений інтелектуальними функціями WizSense, включаючи SMD Plus — технологію точного виявлення людей і транспорту, яка значно зменшує кількість хибних спрацювань. Підтримка AI-кодування дозволяє зекономити до 50% дискового простору без втрати якості відео. Модель підтримує підключення до 4 аналогових камер та до 5 IP-камер з роздільною здатністю до 4 МП. Завдяки двосторонньому аудіо через коаксіальний кабель забезпечується зручна комунікація. Сучасні алгоритми стиснення H.265+ забезпечують ефективне зберігання даних та зменшення навантаження на мережу. Пристрій ідеально підходить для невеликих і середніх об’єктів: будинків, офісів, магазинів і складів. Основні характеристики: Кількість каналів: 4 (аналог) + до 5 IP Підтримка форматів: HDCVI / AHD / TVI / CVBS / IP Макс. роздільна здатність IP камер: до 4 МП Вхідний потік: до 32 Мбіт / с Стиснення: AI Coding / H.265+ / H.265 / H.264+ / H.264 Аналітика: SMD Plus (людина / транспорт) Аудіо: двосторонній зв’язок Відеовиходи: HDMI, VGA Мережа: RJ-45 (10 / 100 Мбіт / с) Зберігання: 1 SATA до 16 ТБ USB: 2 x USB 2.0 Живлення: 12V DC Габарити: 204.6 × 211.3 × 45.8 мм",
+    "features": [
+      "4 МП",
+      "AHD",
+      "HDCVI",
+      "HDTVI",
+      "45.8 мм"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/46527.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/46527.png"
+    ],
+    "available": true,
+    "price": 3289.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -79874,31 +79723,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 28200.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-18304",
-    "sku": "99-10028659",
-    "category": "Відеореєстратори та накопичувачі",
-    "subcategory": "",
-    "brand": "Dahua",
-    "name": "Відеореєстратор Dahua",
-    "model": "DH-XVR5108C-I3/T 8-канальний 5MP",
-    "description": "● 8+4 (8 BNC-портів/12 віртуальних IP канали);● AI Coding; Smart H.265+; H.265; Smart H.264+; H.264;● HDCVI/AHD/TVI/CVBS;● CVI: 5MP, 4MP, 1080p 25 к/с; 720p 25/50 к/с;● Кодування канали 1-2 5M-N 25 к/с, інші 5M-N 12 к/с;● Вхідний потік: 64 Мбіт/с;● Аналітика: AcuPick, захист периметра, виявлення облич, розпізнавання облич, SMD, аналіз якості відео на основі ШІ, зміна сцен, маскування нерегулярних чорних блоків;● 1 HDD до 16ТБ максимум",
-    "features": [
-      "Роздільна здатність відеовиходу: HDMI/VGA: 1920 × 1080, 1280 × 1024, 1280 × 720",
-      "Живлення: DC 12В/2A",
-      "Потужність споживання: 5 Вт",
-      "5MP",
-      "4MP",
-      "5 МП"
-    ],
-    "image": "https://viatec.ua/upload/2/XVR5104C-I3-T.webp",
-    "images": [
-      "https://viatec.ua/upload/2/XVR5104C-I3-T.webp"
-    ],
-    "available": true,
-    "price": 7567.0,
     "source_supplier": "viatec"
   },
   {
@@ -80930,6 +80754,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "yugtorg-40465",
+    "sku": "DS-7732NXI-K4(D)",
+    "category": "Відеореєстратори та накопичувачі",
+    "subcategory": "",
+    "brand": "HIKVISION",
+    "name": "32-канальний мережевий реєстратор AcuSense 4K DS-7732NXI-K41",
+    "model": "DS-7732NXI-K4(D)",
+    "description": "Захист периметра (канали) 2-канальний, 4 МП (мережева HD-камера, H.264 / H.265) аналіз відео людини та автомобіля Класифікація об`єктів Підтримує Розпізнавання осіб (канали) 1 (8 МП) Режим розпізнавання облич До 16 бібліотек зображень облич, всього до 20 000 зображень облич (кожне зображення ≤ 4 МБ, загальна ємність ≤ 1 ГБ) IP камери 32 Вхідний потік 256 Мбіт / с Аудіо інтерфейси 1вх / 1вих (RCA) Двостороння розмова Підтримує Інтерфейси відео виходу 1 HDMI, 1 VGA Роздільна здатність відеовиходу HDMI 1-канал, 4K (3840 × 2160), 2K (2560 × 1440), 1920 × 1080, 1280 × 1024, 1280 × 720; VGA 1920 × 1080, 1280 × 1024, 1280 × 720 Відео компресія H.265 / H.265+ / H.264+ / H.264 Підтримка дозволів 12 MP / 8 MP / 6 MP / 5 MP / 4 MP / 3 MP / 1080p / UXGA / 720p / VGA / 4CIF / DCIF / 2CIF / CIF / QCIF Частота кадрів (головний потік) 2-канал 12МП 25 к / с; 3-канал 8MP 25 к / с; 6-канал 4MP 25 к / с; 12-канал 1080p 25 к / с Ethernet 2х RJ-45 10 / 100 / 1000 Мбіт / с Сумісність ONVIF (profile S / G); SDK; ISAPI Внутрішні HDD 4 SATA до 16 Тб USB 2 × USB 2.0; 1 × USB 3.0 RS232 1 RS485 2 Харчування 220 В АС Потужність споживання 20 Вт Робоча температура -10 °C - +55 °C Розміри 445×400×75 мм Вага 5 кг Розмір упаковки (Ш х В х Г) 500 x 160 x 510 мм Вага брутто 5.58 кг",
+    "features": [
+      "4 МП",
+      "8 МП",
+      "12 MP",
+      "8 MP",
+      "6 MP",
+      "5 MP"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/40465.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/40465.png"
+    ],
+    "available": true,
+    "price": 28940.0,
+    "source_supplier": "yugtorg"
+  },
+  {
     "id": "yugtorg-36778",
     "sku": "DS-7732NXI-I4 / S(E)",
     "category": "Відеореєстратори та накопичувачі",
@@ -81912,31 +81761,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 19834.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-16523",
-    "sku": "99-00023879",
-    "category": "Відеореєстратори та накопичувачі",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "Відеореєстратор Hikvision",
-    "model": "DS-7732NXI-K4(D) 32-канальний 1.5U AcuSense 4K",
-    "description": "● 32 канали;● H.265/H.265+/H.264+/H.264;● Декодування: макс 12 каналів х 1080р;● Вхідний потік 256 Мбіт/с;● Аналітика за рахунок NVR: розпізнавання облич, захист периметра (2 канали 4МП), виявлення руху 2.0 (всі канали);● Аналітика за рахунок камери: розпізнавання облич, захист периметра (всі канали), структуризація відео, кидання предметів із будівлі, детектор руху 2.0 (всі канали), VCA;● 4 HDD до 16Тб",
-    "features": [
-      "Роздільна здатність відеовиходу: HDMI 1-канал, 4K (3840 × 2160), 2K (2560 × 1440), 1920 × 1080, 1280 × 1024,HDMI 1-канал, 4K (3840 × 2160), 2K (2560 × 14",
-      "Підтримка роздільної здатності: 12 MP/8 MP/6 MP/5 MP/4 MP/3 MP/1080p/UXGA/720p/VGA/4CIF/DCIF/2CIF/CIF/QCIF",
-      "Живлення: 220 В АС",
-      "Потужність споживання: 20 Вт",
-      "4МП",
-      "12 MP"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-06/DS-7732NXI-K4.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-06/DS-7732NXI-K4.webp"
-    ],
-    "available": true,
-    "price": 28028.0,
     "source_supplier": "viatec"
   },
   {
@@ -83022,8 +82846,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/23095.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/23095.png",
-      "https://b2b.yugtorg.com/image/data/23095_2.png",
-      "https://b2b.yugtorg.com/image/data/23095_1.png"
+      "https://b2b.yugtorg.com/image/data/23095_1.png",
+      "https://b2b.yugtorg.com/image/data/23095_2.png"
     ],
     "available": true,
     "price": 2633.0,
@@ -83096,8 +82920,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/21310.png",
       "https://b2b.yugtorg.com/image/data/21310_1.png",
-      "https://b2b.yugtorg.com/image/data/21310_3.png",
-      "https://b2b.yugtorg.com/image/data/21310_2.png"
+      "https://b2b.yugtorg.com/image/data/21310_2.png",
+      "https://b2b.yugtorg.com/image/data/21310_3.png"
     ],
     "available": true,
     "price": 3042.0,
@@ -83119,8 +82943,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/23096.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/23096.png",
-      "https://b2b.yugtorg.com/image/data/23096_2.png",
-      "https://b2b.yugtorg.com/image/data/23096_1.png"
+      "https://b2b.yugtorg.com/image/data/23096_1.png",
+      "https://b2b.yugtorg.com/image/data/23096_2.png"
     ],
     "available": true,
     "price": 2457.0,
@@ -83146,9 +82970,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26413.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26413.png",
+      "https://b2b.yugtorg.com/image/data/26413_3.png",
       "https://b2b.yugtorg.com/image/data/26413_2.png",
-      "https://b2b.yugtorg.com/image/data/26413_1.png",
-      "https://b2b.yugtorg.com/image/data/26413_3.png"
+      "https://b2b.yugtorg.com/image/data/26413_1.png"
     ],
     "available": true,
     "price": 5800.0,
@@ -84194,8 +84018,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31509.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31509.png",
-      "https://b2b.yugtorg.com/image/data/31509_4.png",
       "https://b2b.yugtorg.com/image/data/31509_3.png",
+      "https://b2b.yugtorg.com/image/data/31509_4.png",
       "https://b2b.yugtorg.com/image/data/31509_2.png",
       "https://b2b.yugtorg.com/image/data/31509_1.png"
     ],
@@ -84273,10 +84097,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31511.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31511.png",
-      "https://b2b.yugtorg.com/image/data/31511_2.png",
+      "https://b2b.yugtorg.com/image/data/31511_4.png",
       "https://b2b.yugtorg.com/image/data/31511_1.png",
-      "https://b2b.yugtorg.com/image/data/31511_3.png",
-      "https://b2b.yugtorg.com/image/data/31511_4.png"
+      "https://b2b.yugtorg.com/image/data/31511_2.png",
+      "https://b2b.yugtorg.com/image/data/31511_3.png"
     ],
     "available": true,
     "price": 8483.0,
@@ -84347,6 +84171,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-20173",
+    "sku": "99-10034892",
+    "category": "Відеореєстратори та накопичувачі",
+    "subcategory": "",
+    "brand": "Western Digital",
+    "name": "Жорсткий диск",
+    "model": "Western Digital Purple 3.5\" 4TB (WD44PURZ)",
+    "description": "● Місткість накопичувача 4 ТБ;● Тип жорсткого диска Внутрішній;● Інтерфейс підключення SATAIII;● Форм-фактор 3.5\";● Швидкість обертання шпинделя 5400 об/хв",
+    "features": [
+      "Ємність: 4 Тб",
+      "Швидкість обертання (об / хв): 5400"
+    ],
+    "image": "https://viatec.ua/upload/2/purz85w51d.webp",
+    "images": [
+      "https://viatec.ua/upload/2/purz85w51d.webp"
+    ],
+    "available": true,
+    "price": 12741.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-21379",
     "sku": "99-10037269",
     "category": "Відеореєстратори та накопичувачі",
@@ -84365,27 +84210,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 12600.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-22383",
-    "sku": "99-10037128",
-    "category": "Відеореєстратори та накопичувачі",
-    "subcategory": "",
-    "brand": "Western Digital",
-    "name": "Жорсткий диск",
-    "model": "Western Digital Purple 3.5\" 4TB (WD44PURZ)",
-    "description": "● Місткість накопичувача 4 ТБ;● Тип жорсткого диска Внутрішній;● Інтерфейс підключення SATAIII;● Форм-фактор 3.5\";● Швидкість обертання шпинделя 5400 об/хв",
-    "features": [
-      "Ємність: 4 Тб",
-      "Швидкість обертання (об / хв): 5400"
-    ],
-    "image": "https://viatec.ua/upload/2/purz85w51d.webp",
-    "images": [
-      "https://viatec.ua/upload/2/purz85w51d.webp"
-    ],
-    "available": true,
-    "price": 13160.0,
     "source_supplier": "viatec"
   },
   {
@@ -84428,26 +84252,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 38584.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-17525",
-    "sku": "99-10025196",
-    "category": "Відеореєстратори та накопичувачі",
-    "subcategory": "",
-    "brand": "Western Digital",
-    "name": "Жорсткий диск внутрішній",
-    "model": "Western Digital WD122PURP 12Тб",
-    "description": "● Місткість накопичувача 12 ТБ;● Інтерфейс підключення SATAIII ;● Форм-фактор 3.5\"",
-    "features": [
-      "Ємність: 12 ТБ"
-    ],
-    "image": "https://viatec.ua/upload/2/wd122purp.webp",
-    "images": [
-      "https://viatec.ua/upload/2/wd122purp.webp"
-    ],
-    "available": true,
-    "price": 41815.0,
     "source_supplier": "viatec"
   },
   {
@@ -86331,31 +86135,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-22708",
-    "sku": "99-10038422",
-    "category": "Домофони та викличні панелі",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "Виклична панель",
-    "model": "Hikvision DS-KV8114T-NWQE1",
-    "description": "● 4 Мп+ 2 Мп + 2 Мп, кут огляду 180+75&deg;;● 4 мікрофони та 2 динаміка, система шумоподавлення;● Виявлення об'єктів на відео, розпізнавання аномальних звуків;● Гнучкі способи доступу: розпізнавання облич / карти / Bluetooth / ​​мобільний додаток / QR код",
-    "features": [
-      "Роздільна здатність: Основний потік: 4 Мп (2688x1520P), додатковий потік: 2 Мп (1920x1080P)",
-      "Живлення: 12В DC 2 A",
-      "Потужність споживання: 14 Вт",
-      "4 Мп",
-      "2 Мп",
-      "IP66"
-    ],
-    "image": "https://viatec.ua/upload/2/DS-KV8114T-NWQE122.webp",
-    "images": [
-      "https://viatec.ua/upload/2/DS-KV8114T-NWQE122.webp"
-    ],
-    "available": true,
-    "price": 18189.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-10633",
     "sku": "99-00014953",
     "category": "Домофони та викличні панелі",
@@ -87809,31 +87588,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-4950",
-    "sku": "99-00005742",
-    "category": "Домофони та викличні панелі",
-    "subcategory": "",
-    "brand": "Neolight",
-    "name": "Виклична панель NeoLight",
-    "model": "OPTIMA ID FHD",
-    "description": "Тип матриці камери CMOS; Роздільна здатність камери 1080p (1920 х 1080) / 800 ТВЛ; Особливості камери прибирає ІЧ-фільтр, Smart IR, DNR; Формат сигналу AHD / TVI / CVI / CVBS; Кут огляду 110 &deg;; Тип підсвічування Видима ІЧ (дальність до 5 м); Тип кріплення Настінне; Вбудований зчитувач Автономний контролер до 20 карт формату EM-Marine з можливістю підключення додаткового контролера до виходу Wiegand-26; Живлення панелі 12В DC / 5Вт (від домофона); Живлення контролера Необхідно зовнішнє живлення DC 12В / 500мА; Габарити 47 х 131 х 20 мм; Вага 650 г; Температура експлуатації - 30 &deg; С ~ + 60 &deg; С; Клас захисту IP66",
-    "features": [
-      "Роздільна здатність: 1080p (1920 х 1080) / 800 ТВЛ",
-      "Тип підсвічування: ІЧ-фільтр, Smart IR 5 м",
-      "Живлення: 12В DC/ 5Вт, Живлення контролера: DC 12В / 500мА",
-      "IR 5 м",
-      "IP66",
-      "AHD"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/optimaid_fhd_r-1200x1200.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/optimaid_fhd_r-1200x1200.webp"
-    ],
-    "available": true,
-    "price": 3285.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-7119",
     "sku": "99-00009343",
     "category": "Домофони та викличні панелі",
@@ -88184,27 +87938,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 7611.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-36658",
-    "sku": "SM-07 white",
-    "category": "Домофони та викличні панелі",
-    "subcategory": "",
-    "brand": "Slinex",
-    "name": "Аналоговий відеодомофон Slinex SM-07 (white), 7” TFT екран, 193×123×18 мм",
-    "model": "SM-07 white",
-    "description": "Slinex SM-07 – ідеальне рішення для користувачів, які шукають недорогий, але повнофункціональний відеодомофон із великим екраном. Крім ультратонкого корпусу, доступного в двох кольорах, цей монітор також може похвалитися вбудованим блоком живлення. Відеодомофон SM-07 – чудове рішення для будь-якого типу приміщень. Завдяки своїм компактним розмірам він підходить для використання як у квартирі, так і в офісі. Класичні кольори корпусу дозволяють інтегрувати цей домофон у будь-який інтер`єр. Дизайн домофону заслуговує на особливу увагу. Корпус пристрою виконаний із пластику та представлений у двох кольорах: графітовому та білому. Розміри пристрою становлять 193×123×18 мм. Спосіб монтажу домофону – накладний. Усі елементи, необхідні для встановлення, входять до комплекту. SM-07 оснащений 7-дюймовим дисплеєм, що забезпечує високоякісне кольорове зображення з роздільною здатністю 1024 600 пікселів. Модель SМ-07 сумісна майже з усіма аналоговими панелями викликів, які підтримують PAL / NTSC стандарти, а також з усіма аналоговими CCTV камерами відеоспостереження незалежно від виробника. Відеодомофон SM-07 має всі функції, необхідні для найбільш ефективного використання пристрою. Цей домофон багатофункціональний та бюджетний. Завдяки своєму лаконічному дизайну і спокійним кольорам, він чудово виглядатиме в будь-якому інтер`єрі. Характеристики: Дисплей 7' кольоровий TFT екран 16:9 Розміри 193×123×18 мм Унікальні функції Ультратонкий корпус Додаткові функції • 16 поліфонічних мелодій • Регулювання часу відкриття замку • Регулювання гучності дзвінка та гучності розмови Роздільна здатність екрану 1024×600 Кількість визовних панелей 2 Споживання харчування До 6 Вт живлення ~100-240 B або +13,5 В Тип установки Настінна накладна установка Колірні рішення • Білий",
-    "features": [
-      "18 мм",
-      "6 Вт"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/36658.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/36658.png"
-    ],
-    "available": true,
-    "price": 3383.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -89111,10 +88844,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24255.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24255.png",
-      "https://b2b.yugtorg.com/image/data/24255_1.png",
-      "https://b2b.yugtorg.com/image/data/24255_3.png",
       "https://b2b.yugtorg.com/image/data/24255_4.png",
-      "https://b2b.yugtorg.com/image/data/24255_2.png"
+      "https://b2b.yugtorg.com/image/data/24255_2.png",
+      "https://b2b.yugtorg.com/image/data/24255_1.png",
+      "https://b2b.yugtorg.com/image/data/24255_3.png"
     ],
     "available": true,
     "price": 5989.0,
@@ -91059,10 +90792,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32186.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32186.png",
-      "https://b2b.yugtorg.com/image/data/32186_1.png",
       "https://b2b.yugtorg.com/image/data/32186_2.png",
       "https://b2b.yugtorg.com/image/data/32186_3.png",
-      "https://b2b.yugtorg.com/image/data/32186_4.png"
+      "https://b2b.yugtorg.com/image/data/32186_4.png",
+      "https://b2b.yugtorg.com/image/data/32186_1.png"
     ],
     "available": true,
     "price": 527.0,
@@ -91103,8 +90836,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/34531.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/34531.png",
-      "https://b2b.yugtorg.com/image/data/34531_2.png",
-      "https://b2b.yugtorg.com/image/data/34531_1.png"
+      "https://b2b.yugtorg.com/image/data/34531_1.png",
+      "https://b2b.yugtorg.com/image/data/34531_2.png"
     ],
     "available": true,
     "price": 350.0,
@@ -91171,8 +90904,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40673.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40673.png",
-      "https://b2b.yugtorg.com/image/data/40673_1.png",
-      "https://b2b.yugtorg.com/image/data/40673_2.png"
+      "https://b2b.yugtorg.com/image/data/40673_2.png",
+      "https://b2b.yugtorg.com/image/data/40673_1.png"
     ],
     "available": true,
     "price": 7720.0,
@@ -91213,8 +90946,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40676.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40676.png",
-      "https://b2b.yugtorg.com/image/data/40676_2.png",
-      "https://b2b.yugtorg.com/image/data/40676_1.png"
+      "https://b2b.yugtorg.com/image/data/40676_1.png",
+      "https://b2b.yugtorg.com/image/data/40676_2.png"
     ],
     "available": true,
     "price": 11210.0,
@@ -91261,8 +90994,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40625.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40625.png",
-      "https://b2b.yugtorg.com/image/data/40625_1.png",
-      "https://b2b.yugtorg.com/image/data/40625_2.png"
+      "https://b2b.yugtorg.com/image/data/40625_2.png",
+      "https://b2b.yugtorg.com/image/data/40625_1.png"
     ],
     "available": true,
     "price": 1930.0,
@@ -91304,8 +91037,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40627.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40627.png",
-      "https://b2b.yugtorg.com/image/data/40627_2.png",
-      "https://b2b.yugtorg.com/image/data/40627_1.png"
+      "https://b2b.yugtorg.com/image/data/40627_1.png",
+      "https://b2b.yugtorg.com/image/data/40627_2.png"
     ],
     "available": true,
     "price": 3100.0,
@@ -91394,8 +91127,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40473.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40473.png",
-      "https://b2b.yugtorg.com/image/data/40473_2.png",
-      "https://b2b.yugtorg.com/image/data/40473_1.png"
+      "https://b2b.yugtorg.com/image/data/40473_1.png",
+      "https://b2b.yugtorg.com/image/data/40473_2.png"
     ],
     "available": true,
     "price": 8780.0,
@@ -91462,8 +91195,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31803.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31803.png",
-      "https://b2b.yugtorg.com/image/data/31803_2.png",
-      "https://b2b.yugtorg.com/image/data/31803_1.png"
+      "https://b2b.yugtorg.com/image/data/31803_1.png",
+      "https://b2b.yugtorg.com/image/data/31803_2.png"
     ],
     "available": true,
     "price": 114.0,
@@ -91522,8 +91255,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31805.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31805.png",
-      "https://b2b.yugtorg.com/image/data/31805_2.png",
-      "https://b2b.yugtorg.com/image/data/31805_1.png"
+      "https://b2b.yugtorg.com/image/data/31805_1.png",
+      "https://b2b.yugtorg.com/image/data/31805_2.png"
     ],
     "available": true,
     "price": 80.0,
@@ -91542,8 +91275,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31800.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31800.png",
-      "https://b2b.yugtorg.com/image/data/31800_1.png",
-      "https://b2b.yugtorg.com/image/data/31800_2.png"
+      "https://b2b.yugtorg.com/image/data/31800_2.png",
+      "https://b2b.yugtorg.com/image/data/31800_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -91586,8 +91319,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40694.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40694.png",
-      "https://b2b.yugtorg.com/image/data/40694_2.png",
-      "https://b2b.yugtorg.com/image/data/40694_1.png"
+      "https://b2b.yugtorg.com/image/data/40694_1.png",
+      "https://b2b.yugtorg.com/image/data/40694_2.png"
     ],
     "available": true,
     "price": 100.0,
@@ -91610,8 +91343,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40699.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40699.png",
-      "https://b2b.yugtorg.com/image/data/40699_1.png",
-      "https://b2b.yugtorg.com/image/data/40699_2.png"
+      "https://b2b.yugtorg.com/image/data/40699_2.png",
+      "https://b2b.yugtorg.com/image/data/40699_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -91630,8 +91363,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31802.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31802.png",
-      "https://b2b.yugtorg.com/image/data/31802_2.png",
-      "https://b2b.yugtorg.com/image/data/31802_1.png"
+      "https://b2b.yugtorg.com/image/data/31802_1.png",
+      "https://b2b.yugtorg.com/image/data/31802_2.png"
     ],
     "available": true,
     "price": 108.0,
@@ -91654,8 +91387,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40702.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40702.png",
-      "https://b2b.yugtorg.com/image/data/40702_1.png",
-      "https://b2b.yugtorg.com/image/data/40702_2.png"
+      "https://b2b.yugtorg.com/image/data/40702_2.png",
+      "https://b2b.yugtorg.com/image/data/40702_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -91677,8 +91410,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40707.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40707.png",
-      "https://b2b.yugtorg.com/image/data/40707_2.png",
-      "https://b2b.yugtorg.com/image/data/40707_1.png"
+      "https://b2b.yugtorg.com/image/data/40707_1.png",
+      "https://b2b.yugtorg.com/image/data/40707_2.png"
     ],
     "available": true,
     "price": 180.0,
@@ -91700,8 +91433,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40709.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40709.png",
-      "https://b2b.yugtorg.com/image/data/40709_1.png",
-      "https://b2b.yugtorg.com/image/data/40709_2.png"
+      "https://b2b.yugtorg.com/image/data/40709_2.png",
+      "https://b2b.yugtorg.com/image/data/40709_1.png"
     ],
     "available": true,
     "price": 180.0,
@@ -91724,8 +91457,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40710.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40710.png",
-      "https://b2b.yugtorg.com/image/data/40710_1.png",
-      "https://b2b.yugtorg.com/image/data/40710_2.png"
+      "https://b2b.yugtorg.com/image/data/40710_2.png",
+      "https://b2b.yugtorg.com/image/data/40710_1.png"
     ],
     "available": true,
     "price": 202.0,
@@ -91748,8 +91481,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40712.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40712.png",
-      "https://b2b.yugtorg.com/image/data/40712_1.png",
-      "https://b2b.yugtorg.com/image/data/40712_2.png"
+      "https://b2b.yugtorg.com/image/data/40712_2.png",
+      "https://b2b.yugtorg.com/image/data/40712_1.png"
     ],
     "available": true,
     "price": 240.0,
@@ -91772,8 +91505,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40714.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40714.png",
-      "https://b2b.yugtorg.com/image/data/40714_1.png",
-      "https://b2b.yugtorg.com/image/data/40714_2.png"
+      "https://b2b.yugtorg.com/image/data/40714_2.png",
+      "https://b2b.yugtorg.com/image/data/40714_1.png"
     ],
     "available": true,
     "price": 210.0,
@@ -91819,8 +91552,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40716.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40716.png",
-      "https://b2b.yugtorg.com/image/data/40716_2.png",
-      "https://b2b.yugtorg.com/image/data/40716_1.png"
+      "https://b2b.yugtorg.com/image/data/40716_1.png",
+      "https://b2b.yugtorg.com/image/data/40716_2.png"
     ],
     "available": true,
     "price": 210.0,
@@ -91839,8 +91572,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31808.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31808.png",
-      "https://b2b.yugtorg.com/image/data/31808_1.png",
-      "https://b2b.yugtorg.com/image/data/31808_2.png"
+      "https://b2b.yugtorg.com/image/data/31808_2.png",
+      "https://b2b.yugtorg.com/image/data/31808_1.png"
     ],
     "available": true,
     "price": 260.0,
@@ -91939,8 +91672,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31813.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31813.png",
-      "https://b2b.yugtorg.com/image/data/31813_2.png",
-      "https://b2b.yugtorg.com/image/data/31813_1.png"
+      "https://b2b.yugtorg.com/image/data/31813_1.png",
+      "https://b2b.yugtorg.com/image/data/31813_2.png"
     ],
     "available": true,
     "price": 290.0,
@@ -91982,8 +91715,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40719.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40719.png",
-      "https://b2b.yugtorg.com/image/data/40719_1.png",
-      "https://b2b.yugtorg.com/image/data/40719_2.png"
+      "https://b2b.yugtorg.com/image/data/40719_2.png",
+      "https://b2b.yugtorg.com/image/data/40719_1.png"
     ],
     "available": true,
     "price": 290.0,
@@ -92050,8 +91783,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40724.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40724.png",
-      "https://b2b.yugtorg.com/image/data/40724_1.png",
-      "https://b2b.yugtorg.com/image/data/40724_2.png"
+      "https://b2b.yugtorg.com/image/data/40724_2.png",
+      "https://b2b.yugtorg.com/image/data/40724_1.png"
     ],
     "available": true,
     "price": 390.0,
@@ -92073,8 +91806,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40725.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40725.png",
-      "https://b2b.yugtorg.com/image/data/40725_1.png",
-      "https://b2b.yugtorg.com/image/data/40725_2.png"
+      "https://b2b.yugtorg.com/image/data/40725_2.png",
+      "https://b2b.yugtorg.com/image/data/40725_1.png"
     ],
     "available": true,
     "price": 390.0,
@@ -92119,8 +91852,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40727.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40727.png",
-      "https://b2b.yugtorg.com/image/data/40727_1.png",
-      "https://b2b.yugtorg.com/image/data/40727_2.png"
+      "https://b2b.yugtorg.com/image/data/40727_2.png",
+      "https://b2b.yugtorg.com/image/data/40727_1.png"
     ],
     "available": true,
     "price": 350.0,
@@ -92165,8 +91898,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40720.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40720.png",
-      "https://b2b.yugtorg.com/image/data/40720_2.png",
-      "https://b2b.yugtorg.com/image/data/40720_1.png"
+      "https://b2b.yugtorg.com/image/data/40720_1.png",
+      "https://b2b.yugtorg.com/image/data/40720_2.png"
     ],
     "available": true,
     "price": 430.0,
@@ -92211,8 +91944,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40662.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40662.png",
-      "https://b2b.yugtorg.com/image/data/40662_2.png",
-      "https://b2b.yugtorg.com/image/data/40662_1.png"
+      "https://b2b.yugtorg.com/image/data/40662_1.png",
+      "https://b2b.yugtorg.com/image/data/40662_2.png"
     ],
     "available": true,
     "price": 1480.0,
@@ -92231,8 +91964,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40663.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40663.png",
-      "https://b2b.yugtorg.com/image/data/40663_1.png",
-      "https://b2b.yugtorg.com/image/data/40663_2.png"
+      "https://b2b.yugtorg.com/image/data/40663_2.png",
+      "https://b2b.yugtorg.com/image/data/40663_1.png"
     ],
     "available": true,
     "price": 1480.0,
@@ -92311,8 +92044,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40665.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40665.png",
-      "https://b2b.yugtorg.com/image/data/40665_1.png",
-      "https://b2b.yugtorg.com/image/data/40665_2.png"
+      "https://b2b.yugtorg.com/image/data/40665_2.png",
+      "https://b2b.yugtorg.com/image/data/40665_1.png"
     ],
     "available": true,
     "price": 2400.0,
@@ -92354,8 +92087,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40666.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40666.png",
-      "https://b2b.yugtorg.com/image/data/40666_2.png",
-      "https://b2b.yugtorg.com/image/data/40666_1.png"
+      "https://b2b.yugtorg.com/image/data/40666_1.png",
+      "https://b2b.yugtorg.com/image/data/40666_2.png"
     ],
     "available": true,
     "price": 4860.0,
@@ -92378,8 +92111,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40621.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40621.png",
-      "https://b2b.yugtorg.com/image/data/40621_2.png",
-      "https://b2b.yugtorg.com/image/data/40621_1.png"
+      "https://b2b.yugtorg.com/image/data/40621_1.png",
+      "https://b2b.yugtorg.com/image/data/40621_2.png"
     ],
     "available": true,
     "price": 1380.0,
@@ -92398,8 +92131,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31798.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31798.png",
-      "https://b2b.yugtorg.com/image/data/31798_2.png",
-      "https://b2b.yugtorg.com/image/data/31798_1.png"
+      "https://b2b.yugtorg.com/image/data/31798_1.png",
+      "https://b2b.yugtorg.com/image/data/31798_2.png"
     ],
     "available": true,
     "price": 100.0,
@@ -92423,8 +92156,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40632.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40632.png",
-      "https://b2b.yugtorg.com/image/data/40632_1.png",
-      "https://b2b.yugtorg.com/image/data/40632_2.png"
+      "https://b2b.yugtorg.com/image/data/40632_2.png",
+      "https://b2b.yugtorg.com/image/data/40632_1.png"
     ],
     "available": true,
     "price": 368.0,
@@ -92519,8 +92252,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40639.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40639.png",
-      "https://b2b.yugtorg.com/image/data/40639_2.png",
-      "https://b2b.yugtorg.com/image/data/40639_1.png"
+      "https://b2b.yugtorg.com/image/data/40639_1.png",
+      "https://b2b.yugtorg.com/image/data/40639_2.png"
     ],
     "available": true,
     "price": 368.0,
@@ -92569,8 +92302,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40653.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40653.png",
-      "https://b2b.yugtorg.com/image/data/40653_2.png",
-      "https://b2b.yugtorg.com/image/data/40653_1.png"
+      "https://b2b.yugtorg.com/image/data/40653_1.png",
+      "https://b2b.yugtorg.com/image/data/40653_2.png"
     ],
     "available": true,
     "price": 368.0,
@@ -92594,8 +92327,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40640.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40640.png",
-      "https://b2b.yugtorg.com/image/data/40640_2.png",
-      "https://b2b.yugtorg.com/image/data/40640_1.png"
+      "https://b2b.yugtorg.com/image/data/40640_1.png",
+      "https://b2b.yugtorg.com/image/data/40640_2.png"
     ],
     "available": true,
     "price": 735.0,
@@ -92619,8 +92352,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40641.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40641.png",
-      "https://b2b.yugtorg.com/image/data/40641_1.png",
-      "https://b2b.yugtorg.com/image/data/40641_2.png"
+      "https://b2b.yugtorg.com/image/data/40641_2.png",
+      "https://b2b.yugtorg.com/image/data/40641_1.png"
     ],
     "available": true,
     "price": 735.0,
@@ -92644,8 +92377,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40644.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40644.png",
-      "https://b2b.yugtorg.com/image/data/40644_2.png",
-      "https://b2b.yugtorg.com/image/data/40644_1.png"
+      "https://b2b.yugtorg.com/image/data/40644_1.png",
+      "https://b2b.yugtorg.com/image/data/40644_2.png"
     ],
     "available": true,
     "price": 640.0,
@@ -92669,8 +92402,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40643.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40643.png",
-      "https://b2b.yugtorg.com/image/data/40643_2.png",
-      "https://b2b.yugtorg.com/image/data/40643_1.png"
+      "https://b2b.yugtorg.com/image/data/40643_1.png",
+      "https://b2b.yugtorg.com/image/data/40643_2.png"
     ],
     "available": true,
     "price": 640.0,
@@ -92694,8 +92427,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40642.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40642.png",
-      "https://b2b.yugtorg.com/image/data/40642_2.png",
-      "https://b2b.yugtorg.com/image/data/40642_1.png"
+      "https://b2b.yugtorg.com/image/data/40642_1.png",
+      "https://b2b.yugtorg.com/image/data/40642_2.png"
     ],
     "available": true,
     "price": 850.0,
@@ -92719,8 +92452,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40654.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40654.png",
-      "https://b2b.yugtorg.com/image/data/40654_1.png",
-      "https://b2b.yugtorg.com/image/data/40654_2.png"
+      "https://b2b.yugtorg.com/image/data/40654_2.png",
+      "https://b2b.yugtorg.com/image/data/40654_1.png"
     ],
     "available": true,
     "price": 590.0,
@@ -92741,8 +92474,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40649.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40649.png",
-      "https://b2b.yugtorg.com/image/data/40649_2.png",
-      "https://b2b.yugtorg.com/image/data/40649_1.png"
+      "https://b2b.yugtorg.com/image/data/40649_1.png",
+      "https://b2b.yugtorg.com/image/data/40649_2.png"
     ],
     "available": true,
     "price": 690.0,
@@ -92766,8 +92499,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40648.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40648.png",
-      "https://b2b.yugtorg.com/image/data/40648_2.png",
-      "https://b2b.yugtorg.com/image/data/40648_1.png"
+      "https://b2b.yugtorg.com/image/data/40648_1.png",
+      "https://b2b.yugtorg.com/image/data/40648_2.png"
     ],
     "available": true,
     "price": 690.0,
@@ -92791,8 +92524,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40655.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40655.png",
-      "https://b2b.yugtorg.com/image/data/40655_1.png",
-      "https://b2b.yugtorg.com/image/data/40655_2.png"
+      "https://b2b.yugtorg.com/image/data/40655_2.png",
+      "https://b2b.yugtorg.com/image/data/40655_1.png"
     ],
     "available": true,
     "price": 630.0,
@@ -93010,8 +92743,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40752.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40752.png",
-      "https://b2b.yugtorg.com/image/data/40752_2.png",
-      "https://b2b.yugtorg.com/image/data/40752_1.png"
+      "https://b2b.yugtorg.com/image/data/40752_1.png",
+      "https://b2b.yugtorg.com/image/data/40752_2.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93030,8 +92763,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40753.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40753.png",
-      "https://b2b.yugtorg.com/image/data/40753_1.png",
-      "https://b2b.yugtorg.com/image/data/40753_2.png"
+      "https://b2b.yugtorg.com/image/data/40753_2.png",
+      "https://b2b.yugtorg.com/image/data/40753_1.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93050,8 +92783,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40754.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40754.png",
-      "https://b2b.yugtorg.com/image/data/40754_1.png",
-      "https://b2b.yugtorg.com/image/data/40754_2.png"
+      "https://b2b.yugtorg.com/image/data/40754_2.png",
+      "https://b2b.yugtorg.com/image/data/40754_1.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93070,8 +92803,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40755.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40755.png",
-      "https://b2b.yugtorg.com/image/data/40755_1.png",
-      "https://b2b.yugtorg.com/image/data/40755_2.png"
+      "https://b2b.yugtorg.com/image/data/40755_2.png",
+      "https://b2b.yugtorg.com/image/data/40755_1.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93110,8 +92843,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40757.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40757.png",
-      "https://b2b.yugtorg.com/image/data/40757_1.png",
-      "https://b2b.yugtorg.com/image/data/40757_2.png"
+      "https://b2b.yugtorg.com/image/data/40757_2.png",
+      "https://b2b.yugtorg.com/image/data/40757_1.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93170,8 +92903,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40745.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40745.png",
-      "https://b2b.yugtorg.com/image/data/40745_2.png",
-      "https://b2b.yugtorg.com/image/data/40745_1.png"
+      "https://b2b.yugtorg.com/image/data/40745_1.png",
+      "https://b2b.yugtorg.com/image/data/40745_2.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93250,8 +92983,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40750.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40750.png",
-      "https://b2b.yugtorg.com/image/data/40750_2.png",
-      "https://b2b.yugtorg.com/image/data/40750_1.png"
+      "https://b2b.yugtorg.com/image/data/40750_1.png",
+      "https://b2b.yugtorg.com/image/data/40750_2.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93270,8 +93003,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40751.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40751.png",
-      "https://b2b.yugtorg.com/image/data/40751_2.png",
-      "https://b2b.yugtorg.com/image/data/40751_1.png"
+      "https://b2b.yugtorg.com/image/data/40751_1.png",
+      "https://b2b.yugtorg.com/image/data/40751_2.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -93321,8 +93054,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40481.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40481.png",
-      "https://b2b.yugtorg.com/image/data/40481_3.png",
       "https://b2b.yugtorg.com/image/data/40481_1.png",
+      "https://b2b.yugtorg.com/image/data/40481_3.png",
       "https://b2b.yugtorg.com/image/data/40481_2.png"
     ],
     "available": true,
@@ -93347,9 +93080,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40484.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40484.png",
+      "https://b2b.yugtorg.com/image/data/40484_2.png",
       "https://b2b.yugtorg.com/image/data/40484_1.png",
-      "https://b2b.yugtorg.com/image/data/40484_3.png",
-      "https://b2b.yugtorg.com/image/data/40484_2.png"
+      "https://b2b.yugtorg.com/image/data/40484_3.png"
     ],
     "available": true,
     "price": 540.0,
@@ -93373,9 +93106,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40485.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40485.png",
-      "https://b2b.yugtorg.com/image/data/40485_3.png",
       "https://b2b.yugtorg.com/image/data/40485_1.png",
-      "https://b2b.yugtorg.com/image/data/40485_2.png"
+      "https://b2b.yugtorg.com/image/data/40485_2.png",
+      "https://b2b.yugtorg.com/image/data/40485_3.png"
     ],
     "available": true,
     "price": 540.0,
@@ -93400,8 +93133,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/40486.png",
       "https://b2b.yugtorg.com/image/data/40486_1.png",
-      "https://b2b.yugtorg.com/image/data/40486_3.png",
-      "https://b2b.yugtorg.com/image/data/40486_2.png"
+      "https://b2b.yugtorg.com/image/data/40486_2.png",
+      "https://b2b.yugtorg.com/image/data/40486_3.png"
     ],
     "available": true,
     "price": 540.0,
@@ -93425,9 +93158,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40482.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40482.png",
-      "https://b2b.yugtorg.com/image/data/40482_3.png",
       "https://b2b.yugtorg.com/image/data/40482_1.png",
-      "https://b2b.yugtorg.com/image/data/40482_2.png"
+      "https://b2b.yugtorg.com/image/data/40482_2.png",
+      "https://b2b.yugtorg.com/image/data/40482_3.png"
     ],
     "available": true,
     "price": 540.0,
@@ -93451,9 +93184,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40483.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40483.png",
+      "https://b2b.yugtorg.com/image/data/40483_3.png",
       "https://b2b.yugtorg.com/image/data/40483_1.png",
-      "https://b2b.yugtorg.com/image/data/40483_2.png",
-      "https://b2b.yugtorg.com/image/data/40483_3.png"
+      "https://b2b.yugtorg.com/image/data/40483_2.png"
     ],
     "available": true,
     "price": 540.0,
@@ -93517,8 +93250,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40717.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40717.png",
-      "https://b2b.yugtorg.com/image/data/40717_1.png",
-      "https://b2b.yugtorg.com/image/data/40717_2.png"
+      "https://b2b.yugtorg.com/image/data/40717_2.png",
+      "https://b2b.yugtorg.com/image/data/40717_1.png"
     ],
     "available": true,
     "price": 2870.0,
@@ -93636,8 +93369,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40711.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40711.png",
-      "https://b2b.yugtorg.com/image/data/40711_1.png",
-      "https://b2b.yugtorg.com/image/data/40711_2.png"
+      "https://b2b.yugtorg.com/image/data/40711_2.png",
+      "https://b2b.yugtorg.com/image/data/40711_1.png"
     ],
     "available": true,
     "price": 6440.0,
@@ -93683,8 +93416,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40723.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40723.png",
-      "https://b2b.yugtorg.com/image/data/40723_2.png",
-      "https://b2b.yugtorg.com/image/data/40723_1.png"
+      "https://b2b.yugtorg.com/image/data/40723_1.png",
+      "https://b2b.yugtorg.com/image/data/40723_2.png"
     ],
     "available": true,
     "price": 7900.0,
@@ -93721,9 +93454,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46363.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46363.png",
+      "https://b2b.yugtorg.com/image/data/46363_1.png",
       "https://b2b.yugtorg.com/image/data/46363_2.png",
-      "https://b2b.yugtorg.com/image/data/46363_3.png",
-      "https://b2b.yugtorg.com/image/data/46363_1.png"
+      "https://b2b.yugtorg.com/image/data/46363_3.png"
     ],
     "available": true,
     "price": 640.0,
@@ -94008,6 +93741,26 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/images/prod/ERKA_1004.webp",
     "images": [
       "https://viatec.ua/upload/images/prod/ERKA_1004.webp"
+    ],
+    "available": true,
+    "price": 50.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-7139",
+    "sku": "99-00009739",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "ERKA",
+    "name": "Вилка з/к кутова, біла",
+    "model": "ERKA 1003, 16А",
+    "description": "АВС пластик,220-240В,16А",
+    "features": [
+      "Параметри струму: 220-240В,16А"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/ERKA_1003.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/ERKA_1003.webp"
     ],
     "available": true,
     "price": 50.0,
@@ -94386,6 +94139,29 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-10604",
+    "sku": "99-00015171",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "ETI",
+    "name": "Перемикач навантаження",
+    "model": "ЕТІ SSQ 440 \"1-0-2\", 4p 40A",
+    "description": "Модульні перемикачі навантаження SSQ I-0-II (мережа-генератор) забезпечують просте та надійне перемикання джерел живлення в разі аварійних ситуацій (наприклад, відключення електроенергії). Призначені для встановлення в розподільні щити. Не мають теплового та електромагнітного розчіплювача (не захищають від струмів короткого замикання та перевантажень). Можливе пломбування в положенні (І) та (ІІ). Контактна група забезпечує надійний розрив кола (відстань між контактами перемикача в розімкненому стані більше 3 мм).",
+    "features": [
+      "Розрахункова напруга, Un: 40",
+      "Номінальний струм, А: 40",
+      "Стандарти: IEC 60947-3",
+      "3 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-08/SSQ_440.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-08/SSQ_440.webp"
+    ],
+    "available": true,
+    "price": 949.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-20118",
     "sku": "99-10034708",
     "category": "Електрика",
@@ -94445,6 +94221,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 416.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-20131",
+    "sku": "99-10034721",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "ETI",
+    "name": "Розподільний щит",
+    "model": "ETI ЕСН 6G IP65",
+    "description": "● Спосіб монтажу: зовнішньої установки;● Клас захисту: II ;● Номінальний струм (A): 63A;● Номінальна напруга AC (В): 400В;● Номінальна напруга DC (В): 1500В;● Ступінь захисту IP: IP65;● Кількість модулів (всього / в ряду): 6 ;● Кількість рядів: 1",
+    "features": [
+      "IP65"
+    ],
+    "image": "https://viatec.ua/upload/2/eti-ECH-6G.webp",
+    "images": [
+      "https://viatec.ua/upload/2/eti-ECH-6G.webp"
+    ],
+    "available": true,
+    "price": 847.0,
     "source_supplier": "viatec"
   },
   {
@@ -94740,12 +94536,32 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/31944.png",
       "https://b2b.yugtorg.com/image/data/31944_3.png",
-      "https://b2b.yugtorg.com/image/data/31944_1.png",
-      "https://b2b.yugtorg.com/image/data/31944_2.png"
+      "https://b2b.yugtorg.com/image/data/31944_2.png",
+      "https://b2b.yugtorg.com/image/data/31944_1.png"
     ],
     "available": true,
     "price": 199.0,
     "source_supplier": "yugtorg"
+  },
+  {
+    "id": "viatec-15829",
+    "sku": "99-00023691",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Gembird",
+    "name": "Мережевий фільтр",
+    "model": "Gembird SPG5-G-15B-PRO 4.5 м кабель 5 розеток",
+    "description": "● Напруга: 220 В, 50 Гц;● Максимальне поглинання струму імпульсної перешкоди 4500 А;● Автоматичний запобіжник: 10 А;● Максимальна енергія, що поглинається (при тривалості стрибка напруги 2мкс): 125 Дж;● Довжина: 4.5 м;● Перетин кабелю: 1 мм2",
+    "features": [
+      "Довжина кабеля, м: 4.5"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-12/SPG5-G-15B-PRO.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-12/SPG5-G-15B-PRO.webp"
+    ],
+    "available": true,
+    "price": 470.0,
+    "source_supplier": "viatec"
   },
   {
     "id": "viatec-14067",
@@ -94847,6 +94663,46 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 299.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-15256",
+    "sku": "99-00020993",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Gembird",
+    "name": "Мережевий фільтр 4.5 м кабель 3 розеток",
+    "model": "Gembird SPG3-G-15B-PRO",
+    "description": "● Напруга: 220 В, 50 Гц;● Максимальне поглинання струму імпульсної перешкоди 4500 А;● Автоматичний запобіжник: 16 А;● Максимальна енергія, що поглинається (при тривалості стрибка напруги 2мкс): 125 Дж;● Довжина: 4.5 м",
+    "features": [
+      "Довжина кабеля, м: 4.5"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-10/SPG3-G-15B-PRO.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-10/SPG3-G-15B-PRO.webp"
+    ],
+    "available": true,
+    "price": 439.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-14071",
+    "sku": "99-00020999",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Gembird",
+    "name": "Мережевий фільтр 4.5 м кабель 5 розеток",
+    "model": "Gembird SPG5-G-15B",
+    "description": "● Напруга: 220 В, 50 Гц;● Максимальне поглинання струму імпульсної перешкоди 4500 А;● Автоматичний запобіжник: 10 А;● Максимальна енергія, що поглинається (при тривалості стрибка напруги 2мкс): 125 Дж;● Довжина: 4.5 м",
+    "features": [
+      "Довжина кабеля, м: 4.5"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-07/SPG5-G-15B.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-07/SPG5-G-15B.webp"
+    ],
+    "available": true,
+    "price": 470.0,
     "source_supplier": "viatec"
   },
   {
@@ -94971,6 +94827,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-11545",
+    "sku": "99-00016385",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Hager",
+    "name": "Автоматичний вимикач 1P 6kA C-16A 1M",
+    "model": "Hager MCN116",
+    "description": "Підключення: 1 - фазаКількість полюсів: 1Характеристика відключення: CНомінальний струм А: 16Максимальний струм короткого замикання: 6 kAТип монтажу: DIN-рейка",
+    "features": [
+      "Розрахункова напруга, Un: 230, 400В",
+      "Номінальний струм, А: 16"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-12/MCN116.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-12/MCN116.webp"
+    ],
+    "available": true,
+    "price": 253.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-11515",
     "sku": "99-00016358",
     "category": "Електрика",
@@ -94986,6 +94863,27 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/images/prod/2023-12/MCN132.webp",
     "images": [
       "https://viatec.ua/upload/images/prod/2023-12/MCN132.webp"
+    ],
+    "available": true,
+    "price": 322.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-11516",
+    "sku": "99-00016359",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Hager",
+    "name": "Автоматичний вимикач 1P 6kA C-40A 1M",
+    "model": "Hager MCN140",
+    "description": "Підключення: 1 - фазаКількість полюсів: 1Характеристика відключення: CНомінальний струм А: 40Максимальний струм короткого замикання: 6 kAТип монтажу: DIN-рейка",
+    "features": [
+      "Розрахункова напруга, Un: 230, 400В",
+      "Номінальний струм, А: 40"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-12/MCN140.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-12/MCN140.webp"
     ],
     "available": true,
     "price": 322.0,
@@ -95010,6 +94908,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 331.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-11520",
+    "sku": "99-00016363",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Hager",
+    "name": "Автоматичний вимикач 2P 6kA C-16A 2M",
+    "model": "Hager MCN216",
+    "description": "Підключення: 2PКількість полюсів: 2Характеристика відключення: CНомінальний струм А: 16Максимальний струм короткого замикання: 6 kAТип монтажу: DIN-рейка",
+    "features": [
+      "Розрахункова напруга, Un: 230, 400В",
+      "Номінальний струм, А: 16"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-12/MCN216.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-12/MCN216.webp"
+    ],
+    "available": true,
+    "price": 552.0,
     "source_supplier": "viatec"
   },
   {
@@ -95193,10 +95112,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45315.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45315.png",
-      "https://b2b.yugtorg.com/image/data/45315_4.png",
       "https://b2b.yugtorg.com/image/data/45315_3.png",
-      "https://b2b.yugtorg.com/image/data/45315_2.png",
-      "https://b2b.yugtorg.com/image/data/45315_1.png"
+      "https://b2b.yugtorg.com/image/data/45315_4.png",
+      "https://b2b.yugtorg.com/image/data/45315_1.png",
+      "https://b2b.yugtorg.com/image/data/45315_2.png"
     ],
     "available": true,
     "price": 1808.0,
@@ -95242,9 +95161,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38834.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38834.png",
+      "https://b2b.yugtorg.com/image/data/38834_3.png",
       "https://b2b.yugtorg.com/image/data/38834_1.png",
-      "https://b2b.yugtorg.com/image/data/38834_2.png",
-      "https://b2b.yugtorg.com/image/data/38834_3.png"
+      "https://b2b.yugtorg.com/image/data/38834_2.png"
     ],
     "available": true,
     "price": 570.0,
@@ -95289,9 +95208,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/35090.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/35090.png",
-      "https://b2b.yugtorg.com/image/data/35090_1.png",
       "https://b2b.yugtorg.com/image/data/35090_2.png",
-      "https://b2b.yugtorg.com/image/data/35090_3.png"
+      "https://b2b.yugtorg.com/image/data/35090_3.png",
+      "https://b2b.yugtorg.com/image/data/35090_1.png"
     ],
     "available": true,
     "price": 585.0,
@@ -95312,11 +95231,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38832.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38832.png",
-      "https://b2b.yugtorg.com/image/data/38832_1.png",
       "https://b2b.yugtorg.com/image/data/38832_3.png",
-      "https://b2b.yugtorg.com/image/data/38832_4.png",
       "https://b2b.yugtorg.com/image/data/38832_5.png",
-      "https://b2b.yugtorg.com/image/data/38832_2.png"
+      "https://b2b.yugtorg.com/image/data/38832_4.png",
+      "https://b2b.yugtorg.com/image/data/38832_2.png",
+      "https://b2b.yugtorg.com/image/data/38832_1.png"
     ],
     "available": true,
     "price": 1450.0,
@@ -95339,8 +95258,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/35126.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/35126.png",
-      "https://b2b.yugtorg.com/image/data/35126_1.png",
-      "https://b2b.yugtorg.com/image/data/35126_2.png"
+      "https://b2b.yugtorg.com/image/data/35126_2.png",
+      "https://b2b.yugtorg.com/image/data/35126_1.png"
     ],
     "available": true,
     "price": 545.0,
@@ -95364,8 +95283,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/35127.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/35127.png",
-      "https://b2b.yugtorg.com/image/data/35127_1.png",
-      "https://b2b.yugtorg.com/image/data/35127_2.png"
+      "https://b2b.yugtorg.com/image/data/35127_2.png",
+      "https://b2b.yugtorg.com/image/data/35127_1.png"
     ],
     "available": true,
     "price": 702.0,
@@ -95386,9 +95305,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38836.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38836.png",
-      "https://b2b.yugtorg.com/image/data/38836_1.png",
       "https://b2b.yugtorg.com/image/data/38836_2.png",
-      "https://b2b.yugtorg.com/image/data/38836_3.png"
+      "https://b2b.yugtorg.com/image/data/38836_3.png",
+      "https://b2b.yugtorg.com/image/data/38836_1.png"
     ],
     "available": true,
     "price": 699.0,
@@ -95409,9 +95328,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37851.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37851.png",
-      "https://b2b.yugtorg.com/image/data/37851_1.png",
+      "https://b2b.yugtorg.com/image/data/37851_3.png",
       "https://b2b.yugtorg.com/image/data/37851_2.png",
-      "https://b2b.yugtorg.com/image/data/37851_3.png"
+      "https://b2b.yugtorg.com/image/data/37851_1.png"
     ],
     "available": true,
     "price": 599.0,
@@ -95432,11 +95351,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38837.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38837.png",
-      "https://b2b.yugtorg.com/image/data/38837_1.png",
+      "https://b2b.yugtorg.com/image/data/38837_5.png",
       "https://b2b.yugtorg.com/image/data/38837_2.png",
-      "https://b2b.yugtorg.com/image/data/38837_3.png",
+      "https://b2b.yugtorg.com/image/data/38837_1.png",
       "https://b2b.yugtorg.com/image/data/38837_4.png",
-      "https://b2b.yugtorg.com/image/data/38837_5.png"
+      "https://b2b.yugtorg.com/image/data/38837_3.png"
     ],
     "available": true,
     "price": 820.0,
@@ -95479,11 +95398,11 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/38838.png",
       "https://b2b.yugtorg.com/image/data/38838_6.png",
-      "https://b2b.yugtorg.com/image/data/38838_1.png",
-      "https://b2b.yugtorg.com/image/data/38838_5.png",
       "https://b2b.yugtorg.com/image/data/38838_4.png",
       "https://b2b.yugtorg.com/image/data/38838_3.png",
-      "https://b2b.yugtorg.com/image/data/38838_2.png"
+      "https://b2b.yugtorg.com/image/data/38838_2.png",
+      "https://b2b.yugtorg.com/image/data/38838_5.png",
+      "https://b2b.yugtorg.com/image/data/38838_1.png"
     ],
     "available": true,
     "price": 950.0,
@@ -95708,8 +95627,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38745.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38745.png",
-      "https://b2b.yugtorg.com/image/data/38745_1.png",
-      "https://b2b.yugtorg.com/image/data/38745_2.png"
+      "https://b2b.yugtorg.com/image/data/38745_2.png",
+      "https://b2b.yugtorg.com/image/data/38745_1.png"
     ],
     "available": true,
     "price": 1250.0,
@@ -95825,6 +95744,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-14057",
+    "sku": "99-00020985",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Maxxter",
+    "name": "Мережевий фільтр 4.5 м кабель 5 розеток",
+    "model": "Maxxter SPM5-G-15G",
+    "description": "● Напруга: 220 В, 50 Гц;● Максимальне поглинання струму імпульсної перешкоди 4500 А;● Автоматичний запобіжник: 10 А;● Максимальна енергія, що поглинається (при тривалості стрибка напруги 2мкс): 125 Дж;● Площа поперечного перерізу кабелю: 0.5 мм 2;● Довжина: 4.5 м",
+    "features": [
+      "Довжина кабеля, м: 4.5",
+      "0.5 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-07/SPM5-G-15G.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-07/SPM5-G-15G.webp"
+    ],
+    "available": true,
+    "price": 290.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "yugtorg-32287",
     "sku": "HT-106D",
     "category": "Електрика",
@@ -95838,8 +95778,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/32287.png",
       "https://b2b.yugtorg.com/image/data/32287_2.png",
-      "https://b2b.yugtorg.com/image/data/32287_1.png",
-      "https://b2b.yugtorg.com/image/data/32287_3.png"
+      "https://b2b.yugtorg.com/image/data/32287_3.png",
+      "https://b2b.yugtorg.com/image/data/32287_1.png"
     ],
     "available": true,
     "price": 492.0,
@@ -95858,9 +95798,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32288.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32288.png",
-      "https://b2b.yugtorg.com/image/data/32288_1.png",
       "https://b2b.yugtorg.com/image/data/32288_3.png",
-      "https://b2b.yugtorg.com/image/data/32288_2.png"
+      "https://b2b.yugtorg.com/image/data/32288_2.png",
+      "https://b2b.yugtorg.com/image/data/32288_1.png"
     ],
     "available": true,
     "price": 569.0,
@@ -96821,9 +96761,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44835.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44835.png",
-      "https://b2b.yugtorg.com/image/data/44835_3.png",
       "https://b2b.yugtorg.com/image/data/44835_2.png",
-      "https://b2b.yugtorg.com/image/data/44835_1.png"
+      "https://b2b.yugtorg.com/image/data/44835_1.png",
+      "https://b2b.yugtorg.com/image/data/44835_3.png"
     ],
     "available": true,
     "price": 1808.0,
@@ -96842,9 +96782,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44836.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44836.png",
-      "https://b2b.yugtorg.com/image/data/44836_3.png",
       "https://b2b.yugtorg.com/image/data/44836_2.png",
-      "https://b2b.yugtorg.com/image/data/44836_1.png"
+      "https://b2b.yugtorg.com/image/data/44836_1.png",
+      "https://b2b.yugtorg.com/image/data/44836_3.png"
     ],
     "available": true,
     "price": 1980.0,
@@ -96863,8 +96803,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44838.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44838.png",
-      "https://b2b.yugtorg.com/image/data/44838_3.png",
       "https://b2b.yugtorg.com/image/data/44838_1.png",
+      "https://b2b.yugtorg.com/image/data/44838_3.png",
       "https://b2b.yugtorg.com/image/data/44838_2.png"
     ],
     "available": true,
@@ -96884,8 +96824,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44837.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44837.png",
-      "https://b2b.yugtorg.com/image/data/44837_1.png",
       "https://b2b.yugtorg.com/image/data/44837_3.png",
+      "https://b2b.yugtorg.com/image/data/44837_1.png",
       "https://b2b.yugtorg.com/image/data/44837_2.png"
     ],
     "available": true,
@@ -97300,8 +97240,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49332.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49332.png",
-      "https://b2b.yugtorg.com/image/data/49332_1.png",
-      "https://b2b.yugtorg.com/image/data/49332_2.png"
+      "https://b2b.yugtorg.com/image/data/49332_2.png",
+      "https://b2b.yugtorg.com/image/data/49332_1.png"
     ],
     "available": true,
     "price": 1270.56,
@@ -97323,8 +97263,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49333.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49333.png",
-      "https://b2b.yugtorg.com/image/data/49333_2.png",
-      "https://b2b.yugtorg.com/image/data/49333_1.png"
+      "https://b2b.yugtorg.com/image/data/49333_1.png",
+      "https://b2b.yugtorg.com/image/data/49333_2.png"
     ],
     "available": true,
     "price": 1458.0,
@@ -97599,8 +97539,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43883.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43883.png",
-      "https://b2b.yugtorg.com/image/data/43883_1.png",
-      "https://b2b.yugtorg.com/image/data/43883_2.png"
+      "https://b2b.yugtorg.com/image/data/43883_2.png",
+      "https://b2b.yugtorg.com/image/data/43883_1.png"
     ],
     "available": true,
     "price": 341.76,
@@ -97899,24 +97839,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 799.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-24532",
-    "sku": "R9F12220",
-    "category": "Електрика",
-    "subcategory": "",
-    "brand": "Schneider Electric",
-    "name": "Автоматичний вимикач змінного струму Schneider RESI9 20А, 2P, крива, 6кА",
-    "model": "R9F12220",
-    "description": "Тип виробу або компоненту : Мініатюрний вимикач Додаток для пристрою : Protection Опис полюсів : 2P Кількість захищених полюсів: 2 [In] номінальний струм: 20А Тип мережі : AC Тип розчеплювача : Тепломагнітний Код кривої: C Здатність відключення: 6000 А Icn на 400 В AC 50 / 60 Гц у відповідності до EN / IEC 60898-1 Стандарти: EN / IEC 60898-1 Знак якості :EAC UA TR",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/24532.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/24532.png"
-    ],
-    "available": true,
-    "price": 540.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -98269,6 +98191,31 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 184.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-19348",
+    "sku": "99-10029764",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Schneider Electric",
+    "name": "Перемикач 3-х позиційний",
+    "model": "Schneider Electric iSSW Acti9 2P 25 A",
+    "description": "● Acti9 iSSW - 2 полюсний з номінальним струмом 25A;&nbsp;● Відповідає стандартам МЕК та AS/NZS 60947-3 та має мартування якості CE та RCM;● Електрична зносостійкість 7 000 циклів, а механічна 10 000 циклів. ● Підключення кабелів з перерізом від 1 мм&sup2; до 16 мм&sup2;;&nbsp;● Також гнучких мідних кабелів або кабелів з накінечниками з перерізом від 1 мм&sup2; до 10 мм&sup2;;● Номінальна робоча напрга 400-415 В змінного струму;&nbsp;● Номінальна напруга ізоляції 690 В. Номінальна імпульсна витримувана напруга 6 кВ;● Номінальна вмикаюча здатність при короткому замиканні 0.5 кА (пікова).",
+    "features": [
+      "Розрахункова напруга, Un: 400/415 В",
+      "Мінімальна розрахункова напруга, AC/DC: 690 В",
+      "Номінальний струм, А: 25",
+      "Стандарти: МЕК та AS/NZS 60947-3",
+      "1 мм",
+      "16 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/A9SCO225.webp",
+    "images": [
+      "https://viatec.ua/upload/2/A9SCO225.webp"
+    ],
+    "available": true,
+    "price": 744.0,
     "source_supplier": "viatec"
   },
   {
@@ -98663,8 +98610,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36715.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36715.png",
-      "https://b2b.yugtorg.com/image/data/36715_2.png",
       "https://b2b.yugtorg.com/image/data/36715_1.png",
+      "https://b2b.yugtorg.com/image/data/36715_2.png",
       "https://b2b.yugtorg.com/image/data/36715_3.png"
     ],
     "available": true,
@@ -98709,9 +98656,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36653.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36653.png",
-      "https://b2b.yugtorg.com/image/data/36653_3.png",
       "https://b2b.yugtorg.com/image/data/36653_1.png",
-      "https://b2b.yugtorg.com/image/data/36653_2.png"
+      "https://b2b.yugtorg.com/image/data/36653_2.png",
+      "https://b2b.yugtorg.com/image/data/36653_3.png"
     ],
     "available": true,
     "price": 923.0,
@@ -98732,9 +98679,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36654.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36654.png",
-      "https://b2b.yugtorg.com/image/data/36654_2.png",
+      "https://b2b.yugtorg.com/image/data/36654_1.png",
       "https://b2b.yugtorg.com/image/data/36654_3.png",
-      "https://b2b.yugtorg.com/image/data/36654_1.png"
+      "https://b2b.yugtorg.com/image/data/36654_2.png"
     ],
     "available": true,
     "price": 923.0,
@@ -98847,8 +98794,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36586.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36586.png",
-      "https://b2b.yugtorg.com/image/data/36586_2.png",
-      "https://b2b.yugtorg.com/image/data/36586_1.png"
+      "https://b2b.yugtorg.com/image/data/36586_1.png",
+      "https://b2b.yugtorg.com/image/data/36586_2.png"
     ],
     "available": true,
     "price": 1521.0,
@@ -99097,21 +99044,21 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-18456",
-    "sku": "99-10027461",
+    "id": "viatec-19075",
+    "sku": "99-10028623",
     "category": "Електрика",
     "subcategory": "",
     "brand": "UEA",
-    "name": "Колодка 3 гнізда із заземленням",
+    "name": "колодка 5 гнізд з заземленням",
     "model": "UEA",
-    "description": "● Номінальний то 16А;● Із заземленням;● 3 гнізда з/з",
+    "description": "Кількість розеток: 5; Тип: колодка; Тип: підключення фільтра євровилка з заземленням (Тип F)",
     "features": [],
-    "image": "https://viatec.ua/upload/2/kolodka-3.webp",
+    "image": "https://viatec.ua/upload/2/kolodka-5gnz.webp",
     "images": [
-      "https://viatec.ua/upload/2/kolodka-3.webp"
+      "https://viatec.ua/upload/2/kolodka-5gnz.webp"
     ],
     "available": true,
-    "price": 119.0,
+    "price": 184.0,
     "source_supplier": "viatec"
   },
   {
@@ -99147,8 +99094,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48789.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48789.png",
-      "https://b2b.yugtorg.com/image/data/48789_2.png",
-      "https://b2b.yugtorg.com/image/data/48789_1.png"
+      "https://b2b.yugtorg.com/image/data/48789_1.png",
+      "https://b2b.yugtorg.com/image/data/48789_2.png"
     ],
     "available": true,
     "price": 160.0,
@@ -99341,10 +99288,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46603.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46603.png",
-      "https://b2b.yugtorg.com/image/data/46603_4.png",
-      "https://b2b.yugtorg.com/image/data/46603_1.png",
+      "https://b2b.yugtorg.com/image/data/46603_3.png",
       "https://b2b.yugtorg.com/image/data/46603_2.png",
-      "https://b2b.yugtorg.com/image/data/46603_3.png"
+      "https://b2b.yugtorg.com/image/data/46603_4.png",
+      "https://b2b.yugtorg.com/image/data/46603_1.png"
     ],
     "available": true,
     "price": 999.0,
@@ -99633,9 +99580,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36330.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36330.png",
-      "https://b2b.yugtorg.com/image/data/36330_3.png",
       "https://b2b.yugtorg.com/image/data/36330_1.png",
-      "https://b2b.yugtorg.com/image/data/36330_2.png"
+      "https://b2b.yugtorg.com/image/data/36330_2.png",
+      "https://b2b.yugtorg.com/image/data/36330_3.png"
     ],
     "available": true,
     "price": 451.0,
@@ -99659,9 +99606,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/32439.png",
       "https://b2b.yugtorg.com/image/data/32439_1.png",
-      "https://b2b.yugtorg.com/image/data/32439_2.png",
+      "https://b2b.yugtorg.com/image/data/32439_3.png",
       "https://b2b.yugtorg.com/image/data/32439_4.png",
-      "https://b2b.yugtorg.com/image/data/32439_3.png"
+      "https://b2b.yugtorg.com/image/data/32439_2.png"
     ],
     "available": true,
     "price": 290.0,
@@ -99746,11 +99693,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44498.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44498.png",
-      "https://b2b.yugtorg.com/image/data/44498_1.png",
-      "https://b2b.yugtorg.com/image/data/44498_2.png",
-      "https://b2b.yugtorg.com/image/data/44498_3.png",
+      "https://b2b.yugtorg.com/image/data/44498_5.png",
       "https://b2b.yugtorg.com/image/data/44498_4.png",
-      "https://b2b.yugtorg.com/image/data/44498_5.png"
+      "https://b2b.yugtorg.com/image/data/44498_3.png",
+      "https://b2b.yugtorg.com/image/data/44498_2.png",
+      "https://b2b.yugtorg.com/image/data/44498_1.png"
     ],
     "available": true,
     "price": 9255.0,
@@ -99769,10 +99716,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44497.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44497.png",
-      "https://b2b.yugtorg.com/image/data/44497_1.png",
       "https://b2b.yugtorg.com/image/data/44497_4.png",
       "https://b2b.yugtorg.com/image/data/44497_3.png",
-      "https://b2b.yugtorg.com/image/data/44497_2.png"
+      "https://b2b.yugtorg.com/image/data/44497_2.png",
+      "https://b2b.yugtorg.com/image/data/44497_1.png"
     ],
     "available": true,
     "price": 8888.0,
@@ -99791,11 +99738,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38220.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38220.png",
-      "https://b2b.yugtorg.com/image/data/38220_3.png",
-      "https://b2b.yugtorg.com/image/data/38220_2.png",
       "https://b2b.yugtorg.com/image/data/38220_1.png",
+      "https://b2b.yugtorg.com/image/data/38220_4.png",
       "https://b2b.yugtorg.com/image/data/38220_5.png",
-      "https://b2b.yugtorg.com/image/data/38220_4.png"
+      "https://b2b.yugtorg.com/image/data/38220_2.png",
+      "https://b2b.yugtorg.com/image/data/38220_3.png"
     ],
     "available": true,
     "price": 16538.0,
@@ -100866,10 +100813,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33571.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33571.png",
+      "https://b2b.yugtorg.com/image/data/33571_4.png",
       "https://b2b.yugtorg.com/image/data/33571_3.png",
       "https://b2b.yugtorg.com/image/data/33571_2.png",
-      "https://b2b.yugtorg.com/image/data/33571_1.png",
-      "https://b2b.yugtorg.com/image/data/33571_4.png"
+      "https://b2b.yugtorg.com/image/data/33571_1.png"
     ],
     "available": true,
     "price": 837.0,
@@ -100907,9 +100854,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/35495.png",
       "https://b2b.yugtorg.com/image/data/35495_3.png",
-      "https://b2b.yugtorg.com/image/data/35495_1.png",
       "https://b2b.yugtorg.com/image/data/35495_2.png",
-      "https://b2b.yugtorg.com/image/data/35495_4.png"
+      "https://b2b.yugtorg.com/image/data/35495_4.png",
+      "https://b2b.yugtorg.com/image/data/35495_1.png"
     ],
     "available": true,
     "price": 105.0,
@@ -100988,9 +100935,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43592.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43592.png",
+      "https://b2b.yugtorg.com/image/data/43592_1.png",
       "https://b2b.yugtorg.com/image/data/43592_2.png",
-      "https://b2b.yugtorg.com/image/data/43592_3.png",
-      "https://b2b.yugtorg.com/image/data/43592_1.png"
+      "https://b2b.yugtorg.com/image/data/43592_3.png"
     ],
     "available": true,
     "price": 180.0,
@@ -101009,9 +100956,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43591.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43591.png",
+      "https://b2b.yugtorg.com/image/data/43591_1.png",
       "https://b2b.yugtorg.com/image/data/43591_2.png",
-      "https://b2b.yugtorg.com/image/data/43591_3.png",
-      "https://b2b.yugtorg.com/image/data/43591_1.png"
+      "https://b2b.yugtorg.com/image/data/43591_3.png"
     ],
     "available": true,
     "price": 120.0,
@@ -101030,51 +100977,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/34463.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/34463.png",
-      "https://b2b.yugtorg.com/image/data/34463_1.png",
-      "https://b2b.yugtorg.com/image/data/34463_3.png",
       "https://b2b.yugtorg.com/image/data/34463_4.png",
-      "https://b2b.yugtorg.com/image/data/34463_2.png"
+      "https://b2b.yugtorg.com/image/data/34463_3.png",
+      "https://b2b.yugtorg.com/image/data/34463_2.png",
+      "https://b2b.yugtorg.com/image/data/34463_1.png"
     ],
     "available": true,
     "price": 526.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-34469",
-    "sku": "SF219G-2P-63A",
-    "category": "Електрика",
-    "subcategory": "",
-    "brand": "Voltronic",
-    "name": "Модульний перекидний автомат трипозиційний (перекидний автомат) Voltronic SF219G-2P-63A із загальним виходом",
-    "model": "SF219G-2P-63A",
-    "description": "Автоматичний перемикач Voltronic – якісний виріб, який використовується для ручного перемикання з основного джерела лінії електропостачання 220 вольт на резервну. Цей прилад перемикає фазу та нуль одночасно. Лінії, що вводяться, приєднуються знизу, навантаження приєднується зверху. У разі використання цих комутаційних пристроїв немає ризику замикання між джерелами електропостачання. При аварійній ситуації перемикач введення резерву переводять у нейтральне положення, що забезпечує неможливість з`єднання двох незалежних ліній електропостачання. Перемикачі введення резерву використовуються в офісних, громадських та житлових будинках, де передбачено необхідність використання альтернативних джерел енергії. Крім цього, реверсивні рубильники можуть використовуватися для ручного керування реверсування малопотужних електродвигунів. Характеристики: • Номінальна напруга: 220V • Номінальний струм: 63А • Кількість полюсів: 2P • Контактна форма: 1-0-2 • Механічний термін служби: 10 000 циклів • Кріплення: на din-рейці • Перетин провідників, що підключаються: 1...16 мм²",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/34469.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/34469.png",
-      "https://b2b.yugtorg.com/image/data/34469_1.png"
-    ],
-    "available": true,
-    "price": 260.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-34475",
-    "sku": "SF219G-2P-63A-TC",
-    "category": "Електрика",
-    "subcategory": "",
-    "brand": "Voltronic",
-    "name": "Модульний перекидний автомат трипозиційний (перекидний автомат) Voltronic SF219G-2P-63A із загальним виходом, прозора кришка",
-    "model": "SF219G-2P-63A-TC",
-    "description": "Автоматичний перемикач Voltronic – якісний виріб, який використовується для ручного перемикання з основного джерела лінії електропостачання 220 вольт на резервну. Цей прилад перемикає фазу та нуль одночасно. Лінії, що вводяться, приєднуються знизу, навантаження приєднується зверху. У разі використання цих комутаційних пристроїв немає ризику замикання між джерелами електропостачання. При аварійній ситуації перемикач введення резерву переводять у нейтральне положення, що забезпечує неможливість з`єднання двох незалежних ліній електропостачання. Характеристики: • Номінальна напруга: 220V • Номінальний струм: 63А • Кількість полюсів: 2P • Механічний термін служби: 10 000 циклів • Кріплення: на din-рейці • Перетин провідників, що підключаються: 1...16 мм²",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/34475.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/34475.png",
-      "https://b2b.yugtorg.com/image/data/34475_1.png"
-    ],
-    "available": true,
-    "price": 274.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -101090,9 +100999,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/34472.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/34472.png",
-      "https://b2b.yugtorg.com/image/data/34472_1.png",
       "https://b2b.yugtorg.com/image/data/34472_3.png",
       "https://b2b.yugtorg.com/image/data/34472_2.png",
+      "https://b2b.yugtorg.com/image/data/34472_1.png",
       "https://b2b.yugtorg.com/image/data/34472_4.png"
     ],
     "available": true,
@@ -101131,10 +101040,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/34480.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/34480.png",
-      "https://b2b.yugtorg.com/image/data/34480_4.png",
-      "https://b2b.yugtorg.com/image/data/34480_3.png",
       "https://b2b.yugtorg.com/image/data/34480_2.png",
-      "https://b2b.yugtorg.com/image/data/34480_1.png"
+      "https://b2b.yugtorg.com/image/data/34480_3.png",
+      "https://b2b.yugtorg.com/image/data/34480_1.png",
+      "https://b2b.yugtorg.com/image/data/34480_4.png"
     ],
     "available": true,
     "price": 490.0,
@@ -101233,8 +101142,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40195.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40195.png",
-      "https://b2b.yugtorg.com/image/data/40195_1.png",
-      "https://b2b.yugtorg.com/image/data/40195_2.png"
+      "https://b2b.yugtorg.com/image/data/40195_2.png",
+      "https://b2b.yugtorg.com/image/data/40195_1.png"
     ],
     "available": true,
     "price": 260.0,
@@ -101322,9 +101231,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32820.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32820.png",
-      "https://b2b.yugtorg.com/image/data/32820_1.png",
+      "https://b2b.yugtorg.com/image/data/32820_2.png",
       "https://b2b.yugtorg.com/image/data/32820_3.png",
-      "https://b2b.yugtorg.com/image/data/32820_2.png"
+      "https://b2b.yugtorg.com/image/data/32820_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -101507,9 +101416,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31836.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31836.png",
-      "https://b2b.yugtorg.com/image/data/31836_1.png",
       "https://b2b.yugtorg.com/image/data/31836_3.png",
-      "https://b2b.yugtorg.com/image/data/31836_2.png"
+      "https://b2b.yugtorg.com/image/data/31836_2.png",
+      "https://b2b.yugtorg.com/image/data/31836_1.png"
     ],
     "available": true,
     "price": 819.0,
@@ -101988,9 +101897,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38183.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38183.png",
-      "https://b2b.yugtorg.com/image/data/38183_3.png",
       "https://b2b.yugtorg.com/image/data/38183_2.png",
-      "https://b2b.yugtorg.com/image/data/38183_1.png"
+      "https://b2b.yugtorg.com/image/data/38183_1.png",
+      "https://b2b.yugtorg.com/image/data/38183_3.png"
     ],
     "available": true,
     "price": 315.0,
@@ -102012,9 +101921,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38184.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38184.png",
-      "https://b2b.yugtorg.com/image/data/38184_1.png",
       "https://b2b.yugtorg.com/image/data/38184_3.png",
-      "https://b2b.yugtorg.com/image/data/38184_2.png"
+      "https://b2b.yugtorg.com/image/data/38184_2.png",
+      "https://b2b.yugtorg.com/image/data/38184_1.png"
     ],
     "available": true,
     "price": 300.0,
@@ -102036,8 +101945,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38185.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38185.png",
-      "https://b2b.yugtorg.com/image/data/38185_3.png",
       "https://b2b.yugtorg.com/image/data/38185_2.png",
+      "https://b2b.yugtorg.com/image/data/38185_3.png",
       "https://b2b.yugtorg.com/image/data/38185_1.png"
     ],
     "available": true,
@@ -102061,8 +101970,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/38187.png",
       "https://b2b.yugtorg.com/image/data/38187_1.png",
-      "https://b2b.yugtorg.com/image/data/38187_3.png",
-      "https://b2b.yugtorg.com/image/data/38187_2.png"
+      "https://b2b.yugtorg.com/image/data/38187_2.png",
+      "https://b2b.yugtorg.com/image/data/38187_3.png"
     ],
     "available": true,
     "price": 320.0,
@@ -102128,8 +102037,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38170.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38170.png",
-      "https://b2b.yugtorg.com/image/data/38170_1.png",
       "https://b2b.yugtorg.com/image/data/38170_3.png",
+      "https://b2b.yugtorg.com/image/data/38170_1.png",
       "https://b2b.yugtorg.com/image/data/38170_2.png"
     ],
     "available": true,
@@ -102152,8 +102061,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38171.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38171.png",
-      "https://b2b.yugtorg.com/image/data/38171_2.png",
       "https://b2b.yugtorg.com/image/data/38171_3.png",
+      "https://b2b.yugtorg.com/image/data/38171_2.png",
       "https://b2b.yugtorg.com/image/data/38171_1.png"
     ],
     "available": true,
@@ -102176,9 +102085,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38172.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38172.png",
-      "https://b2b.yugtorg.com/image/data/38172_3.png",
+      "https://b2b.yugtorg.com/image/data/38172_1.png",
       "https://b2b.yugtorg.com/image/data/38172_2.png",
-      "https://b2b.yugtorg.com/image/data/38172_1.png"
+      "https://b2b.yugtorg.com/image/data/38172_3.png"
     ],
     "available": true,
     "price": 288.0,
@@ -102268,9 +102177,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38177.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38177.png",
-      "https://b2b.yugtorg.com/image/data/38177_3.png",
       "https://b2b.yugtorg.com/image/data/38177_2.png",
-      "https://b2b.yugtorg.com/image/data/38177_1.png"
+      "https://b2b.yugtorg.com/image/data/38177_1.png",
+      "https://b2b.yugtorg.com/image/data/38177_3.png"
     ],
     "available": true,
     "price": 295.0,
@@ -102293,8 +102202,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/38178.png",
       "https://b2b.yugtorg.com/image/data/38178_1.png",
-      "https://b2b.yugtorg.com/image/data/38178_3.png",
-      "https://b2b.yugtorg.com/image/data/38178_2.png"
+      "https://b2b.yugtorg.com/image/data/38178_2.png",
+      "https://b2b.yugtorg.com/image/data/38178_3.png"
     ],
     "available": true,
     "price": 290.0,
@@ -102316,8 +102225,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38179.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38179.png",
-      "https://b2b.yugtorg.com/image/data/38179_2.png",
       "https://b2b.yugtorg.com/image/data/38179_1.png",
+      "https://b2b.yugtorg.com/image/data/38179_2.png",
       "https://b2b.yugtorg.com/image/data/38179_3.png"
     ],
     "available": true,
@@ -102341,8 +102250,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/38180.png",
       "https://b2b.yugtorg.com/image/data/38180_1.png",
-      "https://b2b.yugtorg.com/image/data/38180_3.png",
-      "https://b2b.yugtorg.com/image/data/38180_2.png"
+      "https://b2b.yugtorg.com/image/data/38180_2.png",
+      "https://b2b.yugtorg.com/image/data/38180_3.png"
     ],
     "available": true,
     "price": 300.0,
@@ -102468,9 +102377,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/49337.png",
       "https://b2b.yugtorg.com/image/data/49337_4.png",
-      "https://b2b.yugtorg.com/image/data/49337_1.png",
+      "https://b2b.yugtorg.com/image/data/49337_3.png",
       "https://b2b.yugtorg.com/image/data/49337_2.png",
-      "https://b2b.yugtorg.com/image/data/49337_3.png"
+      "https://b2b.yugtorg.com/image/data/49337_1.png"
     ],
     "available": true,
     "price": 999.0,
@@ -102491,10 +102400,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49336.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49336.png",
-      "https://b2b.yugtorg.com/image/data/49336_3.png",
+      "https://b2b.yugtorg.com/image/data/49336_4.png",
       "https://b2b.yugtorg.com/image/data/49336_1.png",
       "https://b2b.yugtorg.com/image/data/49336_2.png",
-      "https://b2b.yugtorg.com/image/data/49336_4.png"
+      "https://b2b.yugtorg.com/image/data/49336_3.png"
     ],
     "available": true,
     "price": 999.0,
@@ -102515,10 +102424,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49335.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49335.png",
-      "https://b2b.yugtorg.com/image/data/49335_1.png",
-      "https://b2b.yugtorg.com/image/data/49335_3.png",
       "https://b2b.yugtorg.com/image/data/49335_4.png",
-      "https://b2b.yugtorg.com/image/data/49335_2.png"
+      "https://b2b.yugtorg.com/image/data/49335_3.png",
+      "https://b2b.yugtorg.com/image/data/49335_2.png",
+      "https://b2b.yugtorg.com/image/data/49335_1.png"
     ],
     "available": true,
     "price": 950.0,
@@ -102852,8 +102761,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40579.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40579.png",
-      "https://b2b.yugtorg.com/image/data/40579_2.png",
-      "https://b2b.yugtorg.com/image/data/40579_1.png"
+      "https://b2b.yugtorg.com/image/data/40579_1.png",
+      "https://b2b.yugtorg.com/image/data/40579_2.png"
     ],
     "available": true,
     "price": 700.0,
@@ -102893,9 +102802,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42460.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42460.png",
+      "https://b2b.yugtorg.com/image/data/42460_3.png",
       "https://b2b.yugtorg.com/image/data/42460_1.png",
-      "https://b2b.yugtorg.com/image/data/42460_2.png",
-      "https://b2b.yugtorg.com/image/data/42460_3.png"
+      "https://b2b.yugtorg.com/image/data/42460_2.png"
     ],
     "available": true,
     "price": 555.0,
@@ -102918,8 +102827,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39152.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39152.png",
-      "https://b2b.yugtorg.com/image/data/39152_1.png",
-      "https://b2b.yugtorg.com/image/data/39152_2.png"
+      "https://b2b.yugtorg.com/image/data/39152_2.png",
+      "https://b2b.yugtorg.com/image/data/39152_1.png"
     ],
     "available": true,
     "price": 1640.0,
@@ -102940,9 +102849,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44720.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44720.png",
-      "https://b2b.yugtorg.com/image/data/44720_2.png",
-      "https://b2b.yugtorg.com/image/data/44720_3.png",
       "https://b2b.yugtorg.com/image/data/44720_4.png",
+      "https://b2b.yugtorg.com/image/data/44720_3.png",
+      "https://b2b.yugtorg.com/image/data/44720_2.png",
       "https://b2b.yugtorg.com/image/data/44720_1.png"
     ],
     "available": true,
@@ -102964,10 +102873,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44721.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44721.png",
+      "https://b2b.yugtorg.com/image/data/44721_3.png",
       "https://b2b.yugtorg.com/image/data/44721_2.png",
       "https://b2b.yugtorg.com/image/data/44721_4.png",
-      "https://b2b.yugtorg.com/image/data/44721_1.png",
-      "https://b2b.yugtorg.com/image/data/44721_3.png"
+      "https://b2b.yugtorg.com/image/data/44721_1.png"
     ],
     "available": true,
     "price": 3740.0,
@@ -102986,8 +102895,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39156.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39156.png",
-      "https://b2b.yugtorg.com/image/data/39156_1.png",
-      "https://b2b.yugtorg.com/image/data/39156_2.png"
+      "https://b2b.yugtorg.com/image/data/39156_2.png",
+      "https://b2b.yugtorg.com/image/data/39156_1.png"
     ],
     "available": true,
     "price": 1870.0,
@@ -103072,8 +102981,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44752.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44752.png",
-      "https://b2b.yugtorg.com/image/data/44752_2.png",
-      "https://b2b.yugtorg.com/image/data/44752_1.png"
+      "https://b2b.yugtorg.com/image/data/44752_1.png",
+      "https://b2b.yugtorg.com/image/data/44752_2.png"
     ],
     "available": true,
     "price": 6440.0,
@@ -103134,8 +103043,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44741.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44741.png",
-      "https://b2b.yugtorg.com/image/data/44741_1.png",
       "https://b2b.yugtorg.com/image/data/44741_3.png",
+      "https://b2b.yugtorg.com/image/data/44741_1.png",
       "https://b2b.yugtorg.com/image/data/44741_2.png"
     ],
     "available": true,
@@ -103155,8 +103064,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/34467.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/34467.png",
-      "https://b2b.yugtorg.com/image/data/34467_1.png",
-      "https://b2b.yugtorg.com/image/data/34467_2.png"
+      "https://b2b.yugtorg.com/image/data/34467_2.png",
+      "https://b2b.yugtorg.com/image/data/34467_1.png"
     ],
     "available": true,
     "price": 425.0,
@@ -103175,10 +103084,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/34470.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/34470.png",
-      "https://b2b.yugtorg.com/image/data/34470_3.png",
+      "https://b2b.yugtorg.com/image/data/34470_1.png",
       "https://b2b.yugtorg.com/image/data/34470_2.png",
-      "https://b2b.yugtorg.com/image/data/34470_4.png",
-      "https://b2b.yugtorg.com/image/data/34470_1.png"
+      "https://b2b.yugtorg.com/image/data/34470_3.png",
+      "https://b2b.yugtorg.com/image/data/34470_4.png"
     ],
     "available": true,
     "price": 339.0,
@@ -103576,27 +103485,49 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-17164",
-    "sku": "99-10025057",
+    "id": "viatec-22321",
+    "sku": "99-10039225",
     "category": "Електрика",
     "subcategory": "",
     "brand": "Інший виробник",
-    "name": "Розетка",
-    "model": "на DIN-рейку 230 В",
-    "description": "● Переріз номінальний, мм&sup2; 10;● Матеріал латунь нікельована, полімер, сталь оцинкована;● Номінальна напруга Un AC, В 250;● Кіл-ть і тип контактів 2Р+РЕ;● Номінальний струм In, А&nbsp; 16;● Стандарт штепсельного з'єднання F (2 контакта с діаметром ~ 4.6-4.7 мм)/С (2 контакта с діаметром ~ 4 мм);● Ступінь захисту IP-20",
+    "name": "Реле напруги",
+    "model": "ColorWay CW-VR16-01D 16A/3680W",
+    "description": "● Робоча напруга: 220 В/50 Гц змінного струму;● Максимальне навантаження: 16 A, 3680Вт;● Час затримки: від 005 до 999 секунд;● Діапазон захисту від низької напруги: можна встановити 150-210 В;● Діапазон захисту від перенапруги: можна встановити 230-280 В",
     "features": [
-      "Розрахункова напруга, Un: 250В",
+      "Розрахункова напруга, Un: 150-210 В - 230-280 В",
       "Номінальний струм, А: 16",
-      "IP20",
-      "4.7 мм",
-      "4 мм"
+      "3680W",
+      "3680Вт"
     ],
-    "image": "https://viatec.ua/upload/images/prod/2025-04/rozetka-na-din-rejku-223.webp",
+    "image": "https://viatec.ua/upload/2/CW-VR16-01D_04.webp",
     "images": [
-      "https://viatec.ua/upload/images/prod/2025-04/rozetka-na-din-rejku-223.webp"
+      "https://viatec.ua/upload/2/CW-VR16-01D_04.webp"
     ],
     "available": true,
-    "price": 131.0,
+    "price": 749.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-22322",
+    "sku": "99-10039226",
+    "category": "Електрика",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Реле напруги",
+    "model": "ColorWay CW-VR16-04D 16A/3680W",
+    "description": "● Робоча напруга: 220 В/50 Гц змінного струму;● Максимальне навантаження: 16 A, 3680Вт;● Час затримки: від 005 до 999 секунд;● Діапазон захисту від низької напруги: можна встановити 150-210 В;● Діапазон захисту від перенапруги: можна встановити 230-280 В",
+    "features": [
+      "Розрахункова напруга, Un: 150-210 В - 230-280 В",
+      "Номінальний струм, А: 16",
+      "3680W",
+      "3680Вт"
+    ],
+    "image": "https://viatec.ua/upload/2/CW-VR16-04D_02.webp",
+    "images": [
+      "https://viatec.ua/upload/2/CW-VR16-04D_02.webp"
+    ],
+    "available": true,
+    "price": 749.0,
     "source_supplier": "viatec"
   },
   {
@@ -107436,26 +107367,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "viatec-21621",
-    "sku": "99-10037966",
-    "category": "Кабельна продукція",
-    "subcategory": "",
-    "brand": "Voltronic",
-    "name": "Кабель силіконовий луджений",
-    "model": "AWG 16 16AWG 1,27 600В 5х4м",
-    "description": "● Кількість жил &nbsp;1;● Перетин жили 1.27 кв.мм;● Матеріал ізоляції силікон;● Тип зовнішньої оболонки вогнестійка;● Форма перерізу кругла;● Матеріал струмопровідної жили луджена мідь;● Довжина 5х4 м",
-    "features": [
-      "Довжина кабеля: 5х4 м"
-    ],
-    "image": "https://viatec.ua/upload/2/abel-silikon-ludzh-16awg.webp",
-    "images": [
-      "https://viatec.ua/upload/2/abel-silikon-ludzh-16awg.webp"
-    ],
-    "available": true,
-    "price": 426.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "yugtorg-11558",
     "sku": "YS-B100-RG59+2x0.5mm",
     "category": "Кабельна продукція",
@@ -107544,26 +107455,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-5881",
-    "sku": "99-00008558",
-    "category": "Кабельна продукція",
-    "subcategory": "",
-    "brand": "ЗЗКМ",
-    "name": "Дріт ЗЗКМ",
-    "model": "ПВС 2х1,5 (бухта 100м.)",
-    "description": "Температура експлуатації кабелю від -40 &deg; С до +40 &deg; С; Довго допустима температура нагріву жил кабелів при експлуатації 70 &deg;С; Термін служби для проводів, що застосовуються у стаціонарних електроприладах 10 років; Термін служби для інших проводів 6 років; Гарантійний термін експлуатації 2 роки; Температура прокладання кабелю не нижче &ndash;5 &deg;С; Кількість жил 2; Площа перерізу жили 1.5 мм2",
-    "features": [
-      "Довжина кабеля: 100 м"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/Provod_PVS_2h1-5_b886.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/Provod_PVS_2h1-5_b886.webp"
-    ],
-    "available": true,
-    "price": 4211.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-5882",
     "sku": "99-00008559",
     "category": "Кабельна продукція",
@@ -107619,6 +107510,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 9277.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-14417",
+    "sku": "99-00020331",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "ЗЗКМ",
+    "name": "Кабель",
+    "model": "ЗЗКМ ВВГнг 3х2,5 (бухта 100 м)",
+    "description": "● Тип ВВГнг;● Кількість жил 3;● Перетин, мм&sup2; 2.5",
+    "features": [
+      "Довжина кабеля: 100 м"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-08/vvgng-3-25-zzcm.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-08/vvgng-3-25-zzcm.webp"
+    ],
+    "available": true,
+    "price": 9385.0,
     "source_supplier": "viatec"
   },
   {
@@ -107829,6 +107740,48 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-5887",
+    "sku": "99-00008564",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "ЗЗКМ",
+    "name": "кабель ЗЗКМ",
+    "model": "ВВГ-П нгд 3х2,5 (бухта 100м.)",
+    "description": "Температура прокладання кабелю не нижче -5 &deg;С; Температура експлуатації кабелю від -50 &deg;С до +50 &deg;С; Тривало допустима температура нагріву жил кабелів при експлуатації +70 &deg;С; Термін служби 30 років; Гарантійний термін експлуатації 5 років; Кількість жил 3; Площа перерізу жили 2.5 мм2",
+    "features": [
+      "Довжина кабеля: 100 м"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/Kabel_VVG-Pngd_3h_2-5_ZZTSM_b28694.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/Kabel_VVG-Pngd_3h_2-5_ZZTSM_b28694.webp"
+    ],
+    "available": true,
+    "price": 9418.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-5752",
+    "sku": "99-00008302",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "ЗЗКМ",
+    "name": "Кабель ЗЗКМ (UTP мідь внутрішній 0,48)",
+    "model": "Cat. 5e U/UTP 4x2x0,48, бухта 305м.(7091013)",
+    "description": "Розтягуюче зусилля макс 85 Н; Міцність на роздавлювання мін 1000Н/10см; Опір провідникамакс 95 &Omega;/км; Дисбаланс опору макс 2%; Опір ізоляції мін 5000 M&Omega; х м; Робоча ємність ном 50 пФ/м; Ємнісна асиметрія пари заземлення 1600 пФ/км; Номінальна швидкість поширення сигналу 67-69%; Затримка поширення сигналу макс 537 нс/100 м; Випробувальна напруга 1000 В; Робоча напруга макс 72 В",
+    "features": [
+      "Довжина кабеля: 305 м",
+      "Матеріал жили (провідника): медь",
+      "0.48 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/at5048.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/at5048.webp"
+    ],
+    "available": true,
+    "price": 6952.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-5864",
     "sku": "99-00007349",
     "category": "Кабельна продукція",
@@ -107898,7 +107851,7 @@ window.ALTCAM_CATALOG = [
     "brand": "ЗЗКМ",
     "name": "мідь зовнішній ЗЗКМ",
     "model": "Кабель Cat. 5e U/UTP 4x2x24 AWG PE (К)(70910031) бухта 500м.",
-    "description": "Кабель багатожильний і симетричний парної скрутки для цифрового зв&#39;язку: марки Cat 5e U/UTP 4x2x24AWG PE призначений для структурованих кабельних мереж при зовнішній прокладці по стінах будинків, споруд, у шахтах і колекторах при експлуатації на частотах до 100 МГц.Кількість пар 4. Кількість жил 8. Номінальний діаметр центральної жили 0.51 мм. Тип витої пари &nbsp; UTP . Матеріал ізоляції Полівінілхлорид. Матеріал центральної жили Мідь",
+    "description": "Кабель багатожильний і симетричний парної скрутки для цифрового зв'язку: марки Cat 5e U/UTP 4x2x24AWG PE призначений для структурованих кабельних мереж при зовнішній прокладці по стінах будинків, споруд, у шахтах і колекторах при експлуатації на частотах до 100 МГц.Кількість пар 4. Кількість жил 8. Номінальний діаметр центральної жили 0.51 мм. Тип витої пари &nbsp; UTP . Матеріал ізоляції Полівінілхлорид. Матеріал центральної жили Мідь",
     "features": [
       "Довжина кабеля: 500 м",
       "Матеріал жили (провідника): мідь",
@@ -108054,6 +108007,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 930.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-16335",
+    "sku": "99-00024646",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Мега-Кабель",
+    "name": "Кабель Мега-Кабель",
+    "model": "(N)HXH FE 180/Е30 2х1,5 (бухта 100 м)(NKK)",
+    "description": "● Кількість жил 2;● Перетин жили, мм&sup2; 1,5;● Призначення вогнестійкий;● Тип провідника кабель;● Матеріал струмопровідної жили мідь;● Характеристика жили 1 клас (монолітна);● Тип вогнестійкого кабелю FE180/E30;● Маркування NHXH;● Матеріал оболонки полімерна композиція",
+    "features": [
+      "Довжина кабеля: 100 м"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2025-02/silov-vognetrivk-215(1).webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2025-02/silov-vognetrivk-215(1).webp"
+    ],
+    "available": true,
+    "price": 4853.0,
     "source_supplier": "viatec"
   },
   {
@@ -111882,8 +111855,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25191.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25191.png",
-      "https://b2b.yugtorg.com/image/data/25191_1.png",
-      "https://b2b.yugtorg.com/image/data/25191_2.png"
+      "https://b2b.yugtorg.com/image/data/25191_2.png",
+      "https://b2b.yugtorg.com/image/data/25191_1.png"
     ],
     "available": true,
     "price": 1987.86,
@@ -112040,8 +112013,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25195.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25195.png",
-      "https://b2b.yugtorg.com/image/data/25195_1.png",
-      "https://b2b.yugtorg.com/image/data/25195_2.png"
+      "https://b2b.yugtorg.com/image/data/25195_2.png",
+      "https://b2b.yugtorg.com/image/data/25195_1.png"
     ],
     "available": true,
     "price": 5737.32,
@@ -112060,8 +112033,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25196.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25196.png",
-      "https://b2b.yugtorg.com/image/data/25196_2.png",
-      "https://b2b.yugtorg.com/image/data/25196_1.png"
+      "https://b2b.yugtorg.com/image/data/25196_1.png",
+      "https://b2b.yugtorg.com/image/data/25196_2.png"
     ],
     "available": true,
     "price": 9217.26,
@@ -113072,6 +113045,52 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-4425",
+    "sku": "99-00004789",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Одескабель(ОК-net)",
+    "name": "Вита пара (FTP мідь внутрішній)",
+    "model": "OK-Net КПВЭ-ВП (200) FTP кат.5е бухта 305м",
+    "description": "Кабель FTP мідь внутрішній кат. 5е, білий, покращений пласт. Котушка, Одескабель, 305м",
+    "features": [
+      "Вхідна напруга: 72В",
+      "Довжина кабеля: 305 м",
+      "Матеріал: мідь",
+      "0.51мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/99-00004789.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/99-00004789.jpg"
+    ],
+    "available": true,
+    "price": 10527.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-4423",
+    "sku": "99-00004787",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Одескабель(ОК-net)",
+    "name": "Вита пара (UTP мідь внутрішній)",
+    "model": "OK-Net КПВ-ВП (350) UTP кат.5е, 4х2х0.51 бухта 305м",
+    "description": "Кабель UTP мідь внутрішній, категорії 5е, довжина 305м, Одескабель",
+    "features": [
+      "Вхідна напруга: 72В",
+      "Довжина кабеля: 305 м",
+      "Матеріал: мідь",
+      "0.51мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/OK-Net42kvvp.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/OK-Net42kvvp.jpg"
+    ],
+    "available": true,
+    "price": 8322.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-13259",
     "sku": "99-00019593",
     "category": "Кабельна продукція",
@@ -113089,6 +113108,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 8430.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-4426",
+    "sku": "99-00004788",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Одескабель(ОК-net)",
+    "name": "Вита пара (UTP мідь зовнішній)",
+    "model": "OK-Net КПП-ВП (100) UTP кат.5е, 4х2х0.51 бухта 305м",
+    "description": "Кабель UTP мідь зовнішній, кат.5е, вуличний, Одескабель, (КПП-ВП (100) 4х2х0,51), 305м зовнішній",
+    "features": [
+      "Довжина кабеля: 305 м"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/99-00004788.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/99-00004788.jpg"
+    ],
+    "available": true,
+    "price": 9242.0,
     "source_supplier": "viatec"
   },
   {
@@ -113215,29 +113254,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 3586.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-4424",
-    "sku": "99-00004790",
-    "category": "Кабельна продукція",
-    "subcategory": "",
-    "brand": "Одескабель(ОК-net)",
-    "name": "Кабель (FTP мідь зовнішній)",
-    "model": "OK-Net КППЭ-ВП (100) FTP кат.5е, 4х2х0.51 бухта 305м",
-    "description": "Кабель FTP мідь Зовнішній, кат. 5е, зовнішній, чорний ПЕ, пласт.катушка 305м, Одескабель",
-    "features": [
-      "Вхідна напруга: 72В",
-      "Довжина кабеля: 305 м",
-      "Матеріал: мідь",
-      "0.51мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/ok-net-kpv-vp-FTP-cat5e.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/ok-net-kpv-vp-FTP-cat5e.jpg"
-    ],
-    "available": true,
-    "price": 10935.0,
     "source_supplier": "viatec"
   },
   {
@@ -113779,51 +113795,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-4494",
-    "sku": "99-00004852",
-    "category": "Кабельна продукція",
-    "subcategory": "",
-    "brand": "Одескабель(ОК-net)",
-    "name": "Кабель комбінований OK-NET бухта 305 м",
-    "model": "F5967BVcu+2*0,75 black",
-    "description": "Діаметр центрального провідника (мм): 0,8; Діаметр діелектрика 3,7 мм; Товщина оболонки 0,7 мм; Діаметр кабелю (мм): 6,01; Максимальне загасання на частоті 1000 МГц 29 дБ / 100м",
-    "features": [
-      "Довжина кабеля: 305 м",
-      "3,7 мм",
-      "0,7 мм",
-      "3.7 мм",
-      "0.8 мм",
-      "6 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/F5967BVcu.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/F5967BVcu.jpg"
-    ],
-    "available": true,
-    "price": 10573.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-16024",
-    "sku": "99-00017311",
-    "category": "Кабельна продукція",
-    "subcategory": "",
-    "brand": "Одескабель(ОК-net)",
-    "name": "Кабель Одескабель",
-    "model": "КПВонг-HF-ВП (250) 4*2*0,54 (U/UTP-cat.6 LSOH) 305м",
-    "description": "● Тип кабелю UTP;● Кількість пар 4;● Категорія кат. 6;● Тип обладнання внутрішній кабель;● Матеріал мідь;● В упаковці 305м;● Оболонка кабелю LSZH (LSOH)",
-    "features": [
-      "Довжина кабеля: 305 м"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2025-01/kpvong-hf-vp-250.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2025-01/kpvong-hf-vp-250.webp"
-    ],
-    "available": true,
-    "price": 11591.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-16348",
     "sku": "99-00024658",
     "category": "Кабельна продукція",
@@ -113843,6 +113814,100 @@ window.ALTCAM_CATALOG = [
     "available": true,
     "price": 3544.0,
     "source_supplier": "viatec"
+  },
+  {
+    "id": "yugtorg-43334",
+    "sku": "YT26304",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "УкрПром",
+    "name": "Кабель ПВС 2х1,5 чорний бухта 100 метрів ціна за бухту",
+    "model": "YT26304",
+    "description": "Кабель ПВС 2х1.5 чорний – це гнучкий мідний кабель із двома жилами перерізом 1 мм², призначений для використання в побутових та промислових умовах. Він поставляється в бухтах по 100 метрів і має високу міцність і зносостійкість завдяки подвійній ізоляції з ПВХ пластикату. Кабель ПВС 2х1.5 чорний ідеально підходить для підключення електроприладів, інструментів, подовжувачів, а також для монтажу освітлювальних систем. Характеристики: - Призначення: силовий, для підключення електроустаткування - Кількість жил: 2 - Перетин жили: 1.5 мм² - Матеріал жили: мідь - Клас гнучкості жили: 5 (багатодротова) - Ізоляція: ПВХ пластикат - Колір ізоляції: чорний - Наявність оболонки: ні - Номінальна напруга: 380 / 660 В - Випробувальна напруга: 3300 В - Температурний діапазон експлуатації: від -40 ° С до +70 ° С - Мінімальний радіус вигину: 10 діаметрів кабелю - Довжина бухти: 100 метрів - Ціна: вказана за бухту Переваги: - Висока гнучкість та міцність - Довговічність та зносостійкість - Стійкість до механічних пошкоджень - Широкий діапазон робочих температур - Безпека та надійність в експлуатації - Доступна ціна Застосування: - Підключення побутової техніки (холодильники, пральні машини, електроплити) - Підключення електроінструменту - Прокладання освітлювальних мереж - Виготовлення подовжувачів - Використання в промисловому устаткуванні Важливо: Перед використанням кабелю ПВС 2х1.5 чорний переконайтеся, що його характеристики відповідають вимогам устаткування, що підключається.",
+    "features": [],
+    "image": "https://b2b.yugtorg.com/image/data/43334.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/43334.png"
+    ],
+    "available": true,
+    "price": 4500.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-24260",
+    "sku": "YT24260",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "УкрПром",
+    "name": "Кабель ПВС 2х2.5 чорний бухта 100 метрів ціна за бухту",
+    "model": "YT24260",
+    "description": "Кількість жил 2 Країна-виробник Україна Матеріал ізоляції ПВХ Матеріал жили Мідь Площа перерізу жили 2.5 Тип кабелю ПВС Форма Круглий Кількість в упаковці 100м",
+    "features": [],
+    "image": "https://b2b.yugtorg.com/image/data/24260.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/24260.png",
+      "https://b2b.yugtorg.com/image/data/24260_1.png",
+      "https://b2b.yugtorg.com/image/data/24260_2.png"
+    ],
+    "available": true,
+    "price": 7308.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-40819",
+    "sku": "YT40819",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "УкрПром",
+    "name": "Кабель ПВС 3х1,5 чорний бухта 100 метрів ціна за бухту",
+    "model": "YT40819",
+    "description": "Кабель ПВС 3х1,5 чорний – це гнучкий мідний кабель із двома жилами перерізом 1,5 мм², призначений для використання в побутових та промислових умовах. Він поставляється в бухтах по 100 метрів і має високу міцність і зносостійкість завдяки подвійній ізоляції з ПВХ пластикату. Кабель ПВС 3х1,5 чорний ідеально підходить для підключення електроприладів, інструментів, подовжувачів, а також для монтажу освітлювальних систем. Характеристики: - Призначення: силовий, для підключення електроустаткування - Кількість жил: 3 - перетин жили: 1,5 мм² - Матеріал жили: мідь - Клас гнучкості жили: 5 (багатодротова) - Ізоляція: ПВХ пластикат - Колір ізоляції: чорний - Наявність оболонки: ні - Номінальна напруга: 380 / 660 В - Випробувальна напруга: 2000 В - Температурний діапазон експлуатації: від -40 ° С до +70 ° С - Мінімальний радіус вигину: 10 діаметрів кабелю - Довжина бухти: 100 метрів - Ціна: вказана за бухту Переваги: - Висока гнучкість та міцність - Довговічність та зносостійкість - Стійкість до механічних пошкоджень - Широкий діапазон робочих температур - Безпека та надійність в експлуатації - Доступна ціна Застосування: - Підключення побутової техніки (холодильники, пральні машини, електроплити) - Підключення електроінструменту - Прокладання освітлювальних мереж - Виготовлення подовжувачів - Використання в промисловому устаткуванні Важливо: Перед використанням кабелю ПВС 3х1,5 чорний переконайтеся, що його характеристики відповідають вимогам устаткування, що підключається.",
+    "features": [],
+    "image": "https://b2b.yugtorg.com/image/data/40819.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/40819.png"
+    ],
+    "available": true,
+    "price": 6365.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-19723",
+    "sku": "YT19723",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "УкрПром",
+    "name": "Кабель ШВВП 2х1,5 Білий бухта 100 метрів ціна за бухту",
+    "model": "YT19723",
+    "description": "Кількість жил 2 Країна-виробник Україна Матеріал ізоляції ПВХ Матеріал жили Мідь Площа перерізу жили 1.5 Тип кабелю ВВГ-П Форма Плоский Кількість в упаковці 100м",
+    "features": [],
+    "image": "https://b2b.yugtorg.com/image/data/19723.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/19723.png"
+    ],
+    "available": true,
+    "price": 2945.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-34589",
+    "sku": "YT34589",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "УкрПром",
+    "name": "Кабель ШВВП 3х1,5 Білий бухта 100 метрів ціна за бухту",
+    "model": "YT34589",
+    "description": "Опис: Кабель ШВВП 3х1,5 є білим кабелем, що поставляється в бухті довжиною 100 метрів. Ціна вказана за одну бухту. Характеристики: - Тип кабелю: ШВВП - Перетин провідника: 3x1,5 мм - Колір білий - Довжина бухти: 100 метрів - Ціна: за бухту",
+    "features": [
+      "5 мм"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/34589.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/34589.png"
+    ],
+    "available": true,
+    "price": 4385.0,
+    "source_supplier": "yugtorg"
   },
   {
     "id": "viatec-18761",
@@ -113929,6 +113994,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-22470",
+    "sku": "99-10039477",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Кабель",
+    "model": "ColorWay HDMI - HDMI V2.0 4K/60 Гц 1.5м",
+    "description": "● Стандарт: HDMI 2.0;● Роз&rsquo;єми: HDMI (Male) &ndash; HDMI (Male);● Максимальна роздільна здатність: 4K @ 60 Гц;● Пропускна здатність: до 18 Гбіт/с;● Підтримка: 3D, ARC, CEC, HDCP 2.2;● Довжина: 1,5 м.",
+    "features": [
+      "Стандарти: HDMI 2.0: 3D, ARC, CEC, HDCP 2.2",
+      "Довжина кабеля: 1.5 м"
+    ],
+    "image": "https://viatec.ua/upload/2/CW-CBHD078-BK_05.webp",
+    "images": [
+      "https://viatec.ua/upload/2/CW-CBHD078-BK_05.webp"
+    ],
+    "available": true,
+    "price": 139.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-22471",
     "sku": "99-10039478",
     "category": "Кабельна продукція",
@@ -113947,6 +114033,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 500.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-22472",
+    "sku": "99-10039479",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Кабель",
+    "model": "ColorWay HDMI - HDMI V2.0 4K/60 Гц 3м",
+    "description": "● Стандарт: HDMI 2.0;● Роз&rsquo;єми: HDMI (Male) &ndash; HDMI (Male);● Максимальна роздільна здатність: 4K @ 60 Гц;● Пропускна здатність: до 18 Гбіт/с;● Підтримка: 3D, ARC, CEC, HDCP 2.2;● Довжина: 3м",
+    "features": [
+      "Стандарти: HDMI 2.0: 3D, ARC, CEC, HDCP 2.2",
+      "Довжина кабеля: 3м"
+    ],
+    "image": "https://viatec.ua/upload/2/CW-CBHD078-BK_05.webp",
+    "images": [
+      "https://viatec.ua/upload/2/CW-CBHD078-BK_05.webp"
+    ],
+    "available": true,
+    "price": 179.0,
     "source_supplier": "viatec"
   },
   {
@@ -114012,6 +114119,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-4702",
+    "sku": "99-00005304",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Кабель OK-net трос 305м",
+    "model": "КППЕт-ВП (100) 4 2 0,51 (FTP-cat.5E) OK-net, СU, ПЭ, экр., З трос. 7 * 0,5",
+    "description": "Ізоляція жил - поліетилен (ПЕ); Екран - алюмополімерна стрічка, накладена подовжньо або спірально; Діаметр струмопровідних жил, мм 0.5; Омічна асиметрія жил в парі,% 5; Електричний опір ізоляції, не менше, МОм&bull;км 5000",
+    "features": [],
+    "image": "https://viatec.ua/upload/images/prod/image.psd(14).jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/image.psd(14).jpg"
+    ],
+    "available": true,
+    "price": 14523.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-20196",
     "sku": "99-10034861",
     "category": "Кабельна продукція",
@@ -114051,6 +114176,48 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 2513.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-16779",
+    "sku": "99-10024444",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Кабель силовий",
+    "model": "ПВСнг-нд(LS) 2х1,5 чорний (Бухта 100м)",
+    "description": "● Кількість жил: 2;● Перетин жили: 1,5 мм&sup2;;● Маркування: ПВС;● Матеріал жил: мідь;● Матеріал ізоляції: полівінілхлоридний пластикат;● Номінальну змінну напругу: до 380 В частотою 50 Гц",
+    "features": [
+      "Довжина кабеля: 100 м",
+      "1,5 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2025-03/provid-vektor-pvs-2kh1-5.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2025-03/provid-vektor-pvs-2kh1-5.webp"
+    ],
+    "available": true,
+    "price": 4144.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-16880",
+    "sku": "99-10024445",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Кабель силовий",
+    "model": "ПВСнг-нд(LS) 3х1,5 чорний (Бухта 100м)",
+    "description": "● Кількість жил: 3;● Перетин жили: 1,5 мм&sup2;;● Маркування: ПВС;● Матеріал жил: мідь;● Матеріал ізоляції: полівінілхлоридний пластикат;● Номінальну змінну напругу: до 380 В частотою 50 Гц",
+    "features": [
+      "Довжина кабеля: 100 м",
+      "1,5 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2025-03/pvs315.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2025-03/pvs315.webp"
+    ],
+    "available": true,
+    "price": 5987.0,
     "source_supplier": "viatec"
   },
   {
@@ -114430,6 +114597,71 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-12207",
+    "sku": "99-00017443",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Патчкорд оптичний",
+    "model": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) 300м",
+    "description": "● Тип конекторів: SC;● Тип полірування: UPC;● Тип волокна: ITU-T G.652 D;● Допустиме зусилля, що розтягує: 1,0Кн;● Мінімальний радіус вигину: не менше 20 номінальних діаметрів кабелю;● Діаметр кабелю: 5,1&plusmn;0,4 мм;● Довжина кінців: 40 см;● Діаметр кабелю на кінцях: 3,0&plusmn;0,1 мм;● Діапазон температур монтажу та експлуатації: -40 &deg;С - +60 &deg;С",
+    "features": [
+      "Довжина кабеля: 300м",
+      "0,4 мм",
+      "0,1 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/13-243/SC-UPC-SC-PC.webp",
+    "images": [
+      "https://viatec.ua/upload/images/13-243/SC-UPC-SC-PC.webp"
+    ],
+    "available": true,
+    "price": 3569.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-12210",
+    "sku": "99-00017446",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Патчкорд оптичний",
+    "model": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) 500м",
+    "description": "● Тип конекторів: SC;● Тип полірування: UPC;● Тип волокна: ITU-T G.652 D;● Допустиме зусилля, що розтягує: 1,0Кн;● Мінімальний радіус вигину: не менше 20 номінальних діаметрів кабелю;● Діаметр кабелю: 5,1&plusmn;0,4 мм;● Довжина кінців: 40 см;● Діаметр кабелю на кінцях: 3,0&plusmn;0,1 мм;● Діапазон температур монтажу та експлуатації: -40 &deg;С - +60 &deg;С",
+    "features": [
+      "Довжина кабеля: 500м",
+      "0,4 мм",
+      "0,1 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/13-243/SC-UPC-SC-PC.webp",
+    "images": [
+      "https://viatec.ua/upload/images/13-243/SC-UPC-SC-PC.webp"
+    ],
+    "available": true,
+    "price": 5904.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-14363",
+    "sku": "99-00020588",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Патчкорд оптичний",
+    "model": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) 25м",
+    "description": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) - це оптичний патч-корд. Тип конектора &ndash; SC-SC, тип полірування &ndash; UPC-UPC. Клас використовуваного волокна &ndash; G652D. Допустиме зусилля, що розтягує - 1 кН. Силовий елемент &ndash; діелектрик. Застосовується на опорах із напругою не вище 10 кВ.",
+    "features": [
+      "Стандарти: UPC-UPC",
+      "Довжина кабеля: 25 м"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/SC-UPC-SC-UPC.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/SC-UPC-SC-UPC.webp"
+    ],
+    "available": true,
+    "price": 361.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-22298",
     "sku": "99-10039136",
     "category": "Кабельна продукція",
@@ -114452,24 +114684,45 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-8192",
-    "sku": "99-00010146",
+    "id": "viatec-4703",
+    "sku": "99-00005306",
     "category": "Кабельна продукція",
     "subcategory": "",
     "brand": "Інший виробник",
     "name": "Патчкорд оптичний",
-    "model": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) 100м",
+    "model": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) 250м",
+    "description": "Тип патч-корду SC UPC; Вхідні роз'єми SCUPC; Вихідні роз'єми SCUPC; довжина 250 м",
+    "features": [
+      "Стандарти: волокно G652D",
+      "Довжина кабеля: 250 м"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/SCUPC-SC.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/SCUPC-SC.jpg"
+    ],
+    "available": true,
+    "price": 2986.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-8191",
+    "sku": "99-00010145",
+    "category": "Кабельна продукція",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Патчкорд оптичний",
+    "model": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) 150м",
     "description": "SC/UPC-SC/UPC (ОКТ-Д(1,0)-1Е) - це оптичний патч-корд. Тип конектора &ndash; SC-SC, тип полірування &ndash; UPC-UPC. Клас використовуваного волокна &ndash; G652D. Допустиме зусилля, що розтягує - 1 кН. Силовий елемент &ndash; діелектрик. Застосовується на опорах із напругою не вище 10 кВ.",
     "features": [
       "Стандарти: UPC-UPC",
-      "Довжина кабеля: 100 м"
+      "Довжина кабеля: 150 м"
     ],
     "image": "https://viatec.ua/upload/images/prod/SC-UPC-SC-UPC.webp",
     "images": [
       "https://viatec.ua/upload/images/prod/SC-UPC-SC-UPC.webp"
     ],
     "available": true,
-    "price": 1235.0,
+    "price": 1819.0,
     "source_supplier": "viatec"
   },
   {
@@ -114902,31 +115155,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-18484",
-    "sku": "99-10027514",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Ajax",
-    "name": "IP відеокамера",
-    "model": "Ajax DomeCam Mini HL (5 Mp/2.8 mm) white",
-    "description": "● Роздільна здатність 5МП;● Фокус 2.8мм (кут огляду 110&deg;);● Максимальна роздільна здатність відео 5 МП (2880 &times; 1620) - 25 к\\с;● Кодеки H.265, H.264;● ІЧ+видиме світло (до 15м);● Функції зображення: True WDR;● Аналітика та аларми: виявлення руху, виявлення обʼєктів: за допомогою ШІ люди/тварини/транспортні засоби;● Micro SD (максимум 256ГБ);● 12 VDC/PoE;● IP65;● Колір корпусу &ndash; білий",
-    "features": [
-      "Матриця: 5 MP CMOS 1/2.8\"",
-      "Фокусна відстань: 2.8 мм",
-      "Тип підсвічування: білі світлодіоди; ІЧ світлодіоди",
-      "Дальність підсвічування: 15 м",
-      "Живлення: 12 В",
-      "Потужність споживання: 7,2 Вт"
-    ],
-    "image": "https://viatec.ua/upload/2/Render-Ajax-DomeCam-Mini-HL-w15.webp",
-    "images": [
-      "https://viatec.ua/upload/2/Render-Ajax-DomeCam-Mini-HL-w15.webp"
-    ],
-    "available": true,
-    "price": 6999.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-18485",
     "sku": "99-10027517",
     "category": "Камери відеоспостереження",
@@ -115046,6 +115274,31 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/2/AjaxBulletCamHL-w12(1).webp",
     "images": [
       "https://viatec.ua/upload/2/AjaxBulletCamHL-w12(1).webp"
+    ],
+    "available": true,
+    "price": 6999.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-18932",
+    "sku": "99-10028042",
+    "category": "Камери відеоспостереження",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "IP відеокамера",
+    "model": "Ajax TurretCam HL (5 Mp/4 mm) black",
+    "description": "● Роздільна здатність 5МП;● Фокус 4мм (кут огляду 85&deg;);● Максимальна роздільна здатність відео 5 МП (2880 &times; 1620) - 25 к\\с;● Кодеки H.265, H.264;● ІЧ+видиме світло (до 50м);● Функції зображення: True WDR;● Аналітика та аларми: виявлення руху, виявлення обʼєктів: за допомогою ШІ люди/тварини/транспортні засоби;● Micro SD (максимум 256ГБ);● 12 VDC/PoE;● IP65;● Колір корпусу &ndash; чорний",
+    "features": [
+      "Матриця: 5 MP CMOS 1/2.8\"",
+      "Фокусна відстань: 4 мм",
+      "Тип підсвічування: білі світлодіоди; ІЧ світлодіоди",
+      "Дальність підсвічування: 50 м",
+      "Живлення: 12 В",
+      "Потужність споживання: 7,2 Вт"
+    ],
+    "image": "https://viatec.ua/upload/2/turhl22-b14.webp",
+    "images": [
+      "https://viatec.ua/upload/2/turhl22-b14.webp"
     ],
     "available": true,
     "price": 6999.0,
@@ -115821,13 +116074,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25941.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25941.png",
-      "https://b2b.yugtorg.com/image/data/25941_7.png",
-      "https://b2b.yugtorg.com/image/data/25941_2.png",
-      "https://b2b.yugtorg.com/image/data/25941_3.png",
       "https://b2b.yugtorg.com/image/data/25941_1.png",
+      "https://b2b.yugtorg.com/image/data/25941_3.png",
+      "https://b2b.yugtorg.com/image/data/25941_2.png",
       "https://b2b.yugtorg.com/image/data/25941_5.png",
-      "https://b2b.yugtorg.com/image/data/25941_6.png",
-      "https://b2b.yugtorg.com/image/data/25941_4.png"
+      "https://b2b.yugtorg.com/image/data/25941_4.png",
+      "https://b2b.yugtorg.com/image/data/25941_7.png",
+      "https://b2b.yugtorg.com/image/data/25941_6.png"
     ],
     "available": true,
     "price": 13750.0,
@@ -115853,13 +116106,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25940.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25940.png",
-      "https://b2b.yugtorg.com/image/data/25940_1.png",
-      "https://b2b.yugtorg.com/image/data/25940_7.png",
-      "https://b2b.yugtorg.com/image/data/25940_6.png",
+      "https://b2b.yugtorg.com/image/data/25940_3.png",
       "https://b2b.yugtorg.com/image/data/25940_5.png",
+      "https://b2b.yugtorg.com/image/data/25940_6.png",
       "https://b2b.yugtorg.com/image/data/25940_4.png",
+      "https://b2b.yugtorg.com/image/data/25940_1.png",
       "https://b2b.yugtorg.com/image/data/25940_2.png",
-      "https://b2b.yugtorg.com/image/data/25940_3.png"
+      "https://b2b.yugtorg.com/image/data/25940_7.png"
     ],
     "available": true,
     "price": 27790.0,
@@ -115912,9 +116165,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/28322.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/28322.png",
+      "https://b2b.yugtorg.com/image/data/28322_3.png",
       "https://b2b.yugtorg.com/image/data/28322_1.png",
-      "https://b2b.yugtorg.com/image/data/28322_2.png",
-      "https://b2b.yugtorg.com/image/data/28322_3.png"
+      "https://b2b.yugtorg.com/image/data/28322_2.png"
     ],
     "available": true,
     "price": 1760.0,
@@ -120721,31 +120974,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-17966",
-    "sku": "99-10026333",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Dahua",
-    "name": "IP відеокамера Dahua",
-    "model": "DH-IPC-HDW1539DA-SAW-IL 5МП WiFi (2.8мм)",
-    "description": "&bull; Роздільна здатність 5МП, 1/2.7\" CMOS - матриця;&bull; Фокус 2.8мм (кут огляду 108&deg;);&bull; Максимальна роздільна здатність відео 2880 &times; 1620- 25 к\\с;&bull; Кодеки H.265; H.264; H.264H; H.264B;&bull; ІЧ+видиме світло (до 30м);&bull; Функції зображення: DWDR, поворот зображення;&bull; Аналітика та аларми: виявлення людей/транспортних засобів на основі штучного інтелекту;&nbsp;&bull; 12 VDC;&bull; IP67;&bull; Колір корпусу - білий",
-    "features": [
-      "Роздільна здатність відео: 2880 × 1620; 640 × 360",
-      "Матриця: 1/2.8\" CMOS",
-      "Фокусна відстань: 2.8 мм",
-      "Тип підсвічування: ІЧ+видиме світло",
-      "Дальність підсвічування: 30 м",
-      "Живлення: 12В DC"
-    ],
-    "image": "https://viatec.ua/upload/2/HDW1339DA-SAW-IL.webp",
-    "images": [
-      "https://viatec.ua/upload/2/HDW1339DA-SAW-IL.webp"
-    ],
-    "available": true,
-    "price": 2867.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-17967",
     "sku": "99-10026334",
     "category": "Камери відеоспостереження",
@@ -121996,31 +122224,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-8618",
-    "sku": "99-00011780",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Dahua",
-    "name": "IP відеокамера Dahua",
-    "model": "DH-IPC-HDW2449T-S-IL-BE 4МП (2.8мм) з мікрофоном",
-    "description": "● Роздільна здатність 4МП, 1/2.9\" CMOS - матриця;● Фокус 2.8мм (кут огляду 95&deg;);● Максимальна роздільна здатність відео 4 МП (2688&times; 1520) - 20 к\\с, та підтримка (2560&times;1440) - 25 к\\с;● Кодеки H.265; H.264; H.264H; H.264B; MJPEG, Smart H.265 +; Smart H.264+;● ІЧ+видиме світло (до 30м);● Функції зображення: поворот зображення, WDR, 3D DNR, HLC, BLC, водяний знак;● Аналітика та аларми: Вторгнення в зону, перетин лінії (дві функції підтримують класифікацію та точне виявлення автомобіля та людини); Smart Search; SMD+, Ні SD-карти; SD-карта заповнена; помилка SD-картки; відключення мережі; конфлікт IP; незаконний доступ; виявлення руху; фальсифікація відео; прохід; вторгнення; виявлення недостатньої напруги; виключення безпеки;● Micro SD (максимум 256ГБ);● 12 VDC/PoE;● IP67;● Колір корпусу &ndash; чорний",
-    "features": [
-      "Роздільна здатність відео: 4M (2688 × 1520); 3.6M (2560 × 1440); 3M (2304 × 1296); 1080p (1920 × 1080); 1.3M (1280 × 960); 720p (1280 × 720); D1 (7",
-      "Матриця: 1/2.9\"",
-      "Фокусна відстань: 2.8 мм",
-      "Тип підсвічування: ІЧ + LED тепле світло",
-      "Дальність підсвічування: 30/30 м",
-      "Живлення: 12 В DC"
-    ],
-    "image": "https://viatec.ua/upload/images/13-241/1_0_01_04_38799_526954794-Black_crop.webp",
-    "images": [
-      "https://viatec.ua/upload/images/13-241/1_0_01_04_38799_526954794-Black_crop.webp"
-    ],
-    "available": true,
-    "price": 5781.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-21201",
     "sku": "99-10036612",
     "category": "Камери відеоспостереження",
@@ -122493,6 +122696,31 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 3289.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-46890",
+    "sku": "CB1 (1080P cs-cb1) (2.8 м",
+    "category": "Камери відеоспостереження",
+    "subcategory": "",
+    "brand": "EZVIZ",
+    "name": "2МП Wi-Fi відеокамера з вбудованим акб (1600 мА•год) та SD карткою Ezviz CB1 (1080P cs-cb1) (2.8 мм)",
+    "model": "CB1 (1080P cs-cb1) (2.8 м",
+    "description": "2 Мп Wi-Fi камера відеоспостереження Ezviz CB1 із вбудованим акумулятором та підтримкою карти пам’яті призначена для зручного домашнього відеоспостереження без складного монтажу та прокладання кабелів. Компактна конструкція й автономне живлення дозволяють встановлювати камеру практично в будь-якому місці: у квартирі, будинку, дитячій кімнаті, офісі або на дачі. Модель оснащена 2 Мп матрицею Progressive Scan CMOS та об’єктивом 2.8 мм із широким кутом огляду до 113° по діагоналі, забезпечуючи якісне Full HD зображення. Вбудоване ІЧ-підсвічування дозволяє вести спостереження у темряві на відстані до 5 метрів. Камера підтримує підключення через Wi-Fi та двосторонній аудіозв’язок, завдяки чому користувач може не лише переглядати відео в режимі реального часу, а й спілкуватися через мобільний застосунок. Підтримка кодеків H.265 / H.264 допомагає економити місце на карті пам’яті microSD обсягом до 512 ГБ. Вбудований акумулятор ємністю 1600 мА·год забезпечує автономну роботу пристрою без постійного підключення до живлення. Технічні характеристики: * Матриця: 1 / 3” Progressive Scan CMOS * Роздільна здатність: 2 Мп * Мінімальна чутливість: 0.1 лк * Придушення шуму: 3D DNR * Об’єктив: 2.8 мм * Апертура: F2.2 * Кути огляду: * діагональний: 113° * горизонтальний: 90° * вертикальний: 50° * Тип підсвічування: ІЧ * Дальність ІЧ-підсвічування: до 5 м * Частота кадрів: 1920 × 1080 @ 15 к / с * Відеокомпресія: * H.265 * H.264 * Зберігання даних: microSD до 512 ГБ * Аудіо: двосторонній зв’язок * Мережеві інтерфейси: * Wi-Fi IEEE802.11b / g / n * Тривожні події: * виявлення руху * Живлення: DC 5В / 1A * Вбудований акумулятор: 1600 мА·год * Робоча температура: -10°C ~ +45°C * Розміри: 67 × 63 × 105 мм * Вага: 135 г * Розмір упаковки: 90 × 150 × 90 мм * Вага брутто: 0.26 кг * Гарантія: 24 місяці",
+    "features": [
+      "2МП",
+      "2 Мп",
+      "Wi-Fi",
+      "2.8 мм",
+      "105 мм",
+      "90 мм"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/46890.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/46890.png"
+    ],
+    "available": true,
+    "price": 3362.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -123065,9 +123293,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26293.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26293.png",
-      "https://b2b.yugtorg.com/image/data/26293_3.png",
       "https://b2b.yugtorg.com/image/data/26293_2.png",
-      "https://b2b.yugtorg.com/image/data/26293_1.png"
+      "https://b2b.yugtorg.com/image/data/26293_1.png",
+      "https://b2b.yugtorg.com/image/data/26293_3.png"
     ],
     "available": true,
     "price": 1400.0,
@@ -123092,8 +123320,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26290.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26290.png",
-      "https://b2b.yugtorg.com/image/data/26290_1.png",
-      "https://b2b.yugtorg.com/image/data/26290_2.png"
+      "https://b2b.yugtorg.com/image/data/26290_2.png",
+      "https://b2b.yugtorg.com/image/data/26290_1.png"
     ],
     "available": true,
     "price": 1350.0,
@@ -123174,8 +123402,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32432.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32432.png",
-      "https://b2b.yugtorg.com/image/data/32432_2.png",
       "https://b2b.yugtorg.com/image/data/32432_3.png",
+      "https://b2b.yugtorg.com/image/data/32432_2.png",
       "https://b2b.yugtorg.com/image/data/32432_1.png"
     ],
     "available": true,
@@ -126922,6 +127150,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-11081",
+    "sku": "99-00015562",
+    "category": "Камери відеоспостереження",
+    "subcategory": "",
+    "brand": "Hikvision",
+    "name": "IP відеокамера Hikvision",
+    "model": "DS-2CD1H43G2-IZ 4МП (2.8-12мм)",
+    "description": "● Роздільна здатність 4МП, 1/3\" CMOS-матриця;● Фокус 2.8-12мм (кут огляду 96 &deg; - 29 &deg;);● Максимальна роздільна здатність відео 4 МП (2560&times; 1440) - 20 к\\с, (1920&times; 1080) - 25 к\\с;● Кодеки H.265; H.264; H.264+; H.265+; MJPEG;● ІЧ світло (до 30м);● Функції зображення: поворот зображення, насиченість, яскравість, контрастність, різкість, WDR, 3D DNR, HLC, BLC, водяний знак;● Аналітика та аларми: виявлення руху (підтримка спрацьовування сигналізації за заданими типами цілей (людина та транспортні засоби), сигналізація про несанкціонований доступ до відео, винятки;● Micro SD (максимум 256ГБ);● 12 VDC/PoE;● IP67;● Колір корпусу &ndash; білий",
+    "features": [
+      "Роздільна здатність відео: 2560 × 1440; 1920 × 1080, 1280 × 720; 640 × 480, 640 × 360",
+      "Матриця: 1/3\"",
+      "Фокусна відстань: 2.8 - 12 мм",
+      "Тип підсвічування: ІЧ",
+      "Дальність підсвічування: 30 м",
+      "Живлення: 12 В DC, 0.75 A"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-09/2CD1H43G2-IZ1.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-09/2CD1H43G2-IZ1.webp"
+    ],
+    "available": true,
+    "price": 9024.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-11785",
     "sku": "99-00016642",
     "category": "Камери відеоспостереження",
@@ -128597,31 +128850,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-17844",
-    "sku": "99-10025509",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "IP відеокамера Hikvision",
-    "model": "DS-2CD2T87G3-LIY 8МП ColorVu (2.8мм)",
-    "description": "● Роздільна здатність 8МП, 1/1.8\" CMOS-матриця;● Фокус 2.8мм (кут огляду 108&deg;);● Максимальна роздільна здатність відео 8 МП (3840 &times; 2160) - 25 к\\с;● Кодеки H.265/H.264/H.264+/H.265+;● ІЧ+видиме світло (до 60м);● Функції зображення: поворот зображення, насиченість, яскравість, контрастність, різкість, WDR, 3D DNR, HLC, BLC, Defog;● Аналітика та аларми: захоплення обличчя, перетин лінії, вторгнення, вхід в область, вихід з області, підтримка спрацьовування тривоги за вказаними типами цілей (людина та транспортний засіб), виявлення зміни сцени;● Micro SD (максимум 512ГБ);● 12 VDC/PoE;● IP67, NEMA 4X (NEMA 250-2018);● Колір корпусу &ndash; білий",
-    "features": [
-      "Матриця: 1/1.8\" Progressive Scan CMOS",
-      "Фокусна відстань: 2.8 мм",
-      "Тип підсвічування: ІЧ+видиме світло",
-      "Дальність підсвічування: 60 м",
-      "Живлення: 12В DC",
-      "Потужність споживання: 10 - 12.5 Вт"
-    ],
-    "image": "https://viatec.ua/upload/2/DS-2CD2T47G3-LIY_image_1.webp",
-    "images": [
-      "https://viatec.ua/upload/2/DS-2CD2T47G3-LIY_image_1.webp"
-    ],
-    "available": true,
-    "price": 15228.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-17961",
     "sku": "99-10026019",
     "category": "Камери відеоспостереження",
@@ -128794,31 +129022,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 5640.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-18418",
-    "sku": "99-10026914",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "IP відеокамера Hikvision",
-    "model": "DS-2CD2087G3-LI2UY 8МП (2.8мм)",
-    "description": "● Роздільна здатність 8МП, 1/1.8\" CMOS-матриця;● Фокус 2.8мм (кут огляду 108&deg;);● Максимальна роздільна здатність відео &nbsp;МП (3840 &times; 2160) - 25 к\\с;● Кодеки H.265/H.264/H.264+/H.265+;● ІЧ+видиме світло (до 40м);● Функції зображення: поворот зображення, насиченість, яскравість, контрастність, різкість, WDR, 3D DNR, HLC, BLC, Defog;● Аналітика та аларми: перетин лінії, вторгнення, вхід у регіон, вихід з регіону, захоплення обличчя, виявлення зміни сцени, виявлення руху (підтримується спрацьовування сигналізації за вказаними типами цілей (людина та автомобіль)), сигналізація саботажу, виключення;● Micro SD (максимум 512ГБ);● 12 VDC/PoE;● IP67,NEMA 4X;● Колір корпусу &ndash; білий",
-    "features": [
-      "Роздільна здатність відео: 3840 × 2160, 3200 × 1800, 2688 × 1520, 1920 × 1080, 1280 × 720, 640 × 480, 640 × 360",
-      "Матриця: 1/1.8\" Progressive Scan CMOS",
-      "Фокусна відстань: 2.8мм",
-      "Тип підсвічування: ІЧ+видиме світло",
-      "Дальність підсвічування: 40м",
-      "Живлення: 12В DC"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2025-04/2cd2087g3-li-2u-y.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2025-04/2cd2087g3-li-2u-y.webp"
-    ],
-    "available": true,
-    "price": 13348.0,
     "source_supplier": "viatec"
   },
   {
@@ -129547,31 +129750,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-22398",
-    "sku": "99-10034853",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "IP відеокамера Hikvision",
-    "model": "DS-2CD2T43G2-4LI2U 4МП (2.8мм) (BLACK)",
-    "description": "● Роздільна здатність 4МП, 1/3\" CMOS-матриця;● Фокус 2.8мм (кут огляду 104&deg;);● Максимальна роздільна здатність відео 4 МП (2688&times; 1520) - 25 к\\с;● Кодеки H.265/H.264/H.264+/H.265+;● ІЧ+видиме світло (до 80м);● Функції зображення: WDR, 3D DNR, HLC, BLC, водяний знак;● Аналітика та аларми: виявлення перетину лінії, виявлення вторгнення, виявлення руху (людини та транспортного засобу), сигналізація несанкціонованого доступу до відео;● Micro SD (максимум 512ГБ);● 12 VDC/PoE;● IP67;● Колір корпусу &ndash; чорний",
-    "features": [
-      "Роздільна здатність відео: 2688 × 1520, 1920 × 1080, 1280 × 720, 640 × 480, 640 × 360",
-      "Матриця: 1/3″ Progressive Scan CMOS",
-      "Фокусна відстань: 2.8 мм",
-      "Тип підсвічування: ІЧ+видиме світло",
-      "Дальність підсвічування: 80м",
-      "Живлення: 12В DC"
-    ],
-    "image": "https://viatec.ua/upload/2/hkvsnn1.webp",
-    "images": [
-      "https://viatec.ua/upload/2/hkvsnn1.webp"
-    ],
-    "available": true,
-    "price": 9541.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-22705",
     "sku": "99-10037885",
     "category": "Камери відеоспостереження",
@@ -129993,31 +130171,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-6960",
-    "sku": "99-00009159",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "IP відеокамера Hikvision",
-    "model": "DS-2CD1A43G0-IZU 4МП (2.8-12мм) з мікрофоном",
-    "description": "● Роздільна здатність 4МП, 1/3\" CMOS - матриця;● Фокус 2.8-12мм (кут огляду 29-96&deg;);● Максимальна роздільна здатність відео 4 МП (2560 &times; 1440) - 25 к\\с;● Кодеки H.265+/H.265/H.264+/H.264;● ІЧ світло (до 50м);● Функції зображення: WDR, 3D DNR, HLC, BLC;● Аналітика та аларми: виявлення руху, сигналізація саботажу відео, винятки;Micro SD (максимум 256ГБ);● 12 VDC/PoE;● IP66;● Колір корпусу &ndash; білий",
-    "features": [
-      "Роздільна здатність відео: 2560 × 1440, 1920 × 1080, 1280 × 720, 640 × 480, 640 × 360",
-      "Матриця: 1/3\" Progressive Scan CMOS",
-      "Фокусна відстань: 2.8-12 мм",
-      "Тип підсвічування: ІЧ",
-      "Дальність підсвічування: 50 м",
-      "Живлення: 12В DC"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2CD1A23G0.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2CD1A23G0.webp"
-    ],
-    "available": true,
-    "price": 9870.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-712",
     "sku": "10000001443",
     "category": "Камери відеоспостереження",
@@ -130315,31 +130468,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 18612.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-19848",
-    "sku": "99-10033937",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "PTZ відеокамера Hikvision",
-    "model": "DS-2DE4425IWG1-E 4МП (4.8-120мм)",
-    "description": "1/2.8\" CMOS4.8-120мм (16х) 55&deg;&ndash;2.4&deg;4МП 25 к/сH.265+/H.265/H.264+/H.264виявлення перетину лінії, вторгнення, входу до регіону, вихід із регіону, залишеного без нагляду багажу, виявлення видалення предметів, виключення звуку; захоплення обличчя; захист периметру; виявлення руху, сигналізація несанкціонованого доступу до відео, виключення, вхід та вихід тривогиMicroSD 512 Гб12 VDC, PoE (802.3at)IP672 кг",
-    "features": [
-      "Матриця: 1/2.8\" progressive scan CMOS",
-      "Фокусна відстань: 4.8 - 120 мм",
-      "Тип підсвічування: ІЧ",
-      "Дальність підсвічування: 100 м",
-      "Пам'ять при відключенні живлення: Підтримує",
-      "Живлення: 12 ВDC"
-    ],
-    "image": "https://viatec.ua/upload/2/DS-2DE4425IWG1-E_image_1.webp",
-    "images": [
-      "https://viatec.ua/upload/2/DS-2DE4425IWG1-E_image_1.webp"
-    ],
-    "available": true,
-    "price": 31020.0,
     "source_supplier": "viatec"
   },
   {
@@ -130840,31 +130968,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 1645.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-3213",
-    "sku": "99-00001936",
-    "category": "Камери відеоспостереження",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "Turbo HD відеокамера Hikvision",
-    "model": "DS-2CE16D0T-ITFS 2МП (2.8 мм) з мікрофоном",
-    "description": "● Роздільна здатність 2МП 25к/с;● Фокус 2.8мм (кут огляду 106&deg;);● Мікрофон вбудований;● ІЧ підсвічування (до 30м);● CVI/CVBS/AHD/TVI;● 12V DC;● IP67;● Колір корпусу &ndash; білий",
-    "features": [
-      "Роздільна здатність відео: 1080P",
-      "Матриця: 2 МП CMOS",
-      "Фокусна відстань: 2.8 мм",
-      "Тип підсвічування: ІЧ",
-      "Дальність підсвічування: 30м",
-      "Живлення: 12В DC"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/DS-2CE16D0T-ITFS.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/DS-2CE16D0T-ITFS.jpg"
-    ],
-    "available": true,
-    "price": 1880.0,
     "source_supplier": "viatec"
   },
   {
@@ -133144,8 +133247,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/28074.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/28074.png",
-      "https://b2b.yugtorg.com/image/data/28074_2.png",
-      "https://b2b.yugtorg.com/image/data/28074_1.png"
+      "https://b2b.yugtorg.com/image/data/28074_1.png",
+      "https://b2b.yugtorg.com/image/data/28074_2.png"
     ],
     "available": true,
     "price": 879.0,
@@ -133169,8 +133272,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33749.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33749.png",
-      "https://b2b.yugtorg.com/image/data/33749_1.png",
-      "https://b2b.yugtorg.com/image/data/33749_2.png"
+      "https://b2b.yugtorg.com/image/data/33749_2.png",
+      "https://b2b.yugtorg.com/image/data/33749_1.png"
     ],
     "available": true,
     "price": 820.0,
@@ -133196,8 +133299,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/26285.png",
       "https://b2b.yugtorg.com/image/data/26285_3.png",
-      "https://b2b.yugtorg.com/image/data/26285_1.png",
-      "https://b2b.yugtorg.com/image/data/26285_2.png"
+      "https://b2b.yugtorg.com/image/data/26285_2.png",
+      "https://b2b.yugtorg.com/image/data/26285_1.png"
     ],
     "available": true,
     "price": 820.0,
@@ -133275,8 +133378,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/28299.png",
       "https://b2b.yugtorg.com/image/data/28299_3.png",
-      "https://b2b.yugtorg.com/image/data/28299_2.png",
-      "https://b2b.yugtorg.com/image/data/28299_1.png"
+      "https://b2b.yugtorg.com/image/data/28299_1.png",
+      "https://b2b.yugtorg.com/image/data/28299_2.png"
     ],
     "available": true,
     "price": 2100.0,
@@ -133430,9 +133533,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26287.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26287.png",
-      "https://b2b.yugtorg.com/image/data/26287_3.png",
       "https://b2b.yugtorg.com/image/data/26287_2.png",
-      "https://b2b.yugtorg.com/image/data/26287_1.png"
+      "https://b2b.yugtorg.com/image/data/26287_1.png",
+      "https://b2b.yugtorg.com/image/data/26287_3.png"
     ],
     "available": true,
     "price": 1640.0,
@@ -133458,8 +133561,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33628.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33628.png",
-      "https://b2b.yugtorg.com/image/data/33628_3.png",
       "https://b2b.yugtorg.com/image/data/33628_1.png",
+      "https://b2b.yugtorg.com/image/data/33628_3.png",
       "https://b2b.yugtorg.com/image/data/33628_2.png"
     ],
     "available": true,
@@ -133486,8 +133589,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33619.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33619.png",
-      "https://b2b.yugtorg.com/image/data/33619_2.png",
-      "https://b2b.yugtorg.com/image/data/33619_1.png"
+      "https://b2b.yugtorg.com/image/data/33619_1.png",
+      "https://b2b.yugtorg.com/image/data/33619_2.png"
     ],
     "available": true,
     "price": 3500.0,
@@ -133513,9 +133616,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22624.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22624.png",
-      "https://b2b.yugtorg.com/image/data/22624_1.png",
       "https://b2b.yugtorg.com/image/data/22624_2.png",
-      "https://b2b.yugtorg.com/image/data/22624_3.png"
+      "https://b2b.yugtorg.com/image/data/22624_3.png",
+      "https://b2b.yugtorg.com/image/data/22624_1.png"
     ],
     "available": true,
     "price": 2600.0,
@@ -133562,13 +133665,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19727.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19727.png",
-      "https://b2b.yugtorg.com/image/data/19727_4.png",
       "https://b2b.yugtorg.com/image/data/19727_3.png",
-      "https://b2b.yugtorg.com/image/data/19727_2.png",
+      "https://b2b.yugtorg.com/image/data/19727_7.png",
       "https://b2b.yugtorg.com/image/data/19727_6.png",
       "https://b2b.yugtorg.com/image/data/19727_5.png",
+      "https://b2b.yugtorg.com/image/data/19727_2.png",
       "https://b2b.yugtorg.com/image/data/19727_1.png",
-      "https://b2b.yugtorg.com/image/data/19727_7.png"
+      "https://b2b.yugtorg.com/image/data/19727_4.png"
     ],
     "available": true,
     "price": 27790.0,
@@ -134702,9 +134805,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21647.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21647.png",
-      "https://b2b.yugtorg.com/image/data/21647_1.png",
+      "https://b2b.yugtorg.com/image/data/21647_3.png",
       "https://b2b.yugtorg.com/image/data/21647_2.png",
-      "https://b2b.yugtorg.com/image/data/21647_3.png"
+      "https://b2b.yugtorg.com/image/data/21647_1.png"
     ],
     "available": true,
     "price": 4000.0,
@@ -134723,10 +134826,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17651.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17651.png",
-      "https://b2b.yugtorg.com/image/data/17651_4.png",
-      "https://b2b.yugtorg.com/image/data/17651_1.png",
+      "https://b2b.yugtorg.com/image/data/17651_2.png",
       "https://b2b.yugtorg.com/image/data/17651_3.png",
-      "https://b2b.yugtorg.com/image/data/17651_2.png"
+      "https://b2b.yugtorg.com/image/data/17651_1.png",
+      "https://b2b.yugtorg.com/image/data/17651_4.png"
     ],
     "available": true,
     "price": 2657.0,
@@ -134765,9 +134868,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17646.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17646.png",
-      "https://b2b.yugtorg.com/image/data/17646_1.png",
+      "https://b2b.yugtorg.com/image/data/17646_3.png",
       "https://b2b.yugtorg.com/image/data/17646_2.png",
-      "https://b2b.yugtorg.com/image/data/17646_3.png"
+      "https://b2b.yugtorg.com/image/data/17646_1.png"
     ],
     "available": true,
     "price": 4973.0,
@@ -134874,9 +134977,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20659.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20659.png",
-      "https://b2b.yugtorg.com/image/data/20659_1.png",
+      "https://b2b.yugtorg.com/image/data/20659_2.png",
       "https://b2b.yugtorg.com/image/data/20659_3.png",
-      "https://b2b.yugtorg.com/image/data/20659_2.png"
+      "https://b2b.yugtorg.com/image/data/20659_1.png"
     ],
     "available": true,
     "price": 258.0,
@@ -134976,8 +135079,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21513.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21513.png",
-      "https://b2b.yugtorg.com/image/data/21513_2.png",
-      "https://b2b.yugtorg.com/image/data/21513_1.png"
+      "https://b2b.yugtorg.com/image/data/21513_1.png",
+      "https://b2b.yugtorg.com/image/data/21513_2.png"
     ],
     "available": true,
     "price": 351.0,
@@ -135313,8 +135416,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17296.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17296.png",
-      "https://b2b.yugtorg.com/image/data/17296_2.png",
-      "https://b2b.yugtorg.com/image/data/17296_1.png"
+      "https://b2b.yugtorg.com/image/data/17296_1.png",
+      "https://b2b.yugtorg.com/image/data/17296_2.png"
     ],
     "available": true,
     "price": 116.0,
@@ -135336,8 +135439,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17295.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17295.png",
-      "https://b2b.yugtorg.com/image/data/17295_2.png",
-      "https://b2b.yugtorg.com/image/data/17295_1.png"
+      "https://b2b.yugtorg.com/image/data/17295_1.png",
+      "https://b2b.yugtorg.com/image/data/17295_2.png"
     ],
     "available": true,
     "price": 128.0,
@@ -135363,13 +135466,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22617.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22617.png",
+      "https://b2b.yugtorg.com/image/data/22617_4.png",
       "https://b2b.yugtorg.com/image/data/22617_1.png",
+      "https://b2b.yugtorg.com/image/data/22617_2.png",
+      "https://b2b.yugtorg.com/image/data/22617_5.png",
       "https://b2b.yugtorg.com/image/data/22617_7.png",
       "https://b2b.yugtorg.com/image/data/22617_6.png",
-      "https://b2b.yugtorg.com/image/data/22617_5.png",
-      "https://b2b.yugtorg.com/image/data/22617_4.png",
-      "https://b2b.yugtorg.com/image/data/22617_3.png",
-      "https://b2b.yugtorg.com/image/data/22617_2.png"
+      "https://b2b.yugtorg.com/image/data/22617_3.png"
     ],
     "available": true,
     "price": 11990.0,
@@ -135420,12 +135523,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18554.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18554.png",
-      "https://b2b.yugtorg.com/image/data/18554_5.png",
-      "https://b2b.yugtorg.com/image/data/18554_4.png",
-      "https://b2b.yugtorg.com/image/data/18554_3.png",
-      "https://b2b.yugtorg.com/image/data/18554_2.png",
-      "https://b2b.yugtorg.com/image/data/18554_1.png",
       "https://b2b.yugtorg.com/image/data/18554_7.png",
+      "https://b2b.yugtorg.com/image/data/18554_4.png",
+      "https://b2b.yugtorg.com/image/data/18554_1.png",
+      "https://b2b.yugtorg.com/image/data/18554_2.png",
+      "https://b2b.yugtorg.com/image/data/18554_3.png",
+      "https://b2b.yugtorg.com/image/data/18554_5.png",
       "https://b2b.yugtorg.com/image/data/18554_6.png"
     ],
     "available": true,
@@ -135506,9 +135609,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46407.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46407.png",
-      "https://b2b.yugtorg.com/image/data/46407_3.png",
+      "https://b2b.yugtorg.com/image/data/46407_2.png",
       "https://b2b.yugtorg.com/image/data/46407_1.png",
-      "https://b2b.yugtorg.com/image/data/46407_2.png"
+      "https://b2b.yugtorg.com/image/data/46407_3.png"
     ],
     "available": true,
     "price": 1131.0,
@@ -135533,9 +135636,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46406.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46406.png",
+      "https://b2b.yugtorg.com/image/data/46406_2.png",
       "https://b2b.yugtorg.com/image/data/46406_1.png",
-      "https://b2b.yugtorg.com/image/data/46406_3.png",
-      "https://b2b.yugtorg.com/image/data/46406_2.png"
+      "https://b2b.yugtorg.com/image/data/46406_3.png"
     ],
     "available": true,
     "price": 2938.0,
@@ -135560,10 +135663,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46414.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46414.png",
-      "https://b2b.yugtorg.com/image/data/46414_2.png",
-      "https://b2b.yugtorg.com/image/data/46414_1.png",
       "https://b2b.yugtorg.com/image/data/46414_3.png",
-      "https://b2b.yugtorg.com/image/data/46414_4.png"
+      "https://b2b.yugtorg.com/image/data/46414_4.png",
+      "https://b2b.yugtorg.com/image/data/46414_2.png",
+      "https://b2b.yugtorg.com/image/data/46414_1.png"
     ],
     "available": true,
     "price": 1980.0,
@@ -135589,9 +135692,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46413.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46413.png",
-      "https://b2b.yugtorg.com/image/data/46413_3.png",
       "https://b2b.yugtorg.com/image/data/46413_1.png",
-      "https://b2b.yugtorg.com/image/data/46413_2.png"
+      "https://b2b.yugtorg.com/image/data/46413_2.png",
+      "https://b2b.yugtorg.com/image/data/46413_3.png"
     ],
     "available": true,
     "price": 1642.0,
@@ -135664,9 +135767,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/28232.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/28232.png",
-      "https://b2b.yugtorg.com/image/data/28232_3.png",
-      "https://b2b.yugtorg.com/image/data/28232_2.png",
       "https://b2b.yugtorg.com/image/data/28232_1.png",
+      "https://b2b.yugtorg.com/image/data/28232_2.png",
+      "https://b2b.yugtorg.com/image/data/28232_3.png",
       "https://b2b.yugtorg.com/image/data/28232_4.png"
     ],
     "available": true,
@@ -135689,9 +135792,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/28228.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/28228.png",
-      "https://b2b.yugtorg.com/image/data/28228_3.png",
       "https://b2b.yugtorg.com/image/data/28228_2.png",
-      "https://b2b.yugtorg.com/image/data/28228_1.png"
+      "https://b2b.yugtorg.com/image/data/28228_1.png",
+      "https://b2b.yugtorg.com/image/data/28228_3.png"
     ],
     "available": true,
     "price": 1000.0,
@@ -135716,9 +135819,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/32420.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/32420.png",
+      "https://b2b.yugtorg.com/image/data/32420_2.png",
       "https://b2b.yugtorg.com/image/data/32420_3.png",
-      "https://b2b.yugtorg.com/image/data/32420_1.png",
-      "https://b2b.yugtorg.com/image/data/32420_2.png"
+      "https://b2b.yugtorg.com/image/data/32420_1.png"
     ],
     "available": true,
     "price": 720.0,
@@ -135791,10 +135894,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21316.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21316.png",
-      "https://b2b.yugtorg.com/image/data/21316_4.png",
-      "https://b2b.yugtorg.com/image/data/21316_1.png",
       "https://b2b.yugtorg.com/image/data/21316_2.png",
-      "https://b2b.yugtorg.com/image/data/21316_3.png"
+      "https://b2b.yugtorg.com/image/data/21316_1.png",
+      "https://b2b.yugtorg.com/image/data/21316_3.png",
+      "https://b2b.yugtorg.com/image/data/21316_4.png"
     ],
     "available": true,
     "price": 4300.0,
@@ -135841,8 +135944,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/28265.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/28265.png",
-      "https://b2b.yugtorg.com/image/data/28265_1.png",
       "https://b2b.yugtorg.com/image/data/28265_3.png",
+      "https://b2b.yugtorg.com/image/data/28265_1.png",
       "https://b2b.yugtorg.com/image/data/28265_4.png",
       "https://b2b.yugtorg.com/image/data/28265_5.png",
       "https://b2b.yugtorg.com/image/data/28265_2.png"
@@ -135871,11 +135974,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24256.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24256.png",
+      "https://b2b.yugtorg.com/image/data/24256_1.png",
       "https://b2b.yugtorg.com/image/data/24256_3.png",
       "https://b2b.yugtorg.com/image/data/24256_4.png",
       "https://b2b.yugtorg.com/image/data/24256_2.png",
-      "https://b2b.yugtorg.com/image/data/24256_5.png",
-      "https://b2b.yugtorg.com/image/data/24256_1.png"
+      "https://b2b.yugtorg.com/image/data/24256_5.png"
     ],
     "available": true,
     "price": 3803.0,
@@ -135898,8 +136001,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27612.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27612.png",
-      "https://b2b.yugtorg.com/image/data/27612_2.png",
-      "https://b2b.yugtorg.com/image/data/27612_1.png"
+      "https://b2b.yugtorg.com/image/data/27612_1.png",
+      "https://b2b.yugtorg.com/image/data/27612_2.png"
     ],
     "available": true,
     "price": 3101.0,
@@ -136594,6 +136697,26 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/2/AjaxMounCamb2-blckk.webp",
     "images": [
       "https://viatec.ua/upload/2/AjaxMounCamb2-blckk.webp"
+    ],
+    "available": true,
+    "price": 3399.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-21191",
+    "sku": "99-10036889",
+    "category": "Кронштейни та монтажні коробки",
+    "subcategory": "",
+    "brand": "Ajax",
+    "name": "Настінний кронштейн для камери",
+    "model": "Ajax MountCam B2 ASP white",
+    "description": "● Сумісність: BulletCam, BulletCam HL, Superior BulletCam HLVF, DomeCam Mini, DomeCam Mini HL, DomeCam HLVF, Superior DomeCam HLVF, TurretCam, TurretCam HL, TurretCam HLVF, Superior TurretCam HLVF;● Аксесуар призначений для встановлення на вулиці та у приміщенні;● 100 &times; 136 &times; 242 мм, 960 г;● &minus;40 &deg;C - +60 &deg;C&nbsp;",
+    "features": [
+      "242 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/AjaxMounCamb2-wht.webp",
+    "images": [
+      "https://viatec.ua/upload/2/AjaxMounCamb2-wht.webp"
     ],
     "available": true,
     "price": 3399.0,
@@ -138073,26 +138196,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-12250",
-    "sku": "99-00015940",
-    "category": "Кронштейни та монтажні коробки",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "Кронштейн (Україна)",
-    "model": "DS-1275ZJ-S-SUS",
-    "description": "● Хомути для кріплення докуповуються окремо;● Матеріал нержавіюча сталь;● Розміри 144&times;131.6&times;44.3 мм;● Кріплення на стовп;● Навантаження 10 кг",
-    "features": [
-      "44.3 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-09/kronshwh1.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-09/kronshwh1.webp"
-    ],
-    "available": true,
-    "price": 333.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-3479",
     "sku": "99-00002413",
     "category": "Кронштейни та монтажні коробки",
@@ -138442,6 +138545,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-3488",
+    "sku": "99-00002417",
+    "category": "Кронштейни та монтажні коробки",
+    "subcategory": "",
+    "brand": "Hikvision",
+    "name": "Кронштейн для установки на стовп",
+    "model": "DS-1275ZJ-S-SUS",
+    "description": "Кронштейн для кріплення камер на стовп, розмір: 144х131х44 мм, діаметр стовпа: Ф67-127 мм, навантаження: 10кг, матеріал: нержавіюча сталь.",
+    "features": [
+      "Матеріал: Нержавіюча сталь",
+      "127 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/ds-1275zj-s-sus.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/ds-1275zj-s-sus.jpg"
+    ],
+    "available": true,
+    "price": 1574.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-3063",
     "sku": "99-00001183",
     "category": "Кронштейни та монтажні коробки",
@@ -138706,26 +138830,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 3554.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-1733",
-    "sku": "00000001715",
-    "category": "Кронштейни та монтажні коробки",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "Настінний кронштейн для купольних камер",
-    "model": "DS-1273ZJ-130",
-    "description": "Настінний кронштейн для купольних камер; Матеріал: алюмінієвий сплав; Розмір: ф132х183х228 мм",
-    "features": [
-      "Матеріал: Алюмінієвий сплав"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/DS-1272ZJ-120.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/DS-1272ZJ-120.jpg"
-    ],
-    "available": true,
-    "price": 1286.0,
     "source_supplier": "viatec"
   },
   {
@@ -139165,27 +139269,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-17548",
-    "sku": "99-10025305",
-    "category": "Кронштейни та монтажні коробки",
-    "subcategory": "",
-    "brand": "Light Vision",
-    "name": "Монтажна коробка",
-    "model": "Light Vision VLC-09BXDW",
-    "description": "● Монтаж настінний, стельовий;● Матеріал корпусу пластик;● Розміри &Oslash; 90 / 40 мм;● Вага 460 г",
-    "features": [
-      "Матеріал: пластик",
-      "40 мм"
-    ],
-    "image": "https://viatec.ua/upload/2/VLC-09BXDW.webp",
-    "images": [
-      "https://viatec.ua/upload/2/VLC-09BXDW.webp"
-    ],
-    "available": true,
-    "price": 151.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-14748",
     "sku": "99-00021842",
     "category": "Кронштейни та монтажні коробки",
@@ -139270,6 +139353,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-4728",
+    "sku": "99-00005388",
+    "category": "Кронштейни та монтажні коробки",
+    "subcategory": "",
+    "brand": "OBO Bettermann",
+    "name": "Коробка розгалудження",
+    "model": "Т60 114х114х57 ІР 66 OBO",
+    "description": "розмір 114х114х57 мм; внутрішній простір 100х100х48 мм; 7х М25 входів; ізоляція 500 В, опір полум'я VDE 0471 / DIN 695 Part 2-1 650 &deg; C; клас захисту IP66, IK07; -5,00 - 60,00 &deg; C",
+    "features": [
+      "Матеріал: поліпропілен",
+      "IP66"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2007061_PG1.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2007061_PG1.jpg"
+    ],
+    "available": true,
+    "price": 195.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-4729",
     "sku": "99-00005389",
     "category": "Кронштейни та монтажні коробки",
@@ -139309,6 +139413,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 489.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-4731",
+    "sku": "99-00005391",
+    "category": "Кронштейни та монтажні коробки",
+    "subcategory": "",
+    "brand": "OBO Bettermann",
+    "name": "Коробка розгалудження",
+    "model": "Т250 240х190х97 ІР66 ОВО",
+    "description": "розмір 240х190х95 мм; внутрішній простір 225х173х86 мм; 9х М25, 7х М32 входів; ізоляція 500 В, опір полум'я VDE 0471 / DIN 695 Part 2-1 650 &deg; C; клас захисту IP66, IK05; -5,00 - 60,00 &deg; C",
+    "features": [
+      "Матеріал: поліпропілен",
+      "IP66"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2007109_PG1.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2007109_PG1.jpg"
+    ],
+    "available": true,
+    "price": 727.0,
     "source_supplier": "viatec"
   },
   {
@@ -140243,9 +140368,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17334.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17334.png",
-      "https://b2b.yugtorg.com/image/data/17334_3.png",
+      "https://b2b.yugtorg.com/image/data/17334_2.png",
       "https://b2b.yugtorg.com/image/data/17334_1.png",
-      "https://b2b.yugtorg.com/image/data/17334_2.png"
+      "https://b2b.yugtorg.com/image/data/17334_3.png"
     ],
     "available": true,
     "price": 117.0,
@@ -140542,8 +140667,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30119.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30119.png",
-      "https://b2b.yugtorg.com/image/data/30119_2.png",
-      "https://b2b.yugtorg.com/image/data/30119_1.png"
+      "https://b2b.yugtorg.com/image/data/30119_1.png",
+      "https://b2b.yugtorg.com/image/data/30119_2.png"
     ],
     "available": true,
     "price": 103.0,
@@ -140599,8 +140724,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48681.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48681.png",
-      "https://b2b.yugtorg.com/image/data/48681_2.png",
-      "https://b2b.yugtorg.com/image/data/48681_1.png"
+      "https://b2b.yugtorg.com/image/data/48681_1.png",
+      "https://b2b.yugtorg.com/image/data/48681_2.png"
     ],
     "available": true,
     "price": 238.0,
@@ -140666,8 +140791,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46390.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46390.png",
-      "https://b2b.yugtorg.com/image/data/46390_1.png",
-      "https://b2b.yugtorg.com/image/data/46390_2.png"
+      "https://b2b.yugtorg.com/image/data/46390_2.png",
+      "https://b2b.yugtorg.com/image/data/46390_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -140705,8 +140830,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30461.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30461.png",
-      "https://b2b.yugtorg.com/image/data/30461_1.png",
-      "https://b2b.yugtorg.com/image/data/30461_2.png"
+      "https://b2b.yugtorg.com/image/data/30461_2.png",
+      "https://b2b.yugtorg.com/image/data/30461_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -140725,8 +140850,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30459.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30459.png",
-      "https://b2b.yugtorg.com/image/data/30459_2.png",
-      "https://b2b.yugtorg.com/image/data/30459_1.png"
+      "https://b2b.yugtorg.com/image/data/30459_1.png",
+      "https://b2b.yugtorg.com/image/data/30459_2.png"
     ],
     "available": true,
     "price": 100.0,
@@ -140956,26 +141081,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-4814",
-    "sku": "99-00005502",
-    "category": "Кронштейни та монтажні коробки",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "антивандальна скринька з планкою",
-    "model": "IPCOM БК-400-1",
-    "description": "Ключ купується окремо за артикулом 99-00010295. Висота, мм 300; Ширина, мм 400; Глибина, мм 150; Тип передніх дверей: Пенальна; Кабельні вводи d=18-6 шт; Покриття Порошково-полімерне; Колір Світло-сірий (RAL 7035); Ступінь захисту IP20; Тип виконання Настінне; Макс. стат. навантаження 60 кг; Вага 4,47 кг; Конструктив суцільнозварний",
-    "features": [
-      "IP20"
-    ],
-    "image": "https://viatec.ua/upload/images/12-241/MicrosoftTeams-image(1).webp",
-    "images": [
-      "https://viatec.ua/upload/images/12-241/MicrosoftTeams-image(1).webp"
-    ],
-    "available": true,
-    "price": 837.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-5871",
     "sku": "99-00008547",
     "category": "Кронштейни та монтажні коробки",
@@ -141095,26 +141200,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 356.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-13718",
-    "sku": "00-00000106",
-    "category": "Кронштейни та монтажні коробки",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Бокс телекомунікаційний",
-    "model": "БК-550-3-1-2U К-4549",
-    "description": "● Висота, U 2;● Ширина 550;● Глибина 150;● Конструкція 19\";● Максимальне навантаження 60 кг;● Двері глухі, пінальні;● Введення кабелю d=22-8 шт;● Замок Сувальдний;● Ступінь захисту IP20",
-    "features": [
-      "IP20"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-06/bk-550-z-1-2u-k-4549.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-06/bk-550-z-1-2u-k-4549.webp"
-    ],
-    "available": true,
-    "price": 1781.0,
     "source_supplier": "viatec"
   },
   {
@@ -141362,6 +141447,26 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 230.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-12447",
+    "sku": "99-00017873",
+    "category": "Кронштейни та монтажні коробки",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Коробка монтажна",
+    "model": "ABS 190х150х80, IP65, AP-UEA",
+    "description": "● Тип товару Коробка монтажна;● Ступінь захисту - IP IP65;● Матеріал корпусу ABS пластик;● Призначення монтажної коробки для відкритої установки;● Розміри коробки 190х150х80",
+    "features": [
+      "IP65"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-02/190h150h80-ip65.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-02/190h150h80-ip65.webp"
+    ],
+    "available": true,
+    "price": 202.0,
     "source_supplier": "viatec"
   },
   {
@@ -141683,6 +141788,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 6130.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-17473",
+    "sku": "99-10025557",
+    "category": "Кронштейни та монтажні коробки",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Корпус металевий",
+    "model": "ЩМП-50.40.25 IP54 STANDART",
+    "description": "● Товщина монтажної панелі 1 мм;● Тип монтажу навісний;● Товщина металу, мм 0.7;● Габарити (ВхШхГ) 500х400х250;● Ступінь захисту IP54;● Матеріал корпусу метал",
+    "features": [
+      "IP54",
+      "1 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/shchmp-50-40-25.webp",
+    "images": [
+      "https://viatec.ua/upload/2/shchmp-50-40-25.webp"
+    ],
+    "available": true,
+    "price": 3294.0,
     "source_supplier": "viatec"
   },
   {
@@ -142230,26 +142356,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-12456",
-    "sku": "99-00017881",
-    "category": "Кронштейни та монтажні коробки",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Шафа удароміцна з ABS-пластика",
-    "model": "400х300х170 МП, IP65",
-    "description": "● Тип монтажу Навісний;● Габарити (ВхШхГ) 400х300х170;● Ступінь захисту &ndash; IP IP65;● Монтажна панель. Комплект підвісного монтажу;● Матеріал корпусу ABS пластик",
-    "features": [
-      "IP65"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-02/400h300h170-mp-ip65.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-02/400h300h170-mp-ip65.webp"
-    ],
-    "available": true,
-    "price": 1402.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-12457",
     "sku": "99-00017882",
     "category": "Кронштейни та монтажні коробки",
@@ -142362,8 +142468,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/15548.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/15548.png",
-      "https://b2b.yugtorg.com/image/data/15548_1.png",
-      "https://b2b.yugtorg.com/image/data/15548_2.png"
+      "https://b2b.yugtorg.com/image/data/15548_2.png",
+      "https://b2b.yugtorg.com/image/data/15548_1.png"
     ],
     "available": true,
     "price": 440.0,
@@ -142402,8 +142508,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19621.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19621.png",
-      "https://b2b.yugtorg.com/image/data/19621_1.png",
-      "https://b2b.yugtorg.com/image/data/19621_2.png"
+      "https://b2b.yugtorg.com/image/data/19621_2.png",
+      "https://b2b.yugtorg.com/image/data/19621_1.png"
     ],
     "available": true,
     "price": 644.0,
@@ -142422,8 +142528,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/19622.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/19622.png",
-      "https://b2b.yugtorg.com/image/data/19622_2.png",
-      "https://b2b.yugtorg.com/image/data/19622_1.png"
+      "https://b2b.yugtorg.com/image/data/19622_1.png",
+      "https://b2b.yugtorg.com/image/data/19622_2.png"
     ],
     "available": true,
     "price": 615.0,
@@ -142580,10 +142686,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44975.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44975.png",
+      "https://b2b.yugtorg.com/image/data/44975_1.png",
       "https://b2b.yugtorg.com/image/data/44975_3.png",
       "https://b2b.yugtorg.com/image/data/44975_4.png",
-      "https://b2b.yugtorg.com/image/data/44975_2.png",
-      "https://b2b.yugtorg.com/image/data/44975_1.png"
+      "https://b2b.yugtorg.com/image/data/44975_2.png"
     ],
     "available": true,
     "price": 56823.0,
@@ -142887,8 +142993,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47796.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47796.png",
-      "https://b2b.yugtorg.com/image/data/47796_2.png",
-      "https://b2b.yugtorg.com/image/data/47796_1.png"
+      "https://b2b.yugtorg.com/image/data/47796_1.png",
+      "https://b2b.yugtorg.com/image/data/47796_2.png"
     ],
     "available": true,
     "price": 2823.0,
@@ -143244,8 +143350,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25262.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25262.png",
-      "https://b2b.yugtorg.com/image/data/25262_1.png",
-      "https://b2b.yugtorg.com/image/data/25262_2.png"
+      "https://b2b.yugtorg.com/image/data/25262_2.png",
+      "https://b2b.yugtorg.com/image/data/25262_1.png"
     ],
     "available": true,
     "price": 4400.0,
@@ -143330,8 +143436,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21954.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21954.png",
-      "https://b2b.yugtorg.com/image/data/21954_2.png",
       "https://b2b.yugtorg.com/image/data/21954_1.png",
+      "https://b2b.yugtorg.com/image/data/21954_2.png",
       "https://b2b.yugtorg.com/image/data/21954_3.png"
     ],
     "available": true,
@@ -143526,9 +143632,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25265.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25265.png",
-      "https://b2b.yugtorg.com/image/data/25265_2.png",
       "https://b2b.yugtorg.com/image/data/25265_3.png",
-      "https://b2b.yugtorg.com/image/data/25265_1.png"
+      "https://b2b.yugtorg.com/image/data/25265_1.png",
+      "https://b2b.yugtorg.com/image/data/25265_2.png"
     ],
     "available": true,
     "price": 13000.0,
@@ -143572,8 +143678,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/06753.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/06753.png",
-      "https://b2b.yugtorg.com/image/data/06753_2.png",
-      "https://b2b.yugtorg.com/image/data/06753_1.png"
+      "https://b2b.yugtorg.com/image/data/06753_1.png",
+      "https://b2b.yugtorg.com/image/data/06753_2.png"
     ],
     "available": true,
     "price": 1320.0,
@@ -143594,8 +143700,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/14100.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/14100.png",
-      "https://b2b.yugtorg.com/image/data/14100_2.png",
-      "https://b2b.yugtorg.com/image/data/14100_1.png"
+      "https://b2b.yugtorg.com/image/data/14100_1.png",
+      "https://b2b.yugtorg.com/image/data/14100_2.png"
     ],
     "available": true,
     "price": 1610.0,
@@ -143638,8 +143744,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/07035.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/07035.png",
-      "https://b2b.yugtorg.com/image/data/07035_2.png",
-      "https://b2b.yugtorg.com/image/data/07035_1.png"
+      "https://b2b.yugtorg.com/image/data/07035_1.png",
+      "https://b2b.yugtorg.com/image/data/07035_2.png"
     ],
     "available": true,
     "price": 1563.0,
@@ -143703,9 +143809,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/12417.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/12417.png",
-      "https://b2b.yugtorg.com/image/data/12417_2.png",
       "https://b2b.yugtorg.com/image/data/12417_1.png",
-      "https://b2b.yugtorg.com/image/data/12417_3.png"
+      "https://b2b.yugtorg.com/image/data/12417_3.png",
+      "https://b2b.yugtorg.com/image/data/12417_2.png"
     ],
     "available": true,
     "price": 2031.0,
@@ -143791,8 +143897,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25253.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25253.png",
-      "https://b2b.yugtorg.com/image/data/25253_2.png",
-      "https://b2b.yugtorg.com/image/data/25253_1.png"
+      "https://b2b.yugtorg.com/image/data/25253_1.png",
+      "https://b2b.yugtorg.com/image/data/25253_2.png"
     ],
     "available": true,
     "price": 4061.0,
@@ -143814,8 +143920,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/10068.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/10068.png",
-      "https://b2b.yugtorg.com/image/data/10068_2.png",
-      "https://b2b.yugtorg.com/image/data/10068_1.png"
+      "https://b2b.yugtorg.com/image/data/10068_1.png",
+      "https://b2b.yugtorg.com/image/data/10068_2.png"
     ],
     "available": true,
     "price": 390.0,
@@ -144006,8 +144112,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/21935.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/21935.png",
-      "https://b2b.yugtorg.com/image/data/21935_2.png",
-      "https://b2b.yugtorg.com/image/data/21935_1.png"
+      "https://b2b.yugtorg.com/image/data/21935_1.png",
+      "https://b2b.yugtorg.com/image/data/21935_2.png"
     ],
     "available": true,
     "price": 1989.0,
@@ -144048,8 +144154,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25278.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25278.png",
-      "https://b2b.yugtorg.com/image/data/25278_2.png",
-      "https://b2b.yugtorg.com/image/data/25278_1.png"
+      "https://b2b.yugtorg.com/image/data/25278_1.png",
+      "https://b2b.yugtorg.com/image/data/25278_2.png"
     ],
     "available": true,
     "price": 3510.0,
@@ -144070,8 +144176,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25279.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25279.png",
-      "https://b2b.yugtorg.com/image/data/25279_2.png",
-      "https://b2b.yugtorg.com/image/data/25279_1.png"
+      "https://b2b.yugtorg.com/image/data/25279_1.png",
+      "https://b2b.yugtorg.com/image/data/25279_2.png"
     ],
     "available": true,
     "price": 5380.0,
@@ -144196,8 +144302,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/13096.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/13096.png",
-      "https://b2b.yugtorg.com/image/data/13096_2.png",
-      "https://b2b.yugtorg.com/image/data/13096_1.png"
+      "https://b2b.yugtorg.com/image/data/13096_1.png",
+      "https://b2b.yugtorg.com/image/data/13096_2.png"
     ],
     "available": true,
     "price": 512.0,
@@ -144408,8 +144514,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45250.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45250.png",
-      "https://b2b.yugtorg.com/image/data/45250_1.png",
-      "https://b2b.yugtorg.com/image/data/45250_2.png"
+      "https://b2b.yugtorg.com/image/data/45250_2.png",
+      "https://b2b.yugtorg.com/image/data/45250_1.png"
     ],
     "available": true,
     "price": 965.0,
@@ -144536,8 +144642,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43742.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43742.png",
-      "https://b2b.yugtorg.com/image/data/43742_1.png",
-      "https://b2b.yugtorg.com/image/data/43742_2.png"
+      "https://b2b.yugtorg.com/image/data/43742_2.png",
+      "https://b2b.yugtorg.com/image/data/43742_1.png"
     ],
     "available": true,
     "price": 4210.0,
@@ -144556,8 +144662,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37340.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37340.png",
-      "https://b2b.yugtorg.com/image/data/37340_2.png",
       "https://b2b.yugtorg.com/image/data/37340_1.png",
+      "https://b2b.yugtorg.com/image/data/37340_2.png",
       "https://b2b.yugtorg.com/image/data/37340_3.png"
     ],
     "available": true,
@@ -144577,10 +144683,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37401.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37401.png",
-      "https://b2b.yugtorg.com/image/data/37401_2.png",
-      "https://b2b.yugtorg.com/image/data/37401_3.png",
       "https://b2b.yugtorg.com/image/data/37401_4.png",
-      "https://b2b.yugtorg.com/image/data/37401_1.png"
+      "https://b2b.yugtorg.com/image/data/37401_2.png",
+      "https://b2b.yugtorg.com/image/data/37401_1.png",
+      "https://b2b.yugtorg.com/image/data/37401_3.png"
     ],
     "available": true,
     "price": 6080.0,
@@ -144599,10 +144705,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37403.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37403.png",
-      "https://b2b.yugtorg.com/image/data/37403_3.png",
       "https://b2b.yugtorg.com/image/data/37403_2.png",
-      "https://b2b.yugtorg.com/image/data/37403_1.png",
-      "https://b2b.yugtorg.com/image/data/37403_4.png"
+      "https://b2b.yugtorg.com/image/data/37403_4.png",
+      "https://b2b.yugtorg.com/image/data/37403_3.png",
+      "https://b2b.yugtorg.com/image/data/37403_1.png"
     ],
     "available": true,
     "price": 9540.0,
@@ -144621,9 +144727,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37397.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37397.png",
-      "https://b2b.yugtorg.com/image/data/37397_2.png",
       "https://b2b.yugtorg.com/image/data/37397_4.png",
       "https://b2b.yugtorg.com/image/data/37397_3.png",
+      "https://b2b.yugtorg.com/image/data/37397_2.png",
       "https://b2b.yugtorg.com/image/data/37397_1.png"
     ],
     "available": true,
@@ -144644,8 +144750,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/37399.png",
       "https://b2b.yugtorg.com/image/data/37399_1.png",
-      "https://b2b.yugtorg.com/image/data/37399_3.png",
-      "https://b2b.yugtorg.com/image/data/37399_2.png"
+      "https://b2b.yugtorg.com/image/data/37399_2.png",
+      "https://b2b.yugtorg.com/image/data/37399_3.png"
     ],
     "available": true,
     "price": 3920.0,
@@ -144684,8 +144790,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47781.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47781.png",
-      "https://b2b.yugtorg.com/image/data/47781_2.png",
-      "https://b2b.yugtorg.com/image/data/47781_1.png"
+      "https://b2b.yugtorg.com/image/data/47781_1.png",
+      "https://b2b.yugtorg.com/image/data/47781_2.png"
     ],
     "available": true,
     "price": 6488.0,
@@ -144704,8 +144810,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48787.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48787.png",
-      "https://b2b.yugtorg.com/image/data/48787_1.png",
-      "https://b2b.yugtorg.com/image/data/48787_2.png"
+      "https://b2b.yugtorg.com/image/data/48787_2.png",
+      "https://b2b.yugtorg.com/image/data/48787_1.png"
     ],
     "available": true,
     "price": 6768.0,
@@ -144724,9 +144830,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37402.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37402.png",
+      "https://b2b.yugtorg.com/image/data/37402_3.png",
       "https://b2b.yugtorg.com/image/data/37402_1.png",
-      "https://b2b.yugtorg.com/image/data/37402_2.png",
-      "https://b2b.yugtorg.com/image/data/37402_3.png"
+      "https://b2b.yugtorg.com/image/data/37402_2.png"
     ],
     "available": true,
     "price": 6768.0,
@@ -144745,8 +144851,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37404.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37404.png",
-      "https://b2b.yugtorg.com/image/data/37404_1.png",
       "https://b2b.yugtorg.com/image/data/37404_2.png",
+      "https://b2b.yugtorg.com/image/data/37404_1.png",
       "https://b2b.yugtorg.com/image/data/37404_3.png"
     ],
     "available": true,
@@ -144767,8 +144873,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/37396.png",
       "https://b2b.yugtorg.com/image/data/37396_2.png",
-      "https://b2b.yugtorg.com/image/data/37396_1.png",
-      "https://b2b.yugtorg.com/image/data/37396_3.png"
+      "https://b2b.yugtorg.com/image/data/37396_3.png",
+      "https://b2b.yugtorg.com/image/data/37396_1.png"
     ],
     "available": true,
     "price": 3630.0,
@@ -144787,9 +144893,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37398.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37398.png",
+      "https://b2b.yugtorg.com/image/data/37398_1.png",
       "https://b2b.yugtorg.com/image/data/37398_2.png",
-      "https://b2b.yugtorg.com/image/data/37398_3.png",
-      "https://b2b.yugtorg.com/image/data/37398_1.png"
+      "https://b2b.yugtorg.com/image/data/37398_3.png"
     ],
     "available": true,
     "price": 3740.0,
@@ -144808,9 +144914,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37400.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37400.png",
+      "https://b2b.yugtorg.com/image/data/37400_1.png",
       "https://b2b.yugtorg.com/image/data/37400_2.png",
-      "https://b2b.yugtorg.com/image/data/37400_3.png",
-      "https://b2b.yugtorg.com/image/data/37400_1.png"
+      "https://b2b.yugtorg.com/image/data/37400_3.png"
     ],
     "available": true,
     "price": 4210.0,
@@ -144832,10 +144938,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37356.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37356.png",
-      "https://b2b.yugtorg.com/image/data/37356_3.png",
       "https://b2b.yugtorg.com/image/data/37356_4.png",
       "https://b2b.yugtorg.com/image/data/37356_1.png",
-      "https://b2b.yugtorg.com/image/data/37356_2.png"
+      "https://b2b.yugtorg.com/image/data/37356_2.png",
+      "https://b2b.yugtorg.com/image/data/37356_3.png"
     ],
     "available": true,
     "price": 730.0,
@@ -144857,8 +144963,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/41580.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/41580.png",
-      "https://b2b.yugtorg.com/image/data/41580_2.png",
-      "https://b2b.yugtorg.com/image/data/41580_1.png"
+      "https://b2b.yugtorg.com/image/data/41580_1.png",
+      "https://b2b.yugtorg.com/image/data/41580_2.png"
     ],
     "available": true,
     "price": 788.0,
@@ -144879,10 +144985,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37355.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37355.png",
-      "https://b2b.yugtorg.com/image/data/37355_1.png",
       "https://b2b.yugtorg.com/image/data/37355_2.png",
+      "https://b2b.yugtorg.com/image/data/37355_4.png",
       "https://b2b.yugtorg.com/image/data/37355_3.png",
-      "https://b2b.yugtorg.com/image/data/37355_4.png"
+      "https://b2b.yugtorg.com/image/data/37355_1.png"
     ],
     "available": true,
     "price": 26000.0,
@@ -144921,8 +145027,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37351.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37351.png",
-      "https://b2b.yugtorg.com/image/data/37351_2.png",
-      "https://b2b.yugtorg.com/image/data/37351_1.png"
+      "https://b2b.yugtorg.com/image/data/37351_1.png",
+      "https://b2b.yugtorg.com/image/data/37351_2.png"
     ],
     "available": true,
     "price": 951.0,
@@ -144961,8 +145067,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37352.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37352.png",
-      "https://b2b.yugtorg.com/image/data/37352_1.png",
-      "https://b2b.yugtorg.com/image/data/37352_2.png"
+      "https://b2b.yugtorg.com/image/data/37352_2.png",
+      "https://b2b.yugtorg.com/image/data/37352_1.png"
     ],
     "available": true,
     "price": 1808.0,
@@ -144981,9 +145087,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37346.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37346.png",
-      "https://b2b.yugtorg.com/image/data/37346_2.png",
+      "https://b2b.yugtorg.com/image/data/37346_3.png",
       "https://b2b.yugtorg.com/image/data/37346_1.png",
-      "https://b2b.yugtorg.com/image/data/37346_3.png"
+      "https://b2b.yugtorg.com/image/data/37346_2.png"
     ],
     "available": true,
     "price": 1304.0,
@@ -145004,8 +145110,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37353.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37353.png",
-      "https://b2b.yugtorg.com/image/data/37353_1.png",
-      "https://b2b.yugtorg.com/image/data/37353_2.png"
+      "https://b2b.yugtorg.com/image/data/37353_2.png",
+      "https://b2b.yugtorg.com/image/data/37353_1.png"
     ],
     "available": true,
     "price": 3384.0,
@@ -145024,9 +145130,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37347.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37347.png",
-      "https://b2b.yugtorg.com/image/data/37347_3.png",
+      "https://b2b.yugtorg.com/image/data/37347_1.png",
       "https://b2b.yugtorg.com/image/data/37347_2.png",
-      "https://b2b.yugtorg.com/image/data/37347_1.png"
+      "https://b2b.yugtorg.com/image/data/37347_3.png"
     ],
     "available": true,
     "price": 1580.0,
@@ -145045,9 +145151,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37348.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37348.png",
+      "https://b2b.yugtorg.com/image/data/37348_3.png",
       "https://b2b.yugtorg.com/image/data/37348_1.png",
-      "https://b2b.yugtorg.com/image/data/37348_2.png",
-      "https://b2b.yugtorg.com/image/data/37348_3.png"
+      "https://b2b.yugtorg.com/image/data/37348_2.png"
     ],
     "available": true,
     "price": 1760.0,
@@ -145088,10 +145194,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25272.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25272.png",
-      "https://b2b.yugtorg.com/image/data/25272_1.png",
-      "https://b2b.yugtorg.com/image/data/25272_4.png",
       "https://b2b.yugtorg.com/image/data/25272_2.png",
-      "https://b2b.yugtorg.com/image/data/25272_3.png"
+      "https://b2b.yugtorg.com/image/data/25272_3.png",
+      "https://b2b.yugtorg.com/image/data/25272_1.png",
+      "https://b2b.yugtorg.com/image/data/25272_4.png"
     ],
     "available": true,
     "price": 4970.0,
@@ -145156,8 +145262,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/25273.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/25273.png",
-      "https://b2b.yugtorg.com/image/data/25273_2.png",
-      "https://b2b.yugtorg.com/image/data/25273_1.png"
+      "https://b2b.yugtorg.com/image/data/25273_1.png",
+      "https://b2b.yugtorg.com/image/data/25273_2.png"
     ],
     "available": true,
     "price": 6270.0,
@@ -145176,9 +145282,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40858.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40858.png",
-      "https://b2b.yugtorg.com/image/data/40858_3.png",
       "https://b2b.yugtorg.com/image/data/40858_1.png",
-      "https://b2b.yugtorg.com/image/data/40858_2.png"
+      "https://b2b.yugtorg.com/image/data/40858_2.png",
+      "https://b2b.yugtorg.com/image/data/40858_3.png"
     ],
     "available": true,
     "price": 282003.0,
@@ -145244,8 +145350,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/41313.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/41313.png",
-      "https://b2b.yugtorg.com/image/data/41313_2.png",
       "https://b2b.yugtorg.com/image/data/41313_1.png",
+      "https://b2b.yugtorg.com/image/data/41313_2.png",
       "https://b2b.yugtorg.com/image/data/41313_3.png"
     ],
     "available": true,
@@ -145300,9 +145406,9 @@ window.ALTCAM_CATALOG = [
     "category": "Літієві акумулятори",
     "subcategory": "",
     "brand": "Deye",
-    "name": "Акумуляторна батарея Deye LiFePO4 SE-F16-C, 51,2V 314Ah 16KW, BMS160-230A до 32 parallel, CAN&RS485, IP20, 6000Cycles,(480*830*235), 122kg",
+    "name": "Акумуляторна батарея Deye LiFePO4 SE-F16-C, 51,2V 314Ah 16KW, BMS160-230A до 32 parallel, CAN&RS485, IP20, 6000Cycles,(556*864*233), 123kg",
     "model": "SE-F16-C",
-    "description": "Deye SE-F16-C – це літій-залізо-фосфатна (LiFePO4) акумуляторна батарея для низьковольтних систем зберігання енергії. Номінальна напруга 51,2 В, ємність 314 Ач, енергія, що запасається 16 кВт · год. Модуль серії Spring SE-F16 працює в парі з гібридним інвертором та накопичує енергію від сонячних панелей, електромережі чи генератора. Так, будинок, офіс або невеликий комерційний об`єкт отримує резервне харчування і може більше використовувати власну сонячну генерацію. Версія SE-F16-C відрізняється від інших виконань серії LCD-екраном. На ньому у відсотках відображається рівень заряду (SOC), при несправності виводиться код, а при оновленні прошивки - хід процесу. Індикатор у формі логотипу Deye підсвічується синім у нормальному режимі та червоним під час збою. Призначення та сфери застосування Батарея підходить для систем, де важливим є великий запас енергії та тривалий термін служби: - Резервне харчування приватного будинку при відключення електроенергії; - сонячні електростанції з накопичувачем, щоб використовувати денну генерацію ввечері та вночі; - гібридні системи з генератором або електромережею як друге джерело; - автономне та резервне електропостачання офісів, магазинів, складів та технічних приміщень; - нарощування ємності вже встановленої системи зберігання енергії рахунок паралельного підключення. Батарея працює із низьковольтними гібридними інверторами (PCS). Через порт зв`язку вона обмінюється даними з інвертором та включає режим літієвої батареї, в якому параметри заряду та розряду підлаштовуються під неї. Якщо інвертор з нею несумісний, робочий струм при температурі 25 ± 2 °C не повинен перевищувати 160 А при заряді та 180 А при розряді. Ключові особливості - Хімія LiFePO4: катод із літій-залізо-фосфату відрізняється високою безпекою та стабільністю, модуль нетоксичний. - Ресурс щонайменше 6000 циклів при 25 ± 2 °C до залишкової ємності 70%. - Рекомендована глибина розряду 90% DoD. - Вбудована BMS стежить за напругою, струмом та температурою осередків та балансує їх при заряді та розряді. - Захист від перенапруги та зниженої напруги осередків, перевищення струму заряду та розряду, короткого замикання, перегріву та низької температури, зворотної полярності при заряді. - Масштабування: до 32 батарей паралельно, до 64 - з CAN-Box. - Варіанти монтажу: на стіну, підлогу або стеком до 4 модулів один на одного. - Природне охолодження без вентиляторів, тому система працює тихіше. - Bluetooth та додаток Deye Cloud для перегляду даних про модуль та всю систему. - Віддалений моніторинг та оновлення прошивки спрощують обслуговування. - Звуковий сигнал попереджає про низький заряд (SOC ≤ 5%), неправильне підключення, перевищення напруги комірки та температурні відхилення. - Низький саморозряд, немає ефекту пам`яті. - Регулярне обслуговування не потрібно. - Плоский корпус заощаджує місце під час встановлення, колеса для переміщення можна встановити додатково. Технічні характеристики • Модель: Deye SE-F16-C (серія Spring SE-F16) • Тип акумулятора: LiFePO4 (літій-залізо-фосфат) • Номінальна напруга: 51,2 В • Робочий діапазон напруги: 44,8–57,6 В • Номінальна ємність: 314 Ач • Номінальна енергія: 16 кВт·год. • Рекомендована глибина розряду: 90% DoD • Максимальний безперервний струм заряду: 160 А • Піковий струм заряду: 280 А (10 с) • Максимальний безперервний струм розряду: 230 А • Піковий струм розряду: 280 А (10 с) • Циклічний ресурс: щонайменше 6000 циклів (25 ± 2 °C, 70% EOL) • Сумарна енергетична пропускна спроможність: 25 МВт · год • Паралельне підключення: до 32 шт., до 64 шт. з CAN-Box • Штабельне встановлення: до 4 модулів • Інтерфейси зв`язку: CAN 2.0 (500 кбіт / с), RS485, Bluetooth, програма • Порти: P+, P−, PCS (зв`язок з інвертором), IN та OUT (RJ45 для зв`язку між батареями) • Індикація: LCD-екран (SOC, коди помилок, статус оновлення), індикатор Deye, звуковий сигнал • Клас захисту корпусу: IP21 • Температура при заряді: від 0 до +55 °C • Температура при розряді: від −20 до +55 °C • Температура зберігання: від 0 до +35 °C • Відносна вологість: до 95% без конденсації • Висота над рівнем моря: до 3000 м • Спосіб встановлення: настінний, підлоговий, штабельний • Охолодження: природне • Розміри (Ш×В×Г): 400×708×233 мм без навісної панелі • Маса: близько 109 кг • Перетин силових кабелів, що рекомендується: не менше 1 AWG / 50 мм² • Сертифікація: UN38.3, MSDS, CE, CB • Транспортна класифікація: UN3480, клас небезпеки 9 Комплектація • Акумулятор — 1 шт. • Комунікаційний кабель 26 AWG, 1000 мм – 1 шт. • Провід заземлення 1000 мм – 1 шт. • Позитивний силовий кабель 1 AWG, 1000 мм – 1 шт. • Негативний силовий кабель 1 AWG, 1000 мм – 1 шт. • Монтажний кронштейн – 2 шт. • Кронштейн для штабельної установки – 4 шт. • Анкерний болт M6×100 – 9 шт. • Болт M4×10 - 4 шт. • Картон, що позиціонує, — 1 шт. • Наклейка з логотипом – 1 шт. • Інструкція з експлуатації – 1 шт. • Колеса – 4 шт. з болтами M5×12 - 16 шт. (опціонально)",
+    "description": "Deye SE-F16-C – це літій-залізо-фосфатна (LiFePO4) акумуляторна батарея для низьковольтних систем зберігання енергії. Номінальна напруга 51,2 В, ємність 314 Ач, енергія, що запасається 16 кВт · год. Модуль серії Spring SE-F16 працює в парі з гібридним інвертором та накопичує енергію від сонячних панелей, електромережі чи генератора. Так, будинок, офіс або невеликий комерційний об`єкт отримує резервне харчування і може більше використовувати власну сонячну генерацію. Версія SE-F16-C відрізняється від інших виконань серії LCD-екраном. На ньому у відсотках відображається рівень заряду (SOC), при несправності виводиться код, а при оновленні прошивки - хід процесу. Індикатор у формі логотипу Deye підсвічується синім у нормальному режимі та червоним під час збою. Призначення та сфери застосування Батарея підходить для систем, де важливим є великий запас енергії та тривалий термін служби: - Резервне харчування приватного будинку при відключення електроенергії; - сонячні електростанції з накопичувачем, щоб використовувати денну генерацію ввечері та вночі; - гібридні системи з генератором або електромережею як друге джерело; - автономне та резервне електропостачання офісів, магазинів, складів та технічних приміщень; - нарощування ємності вже встановленої системи зберігання енергії рахунок паралельного підключення. Батарея працює із низьковольтними гібридними інверторами (PCS). Через порт зв`язку вона обмінюється даними з інвертором та включає режим літієвої батареї, в якому параметри заряду та розряду підлаштовуються під неї. Якщо інвертор з нею несумісний, робочий струм при температурі 25 ± 2 °C не повинен перевищувати 160 А при заряді та 180 А при розряді. Ключові особливості - Хімія LiFePO4: катод із літій-залізо-фосфату відрізняється високою безпекою та стабільністю, модуль нетоксичний. - Ресурс щонайменше 6000 циклів при 25 ± 2 °C до залишкової ємності 70%. - Рекомендована глибина розряду 90% DoD. - Вбудована BMS стежить за напругою, струмом та температурою осередків та балансує їх при заряді та розряді. - Захист від перенапруги та зниженої напруги осередків, перевищення струму заряду та розряду, короткого замикання, перегріву та низької температури, зворотної полярності при заряді. - Масштабування: до 32 батарей паралельно, до 64 - з CAN-Box. - Варіанти монтажу: на стіну, підлогу або стеком до 4 модулів один на одного. - Природне охолодження без вентиляторів, тому система працює тихіше. - Bluetooth та додаток Deye Cloud для перегляду даних про модуль та всю систему. - Віддалений моніторинг та оновлення прошивки спрощують обслуговування. - Звуковий сигнал попереджає про низький заряд (SOC ≤ 5%), неправильне підключення, перевищення напруги комірки та температурні відхилення. - Низький саморозряд, немає ефекту пам`яті. - Регулярне обслуговування не потрібно. - Плоский корпус заощаджує місце під час встановлення, колеса для переміщення можна встановити додатково. Технічні характеристики • Модель: Deye SE-F16-C (серія Spring SE-F16) • Тип акумулятора: LiFePO4 (літій-залізо-фосфат) • Номінальна напруга: 51,2 В • Робочий діапазон напруги: 44,8–57,6 В • Номінальна ємність: 314 Ач • Номінальна енергія: 16 кВт·год. • Рекомендована глибина розряду: 90% DoD • Максимальний безперервний струм заряду: 160 А • Піковий струм заряду: 280 А (10 с) • Максимальний безперервний струм розряду: 230 А • Піковий струм розряду: 280 А (10 с) • Циклічний ресурс: щонайменше 6000 циклів (25 ± 2 °C, 70% EOL) • Сумарна енергетична пропускна спроможність: 25 МВт · год • Паралельне підключення: до 32 шт., до 64 шт. з CAN-Box • Штабельне встановлення: до 4 модулів • Інтерфейси зв`язку: CAN 2.0 (500 кбіт / с), RS485, Bluetooth, програма • Порти: P+, P−, PCS (зв`язок з інвертором), IN та OUT (RJ45 для зв`язку між батареями) • Індикація: LCD-екран (SOC, коди помилок, статус оновлення), індикатор Deye, звуковий сигнал • Клас захисту корпусу: IP21 • Температура при заряді: від 0 до +55 °C • Температура при розряді: від −20 до +55 °C • Температура зберігання: від 0 до +35 °C • Відносна вологість: до 95% без конденсації • Висота над рівнем моря: до 3000 м • Спосіб встановлення: настінний, підлоговий, штабельний • Охолодження: природне • Розміри (Ш×В×Г): 400×708×233 мм без навісної панелі • Маса: близько 123 кг • Перетин силових кабелів, що рекомендується: не менше 1 AWG / 50 мм² • Сертифікація: UN38.3, MSDS, CE, CB • Транспортна класифікація: UN3480, клас небезпеки 9 Комплектація • Акумулятор — 1 шт. • Комунікаційний кабель 26 AWG, 1000 мм – 1 шт. • Провід заземлення 1000 мм – 1 шт. • Позитивний силовий кабель 1 AWG, 1000 мм – 1 шт. • Негативний силовий кабель 1 AWG, 1000 мм – 1 шт. • Монтажний кронштейн – 2 шт. • Кронштейн для штабельної установки – 4 шт. • Анкерний болт M6×100 – 9 шт. • Болт M4×10 - 4 шт. • Картон, що позиціонує, — 1 шт. • Наклейка з логотипом – 1 шт. • Інструкція з експлуатації – 1 шт. • Колеса – 4 шт. з болтами M5×12 - 16 шт. (опціонально)",
     "features": [
       "IP20",
       "IP21",
@@ -145335,9 +145441,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44637.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44637.png",
+      "https://b2b.yugtorg.com/image/data/44637_1.png",
       "https://b2b.yugtorg.com/image/data/44637_2.png",
-      "https://b2b.yugtorg.com/image/data/44637_3.png",
-      "https://b2b.yugtorg.com/image/data/44637_1.png"
+      "https://b2b.yugtorg.com/image/data/44637_3.png"
     ],
     "available": true,
     "price": 54638.0,
@@ -145409,8 +145515,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46366.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46366.png",
-      "https://b2b.yugtorg.com/image/data/46366_2.png",
       "https://b2b.yugtorg.com/image/data/46366_3.png",
+      "https://b2b.yugtorg.com/image/data/46366_2.png",
       "https://b2b.yugtorg.com/image/data/46366_1.png"
     ],
     "available": true,
@@ -145457,11 +145563,11 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/41314.png",
       "https://b2b.yugtorg.com/image/data/41314_4.png",
-      "https://b2b.yugtorg.com/image/data/41314_5.png",
-      "https://b2b.yugtorg.com/image/data/41314_6.png",
+      "https://b2b.yugtorg.com/image/data/41314_1.png",
       "https://b2b.yugtorg.com/image/data/41314_2.png",
       "https://b2b.yugtorg.com/image/data/41314_3.png",
-      "https://b2b.yugtorg.com/image/data/41314_1.png"
+      "https://b2b.yugtorg.com/image/data/41314_5.png",
+      "https://b2b.yugtorg.com/image/data/41314_6.png"
     ],
     "available": true,
     "price": 56400.0,
@@ -145593,7 +145699,7 @@ window.ALTCAM_CATALOG = [
       "https://viatec.ua/upload/images/prod/2024-10/RACK-3U-DEYE.webp"
     ],
     "available": true,
-    "price": 22159.0,
+    "price": 21603.0,
     "source_supplier": "viatec"
   },
   {
@@ -145647,13 +145753,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46369.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46369.png",
-      "https://b2b.yugtorg.com/image/data/46369_3.png",
-      "https://b2b.yugtorg.com/image/data/46369_1.png",
       "https://b2b.yugtorg.com/image/data/46369_4.png",
-      "https://b2b.yugtorg.com/image/data/46369_5.png",
+      "https://b2b.yugtorg.com/image/data/46369_3.png",
       "https://b2b.yugtorg.com/image/data/46369_6.png",
-      "https://b2b.yugtorg.com/image/data/46369_7.png",
-      "https://b2b.yugtorg.com/image/data/46369_2.png"
+      "https://b2b.yugtorg.com/image/data/46369_2.png",
+      "https://b2b.yugtorg.com/image/data/46369_1.png",
+      "https://b2b.yugtorg.com/image/data/46369_5.png",
+      "https://b2b.yugtorg.com/image/data/46369_7.png"
     ],
     "available": true,
     "price": 40538.0,
@@ -145737,13 +145843,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45905.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45905.png",
-      "https://b2b.yugtorg.com/image/data/45905_5.png",
-      "https://b2b.yugtorg.com/image/data/45905_3.png",
-      "https://b2b.yugtorg.com/image/data/45905_2.png",
       "https://b2b.yugtorg.com/image/data/45905_6.png",
       "https://b2b.yugtorg.com/image/data/45905_7.png",
+      "https://b2b.yugtorg.com/image/data/45905_2.png",
       "https://b2b.yugtorg.com/image/data/45905_1.png",
-      "https://b2b.yugtorg.com/image/data/45905_4.png"
+      "https://b2b.yugtorg.com/image/data/45905_3.png",
+      "https://b2b.yugtorg.com/image/data/45905_4.png",
+      "https://b2b.yugtorg.com/image/data/45905_5.png"
     ],
     "available": true,
     "price": 66217.0,
@@ -145766,13 +145872,36 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45904.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45904.png",
-      "https://b2b.yugtorg.com/image/data/45904_1.png",
+      "https://b2b.yugtorg.com/image/data/45904_3.png",
       "https://b2b.yugtorg.com/image/data/45904_2.png",
-      "https://b2b.yugtorg.com/image/data/45904_3.png"
+      "https://b2b.yugtorg.com/image/data/45904_1.png"
     ],
     "available": true,
     "price": 35000.0,
     "source_supplier": "yugtorg"
+  },
+  {
+    "id": "viatec-21299",
+    "sku": "99-10036909",
+    "category": "Літієві акумулятори",
+    "subcategory": "",
+    "brand": "Dyness",
+    "name": "Акумуляторна батарея модульна",
+    "model": "Dyness Stack100 S51100 51.2V 100AH ​​(складова комплекту)",
+    "description": "● Тип акумулятора: LiFePo4 &ndash; літій-залізо-фосфат;● Вихідна напруга: 51,2 В;● Місткість: 100 А●г;● Максимальний струм заряду: 100А, максимальний струм розряду: 100 А;● Інтерфейси: CAN/RS485;● Підігрів;● Розміри: 590 х 390 х 233 мм;● Вага: 22 кг",
+    "features": [
+      "Вихідна напруга: 51.2В",
+      "Ємність: 100 А•г",
+      "233 мм",
+      "100AH"
+    ],
+    "image": "https://viatec.ua/upload/2/battery-dyness-s51100.webp",
+    "images": [
+      "https://viatec.ua/upload/2/battery-dyness-s51100.webp"
+    ],
+    "available": true,
+    "price": 42838.0,
+    "source_supplier": "viatec"
   },
   {
     "id": "yugtorg-48133",
@@ -145919,8 +146048,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46298.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46298.png",
-      "https://b2b.yugtorg.com/image/data/46298_1.png",
-      "https://b2b.yugtorg.com/image/data/46298_2.png"
+      "https://b2b.yugtorg.com/image/data/46298_2.png",
+      "https://b2b.yugtorg.com/image/data/46298_1.png"
     ],
     "available": true,
     "price": 35235.0,
@@ -145995,8 +146124,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46751.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46751.png",
-      "https://b2b.yugtorg.com/image/data/46751_2.png",
-      "https://b2b.yugtorg.com/image/data/46751_1.png"
+      "https://b2b.yugtorg.com/image/data/46751_1.png",
+      "https://b2b.yugtorg.com/image/data/46751_2.png"
     ],
     "available": true,
     "price": 180.0,
@@ -146165,10 +146294,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45460.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45460.png",
-      "https://b2b.yugtorg.com/image/data/45460_2.png",
       "https://b2b.yugtorg.com/image/data/45460_1.png",
-      "https://b2b.yugtorg.com/image/data/45460_4.png",
-      "https://b2b.yugtorg.com/image/data/45460_3.png"
+      "https://b2b.yugtorg.com/image/data/45460_2.png",
+      "https://b2b.yugtorg.com/image/data/45460_3.png",
+      "https://b2b.yugtorg.com/image/data/45460_4.png"
     ],
     "available": true,
     "price": 55815.0,
@@ -146191,9 +146320,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46804.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46804.png",
-      "https://b2b.yugtorg.com/image/data/46804_3.png",
       "https://b2b.yugtorg.com/image/data/46804_2.png",
-      "https://b2b.yugtorg.com/image/data/46804_1.png"
+      "https://b2b.yugtorg.com/image/data/46804_1.png",
+      "https://b2b.yugtorg.com/image/data/46804_3.png"
     ],
     "available": true,
     "price": 52875.0,
@@ -146216,10 +146345,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45779.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45779.png",
-      "https://b2b.yugtorg.com/image/data/45779_4.png",
       "https://b2b.yugtorg.com/image/data/45779_1.png",
+      "https://b2b.yugtorg.com/image/data/45779_2.png",
       "https://b2b.yugtorg.com/image/data/45779_3.png",
-      "https://b2b.yugtorg.com/image/data/45779_2.png"
+      "https://b2b.yugtorg.com/image/data/45779_4.png"
     ],
     "available": true,
     "price": 99878.0,
@@ -146242,13 +146371,13 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48325.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48325.png",
-      "https://b2b.yugtorg.com/image/data/48325_1.png",
       "https://b2b.yugtorg.com/image/data/48325_2.png",
+      "https://b2b.yugtorg.com/image/data/48325_3.png",
+      "https://b2b.yugtorg.com/image/data/48325_6.png",
       "https://b2b.yugtorg.com/image/data/48325_4.png",
       "https://b2b.yugtorg.com/image/data/48325_5.png",
-      "https://b2b.yugtorg.com/image/data/48325_6.png",
       "https://b2b.yugtorg.com/image/data/48325_7.png",
-      "https://b2b.yugtorg.com/image/data/48325_3.png"
+      "https://b2b.yugtorg.com/image/data/48325_1.png"
     ],
     "available": true,
     "price": 111630.0,
@@ -146267,9 +146396,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48302.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48302.png",
-      "https://b2b.yugtorg.com/image/data/48302_2.png",
+      "https://b2b.yugtorg.com/image/data/48302_3.png",
       "https://b2b.yugtorg.com/image/data/48302_1.png",
-      "https://b2b.yugtorg.com/image/data/48302_3.png"
+      "https://b2b.yugtorg.com/image/data/48302_2.png"
     ],
     "available": true,
     "price": 15863.0,
@@ -146291,9 +146420,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/49184.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/49184.png",
-      "https://b2b.yugtorg.com/image/data/49184_3.png",
       "https://b2b.yugtorg.com/image/data/49184_1.png",
-      "https://b2b.yugtorg.com/image/data/49184_2.png"
+      "https://b2b.yugtorg.com/image/data/49184_2.png",
+      "https://b2b.yugtorg.com/image/data/49184_3.png"
     ],
     "available": true,
     "price": 15863.0,
@@ -146315,9 +146444,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48265.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48265.png",
-      "https://b2b.yugtorg.com/image/data/48265_3.png",
       "https://b2b.yugtorg.com/image/data/48265_1.png",
-      "https://b2b.yugtorg.com/image/data/48265_2.png"
+      "https://b2b.yugtorg.com/image/data/48265_2.png",
+      "https://b2b.yugtorg.com/image/data/48265_3.png"
     ],
     "available": true,
     "price": 21743.0,
@@ -146340,9 +146469,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44963.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44963.png",
-      "https://b2b.yugtorg.com/image/data/44963_1.png",
+      "https://b2b.yugtorg.com/image/data/44963_3.png",
       "https://b2b.yugtorg.com/image/data/44963_2.png",
-      "https://b2b.yugtorg.com/image/data/44963_3.png"
+      "https://b2b.yugtorg.com/image/data/44963_1.png"
     ],
     "available": true,
     "price": 34080.0,
@@ -146365,9 +146494,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45563.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45563.png",
-      "https://b2b.yugtorg.com/image/data/45563_1.png",
+      "https://b2b.yugtorg.com/image/data/45563_2.png",
       "https://b2b.yugtorg.com/image/data/45563_3.png",
-      "https://b2b.yugtorg.com/image/data/45563_2.png"
+      "https://b2b.yugtorg.com/image/data/45563_1.png"
     ],
     "available": true,
     "price": 44715.0,
@@ -146390,8 +146519,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45768.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45768.png",
-      "https://b2b.yugtorg.com/image/data/45768_2.png",
       "https://b2b.yugtorg.com/image/data/45768_3.png",
+      "https://b2b.yugtorg.com/image/data/45768_2.png",
       "https://b2b.yugtorg.com/image/data/45768_1.png"
     ],
     "available": true,
@@ -146415,9 +146544,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45562.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45562.png",
-      "https://b2b.yugtorg.com/image/data/45562_3.png",
       "https://b2b.yugtorg.com/image/data/45562_2.png",
-      "https://b2b.yugtorg.com/image/data/45562_1.png"
+      "https://b2b.yugtorg.com/image/data/45562_1.png",
+      "https://b2b.yugtorg.com/image/data/45562_3.png"
     ],
     "available": true,
     "price": 70500.0,
@@ -146442,37 +146571,41 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44052.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44052.png",
-      "https://b2b.yugtorg.com/image/data/44052_2.png",
       "https://b2b.yugtorg.com/image/data/44052_4.png",
-      "https://b2b.yugtorg.com/image/data/44052_3.png",
-      "https://b2b.yugtorg.com/image/data/44052_1.png"
+      "https://b2b.yugtorg.com/image/data/44052_1.png",
+      "https://b2b.yugtorg.com/image/data/44052_2.png",
+      "https://b2b.yugtorg.com/image/data/44052_3.png"
     ],
     "available": true,
     "price": 52875.0,
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-49188",
-    "sku": "FLA48206WG1-EU",
+    "id": "yugtorg-45459",
+    "sku": "FLA48171-EU",
     "category": "Літієві акумулятори",
     "subcategory": "",
     "brand": "FelicityESS",
-    "name": "Акумулятор FelicityESS LiFePO4 FLA48206WG1-EU 51.2V 206Ah, BMS 160 / 300A@16S, 10.5kWh, до 15 parallel, CAN&RS485, IP21, 6000Cycles, 787*450*249mm",
-    "model": "FLA48206WG1-EU",
-    "description": "Характеристики уточнюються.",
+    "name": "Акумулятор FelicityESS LiFePO4 FLA48171-EU 51.2V 171Ah, BMS 120 / 150A@16S, 8.75kWh, до 15 parallel, CAN&RS485, IP21, 6000Cycles, 735*433*188mm, 68KG",
+    "model": "FLA48171-EU",
+    "description": "Акумуляторна літієва батарея FelicityESS FLA48171-EU напругою 51.2 В та ємністю 171 Аг – це високотехнологічне рішення для стаціонарних систем накопичення енергії на основі безпечної літій-залізо-фосфатної (LiFePO4) хімії. Модель із серії FLA-EU забезпечує запас енергії 8.75 кВтг та оснащена інтелектуальною системою управління BMS з максимальним струмом 120 А. Унікальною особливістю є вбудована система активного протипожежного захисту, що робить цю батарею еталоном безпеки для домашнього та комерційного використання. Акумуляторна батарея призначена для створення потужних систем резервного та автономного живлення в приватних будинках, на комерційних об`єктах та телекомунікаційних системах. Вона вирішує завдання накопичення надлишкової енергії від сонячних електростанцій, забезпечення безперебійного живлення критично важливого обладнання та повної енергонезалежності об`єкта. Завдяки можливості паралельного підключення до 15 модулів система може бути масштабована до сумарної ємності більше 130 кВтг. Продукт ідеально підходить для домовласників, професійних інсталяторів, власників бізнесу та всіх, хто вимагає максимальної надійності, безпеки та довговічності від своєї системи зберігання енергії. - Вбудована система активного протипожежного захисту з аерозольним пожежогасінням, що забезпечує найвищий рівень безпеки. - Технологія LiFePO4 зі збільшеним ресурсом (до 6000 циклів) та стабільною роботою протягом усього терміну служби. - модульна конструкція з можливістю паралельного підключення до 15 одиниць для гнучкого нарощування ємності системи. - Вбудований Wi-Fi модуль для віддаленого моніторингу стану батареї та параметрів роботи через мобільний додаток. - Інформативний LCD-дисплей на корпусі для відображення ключових параметрів реального часу. - Зручна конструкція з легкозамінним запобіжником для швидкого обслуговування. - Висока сумісність із провідними брендами гібридних інверторів завдяки вбудованим інтерфейсам CAN та RS485. - Інтелектуальна BMS з багаторівневим захистом та вбудованим автоматичним вимикачем для повної безпеки. - тривалий термін служби з гарантією виробника до 10 років. Технічні характеристики: • Виробник: FelicityESS (Felicitysolar) • Серія: FLA-EU • Модель: FLA48171-EU • Тип акумулятора: літій-залізо-фосфатний (LiFePO4) • Номінальна напруга: 51.2 В • Номінальна ємність: 171 Ач • Запасена енергія: 8.75 кВтг • Конфігурація осередків: 16S (16 послідовно) • Система управління BMS: вбудована, інтелектуальна, із захистами • Максимальний безперервний струм BMS: 120 А • Комунікаційні інтерфейси: CAN, RS485 • Моніторинг: вбудований модуль Wi-Fi, LCD-дисплей • Система безпеки: вбудована система аерозольного пожежогасіння, автоматичний вимикач, запобіжник • Паралельне підключення: до 15 модулів • Ресурс: до 6000 циклів (залежить від глибини розряду та умов експлуатації) • Гарантія: до 10 років • Габаритні розміри (В x Ш x Г): 735 x 433 x 188 мм • Вага: 68 кг • Ступінь захисту корпусу: IP21 • Сумісність: з більшістю провідних брендів інверторів Літієва батарея FelicityESS FLA48171-EU є комплексним рішенням для зберігання енергії, де безпека, надійність та інтелектуальне управління об`єднані в одному корпусі. Це не просто накопичувач, а повністю автономна система із власними засобами моніторингу та пожежогасіння, готова до інтеграції у будь-яку сучасну енергосистему. Вибір цієї батареї – це інвестиція у спокій та впевненість у довготривалій роботі вашого енергозабезпечення.",
     "features": [
       "IP21",
-      "206Ah"
+      "Wi-Fi",
+      "188 мм",
+      "171Ah",
+      "171 Аг"
     ],
-    "image": "https://b2b.yugtorg.com/image/data/49188.png",
+    "image": "https://b2b.yugtorg.com/image/data/45459.png",
     "images": [
-      "https://b2b.yugtorg.com/image/data/49188.png",
-      "https://b2b.yugtorg.com/image/data/49188_1.png",
-      "https://b2b.yugtorg.com/image/data/49188_2.png",
-      "https://b2b.yugtorg.com/image/data/49188_3.png"
+      "https://b2b.yugtorg.com/image/data/45459.png",
+      "https://b2b.yugtorg.com/image/data/45459_2.png",
+      "https://b2b.yugtorg.com/image/data/45459_1.png",
+      "https://b2b.yugtorg.com/image/data/45459_3.png",
+      "https://b2b.yugtorg.com/image/data/45459_4.png"
     ],
     "available": true,
-    "price": 99878.0,
+    "price": 76140.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -146495,10 +146628,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44056.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44056.png",
+      "https://b2b.yugtorg.com/image/data/44056_1.png",
       "https://b2b.yugtorg.com/image/data/44056_4.png",
       "https://b2b.yugtorg.com/image/data/44056_3.png",
-      "https://b2b.yugtorg.com/image/data/44056_2.png",
-      "https://b2b.yugtorg.com/image/data/44056_1.png"
+      "https://b2b.yugtorg.com/image/data/44056_2.png"
     ],
     "available": true,
     "price": 116918.0,
@@ -146522,12 +146655,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48095.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48095.png",
-      "https://b2b.yugtorg.com/image/data/48095_6.png",
-      "https://b2b.yugtorg.com/image/data/48095_5.png",
+      "https://b2b.yugtorg.com/image/data/48095_1.png",
       "https://b2b.yugtorg.com/image/data/48095_4.png",
       "https://b2b.yugtorg.com/image/data/48095_2.png",
       "https://b2b.yugtorg.com/image/data/48095_3.png",
-      "https://b2b.yugtorg.com/image/data/48095_1.png"
+      "https://b2b.yugtorg.com/image/data/48095_6.png",
+      "https://b2b.yugtorg.com/image/data/48095_5.png"
     ],
     "available": true,
     "price": 199755.0,
@@ -146582,11 +146715,11 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/48994.png",
       "https://b2b.yugtorg.com/image/data/48994_7.png",
       "https://b2b.yugtorg.com/image/data/48994_6.png",
-      "https://b2b.yugtorg.com/image/data/48994_5.png",
+      "https://b2b.yugtorg.com/image/data/48994_1.png",
       "https://b2b.yugtorg.com/image/data/48994_4.png",
       "https://b2b.yugtorg.com/image/data/48994_3.png",
-      "https://b2b.yugtorg.com/image/data/48994_2.png",
-      "https://b2b.yugtorg.com/image/data/48994_1.png"
+      "https://b2b.yugtorg.com/image/data/48994_5.png",
+      "https://b2b.yugtorg.com/image/data/48994_2.png"
     ],
     "available": true,
     "price": 94005.0,
@@ -146631,10 +146764,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46354.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46354.png",
-      "https://b2b.yugtorg.com/image/data/46354_2.png",
-      "https://b2b.yugtorg.com/image/data/46354_1.png",
+      "https://b2b.yugtorg.com/image/data/46354_4.png",
       "https://b2b.yugtorg.com/image/data/46354_3.png",
-      "https://b2b.yugtorg.com/image/data/46354_4.png"
+      "https://b2b.yugtorg.com/image/data/46354_1.png",
+      "https://b2b.yugtorg.com/image/data/46354_2.png"
     ],
     "available": true,
     "price": 42300.0,
@@ -146655,11 +146788,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37972.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37972.png",
-      "https://b2b.yugtorg.com/image/data/37972_5.png",
       "https://b2b.yugtorg.com/image/data/37972_4.png",
       "https://b2b.yugtorg.com/image/data/37972_1.png",
-      "https://b2b.yugtorg.com/image/data/37972_2.png",
-      "https://b2b.yugtorg.com/image/data/37972_3.png"
+      "https://b2b.yugtorg.com/image/data/37972_3.png",
+      "https://b2b.yugtorg.com/image/data/37972_5.png",
+      "https://b2b.yugtorg.com/image/data/37972_2.png"
     ],
     "available": true,
     "price": 38000.0,
@@ -146682,11 +146815,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46773.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46773.png",
-      "https://b2b.yugtorg.com/image/data/46773_4.png",
-      "https://b2b.yugtorg.com/image/data/46773_1.png",
-      "https://b2b.yugtorg.com/image/data/46773_2.png",
       "https://b2b.yugtorg.com/image/data/46773_5.png",
-      "https://b2b.yugtorg.com/image/data/46773_3.png"
+      "https://b2b.yugtorg.com/image/data/46773_3.png",
+      "https://b2b.yugtorg.com/image/data/46773_2.png",
+      "https://b2b.yugtorg.com/image/data/46773_4.png",
+      "https://b2b.yugtorg.com/image/data/46773_1.png"
     ],
     "available": true,
     "price": 54053.0,
@@ -146707,9 +146840,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48097.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48097.png",
-      "https://b2b.yugtorg.com/image/data/48097_3.png",
+      "https://b2b.yugtorg.com/image/data/48097_1.png",
       "https://b2b.yugtorg.com/image/data/48097_2.png",
-      "https://b2b.yugtorg.com/image/data/48097_1.png"
+      "https://b2b.yugtorg.com/image/data/48097_3.png"
     ],
     "available": true,
     "price": 7350.0,
@@ -146730,9 +146863,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48096.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48096.png",
+      "https://b2b.yugtorg.com/image/data/48096_1.png",
       "https://b2b.yugtorg.com/image/data/48096_3.png",
-      "https://b2b.yugtorg.com/image/data/48096_2.png",
-      "https://b2b.yugtorg.com/image/data/48096_1.png"
+      "https://b2b.yugtorg.com/image/data/48096_2.png"
     ],
     "available": true,
     "price": 7350.0,
@@ -146846,12 +146979,12 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/37982_9.png",
       "https://b2b.yugtorg.com/image/data/37982_8.png",
       "https://b2b.yugtorg.com/image/data/37982_7.png",
-      "https://b2b.yugtorg.com/image/data/37982_6.png",
       "https://b2b.yugtorg.com/image/data/37982_4.png",
       "https://b2b.yugtorg.com/image/data/37982_5.png",
-      "https://b2b.yugtorg.com/image/data/37982_3.png",
+      "https://b2b.yugtorg.com/image/data/37982_6.png",
+      "https://b2b.yugtorg.com/image/data/37982_1.png",
       "https://b2b.yugtorg.com/image/data/37982_2.png",
-      "https://b2b.yugtorg.com/image/data/37982_1.png"
+      "https://b2b.yugtorg.com/image/data/37982_3.png"
     ],
     "available": true,
     "price": 19800.0,
@@ -146873,14 +147006,14 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37984.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37984.png",
-      "https://b2b.yugtorg.com/image/data/37984_6.png",
-      "https://b2b.yugtorg.com/image/data/37984_7.png",
+      "https://b2b.yugtorg.com/image/data/37984_5.png",
+      "https://b2b.yugtorg.com/image/data/37984_8.png",
+      "https://b2b.yugtorg.com/image/data/37984_4.png",
       "https://b2b.yugtorg.com/image/data/37984_3.png",
       "https://b2b.yugtorg.com/image/data/37984_2.png",
       "https://b2b.yugtorg.com/image/data/37984_1.png",
-      "https://b2b.yugtorg.com/image/data/37984_8.png",
-      "https://b2b.yugtorg.com/image/data/37984_4.png",
-      "https://b2b.yugtorg.com/image/data/37984_5.png"
+      "https://b2b.yugtorg.com/image/data/37984_6.png",
+      "https://b2b.yugtorg.com/image/data/37984_7.png"
     ],
     "available": true,
     "price": 24500.0,
@@ -146902,12 +147035,12 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37985.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37985.png",
-      "https://b2b.yugtorg.com/image/data/37985_4.png",
-      "https://b2b.yugtorg.com/image/data/37985_3.png",
-      "https://b2b.yugtorg.com/image/data/37985_5.png",
       "https://b2b.yugtorg.com/image/data/37985_6.png",
-      "https://b2b.yugtorg.com/image/data/37985_2.png",
-      "https://b2b.yugtorg.com/image/data/37985_1.png"
+      "https://b2b.yugtorg.com/image/data/37985_3.png",
+      "https://b2b.yugtorg.com/image/data/37985_4.png",
+      "https://b2b.yugtorg.com/image/data/37985_5.png",
+      "https://b2b.yugtorg.com/image/data/37985_1.png",
+      "https://b2b.yugtorg.com/image/data/37985_2.png"
     ],
     "available": true,
     "price": 40000.0,
@@ -146930,10 +147063,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47769.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47769.png",
-      "https://b2b.yugtorg.com/image/data/47769_4.png",
-      "https://b2b.yugtorg.com/image/data/47769_3.png",
       "https://b2b.yugtorg.com/image/data/47769_2.png",
-      "https://b2b.yugtorg.com/image/data/47769_1.png"
+      "https://b2b.yugtorg.com/image/data/47769_1.png",
+      "https://b2b.yugtorg.com/image/data/47769_3.png",
+      "https://b2b.yugtorg.com/image/data/47769_4.png"
     ],
     "available": true,
     "price": 116096.0,
@@ -146991,9 +147124,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37523.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37523.png",
-      "https://b2b.yugtorg.com/image/data/37523_2.png",
       "https://b2b.yugtorg.com/image/data/37523_3.png",
-      "https://b2b.yugtorg.com/image/data/37523_1.png"
+      "https://b2b.yugtorg.com/image/data/37523_1.png",
+      "https://b2b.yugtorg.com/image/data/37523_2.png"
     ],
     "available": true,
     "price": 4170.0,
@@ -147036,8 +147169,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46865.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46865.png",
-      "https://b2b.yugtorg.com/image/data/46865_1.png",
-      "https://b2b.yugtorg.com/image/data/46865_2.png"
+      "https://b2b.yugtorg.com/image/data/46865_2.png",
+      "https://b2b.yugtorg.com/image/data/46865_1.png"
     ],
     "available": true,
     "price": 2205.0,
@@ -147058,8 +147191,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46866.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46866.png",
-      "https://b2b.yugtorg.com/image/data/46866_2.png",
-      "https://b2b.yugtorg.com/image/data/46866_1.png"
+      "https://b2b.yugtorg.com/image/data/46866_1.png",
+      "https://b2b.yugtorg.com/image/data/46866_2.png"
     ],
     "available": true,
     "price": 2273.0,
@@ -147080,9 +147213,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37419.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37419.png",
-      "https://b2b.yugtorg.com/image/data/37419_2.png",
+      "https://b2b.yugtorg.com/image/data/37419_3.png",
       "https://b2b.yugtorg.com/image/data/37419_1.png",
-      "https://b2b.yugtorg.com/image/data/37419_3.png"
+      "https://b2b.yugtorg.com/image/data/37419_2.png"
     ],
     "available": true,
     "price": 2484.0,
@@ -147167,8 +147300,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39265.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39265.png",
-      "https://b2b.yugtorg.com/image/data/39265_1.png",
-      "https://b2b.yugtorg.com/image/data/39265_2.png"
+      "https://b2b.yugtorg.com/image/data/39265_2.png",
+      "https://b2b.yugtorg.com/image/data/39265_1.png"
     ],
     "available": true,
     "price": 7658.0,
@@ -147191,9 +147324,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47975.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47975.png",
-      "https://b2b.yugtorg.com/image/data/47975_1.png",
       "https://b2b.yugtorg.com/image/data/47975_3.png",
-      "https://b2b.yugtorg.com/image/data/47975_2.png"
+      "https://b2b.yugtorg.com/image/data/47975_2.png",
+      "https://b2b.yugtorg.com/image/data/47975_1.png"
     ],
     "available": true,
     "price": 9591.0,
@@ -147235,8 +147368,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39266.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39266.png",
-      "https://b2b.yugtorg.com/image/data/39266_3.png",
       "https://b2b.yugtorg.com/image/data/39266_2.png",
+      "https://b2b.yugtorg.com/image/data/39266_3.png",
       "https://b2b.yugtorg.com/image/data/39266_1.png"
     ],
     "available": true,
@@ -147379,8 +147512,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47945.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47945.png",
-      "https://b2b.yugtorg.com/image/data/47945_1.png",
-      "https://b2b.yugtorg.com/image/data/47945_2.png"
+      "https://b2b.yugtorg.com/image/data/47945_2.png",
+      "https://b2b.yugtorg.com/image/data/47945_1.png"
     ],
     "available": true,
     "price": 2823.0,
@@ -147539,8 +147672,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47944.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47944.png",
-      "https://b2b.yugtorg.com/image/data/47944_2.png",
-      "https://b2b.yugtorg.com/image/data/47944_1.png"
+      "https://b2b.yugtorg.com/image/data/47944_1.png",
+      "https://b2b.yugtorg.com/image/data/47944_2.png"
     ],
     "available": true,
     "price": 2333.0,
@@ -147559,8 +147692,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47937.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47937.png",
-      "https://b2b.yugtorg.com/image/data/47937_1.png",
-      "https://b2b.yugtorg.com/image/data/47937_2.png"
+      "https://b2b.yugtorg.com/image/data/47937_2.png",
+      "https://b2b.yugtorg.com/image/data/47937_1.png"
     ],
     "available": true,
     "price": 1838.0,
@@ -147661,8 +147794,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47952.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47952.png",
-      "https://b2b.yugtorg.com/image/data/47952_1.png",
-      "https://b2b.yugtorg.com/image/data/47952_2.png"
+      "https://b2b.yugtorg.com/image/data/47952_2.png",
+      "https://b2b.yugtorg.com/image/data/47952_1.png"
     ],
     "available": true,
     "price": 2573.0,
@@ -147703,8 +147836,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47956.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47956.png",
-      "https://b2b.yugtorg.com/image/data/47956_1.png",
-      "https://b2b.yugtorg.com/image/data/47956_2.png"
+      "https://b2b.yugtorg.com/image/data/47956_2.png",
+      "https://b2b.yugtorg.com/image/data/47956_1.png"
     ],
     "available": true,
     "price": 3008.0,
@@ -147723,8 +147856,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/39263.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/39263.png",
-      "https://b2b.yugtorg.com/image/data/39263_1.png",
-      "https://b2b.yugtorg.com/image/data/39263_2.png"
+      "https://b2b.yugtorg.com/image/data/39263_2.png",
+      "https://b2b.yugtorg.com/image/data/39263_1.png"
     ],
     "available": true,
     "price": 3672.0,
@@ -147783,8 +147916,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47942.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47942.png",
-      "https://b2b.yugtorg.com/image/data/47942_1.png",
-      "https://b2b.yugtorg.com/image/data/47942_2.png"
+      "https://b2b.yugtorg.com/image/data/47942_2.png",
+      "https://b2b.yugtorg.com/image/data/47942_1.png"
     ],
     "available": true,
     "price": 1905.0,
@@ -147823,8 +147956,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47972.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47972.png",
-      "https://b2b.yugtorg.com/image/data/47972_2.png",
-      "https://b2b.yugtorg.com/image/data/47972_1.png"
+      "https://b2b.yugtorg.com/image/data/47972_1.png",
+      "https://b2b.yugtorg.com/image/data/47972_2.png"
     ],
     "available": true,
     "price": 4911.0,
@@ -147843,8 +147976,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47973.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47973.png",
-      "https://b2b.yugtorg.com/image/data/47973_1.png",
-      "https://b2b.yugtorg.com/image/data/47973_2.png"
+      "https://b2b.yugtorg.com/image/data/47973_2.png",
+      "https://b2b.yugtorg.com/image/data/47973_1.png"
     ],
     "available": true,
     "price": 5753.0,
@@ -147863,8 +147996,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47963.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47963.png",
-      "https://b2b.yugtorg.com/image/data/47963_1.png",
-      "https://b2b.yugtorg.com/image/data/47963_2.png"
+      "https://b2b.yugtorg.com/image/data/47963_2.png",
+      "https://b2b.yugtorg.com/image/data/47963_1.png"
     ],
     "available": true,
     "price": 1935.0,
@@ -147883,8 +148016,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37510.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37510.png",
-      "https://b2b.yugtorg.com/image/data/37510_1.png",
-      "https://b2b.yugtorg.com/image/data/37510_2.png"
+      "https://b2b.yugtorg.com/image/data/37510_2.png",
+      "https://b2b.yugtorg.com/image/data/37510_1.png"
     ],
     "available": true,
     "price": 4515.0,
@@ -147925,8 +148058,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47967.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47967.png",
-      "https://b2b.yugtorg.com/image/data/47967_2.png",
-      "https://b2b.yugtorg.com/image/data/47967_1.png"
+      "https://b2b.yugtorg.com/image/data/47967_1.png",
+      "https://b2b.yugtorg.com/image/data/47967_2.png"
     ],
     "available": true,
     "price": 5192.0,
@@ -147947,8 +148080,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37514.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37514.png",
-      "https://b2b.yugtorg.com/image/data/37514_1.png",
-      "https://b2b.yugtorg.com/image/data/37514_2.png"
+      "https://b2b.yugtorg.com/image/data/37514_2.png",
+      "https://b2b.yugtorg.com/image/data/37514_1.png"
     ],
     "available": true,
     "price": 5645.0,
@@ -147967,8 +148100,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37515.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37515.png",
-      "https://b2b.yugtorg.com/image/data/37515_2.png",
-      "https://b2b.yugtorg.com/image/data/37515_1.png"
+      "https://b2b.yugtorg.com/image/data/37515_1.png",
+      "https://b2b.yugtorg.com/image/data/37515_2.png"
     ],
     "available": true,
     "price": 6768.0,
@@ -147987,8 +148120,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47968.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47968.png",
-      "https://b2b.yugtorg.com/image/data/47968_1.png",
-      "https://b2b.yugtorg.com/image/data/47968_2.png"
+      "https://b2b.yugtorg.com/image/data/47968_2.png",
+      "https://b2b.yugtorg.com/image/data/47968_1.png"
     ],
     "available": true,
     "price": 7056.0,
@@ -148007,8 +148140,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47969.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47969.png",
-      "https://b2b.yugtorg.com/image/data/47969_2.png",
-      "https://b2b.yugtorg.com/image/data/47969_1.png"
+      "https://b2b.yugtorg.com/image/data/47969_1.png",
+      "https://b2b.yugtorg.com/image/data/47969_2.png"
     ],
     "available": true,
     "price": 4410.0,
@@ -148138,8 +148271,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37623.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37623.png",
-      "https://b2b.yugtorg.com/image/data/37623_1.png",
-      "https://b2b.yugtorg.com/image/data/37623_2.png"
+      "https://b2b.yugtorg.com/image/data/37623_2.png",
+      "https://b2b.yugtorg.com/image/data/37623_1.png"
     ],
     "available": true,
     "price": 2542.0,
@@ -148160,8 +148293,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37624.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37624.png",
-      "https://b2b.yugtorg.com/image/data/37624_1.png",
-      "https://b2b.yugtorg.com/image/data/37624_2.png"
+      "https://b2b.yugtorg.com/image/data/37624_2.png",
+      "https://b2b.yugtorg.com/image/data/37624_1.png"
     ],
     "available": true,
     "price": 2760.0,
@@ -148244,8 +148377,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37622.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37622.png",
-      "https://b2b.yugtorg.com/image/data/37622_1.png",
-      "https://b2b.yugtorg.com/image/data/37622_2.png"
+      "https://b2b.yugtorg.com/image/data/37622_2.png",
+      "https://b2b.yugtorg.com/image/data/37622_1.png"
     ],
     "available": true,
     "price": 3675.0,
@@ -148264,9 +148397,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/40289.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/40289.png",
-      "https://b2b.yugtorg.com/image/data/40289_1.png",
+      "https://b2b.yugtorg.com/image/data/40289_2.png",
       "https://b2b.yugtorg.com/image/data/40289_3.png",
-      "https://b2b.yugtorg.com/image/data/40289_2.png"
+      "https://b2b.yugtorg.com/image/data/40289_1.png"
     ],
     "available": true,
     "price": 9803.0,
@@ -148369,8 +148502,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22394.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22394.png",
-      "https://b2b.yugtorg.com/image/data/22394_2.png",
-      "https://b2b.yugtorg.com/image/data/22394_1.png"
+      "https://b2b.yugtorg.com/image/data/22394_1.png",
+      "https://b2b.yugtorg.com/image/data/22394_2.png"
     ],
     "available": true,
     "price": 418.0,
@@ -148492,9 +148625,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22417.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22417.png",
-      "https://b2b.yugtorg.com/image/data/22417_1.png",
+      "https://b2b.yugtorg.com/image/data/22417_3.png",
       "https://b2b.yugtorg.com/image/data/22417_2.png",
-      "https://b2b.yugtorg.com/image/data/22417_3.png"
+      "https://b2b.yugtorg.com/image/data/22417_1.png"
     ],
     "available": true,
     "price": 368.0,
@@ -149073,8 +149206,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/16854.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/16854.png",
-      "https://b2b.yugtorg.com/image/data/16854_1.png",
-      "https://b2b.yugtorg.com/image/data/16854_2.png"
+      "https://b2b.yugtorg.com/image/data/16854_2.png",
+      "https://b2b.yugtorg.com/image/data/16854_1.png"
     ],
     "available": true,
     "price": 162.0,
@@ -149096,8 +149229,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/15526.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/15526.png",
-      "https://b2b.yugtorg.com/image/data/15526_2.png",
-      "https://b2b.yugtorg.com/image/data/15526_1.png"
+      "https://b2b.yugtorg.com/image/data/15526_1.png",
+      "https://b2b.yugtorg.com/image/data/15526_2.png"
     ],
     "available": true,
     "price": 300.0,
@@ -149168,9 +149301,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45534.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45534.png",
+      "https://b2b.yugtorg.com/image/data/45534_1.png",
       "https://b2b.yugtorg.com/image/data/45534_3.png",
-      "https://b2b.yugtorg.com/image/data/45534_2.png",
-      "https://b2b.yugtorg.com/image/data/45534_1.png"
+      "https://b2b.yugtorg.com/image/data/45534_2.png"
     ],
     "available": true,
     "price": 24000.0,
@@ -149537,8 +149670,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44356.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44356.png",
-      "https://b2b.yugtorg.com/image/data/44356_1.png",
-      "https://b2b.yugtorg.com/image/data/44356_2.png"
+      "https://b2b.yugtorg.com/image/data/44356_2.png",
+      "https://b2b.yugtorg.com/image/data/44356_1.png"
     ],
     "available": true,
     "price": 390.0,
@@ -149653,8 +149786,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18702.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18702.png",
-      "https://b2b.yugtorg.com/image/data/18702_2.png",
-      "https://b2b.yugtorg.com/image/data/18702_1.png"
+      "https://b2b.yugtorg.com/image/data/18702_1.png",
+      "https://b2b.yugtorg.com/image/data/18702_2.png"
     ],
     "available": true,
     "price": 202.0,
@@ -149736,8 +149869,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18704.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18704.png",
-      "https://b2b.yugtorg.com/image/data/18704_1.png",
-      "https://b2b.yugtorg.com/image/data/18704_2.png"
+      "https://b2b.yugtorg.com/image/data/18704_2.png",
+      "https://b2b.yugtorg.com/image/data/18704_1.png"
     ],
     "available": true,
     "price": 210.0,
@@ -149756,8 +149889,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18705.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18705.png",
-      "https://b2b.yugtorg.com/image/data/18705_1.png",
-      "https://b2b.yugtorg.com/image/data/18705_2.png"
+      "https://b2b.yugtorg.com/image/data/18705_2.png",
+      "https://b2b.yugtorg.com/image/data/18705_1.png"
     ],
     "available": true,
     "price": 250.0,
@@ -149861,8 +149994,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18706.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18706.png",
-      "https://b2b.yugtorg.com/image/data/18706_2.png",
-      "https://b2b.yugtorg.com/image/data/18706_1.png"
+      "https://b2b.yugtorg.com/image/data/18706_1.png",
+      "https://b2b.yugtorg.com/image/data/18706_2.png"
     ],
     "available": true,
     "price": 231.0,
@@ -150032,8 +150165,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44357.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44357.png",
-      "https://b2b.yugtorg.com/image/data/44357_2.png",
-      "https://b2b.yugtorg.com/image/data/44357_1.png"
+      "https://b2b.yugtorg.com/image/data/44357_1.png",
+      "https://b2b.yugtorg.com/image/data/44357_2.png"
     ],
     "available": true,
     "price": 200.0,
@@ -150072,8 +150205,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44355.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44355.png",
-      "https://b2b.yugtorg.com/image/data/44355_2.png",
-      "https://b2b.yugtorg.com/image/data/44355_1.png"
+      "https://b2b.yugtorg.com/image/data/44355_1.png",
+      "https://b2b.yugtorg.com/image/data/44355_2.png"
     ],
     "available": true,
     "price": 330.0,
@@ -150248,8 +150381,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44346.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44346.png",
-      "https://b2b.yugtorg.com/image/data/44346_2.png",
-      "https://b2b.yugtorg.com/image/data/44346_1.png"
+      "https://b2b.yugtorg.com/image/data/44346_1.png",
+      "https://b2b.yugtorg.com/image/data/44346_2.png"
     ],
     "available": true,
     "price": 290.0,
@@ -150268,8 +150401,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44348.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44348.png",
-      "https://b2b.yugtorg.com/image/data/44348_2.png",
-      "https://b2b.yugtorg.com/image/data/44348_1.png"
+      "https://b2b.yugtorg.com/image/data/44348_1.png",
+      "https://b2b.yugtorg.com/image/data/44348_2.png"
     ],
     "available": true,
     "price": 370.0,
@@ -150329,9 +150462,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42193.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42193.png",
-      "https://b2b.yugtorg.com/image/data/42193_1.png",
       "https://b2b.yugtorg.com/image/data/42193_3.png",
-      "https://b2b.yugtorg.com/image/data/42193_2.png"
+      "https://b2b.yugtorg.com/image/data/42193_2.png",
+      "https://b2b.yugtorg.com/image/data/42193_1.png"
     ],
     "available": true,
     "price": 770.0,
@@ -150401,8 +150534,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18729.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18729.png",
-      "https://b2b.yugtorg.com/image/data/18729_1.png",
-      "https://b2b.yugtorg.com/image/data/18729_2.png"
+      "https://b2b.yugtorg.com/image/data/18729_2.png",
+      "https://b2b.yugtorg.com/image/data/18729_1.png"
     ],
     "available": true,
     "price": 1640.0,
@@ -150423,8 +150556,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46295.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46295.png",
-      "https://b2b.yugtorg.com/image/data/46295_1.png",
-      "https://b2b.yugtorg.com/image/data/46295_2.png"
+      "https://b2b.yugtorg.com/image/data/46295_2.png",
+      "https://b2b.yugtorg.com/image/data/46295_1.png"
     ],
     "available": true,
     "price": 1299.0,
@@ -150445,8 +150578,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44323.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44323.png",
-      "https://b2b.yugtorg.com/image/data/44323_2.png",
-      "https://b2b.yugtorg.com/image/data/44323_1.png"
+      "https://b2b.yugtorg.com/image/data/44323_1.png",
+      "https://b2b.yugtorg.com/image/data/44323_2.png"
     ],
     "available": true,
     "price": 1530.0,
@@ -150467,8 +150600,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44324.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44324.png",
-      "https://b2b.yugtorg.com/image/data/44324_1.png",
-      "https://b2b.yugtorg.com/image/data/44324_2.png"
+      "https://b2b.yugtorg.com/image/data/44324_2.png",
+      "https://b2b.yugtorg.com/image/data/44324_1.png"
     ],
     "available": true,
     "price": 730.0,
@@ -150489,8 +150622,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44325.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44325.png",
-      "https://b2b.yugtorg.com/image/data/44325_2.png",
-      "https://b2b.yugtorg.com/image/data/44325_1.png"
+      "https://b2b.yugtorg.com/image/data/44325_1.png",
+      "https://b2b.yugtorg.com/image/data/44325_2.png"
     ],
     "available": true,
     "price": 760.0,
@@ -150726,8 +150859,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36954.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36954.png",
-      "https://b2b.yugtorg.com/image/data/36954_1.png",
-      "https://b2b.yugtorg.com/image/data/36954_2.png"
+      "https://b2b.yugtorg.com/image/data/36954_2.png",
+      "https://b2b.yugtorg.com/image/data/36954_1.png"
     ],
     "available": true,
     "price": 3276.0,
@@ -150792,8 +150925,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36978.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36978.png",
-      "https://b2b.yugtorg.com/image/data/36978_2.png",
-      "https://b2b.yugtorg.com/image/data/36978_1.png"
+      "https://b2b.yugtorg.com/image/data/36978_1.png",
+      "https://b2b.yugtorg.com/image/data/36978_2.png"
     ],
     "available": true,
     "price": 3390.0,
@@ -151477,6 +151610,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-15811",
+    "sku": "99-00023619",
+    "category": "Літієві акумулятори",
+    "subcategory": "",
+    "brand": "Merlion",
+    "name": "Літієва акумуляторна батарея",
+    "model": "Merlion LFP12.8-18US 12.8В 18А•год",
+    "description": "● Тип акумулятора: LiFePo4 &ndash; літій-залізо-фосфат;● Вихідна напруга: 12,8 В;● Місткість: 18 А●г;● Максимальний струм заряду: 20 А, максимальний струм розряду: 20 А;● Розміри: 181x77x168 мм;● Вага: 2.8 кг",
+    "features": [
+      "Вихідна напруга: 12.8 В",
+      "Ємність: 18 А●г"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-12/LFP128-18US.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-12/LFP128-18US.webp"
+    ],
+    "available": true,
+    "price": 3201.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-15812",
     "sku": "99-00023620",
     "category": "Літієві акумулятори",
@@ -151538,6 +151692,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 3953.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-18159",
+    "sku": "99-10026628",
+    "category": "Літієві акумулятори",
+    "subcategory": "",
+    "brand": "Merlion",
+    "name": "Літієва акумуляторна батарея",
+    "model": "Merlion LiFePO4 12.8В 10A•г",
+    "description": "● Номінальна напруга: 12.8В;● Місткість: 10A&bull;год;● Вбудована захисна плата (BMS) зі струмом 10A;● Максимальна кількість циклів заряду/розряду: &lt;5000;● Розміри: 151x99x99 мм;● Вага: 1.15 кг",
+    "features": [
+      "Вихідна напруга: 12.8В",
+      "Ємність: 10 А•г"
+    ],
+    "image": "https://viatec.ua/upload/2/merl-128100.webp",
+    "images": [
+      "https://viatec.ua/upload/2/merl-128100.webp"
+    ],
+    "available": true,
+    "price": 1869.0,
     "source_supplier": "viatec"
   },
   {
@@ -151694,6 +151869,28 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-15715",
+    "sku": "99-00023554",
+    "category": "Літієві акумулятори",
+    "subcategory": "",
+    "brand": "MUST",
+    "name": "Літієва акумуляторна батарея",
+    "model": "Must LP16-24200 25.6В 200А•г",
+    "description": "● Тип акумуляторної батареї: LiFePo4 &ndash; літій-залізо-фосфатна;● Вихідна напруга: 25.6 В;● Ємність: 200 А&bull;г;● CAN2.0/RS232/RS485;● Кількість циклів: &gt; 6000;● Розміри: 486 x 442 x 250 мм;● Вага: 44 кг.",
+    "features": [
+      "Вихідна напруга: 25.6 В",
+      "Ємність: 200 A●г",
+      "250 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-12/LP16-24200.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-12/LP16-24200.webp"
+    ],
+    "available": true,
+    "price": 52889.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-18172",
     "sku": "99-10026637",
     "category": "Літієві акумулятори",
@@ -151732,9 +151929,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38102.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38102.png",
-      "https://b2b.yugtorg.com/image/data/38102_2.png",
       "https://b2b.yugtorg.com/image/data/38102_3.png",
       "https://b2b.yugtorg.com/image/data/38102_4.png",
+      "https://b2b.yugtorg.com/image/data/38102_2.png",
       "https://b2b.yugtorg.com/image/data/38102_5.png",
       "https://b2b.yugtorg.com/image/data/38102_1.png"
     ],
@@ -151887,8 +152084,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20438.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20438.png",
-      "https://b2b.yugtorg.com/image/data/20438_2.png",
-      "https://b2b.yugtorg.com/image/data/20438_1.png"
+      "https://b2b.yugtorg.com/image/data/20438_1.png",
+      "https://b2b.yugtorg.com/image/data/20438_2.png"
     ],
     "available": true,
     "price": 388.0,
@@ -151980,8 +152177,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20425.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20425.png",
-      "https://b2b.yugtorg.com/image/data/20425_2.png",
-      "https://b2b.yugtorg.com/image/data/20425_1.png"
+      "https://b2b.yugtorg.com/image/data/20425_1.png",
+      "https://b2b.yugtorg.com/image/data/20425_2.png"
     ],
     "available": true,
     "price": 148.0,
@@ -152000,8 +152197,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20421.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20421.png",
-      "https://b2b.yugtorg.com/image/data/20421_1.png",
-      "https://b2b.yugtorg.com/image/data/20421_2.png"
+      "https://b2b.yugtorg.com/image/data/20421_2.png",
+      "https://b2b.yugtorg.com/image/data/20421_1.png"
     ],
     "available": true,
     "price": 260.0,
@@ -152020,8 +152217,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/20426.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/20426.png",
-      "https://b2b.yugtorg.com/image/data/20426_1.png",
-      "https://b2b.yugtorg.com/image/data/20426_2.png"
+      "https://b2b.yugtorg.com/image/data/20426_2.png",
+      "https://b2b.yugtorg.com/image/data/20426_1.png"
     ],
     "available": true,
     "price": 425.0,
@@ -153726,10 +153923,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37408.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37408.png",
+      "https://b2b.yugtorg.com/image/data/37408_3.png",
       "https://b2b.yugtorg.com/image/data/37408_4.png",
-      "https://b2b.yugtorg.com/image/data/37408_1.png",
       "https://b2b.yugtorg.com/image/data/37408_2.png",
-      "https://b2b.yugtorg.com/image/data/37408_3.png"
+      "https://b2b.yugtorg.com/image/data/37408_1.png"
     ],
     "available": true,
     "price": 56355.0,
@@ -153883,8 +154080,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17049.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17049.png",
-      "https://b2b.yugtorg.com/image/data/17049_2.png",
       "https://b2b.yugtorg.com/image/data/17049_3.png",
+      "https://b2b.yugtorg.com/image/data/17049_2.png",
       "https://b2b.yugtorg.com/image/data/17049_1.png"
     ],
     "available": true,
@@ -153906,9 +154103,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24124.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24124.png",
-      "https://b2b.yugtorg.com/image/data/24124_3.png",
       "https://b2b.yugtorg.com/image/data/24124_1.png",
-      "https://b2b.yugtorg.com/image/data/24124_2.png"
+      "https://b2b.yugtorg.com/image/data/24124_2.png",
+      "https://b2b.yugtorg.com/image/data/24124_3.png"
     ],
     "available": true,
     "price": 41040.0,
@@ -154312,8 +154509,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18114.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18114.png",
-      "https://b2b.yugtorg.com/image/data/18114_2.png",
-      "https://b2b.yugtorg.com/image/data/18114_1.png"
+      "https://b2b.yugtorg.com/image/data/18114_1.png",
+      "https://b2b.yugtorg.com/image/data/18114_2.png"
     ],
     "available": true,
     "price": 220.0,
@@ -154355,8 +154552,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/08167.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/08167.png",
-      "https://b2b.yugtorg.com/image/data/08167_1.png",
-      "https://b2b.yugtorg.com/image/data/08167_2.png"
+      "https://b2b.yugtorg.com/image/data/08167_2.png",
+      "https://b2b.yugtorg.com/image/data/08167_1.png"
     ],
     "available": true,
     "price": 166.0,
@@ -154416,8 +154613,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17469.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17469.png",
-      "https://b2b.yugtorg.com/image/data/17469_2.png",
-      "https://b2b.yugtorg.com/image/data/17469_1.png"
+      "https://b2b.yugtorg.com/image/data/17469_1.png",
+      "https://b2b.yugtorg.com/image/data/17469_2.png"
     ],
     "available": true,
     "price": 260.0,
@@ -154459,8 +154656,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/12402.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/12402.png",
-      "https://b2b.yugtorg.com/image/data/12402_2.png",
-      "https://b2b.yugtorg.com/image/data/12402_1.png"
+      "https://b2b.yugtorg.com/image/data/12402_1.png",
+      "https://b2b.yugtorg.com/image/data/12402_2.png"
     ],
     "available": true,
     "price": 188.0,
@@ -154500,8 +154697,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36951.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36951.png",
-      "https://b2b.yugtorg.com/image/data/36951_1.png",
-      "https://b2b.yugtorg.com/image/data/36951_2.png"
+      "https://b2b.yugtorg.com/image/data/36951_2.png",
+      "https://b2b.yugtorg.com/image/data/36951_1.png"
     ],
     "available": true,
     "price": 1170.0,
@@ -154540,8 +154737,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/46282.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/46282.png",
-      "https://b2b.yugtorg.com/image/data/46282_2.png",
-      "https://b2b.yugtorg.com/image/data/46282_1.png"
+      "https://b2b.yugtorg.com/image/data/46282_1.png",
+      "https://b2b.yugtorg.com/image/data/46282_2.png"
     ],
     "available": true,
     "price": 350.0,
@@ -154563,8 +154760,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17368.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17368.png",
-      "https://b2b.yugtorg.com/image/data/17368_2.png",
-      "https://b2b.yugtorg.com/image/data/17368_1.png"
+      "https://b2b.yugtorg.com/image/data/17368_1.png",
+      "https://b2b.yugtorg.com/image/data/17368_2.png"
     ],
     "available": true,
     "price": 231.0,
@@ -154701,7 +154898,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/39224_1.png"
     ],
     "available": true,
-    "price": 19288.0,
+    "price": 22000.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -154766,9 +154963,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37295.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37295.png",
+      "https://b2b.yugtorg.com/image/data/37295_2.png",
       "https://b2b.yugtorg.com/image/data/37295_3.png",
-      "https://b2b.yugtorg.com/image/data/37295_1.png",
-      "https://b2b.yugtorg.com/image/data/37295_2.png"
+      "https://b2b.yugtorg.com/image/data/37295_1.png"
     ],
     "available": true,
     "price": 52000.0,
@@ -154787,8 +154984,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43613.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43613.png",
-      "https://b2b.yugtorg.com/image/data/43613_2.png",
-      "https://b2b.yugtorg.com/image/data/43613_1.png"
+      "https://b2b.yugtorg.com/image/data/43613_1.png",
+      "https://b2b.yugtorg.com/image/data/43613_2.png"
     ],
     "available": true,
     "price": 390.0,
@@ -154807,8 +155004,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43612.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43612.png",
-      "https://b2b.yugtorg.com/image/data/43612_2.png",
-      "https://b2b.yugtorg.com/image/data/43612_1.png"
+      "https://b2b.yugtorg.com/image/data/43612_1.png",
+      "https://b2b.yugtorg.com/image/data/43612_2.png"
     ],
     "available": true,
     "price": 330.0,
@@ -154847,10 +155044,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43611.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43611.png",
-      "https://b2b.yugtorg.com/image/data/43611_4.png",
-      "https://b2b.yugtorg.com/image/data/43611_3.png",
       "https://b2b.yugtorg.com/image/data/43611_2.png",
-      "https://b2b.yugtorg.com/image/data/43611_1.png"
+      "https://b2b.yugtorg.com/image/data/43611_1.png",
+      "https://b2b.yugtorg.com/image/data/43611_4.png",
+      "https://b2b.yugtorg.com/image/data/43611_3.png"
     ],
     "available": true,
     "price": 560.0,
@@ -154869,8 +155066,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43610.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43610.png",
-      "https://b2b.yugtorg.com/image/data/43610_4.png",
       "https://b2b.yugtorg.com/image/data/43610_3.png",
+      "https://b2b.yugtorg.com/image/data/43610_4.png",
       "https://b2b.yugtorg.com/image/data/43610_1.png",
       "https://b2b.yugtorg.com/image/data/43610_2.png"
     ],
@@ -154892,9 +155089,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/43609.png",
       "https://b2b.yugtorg.com/image/data/43609_3.png",
+      "https://b2b.yugtorg.com/image/data/43609_4.png",
       "https://b2b.yugtorg.com/image/data/43609_2.png",
-      "https://b2b.yugtorg.com/image/data/43609_1.png",
-      "https://b2b.yugtorg.com/image/data/43609_4.png"
+      "https://b2b.yugtorg.com/image/data/43609_1.png"
     ],
     "available": true,
     "price": 590.0,
@@ -154913,10 +155110,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43607.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43607.png",
-      "https://b2b.yugtorg.com/image/data/43607_1.png",
-      "https://b2b.yugtorg.com/image/data/43607_2.png",
+      "https://b2b.yugtorg.com/image/data/43607_3.png",
       "https://b2b.yugtorg.com/image/data/43607_4.png",
-      "https://b2b.yugtorg.com/image/data/43607_3.png"
+      "https://b2b.yugtorg.com/image/data/43607_2.png",
+      "https://b2b.yugtorg.com/image/data/43607_1.png"
     ],
     "available": true,
     "price": 730.0,
@@ -154935,10 +155132,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43608.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43608.png",
-      "https://b2b.yugtorg.com/image/data/43608_3.png",
       "https://b2b.yugtorg.com/image/data/43608_2.png",
       "https://b2b.yugtorg.com/image/data/43608_1.png",
-      "https://b2b.yugtorg.com/image/data/43608_4.png"
+      "https://b2b.yugtorg.com/image/data/43608_4.png",
+      "https://b2b.yugtorg.com/image/data/43608_3.png"
     ],
     "available": true,
     "price": 750.0,
@@ -154981,8 +155178,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45432.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45432.png",
-      "https://b2b.yugtorg.com/image/data/45432_1.png",
-      "https://b2b.yugtorg.com/image/data/45432_2.png"
+      "https://b2b.yugtorg.com/image/data/45432_2.png",
+      "https://b2b.yugtorg.com/image/data/45432_1.png"
     ],
     "available": true,
     "price": 2261.0,
@@ -155021,8 +155218,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45429.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45429.png",
-      "https://b2b.yugtorg.com/image/data/45429_2.png",
-      "https://b2b.yugtorg.com/image/data/45429_1.png"
+      "https://b2b.yugtorg.com/image/data/45429_1.png",
+      "https://b2b.yugtorg.com/image/data/45429_2.png"
     ],
     "available": true,
     "price": 512.0,
@@ -155041,9 +155238,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45439.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45439.png",
-      "https://b2b.yugtorg.com/image/data/45439_2.png",
       "https://b2b.yugtorg.com/image/data/45439_4.png",
       "https://b2b.yugtorg.com/image/data/45439_3.png",
+      "https://b2b.yugtorg.com/image/data/45439_2.png",
       "https://b2b.yugtorg.com/image/data/45439_1.png"
     ],
     "available": true,
@@ -155064,9 +155261,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/45440.png",
       "https://b2b.yugtorg.com/image/data/45440_2.png",
+      "https://b2b.yugtorg.com/image/data/45440_4.png",
       "https://b2b.yugtorg.com/image/data/45440_1.png",
-      "https://b2b.yugtorg.com/image/data/45440_3.png",
-      "https://b2b.yugtorg.com/image/data/45440_4.png"
+      "https://b2b.yugtorg.com/image/data/45440_3.png"
     ],
     "available": true,
     "price": 17208.0,
@@ -155085,8 +155282,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45430.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45430.png",
-      "https://b2b.yugtorg.com/image/data/45430_2.png",
-      "https://b2b.yugtorg.com/image/data/45430_1.png"
+      "https://b2b.yugtorg.com/image/data/45430_1.png",
+      "https://b2b.yugtorg.com/image/data/45430_2.png"
     ],
     "available": true,
     "price": 1131.0,
@@ -155127,11 +155324,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45456.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45456.png",
+      "https://b2b.yugtorg.com/image/data/45456_3.png",
       "https://b2b.yugtorg.com/image/data/45456_5.png",
       "https://b2b.yugtorg.com/image/data/45456_4.png",
-      "https://b2b.yugtorg.com/image/data/45456_1.png",
       "https://b2b.yugtorg.com/image/data/45456_2.png",
-      "https://b2b.yugtorg.com/image/data/45456_3.png"
+      "https://b2b.yugtorg.com/image/data/45456_1.png"
     ],
     "available": true,
     "price": 101520.0,
@@ -155150,8 +155347,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45441.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45441.png",
-      "https://b2b.yugtorg.com/image/data/45441_1.png",
       "https://b2b.yugtorg.com/image/data/45441_3.png",
+      "https://b2b.yugtorg.com/image/data/45441_1.png",
       "https://b2b.yugtorg.com/image/data/45441_2.png"
     ],
     "available": true,
@@ -155173,11 +155370,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45420.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45420.png",
-      "https://b2b.yugtorg.com/image/data/45420_5.png",
-      "https://b2b.yugtorg.com/image/data/45420_3.png",
       "https://b2b.yugtorg.com/image/data/45420_4.png",
+      "https://b2b.yugtorg.com/image/data/45420_3.png",
+      "https://b2b.yugtorg.com/image/data/45420_2.png",
       "https://b2b.yugtorg.com/image/data/45420_1.png",
-      "https://b2b.yugtorg.com/image/data/45420_2.png"
+      "https://b2b.yugtorg.com/image/data/45420_5.png"
     ],
     "available": true,
     "price": 8180.0,
@@ -155198,9 +155395,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45417.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45417.png",
-      "https://b2b.yugtorg.com/image/data/45417_3.png",
+      "https://b2b.yugtorg.com/image/data/45417_1.png",
       "https://b2b.yugtorg.com/image/data/45417_2.png",
-      "https://b2b.yugtorg.com/image/data/45417_1.png"
+      "https://b2b.yugtorg.com/image/data/45417_3.png"
     ],
     "available": true,
     "price": 10152.0,
@@ -155281,8 +155478,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18668.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18668.png",
-      "https://b2b.yugtorg.com/image/data/18668_1.png",
-      "https://b2b.yugtorg.com/image/data/18668_2.png"
+      "https://b2b.yugtorg.com/image/data/18668_2.png",
+      "https://b2b.yugtorg.com/image/data/18668_1.png"
     ],
     "available": true,
     "price": 44.0,
@@ -155321,8 +155518,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/18671.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/18671.png",
-      "https://b2b.yugtorg.com/image/data/18671_1.png",
-      "https://b2b.yugtorg.com/image/data/18671_2.png"
+      "https://b2b.yugtorg.com/image/data/18671_2.png",
+      "https://b2b.yugtorg.com/image/data/18671_1.png"
     ],
     "available": true,
     "price": 100.0,
@@ -155799,8 +155996,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48293.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48293.png",
-      "https://b2b.yugtorg.com/image/data/48293_1.png",
-      "https://b2b.yugtorg.com/image/data/48293_2.png"
+      "https://b2b.yugtorg.com/image/data/48293_2.png",
+      "https://b2b.yugtorg.com/image/data/48293_1.png"
     ],
     "available": true,
     "price": 231.0,
@@ -155839,8 +156036,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/48295.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/48295.png",
-      "https://b2b.yugtorg.com/image/data/48295_2.png",
-      "https://b2b.yugtorg.com/image/data/48295_1.png"
+      "https://b2b.yugtorg.com/image/data/48295_1.png",
+      "https://b2b.yugtorg.com/image/data/48295_2.png"
     ],
     "available": true,
     "price": 1016.0,
@@ -155880,8 +156077,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/02395.png",
       "https://b2b.yugtorg.com/image/data/02395_1.png",
-      "https://b2b.yugtorg.com/image/data/02395_3.png",
-      "https://b2b.yugtorg.com/image/data/02395_2.png"
+      "https://b2b.yugtorg.com/image/data/02395_2.png",
+      "https://b2b.yugtorg.com/image/data/02395_3.png"
     ],
     "available": true,
     "price": 612.0,
@@ -156483,9 +156680,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/39755.png",
       "https://b2b.yugtorg.com/image/data/39755_2.png",
+      "https://b2b.yugtorg.com/image/data/39755_3.png",
       "https://b2b.yugtorg.com/image/data/39755_4.png",
-      "https://b2b.yugtorg.com/image/data/39755_1.png",
-      "https://b2b.yugtorg.com/image/data/39755_3.png"
+      "https://b2b.yugtorg.com/image/data/39755_1.png"
     ],
     "available": true,
     "price": 14105.0,
@@ -156720,8 +156917,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42353.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42353.png",
-      "https://b2b.yugtorg.com/image/data/42353_2.png",
-      "https://b2b.yugtorg.com/image/data/42353_1.png"
+      "https://b2b.yugtorg.com/image/data/42353_1.png",
+      "https://b2b.yugtorg.com/image/data/42353_2.png"
     ],
     "available": true,
     "price": 2088.0,
@@ -156760,8 +156957,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42359.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42359.png",
-      "https://b2b.yugtorg.com/image/data/42359_2.png",
-      "https://b2b.yugtorg.com/image/data/42359_1.png"
+      "https://b2b.yugtorg.com/image/data/42359_1.png",
+      "https://b2b.yugtorg.com/image/data/42359_2.png"
     ],
     "available": true,
     "price": 3046.0,
@@ -156800,8 +156997,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/42356.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/42356.png",
-      "https://b2b.yugtorg.com/image/data/42356_1.png",
-      "https://b2b.yugtorg.com/image/data/42356_2.png"
+      "https://b2b.yugtorg.com/image/data/42356_2.png",
+      "https://b2b.yugtorg.com/image/data/42356_1.png"
     ],
     "available": true,
     "price": 4796.0,
@@ -156886,8 +157083,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36997.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36997.png",
-      "https://b2b.yugtorg.com/image/data/36997_1.png",
       "https://b2b.yugtorg.com/image/data/36997_3.png",
+      "https://b2b.yugtorg.com/image/data/36997_1.png",
       "https://b2b.yugtorg.com/image/data/36997_2.png"
     ],
     "available": true,
@@ -156909,9 +157106,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37001.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37001.png",
-      "https://b2b.yugtorg.com/image/data/37001_1.png",
+      "https://b2b.yugtorg.com/image/data/37001_2.png",
       "https://b2b.yugtorg.com/image/data/37001_3.png",
-      "https://b2b.yugtorg.com/image/data/37001_2.png"
+      "https://b2b.yugtorg.com/image/data/37001_1.png"
     ],
     "available": true,
     "price": 656.0,
@@ -156933,8 +157130,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/36998.png",
       "https://b2b.yugtorg.com/image/data/36998_3.png",
-      "https://b2b.yugtorg.com/image/data/36998_2.png",
-      "https://b2b.yugtorg.com/image/data/36998_1.png"
+      "https://b2b.yugtorg.com/image/data/36998_1.png",
+      "https://b2b.yugtorg.com/image/data/36998_2.png"
     ],
     "available": true,
     "price": 627.0,
@@ -156978,9 +157175,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36999.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36999.png",
-      "https://b2b.yugtorg.com/image/data/36999_2.png",
       "https://b2b.yugtorg.com/image/data/36999_3.png",
-      "https://b2b.yugtorg.com/image/data/36999_1.png"
+      "https://b2b.yugtorg.com/image/data/36999_1.png",
+      "https://b2b.yugtorg.com/image/data/36999_2.png"
     ],
     "available": true,
     "price": 598.0,
@@ -157071,8 +157268,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37010.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37010.png",
-      "https://b2b.yugtorg.com/image/data/37010_2.png",
-      "https://b2b.yugtorg.com/image/data/37010_1.png"
+      "https://b2b.yugtorg.com/image/data/37010_1.png",
+      "https://b2b.yugtorg.com/image/data/37010_2.png"
     ],
     "available": true,
     "price": 3780.0,
@@ -157213,8 +157410,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36937.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36937.png",
-      "https://b2b.yugtorg.com/image/data/36937_1.png",
-      "https://b2b.yugtorg.com/image/data/36937_2.png"
+      "https://b2b.yugtorg.com/image/data/36937_2.png",
+      "https://b2b.yugtorg.com/image/data/36937_1.png"
     ],
     "available": true,
     "price": 598.0,
@@ -157314,8 +157511,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37017.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37017.png",
-      "https://b2b.yugtorg.com/image/data/37017_2.png",
-      "https://b2b.yugtorg.com/image/data/37017_1.png"
+      "https://b2b.yugtorg.com/image/data/37017_1.png",
+      "https://b2b.yugtorg.com/image/data/37017_2.png"
     ],
     "available": true,
     "price": 4515.0,
@@ -157334,8 +157531,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37018.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37018.png",
-      "https://b2b.yugtorg.com/image/data/37018_2.png",
-      "https://b2b.yugtorg.com/image/data/37018_1.png"
+      "https://b2b.yugtorg.com/image/data/37018_1.png",
+      "https://b2b.yugtorg.com/image/data/37018_2.png"
     ],
     "available": true,
     "price": 7056.0,
@@ -157354,8 +157551,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/38566.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/38566.png",
-      "https://b2b.yugtorg.com/image/data/38566_1.png",
-      "https://b2b.yugtorg.com/image/data/38566_2.png"
+      "https://b2b.yugtorg.com/image/data/38566_2.png",
+      "https://b2b.yugtorg.com/image/data/38566_1.png"
     ],
     "available": true,
     "price": 788.0,
@@ -157374,8 +157571,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44286.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44286.png",
-      "https://b2b.yugtorg.com/image/data/44286_1.png",
-      "https://b2b.yugtorg.com/image/data/44286_2.png"
+      "https://b2b.yugtorg.com/image/data/44286_2.png",
+      "https://b2b.yugtorg.com/image/data/44286_1.png"
     ],
     "available": true,
     "price": 930.0,
@@ -157394,8 +157591,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22338.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22338.png",
-      "https://b2b.yugtorg.com/image/data/22338_1.png",
-      "https://b2b.yugtorg.com/image/data/22338_2.png"
+      "https://b2b.yugtorg.com/image/data/22338_2.png",
+      "https://b2b.yugtorg.com/image/data/22338_1.png"
     ],
     "available": true,
     "price": 350.0,
@@ -158075,8 +158272,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43804.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43804.png",
-      "https://b2b.yugtorg.com/image/data/43804_3.png",
       "https://b2b.yugtorg.com/image/data/43804_1.png",
+      "https://b2b.yugtorg.com/image/data/43804_3.png",
       "https://b2b.yugtorg.com/image/data/43804_2.png"
     ],
     "available": true,
@@ -158101,36 +158298,11 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/36986.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/36986.png",
-      "https://b2b.yugtorg.com/image/data/36986_1.png",
-      "https://b2b.yugtorg.com/image/data/36986_2.png"
+      "https://b2b.yugtorg.com/image/data/36986_2.png",
+      "https://b2b.yugtorg.com/image/data/36986_1.png"
     ],
     "available": true,
     "price": 1692.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-36989",
-    "sku": "YT-SL750-87608P",
-    "category": "Літієві акумулятори",
-    "subcategory": "",
-    "brand": "Voltronic",
-    "name": "Зарядний пристрій для акумуляторів LiFePo4 72V(87,6V),24S,8A,750W, штекер Triangle plug (T-tipe / IEC / C13 N+L-), індикація, 220х122х86mm, 1.5kg",
-    "model": "YT-SL750-87608P",
-    "description": "Зарядний пристрій для АКБ LifePo4 72В(87,6В), 24S, 8А, 750Вт з індикацією Призначення: Зарядний пристрій призначений для ефективного та безпечного заряду акумуляторних батарей типу LiFePo4 з номінальною напругою 72В (87,6В) та конфігурацією 24S. Характеристики: - Вхідна напруга: 220-240 В змінного струму - Вхідний струм: макс. 4 А - Вихідна напруга: 72 В (87,6 В) - Вихідний струм: 8 А - Потужність: 750 Вт - Тип акумуляторів, що заряджаються: LiFePo4 - Конфігурація акумуляторів: 24S - Індикація: світлодіодна - Охолодження: активне - Робоча температура: від -20 до +60 °C - Температура зберігання: від -20 до +80 °C - Клас захисту: IP20 - Габарити: 220х122х86 мм - Вага: 1,5 кг Особливості: - Висока ефективність зарядки та низький рівень шуму - Автоматичне визначення параметрів акумулятора - Багатоступінчастий алгоритм заряджання, що забезпечує оптимальний заряд акумуляторів - Захист від перенапруги, перевантаження по струму та короткого замикання - Світлодіодна індикація стану зарядки (червоний - йде зарядка; зелений - зарядка завершена) - Компактні розміри та невелика вага",
-    "features": [
-      "IP20",
-      "750W",
-      "750Вт",
-      "750 Вт"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/36989.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/36989.png",
-      "https://b2b.yugtorg.com/image/data/36989_2.png",
-      "https://b2b.yugtorg.com/image/data/36989_1.png"
-    ],
-    "available": true,
-    "price": 1750.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -158146,8 +158318,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43707.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43707.png",
-      "https://b2b.yugtorg.com/image/data/43707_1.png",
-      "https://b2b.yugtorg.com/image/data/43707_2.png"
+      "https://b2b.yugtorg.com/image/data/43707_2.png",
+      "https://b2b.yugtorg.com/image/data/43707_1.png"
     ],
     "available": true,
     "price": 2427.0,
@@ -158168,9 +158340,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/43807.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/43807.png",
+      "https://b2b.yugtorg.com/image/data/43807_2.png",
       "https://b2b.yugtorg.com/image/data/43807_1.png",
-      "https://b2b.yugtorg.com/image/data/43807_3.png",
-      "https://b2b.yugtorg.com/image/data/43807_2.png"
+      "https://b2b.yugtorg.com/image/data/43807_3.png"
     ],
     "available": true,
     "price": 9454.0,
@@ -158266,8 +158438,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/14688.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/14688.png",
-      "https://b2b.yugtorg.com/image/data/14688_2.png",
-      "https://b2b.yugtorg.com/image/data/14688_1.png"
+      "https://b2b.yugtorg.com/image/data/14688_1.png",
+      "https://b2b.yugtorg.com/image/data/14688_2.png"
     ],
     "available": true,
     "price": 100.0,
@@ -158819,8 +158991,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/45338.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/45338.png",
-      "https://b2b.yugtorg.com/image/data/45338_2.png",
-      "https://b2b.yugtorg.com/image/data/45338_1.png"
+      "https://b2b.yugtorg.com/image/data/45338_1.png",
+      "https://b2b.yugtorg.com/image/data/45338_2.png"
     ],
     "available": true,
     "price": 1527.0,
@@ -158862,27 +159034,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 1527.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-42573",
-    "sku": "YT-21700-3",
-    "category": "Літієві акумулятори",
-    "subcategory": "",
-    "brand": "Voltronic",
-    "name": "Стрічка для точкового зварювання 0.15мм-22.5мм*1 секція, під акумулятор 21700, вага 3кг",
-    "model": "YT-21700-3",
-    "description": "Характеристики уточнюються.",
-    "features": [
-      "0.15мм",
-      "22.5мм"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/42573.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/42573.png"
-    ],
-    "available": true,
-    "price": 4390.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -159126,8 +159277,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/47252.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/47252.png",
-      "https://b2b.yugtorg.com/image/data/47252_3.png",
       "https://b2b.yugtorg.com/image/data/47252_2.png",
+      "https://b2b.yugtorg.com/image/data/47252_3.png",
       "https://b2b.yugtorg.com/image/data/47252_1.png"
     ],
     "available": true,
@@ -159147,8 +159298,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37341.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37341.png",
-      "https://b2b.yugtorg.com/image/data/37341_2.png",
-      "https://b2b.yugtorg.com/image/data/37341_1.png"
+      "https://b2b.yugtorg.com/image/data/37341_1.png",
+      "https://b2b.yugtorg.com/image/data/37341_2.png"
     ],
     "available": true,
     "price": 47945.0,
@@ -159167,8 +159318,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37343.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37343.png",
-      "https://b2b.yugtorg.com/image/data/37343_2.png",
-      "https://b2b.yugtorg.com/image/data/37343_1.png"
+      "https://b2b.yugtorg.com/image/data/37343_1.png",
+      "https://b2b.yugtorg.com/image/data/37343_2.png"
     ],
     "available": true,
     "price": 56405.0,
@@ -159187,8 +159338,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37362.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37362.png",
-      "https://b2b.yugtorg.com/image/data/37362_1.png",
-      "https://b2b.yugtorg.com/image/data/37362_2.png"
+      "https://b2b.yugtorg.com/image/data/37362_2.png",
+      "https://b2b.yugtorg.com/image/data/37362_1.png"
     ],
     "available": true,
     "price": 84600.0,
@@ -159227,8 +159378,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37374.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37374.png",
-      "https://b2b.yugtorg.com/image/data/37374_1.png",
-      "https://b2b.yugtorg.com/image/data/37374_2.png"
+      "https://b2b.yugtorg.com/image/data/37374_2.png",
+      "https://b2b.yugtorg.com/image/data/37374_1.png"
     ],
     "available": true,
     "price": 62043.0,
@@ -159268,8 +159419,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37815.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37815.png",
-      "https://b2b.yugtorg.com/image/data/37815_2.png",
-      "https://b2b.yugtorg.com/image/data/37815_1.png"
+      "https://b2b.yugtorg.com/image/data/37815_1.png",
+      "https://b2b.yugtorg.com/image/data/37815_2.png"
     ],
     "available": true,
     "price": 803.0,
@@ -159290,8 +159441,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37816.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37816.png",
-      "https://b2b.yugtorg.com/image/data/37816_2.png",
-      "https://b2b.yugtorg.com/image/data/37816_1.png"
+      "https://b2b.yugtorg.com/image/data/37816_1.png",
+      "https://b2b.yugtorg.com/image/data/37816_2.png"
     ],
     "available": true,
     "price": 735.0,
@@ -159438,8 +159589,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44110.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44110.png",
-      "https://b2b.yugtorg.com/image/data/44110_2.png",
-      "https://b2b.yugtorg.com/image/data/44110_1.png"
+      "https://b2b.yugtorg.com/image/data/44110_1.png",
+      "https://b2b.yugtorg.com/image/data/44110_2.png"
     ],
     "available": true,
     "price": 380.0,
@@ -159458,8 +159609,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/44112.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/44112.png",
-      "https://b2b.yugtorg.com/image/data/44112_2.png",
-      "https://b2b.yugtorg.com/image/data/44112_1.png"
+      "https://b2b.yugtorg.com/image/data/44112_1.png",
+      "https://b2b.yugtorg.com/image/data/44112_2.png"
     ],
     "available": true,
     "price": 380.0,
@@ -159563,9 +159714,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/37663.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/37663.png",
-      "https://b2b.yugtorg.com/image/data/37663_1.png",
+      "https://b2b.yugtorg.com/image/data/37663_3.png",
       "https://b2b.yugtorg.com/image/data/37663_2.png",
-      "https://b2b.yugtorg.com/image/data/37663_3.png"
+      "https://b2b.yugtorg.com/image/data/37663_1.png"
     ],
     "available": true,
     "price": 53750.0,
@@ -159755,26 +159906,6 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/images/prod/2024-07/sfp-1000base-1sm.webp",
     "images": [
       "https://viatec.ua/upload/images/prod/2024-07/sfp-1000base-1sm.webp"
-    ],
-    "available": true,
-    "price": 254.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-13971",
-    "sku": "99-00020842",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Alistar",
-    "name": "Модуль",
-    "model": "ALISTAR SFP-1G-BX-U-S03 SFP 1G 1SM WDM SC 3KM TX1310/RX1550nm DDM",
-    "description": "● Тип Роз'єму 1xSC;● Макс. Швидкість Передачі даних&nbsp; 1.25G;● Довжина хвилі &nbsp;Tx1310nm/Rx1550nm;● Напруга живлення 3.3В;● Тип підключення Оптичний кабель;● Підтримка DDM Yes;● Дальність передавання даних&nbsp; 3 км;● Протоколи &nbsp; &nbsp; Fast Ethernet, Gigabit Fibre Channel, MSA",
-    "features": [
-      "Довжина хвилі: Tx1310nm/Rx1550nm"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-07/sfp-1000base-1sm-1310-1550.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-07/sfp-1000base-1sm-1310-1550.webp"
     ],
     "available": true,
     "price": 254.0,
@@ -161283,6 +161414,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-6532",
+    "sku": "99-00006936",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "EPNew",
+    "name": "Кабельний організатор 1U з кришкою, чорний, EPNew",
+    "model": "EPNew PLMN-060Z",
+    "description": "Пластиковий кабельний органайзер з кришкою використовується для впорядкування підключених патч-кордів між оптичними, мідними патч-панелями та комутаторами, роутерами, серверами. При укладанні патч-кордів організатор знижується механічне навантаження на порти RJ-45, продовжуючи їх термін експлуатації за рахунок розподілу ваги кабелів на конструкцію органайзера. Зменшується ризик випадкового впливу та пошкодження кабелю та роз&#39;єму RJ-45, на відміну від вільно прокладених кабелів. З&#39;являється вільний доступ до інтерфейсу обладнання з можливістю демонтажу для обслуговування.",
+    "features": [],
+    "image": "https://viatec.ua/upload/images/prod/PLMN-060Z.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/PLMN-060Z.webp"
+    ],
+    "available": true,
+    "price": 631.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-6533",
     "sku": "99-00006938",
     "category": "Мережеве обладнання",
@@ -161560,6 +161709,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-13148",
+    "sku": "99-00018265",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Ewind",
+    "name": "Комутатор 10 портів некерований",
+    "model": "Ewind EW-S1910CG-AP PoE",
+    "description": "● Downlink порти: 8x RJ45 (10/100/1000M) з підтримкою PoE;● Uplink порти: 2x RJ45 (10/100/1000M);● Протокол PoE: IEEE802.3af/at бюджет 120 Вт;● Живлення: AC100~240V;● Робоча температура: -20&ordm; - + 55&ordm;C;● Підтримка AI Watchdog, самовідновлення портів, VLAN, збільшення відстані до 300 метрів, автоматична зміна швидкості, пріоритетний порт та скорочення витрат after-resale;● 220x145x45 мм",
+    "features": [
+      "Живлення: Вбудований адаптер живлення AC100~240 В",
+      "Споживана потужність PoE: 1-8 порт 30Вт (бюджет 120 Вт)",
+      "Потужність споживання: 4-120 Вт",
+      "Швидкість пересилання пакетів: 14.88 мп/с",
+      "Мережеві стандарти: IEEE802.3 10BASE-T; IEEE802.3i 10Base-T; IEEE802.3u 100Base-TX; IEEE802.3ab 1000Base-T; IEEE802.3x",
+      "14.88 мп"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-04/EW-S1910CG-AP7.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-04/EW-S1910CG-AP7.webp"
+    ],
+    "available": true,
+    "price": 3464.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-13149",
     "sku": "99-00018267",
     "category": "Мережеве обладнання",
@@ -161635,28 +161809,28 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-19575",
-    "sku": "99-10030204",
+    "id": "viatec-13153",
+    "sku": "99-00018262",
     "category": "Мережеве обладнання",
     "subcategory": "",
     "brand": "Ewind",
-    "name": "Комутатор 10 портів некерований",
-    "model": "Ewind EW-S1910CFG-DP PoE",
-    "description": "● Downlink порти: 8х 10/100/1000M RJ45 PoE;● Uplink порти: 1х 10/100/1000M RJ45, 1х 100/1000M SFP;● Живлення: 52В DC;● Протокол PoE: IEEE802.3af/at бюджет 120 Вт;● Робоча температура: -20&ordm; - + 55&ordm;C;● Підтримка AI Watchdog, самовідновлення портів, VLAN, розширення відстані до 300 метрів, автоматична зміна швидкості, пріоритетний порт та зниження витрат після перепродажу;● 200x105x29 мм",
+    "name": "Комутатор 19 портів некерований",
+    "model": "Ewind EW-S1919CF-AP PoE",
+    "description": "● Downlink порти: 16x RJ45 (10/100M) з підтримкою PoE;● Uplink порти: 2x RJ45 (10/100/1000M), 1x SFP (100/1000M);● Протокол PoE: IEEE802.3af/at бюджет 300 Вт;● Живлення: AC100~240V вбудований адаптер;● Робоча температура: -20&ordm; - + 55&ordm;C;● Підтримка AI Watchdog, самовідновлення портів, VLAN, збільшення відстані до 300 метрів, автоматична зміна швидкості, пріоритетний порт та скорочення витрат after-resale;● 330x220x45 мм",
     "features": [
-      "Живлення: 52В DC",
-      "Споживана потужність PoE: 30Вт/15.4Вт; бюджет 120 Вт",
-      "Потужність споживання: 120Вт",
-      "Швидкість пересилання пакетів: 14.88 мп/с",
+      "Живлення: AC100~240V встроенный адаптер",
+      "Споживана потужність PoE: 1-16 порт 30Вт (бюджет 300 Вт)",
+      "Потужність споживання: 5-300 Вт",
+      "Швидкість пересилання пакетів: 6.48 мп/с",
       "Мережеві стандарти: IEEE802.3 10BASE-T; IEEE802.3i 10Base-T; IEEE802.3u 100Base-TX; IEEE802.3ab 1000Base-T; IEEE802.3z 1000base-X; IEEE802.3",
-      "14.88 мп"
+      "6.48 мп"
     ],
-    "image": "https://viatec.ua/upload/2/EW-S1910CFG-DP.webp",
+    "image": "https://viatec.ua/upload/images/prod/2024-04/EW-S1919CF-AP4.webp",
     "images": [
-      "https://viatec.ua/upload/2/EW-S1910CFG-DP.webp"
+      "https://viatec.ua/upload/images/prod/2024-04/EW-S1919CF-AP4.webp"
     ],
     "available": true,
-    "price": 4011.0,
+    "price": 7393.0,
     "source_supplier": "viatec"
   },
   {
@@ -161857,31 +162031,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 1550.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-14861",
-    "sku": "99-00022226",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Ewind",
-    "name": "Комутатор 6 портів некерований",
-    "model": "Ewind EW-PIS1806F-4GE PoE",
-    "description": "● Downlink порти: 4x RJ45 (10/100/1000M) з підтримкою PoE;● Uplink порти: 1x SFP (100/1000M), 1x RJ45 (1000M);● Протокол PoE: IEEE802.3af/at бюджет 120 Вт;● Живлення: 48-57 VDC;● Робоча температура: -40&ordm; - + 85&ordm;C;● 115x85x30 мм",
-    "features": [
-      "Живлення: 48-57 VDC",
-      "Споживана потужність PoE: 1-4 порт 30Вт (бюджет 120 Вт)",
-      "Потужність споживання: 2-120 Вт",
-      "Швидкість пересилання пакетів: 8.93 мп/с",
-      "Мережеві стандарти: IEEE802.3 10BASE-T, IEEE802.3i 10Base-T; IEEE802.3u 100Base-TX, IEEE802.3ab 1000Base-T; IEEE802.3z 1000Base-X, IIEEE802.",
-      "8.93 мп"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-09/EW-PIS1806F-4GE.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-09/EW-PIS1806F-4GE.webp"
-    ],
-    "available": true,
-    "price": 3908.0,
     "source_supplier": "viatec"
   },
   {
@@ -162403,31 +162552,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 13201.0,
-    "source_supplier": "yugtorg"
-  },
-  {
-    "id": "yugtorg-23796",
-    "sku": "DS-3E0528HP-E",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "HIKVISION",
-    "name": "24-портовий некерований Hi-PoE комутатор Hikvision DS-3E0528HP-E, 20×1000 Мбіт / с POE+ (4 Hi-PoE) + 2×1000 Мбіт / с SFP",
-    "model": "DS-3E0528HP-E",
-    "description": "24-портовий некерований РоЄ. Downlink порти: 20xRJ45 (1000Мбіт / с) з підтримкою PoE, 4xRJ45 (1000Мбіт / с) з підтримкою Hi-PoE, 2xRJ45 (1000Мбіт / с); Uplink порти: 2x SFP (1000 Мбіт / с); Протокол PoE: порт 1-4: IEEE 802.3af, IEEE 802.3at, IEEE 802.3bt, порти 5-24: IEEE 802.3af, IEEE 802.3at до 300 м; Живлення: 100 - 240 В DC, 6.5 A; -10 ° C - 55 ° C; 440×220.8×44 мм. Ethernet порти (Uplink) 2×1000 Мбіт / с SFP Ethernet порти (DownLink) 20 × 1000 Мбіт / с RJ45 + (4 Hi-PoE) Мережеві стандарти IEEE 802.3, IEEE 802.3u, IEEE 802.3x, IEEE 802.3ab, IEEE 802.3z Потужність PoE Порти: 1-4 90Вт, 5-24 30 Вт; Загальне: 370Вт Дальність PoE порти 21 та 24 - 300 м Протоколи PoE порт 1-4: IEEE 802.3af, IEEE 802.3at, IEEE 802.3bt, порти 5-24 IEEE 802.3af, IEEE 802.3at Макс. пропускна спроможність 12 Гбіт / с Швидкість пересилання пакетів 41.664 мп / с Буферна пам`ять 4.1 Мбіт / с Розмір таблиці MAC 8К Живлення 100 - 240 В DC, 6.5 A Потужність споживання 400 Вт Робоча температура -10 °C - 55 °C Блискавкозахист 6",
-    "features": [
-      "41.664 мп",
-      "PoE",
-      "44 мм",
-      "90Вт",
-      "30 Вт",
-      "370Вт"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/23796.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/23796.png"
-    ],
-    "available": true,
-    "price": 24618.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -163150,6 +163274,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-12675",
+    "sku": "99-00017761",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Hikvision",
+    "name": "Комутатор 8 портів некерований",
+    "model": "Hikvision DS-3E0108D-O",
+    "description": "● Downlink порти: 8x RJ45 (10/100M);● Живлення: 5 VDC;● Робоча температура: -40&ordm; - + 85&ordm;C;● 124x22x52 мм",
+    "features": [
+      "Живлення: 5 V DC, 0.6 A",
+      "Потужність споживання: 3 Вт",
+      "Швидкість пересилання пакетів: 1.19 мп/с",
+      "1.19 мп",
+      "52 мм",
+      "3 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-03/DS-3E0108D-O.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-03/DS-3E0108D-O.webp"
+    ],
+    "available": true,
+    "price": 602.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-13757",
     "sku": "99-00019961",
     "category": "Мережеве обладнання",
@@ -163738,6 +163887,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-7406",
+    "sku": "99-00009772",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Kingda",
+    "name": "Шнур живлення 1.8 м, 0.75 мм2, Kingda",
+    "model": "С13-CEE 7/7",
+    "description": "Кабель живлення Kingda призначений для підключення мережевих фільтрів, моніторів, аудіо/відеоапаратури, принтерів та іншого обладнання до мережі живлення 220 В",
+    "features": [],
+    "image": "https://viatec.ua/upload/images/prod/34369_328939.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/34369_328939.webp"
+    ],
+    "available": true,
+    "price": 202.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "yugtorg-30025",
     "sku": "S1213-S20C-LC",
     "category": "Мережеве обладнання",
@@ -163806,8 +163973,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30026.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30026.png",
-      "https://b2b.yugtorg.com/image/data/30026_2.png",
-      "https://b2b.yugtorg.com/image/data/30026_1.png"
+      "https://b2b.yugtorg.com/image/data/30026_1.png",
+      "https://b2b.yugtorg.com/image/data/30026_2.png"
     ],
     "available": true,
     "price": 381.0,
@@ -164152,8 +164319,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33517.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33517.png",
-      "https://b2b.yugtorg.com/image/data/33517_1.png",
-      "https://b2b.yugtorg.com/image/data/33517_2.png"
+      "https://b2b.yugtorg.com/image/data/33517_2.png",
+      "https://b2b.yugtorg.com/image/data/33517_1.png"
     ],
     "available": true,
     "price": 1827.0,
@@ -164197,9 +164364,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/23504.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/23504.png",
+      "https://b2b.yugtorg.com/image/data/23504_3.png",
       "https://b2b.yugtorg.com/image/data/23504_1.png",
-      "https://b2b.yugtorg.com/image/data/23504_2.png",
-      "https://b2b.yugtorg.com/image/data/23504_3.png"
+      "https://b2b.yugtorg.com/image/data/23504_2.png"
     ],
     "available": true,
     "price": 3953.0,
@@ -164247,8 +164414,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26491.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26491.png",
-      "https://b2b.yugtorg.com/image/data/26491_3.png",
       "https://b2b.yugtorg.com/image/data/26491_2.png",
+      "https://b2b.yugtorg.com/image/data/26491_3.png",
       "https://b2b.yugtorg.com/image/data/26491_1.png"
     ],
     "available": true,
@@ -164321,9 +164488,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26648.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26648.png",
-      "https://b2b.yugtorg.com/image/data/26648_2.png",
       "https://b2b.yugtorg.com/image/data/26648_3.png",
-      "https://b2b.yugtorg.com/image/data/26648_1.png"
+      "https://b2b.yugtorg.com/image/data/26648_1.png",
+      "https://b2b.yugtorg.com/image/data/26648_2.png"
     ],
     "available": true,
     "price": 821.0,
@@ -164367,8 +164534,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33516.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33516.png",
-      "https://b2b.yugtorg.com/image/data/33516_1.png",
-      "https://b2b.yugtorg.com/image/data/33516_2.png"
+      "https://b2b.yugtorg.com/image/data/33516_2.png",
+      "https://b2b.yugtorg.com/image/data/33516_1.png"
     ],
     "available": true,
     "price": 1044.0,
@@ -164844,10 +165011,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22736.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22736.png",
-      "https://b2b.yugtorg.com/image/data/22736_2.png",
-      "https://b2b.yugtorg.com/image/data/22736_1.png",
+      "https://b2b.yugtorg.com/image/data/22736_4.png",
       "https://b2b.yugtorg.com/image/data/22736_3.png",
-      "https://b2b.yugtorg.com/image/data/22736_4.png"
+      "https://b2b.yugtorg.com/image/data/22736_1.png",
+      "https://b2b.yugtorg.com/image/data/22736_2.png"
     ],
     "available": true,
     "price": 330.0,
@@ -165013,8 +165180,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26496.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26496.png",
-      "https://b2b.yugtorg.com/image/data/26496_2.png",
       "https://b2b.yugtorg.com/image/data/26496_1.png",
+      "https://b2b.yugtorg.com/image/data/26496_2.png",
       "https://b2b.yugtorg.com/image/data/26496_3.png",
       "https://b2b.yugtorg.com/image/data/26496_4.png"
     ],
@@ -165089,9 +165256,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/26121.png",
       "https://b2b.yugtorg.com/image/data/26121_1.png",
+      "https://b2b.yugtorg.com/image/data/26121_4.png",
       "https://b2b.yugtorg.com/image/data/26121_2.png",
-      "https://b2b.yugtorg.com/image/data/26121_3.png",
-      "https://b2b.yugtorg.com/image/data/26121_4.png"
+      "https://b2b.yugtorg.com/image/data/26121_3.png"
     ],
     "available": true,
     "price": 160.0,
@@ -165495,9 +165662,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27243.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27243.png",
-      "https://b2b.yugtorg.com/image/data/27243_1.png",
+      "https://b2b.yugtorg.com/image/data/27243_2.png",
       "https://b2b.yugtorg.com/image/data/27243_3.png",
-      "https://b2b.yugtorg.com/image/data/27243_2.png"
+      "https://b2b.yugtorg.com/image/data/27243_1.png"
     ],
     "available": true,
     "price": 878.0,
@@ -165534,10 +165701,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30797.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30797.png",
-      "https://b2b.yugtorg.com/image/data/30797_4.png",
       "https://b2b.yugtorg.com/image/data/30797_1.png",
       "https://b2b.yugtorg.com/image/data/30797_2.png",
-      "https://b2b.yugtorg.com/image/data/30797_3.png"
+      "https://b2b.yugtorg.com/image/data/30797_3.png",
+      "https://b2b.yugtorg.com/image/data/30797_4.png"
     ],
     "available": true,
     "price": 2925.0,
@@ -165592,9 +165759,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27240.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27240.png",
-      "https://b2b.yugtorg.com/image/data/27240_1.png",
       "https://b2b.yugtorg.com/image/data/27240_2.png",
-      "https://b2b.yugtorg.com/image/data/27240_3.png"
+      "https://b2b.yugtorg.com/image/data/27240_3.png",
+      "https://b2b.yugtorg.com/image/data/27240_1.png"
     ],
     "available": true,
     "price": 1580.0,
@@ -166316,6 +166483,30 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-3417",
+    "sku": "99-00002093",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "5 ГГц Wi-Fi точка доступу з посиленою антеною",
+    "model": "MikroTik SXTsq Lite5 (RBSXTsq5nD)",
+    "description": "Для використання в якості мосту необхідно два пристрої однієї моделі.&nbsp;Продається по одній штуці.&nbsp;вулична 5GHz Wi-Fi точка доступу з посиленою антеною. RouterOS L3, CPU 600 МГц, RAM 64 Мб; Порти: 1x RJ45 (100M); Wi-Fi: 5 ГГц (802.11 a / n), антена: 16 dBi, кут антени: 23&ordm;; Живлення: DC 10-30В / Passive PoE; -40&ordm; до + 70&ordm;C, 129х129х34 мм.",
+    "features": [
+      "Живлення: DC 10-30В / Passive PoE",
+      "Потужність споживання: 6 Вт",
+      "Wi-Fi",
+      "PoE",
+      "6 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/MikroTik_SXTsq_Lite5_BRIDGE.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/MikroTik_SXTsq_Lite5_BRIDGE.webp"
+    ],
+    "available": true,
+    "price": 2153.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-11580",
     "sku": "99-00016712",
     "category": "Мережеве обладнання",
@@ -166377,6 +166568,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 286.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-5833",
+    "sku": "99-00008434",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "PoE інжектор MikroTik",
+    "model": "GESP+PoE-IN с захистом від перенапруги",
+    "description": "Роз'єм RJ45 \"тато/мама\"; Напруга пробою постійного струму 75 В при 100 В/с; Струм розряду 3 кА (8/20 мкс); Passive PoE; IP67; -40 - 70&deg;C",
+    "features": [
+      "IP67",
+      "PoE"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/GESP-PoE-IN.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/GESP-PoE-IN.webp"
+    ],
+    "available": true,
+    "price": 655.0,
     "source_supplier": "viatec"
   },
   {
@@ -166465,6 +166677,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-10523",
+    "sku": "99-00014734",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Wi-Fi роутер",
+    "model": "MikroTik L009UiGS-2HaxD-IN Wi-Fi 6 dual-chain",
+    "description": "MikroTik L009 &ndash; це більше, ніж просто маршрутизатор. Ця лінійка продуктів до 4 разів швидше, ніж RB2011, має сучасний ARM процесор із підтримкою контейнерів, інноваційний корпус, що дозволяє встановлювати до чотирьох маршрутизаторів в одному просторі 1U, більше оперативної пам'яті, підтримку PoE та 2.5G SFP. Ця версія поставляється з двоканальним бездротовим зв'язком 2.4 ГГц. Легендарна лінійка продуктів RB2011 вже більше десяти років забезпечує доступний, гнучкий та надійний зв'язок. По суті, це був перший роутер MikroTik з SFP. Зрештою, настав час для оновлення. Але не хвилюйтеся: всі ключові елементи та функції всіма улюбленого RB2011 збережені та покращені. Всі порти тепер &ndash; Gigabit Ethernet. На першому порту є PoE-in. Ви можете використовувати його замість гнізда постійного струму для живлення пристрою. І на останньому порту є PoE-Out &ndash; для живлення інших пристроїв. Ще одним корисним доповненням є SFP слот, який підтримує як гігабітне, так і 2.5-гігабітне підключення. Можливість 2.5G значно полегшує життя системного адміністратора &mdash; є консольний порт для швидкого налаштування прямого доступу!",
+    "features": [
+      "Порт живлення: PoE-Out Passive PoE",
+      "Живлення від PoE-in: 802.3af",
+      "Живлення: 24-56 В DC 1.5 A",
+      "Потужність споживання: 12-45 Вт",
+      "Wi-Fi",
+      "PoE"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-07/L009UiGS.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-07/L009UiGS.webp"
+    ],
+    "available": true,
+    "price": 6031.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-3776",
     "sku": "99-00003121",
     "category": "Мережеве обладнання",
@@ -166512,6 +166749,30 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 2810.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-2427",
+    "sku": "99-00001050",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Wi-Fi точка доступу 2.4GHz",
+    "model": "MikroTik hAP (RB951Ui-2nD)",
+    "description": "2.4GHz Wi-Fi точка доступу з 5-портами Ethernet для домашнього використання. RouterOS L4, CPU 650 МГц, RAM 64 Мб; Порти: 5x RJ45 (100M); 2.4 ГГц (802.11 b / g / n). USB для підключення 3G модему. -30&ordm; до + 70&ordm;C; 113х89х28 мм.",
+    "features": [
+      "Живлення: DC 10-28В / Passive PoE",
+      "Потужність споживання: 5Вт",
+      "Wi-Fi",
+      "PoE",
+      "5Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/RB952Ui-5ac2nD.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/RB952Ui-5ac2nD.jpg"
+    ],
+    "available": true,
+    "price": 2120.0,
     "source_supplier": "viatec"
   },
   {
@@ -166587,6 +166848,54 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-5827",
+    "sku": "99-00008428",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Комутатор 16 портів керований",
+    "model": "MikroTik netPower 16P (CRS318-16P-2S+OUT) PoE",
+    "description": "немає блоку живлення у комплекті. Downlink порти: 16x RJ45 (1000M) з підтримкою PoE;Uplink порти: 2x SFP+ (10 000M);Протокол PoE: IEEE802.3af (PoE), IEEE802.3at (PoE+)/ бюджет 300 Вт;Живлення: DC 18-30В / 48- 57В;Робоча температура: -40&ordm; - + 70&ordm;C;303x212x78 мм",
+    "features": [
+      "Живлення: 18-30 В / 48- 57 В DC",
+      "Споживана потужність PoE: 30 Вт (бюджет 300 Вт)",
+      "Потужність споживання: 16-316 Вт",
+      "IP54",
+      "PoE",
+      "78 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/CRS318-16P-2S%2BOUT.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/CRS318-16P-2S%2BOUT.webp"
+    ],
+    "available": true,
+    "price": 13128.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-9518",
+    "sku": "99-00010115",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Комутатор 16 портів керований",
+    "model": "MikroTik CRS317-1G-16S+RM SFP+",
+    "description": "Порти: 16x SFP+ (1.25/10 Гбіт) модулі не включені в комплект;Живлення: AC 100 - 240В;Робоча температура: -20&ordm; - + 60&ordm;C;443x224x44 мм",
+    "features": [
+      "Живлення: 100-240 В",
+      "Потужність споживання: 44 Вт",
+      "44 мм",
+      "44 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-04/CRS317-1G-16Srm.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-04/CRS317-1G-16Srm.webp"
+    ],
+    "available": true,
+    "price": 23405.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-19538",
     "sku": "99-10029584",
     "category": "Мережеве обладнання",
@@ -166637,28 +166946,28 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-3779",
-    "sku": "99-00002994",
+    "id": "viatec-3462",
+    "sku": "99-00002337",
     "category": "Мережеве обладнання",
     "subcategory": "",
     "brand": "MikroTik",
     "name": "Комутатор 24 порти керований",
-    "model": "MikroTik CRS328-4C-20S-4S+RM SFP Layer 3",
-    "description": "Downlink порти: 20x SFP (1000M), 4 RJ45/SFP combo;Uplink порти: 4x SFP+ (10 000M);Живлення: AC 100 - 240В;Робоча температура: -20&ordm; - + 60&ordm;C;443x194x44 мм",
+    "model": "MikroTik CRS326-24G-2S+RM L2",
+    "description": "Downlink порти: 24x RJ45 (1000M);Uplink порти: 2x SFP+(10000M) без модулів у комплекті;Живлення: DC 9 - 30В;Робоча температура: -40&ordm; - + 60&ordm;C;443x144x44 мм",
     "features": [
-      "Живлення: 100-240 В",
-      "Потужність споживання: 43 Вт",
-      "Швидкість пересилання пакетів: 95.2 мп/с",
-      "95.2 мп",
-      "44 мм",
-      "43 Вт"
+      "Живлення від PoE-in: є",
+      "Живлення: DC 9 - 30В / passive PoE",
+      "Потужність споживання: 24Вт",
+      "Моніторинг напруги: є",
+      "PoE",
+      "24Вт"
     ],
-    "image": "https://viatec.ua/upload/images/prod/CRS328-4C-20S-4S%2BRM.jpg",
+    "image": "https://viatec.ua/upload/images/prod/CRS326-24G-2S%2BRM-1-1.jpg",
     "images": [
-      "https://viatec.ua/upload/images/prod/CRS328-4C-20S-4S%2BRM.jpg"
+      "https://viatec.ua/upload/images/prod/CRS326-24G-2S%2BRM-1-1.jpg"
     ],
     "available": true,
-    "price": 21077.0,
+    "price": 10031.0,
     "source_supplier": "viatec"
   },
   {
@@ -166710,6 +167019,30 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-10265",
+    "sku": "99-00014399",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Комутатор 5 портів керований",
+    "model": "MikroTik RB260GSP (CSS106-1G-4P-1S) PoE",
+    "description": "Downlink порти: 5x RJ45 (1000M) з підтримкою Passive PoE;Uplink порти: 1x SFP слот без модуля (1000M);Живлення: DC 8 - 30В, PoE Ether1 ;Робоча температура: -25&ordm; - + 65&ordm;C;138x113x29 мм",
+    "features": [
+      "Живлення: 2 (DC jack, PoE-IN)",
+      "Споживана потужність PoE: Ether2-Ether5 1 A",
+      "Потужність споживання: 6 Вт",
+      "PoE",
+      "6 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-07/RB260GSP.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-07/RB260GSP.webp"
+    ],
+    "available": true,
+    "price": 2624.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-10263",
     "sku": "99-00014397",
     "category": "Мережеве обладнання",
@@ -166734,26 +167067,28 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-12084",
-    "sku": "99-00016959",
+    "id": "viatec-11312",
+    "sku": "99-00016241",
     "category": "Мережеве обладнання",
     "subcategory": "",
     "brand": "MikroTik",
     "name": "Комутатор 8 портів керований",
-    "model": "MikroTik CRS310-8G+2S+IN",
-    "description": "&nbsp;&nbsp; ● Downlink порти: 8x RJ45 2.5G;&nbsp;&nbsp; ● Uplink порти: 2x SFP+;&nbsp;&nbsp; ● Живлення: 18-57 VDC, 1.5 A&nbsp;&nbsp; ● Робоча температура: -40&ordm; - + 60&ordm;C;&nbsp;&nbsp; ● 200x206x44 мм",
+    "model": "MikroTik CRS309-1G-8S+IN 10G SFP+",
+    "description": "Порти: 8x SFP+(10 000M);Живлення: DC 12 - 57В, PoE in;Робоча температура: -40&ordm; - + 70&ordm;C;272x191x44 мм",
     "features": [
-      "Живлення: 18-57 VDC, 1.5 A",
-      "Потужність споживання: 34 Вт",
+      "Живлення від PoE-in: Passive POE; 802.3af/at",
+      "Живлення: 12 - 57 В (DC jack), 18 - 57 В (PoE in)",
+      "Потужність споживання: 23 Вт",
+      "PoE",
       "44 мм",
-      "34 Вт"
+      "23 Вт"
     ],
-    "image": "https://viatec.ua/upload/images/13-241/crs310.webp",
+    "image": "https://viatec.ua/upload/images/prod/2023-10/CRS309-1G-8S-IN.webp",
     "images": [
-      "https://viatec.ua/upload/images/13-241/crs310.webp"
+      "https://viatec.ua/upload/images/prod/2023-10/CRS309-1G-8S-IN.webp"
     ],
     "available": true,
-    "price": 10221.0,
+    "price": 12887.0,
     "source_supplier": "viatec"
   },
   {
@@ -166831,6 +167166,56 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-11072",
+    "sku": "99-00016013",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Маршрутизатор",
+    "model": "L009UiGS-RM",
+    "description": "L009 оснащений потужним двоядерним процесором ARM. Він пропонує суттєві покращення, коли справа стосується маршрутизації та фільтрації, складних правил брандмауера, апаратного шифрування IPsec і різноманітних розширених функцій RouterOS. Архітектура процесора ARM забезпечує значні переваги перед старішими пристроями на основі MIPS. Як використання всіх найновіших функцій ядра Linux. Поєднання сучасного процесора ARM і повнорозмірного USB-порту ідеально підходить для виконання нестандартних контейнерних проектів. Ви можете, наприклад, запустити рекламний блок Pi-hole на цьому маршрутизаторі. Або ви можете використовувати USB, щоб додати LTE-модем за вашим вибором. В основі всього цього ми маємо швидкісний комутатор Marvell Peridot, який забезпечує вражаюче повнодуплексне з&rsquo;єднання 2,5 гігабіт із ЦП до всіх портів, крім Ether1. Перший порт має власну гігабітну дуплексну лінію до ЦП.",
+    "features": [
+      "Порт живлення: 2 (PoE-in, DC jack)",
+      "Живлення від PoE-in: 802.3af",
+      "Потужність споживання: 8 - 37 Вт",
+      "PoE",
+      "22 мм",
+      "37 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-09/L009UiGS-RM.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-09/L009UiGS-RM.webp"
+    ],
+    "available": true,
+    "price": 5565.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-11336",
+    "sku": "99-00016456",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Маршрутизатор",
+    "model": "MikroTik RB5009UG+S+IN USB 3.0, 1G, 2.5G Ethernet, 10G SFP+",
+    "description": "Плата оснащена 9 дротовими портами та повнорозмірним USB 3.0. Сім портів гігабітні Ethernet, ще один &ndash; 2,5-гігабітний Ethernet, а останній &ndash; 10G SFP+. Всі порти підключені до потужного комутатора сімейства Marvell Amethyst зі швидкістю 10 Гбіт/с. Повнодуплексна лінія, що веде до чотириядерного процесора Marvell Armada ARMv8 із частотою 1,4 ГГц. Обидва процесори та мікросхема перемикача розташовані в нижній частині плати, тому корпус діє як масивний радіатор! Плати оснащені 1 ГБ оперативної пам'яті DDR4 та 1 ГБ пам'яті NAND. Ця комбінація портів та компонентів, порівняно з іншими нашими продуктами в аналогічному форм-факторі, забезпечує майже подвійну продуктивність у конфігураціях із великим навантаженням на процесор.",
+    "features": [
+      "Порт живлення: 3 (DC jack, PoE-IN, 2-pin terminal)",
+      "Живлення від PoE-in: 802.3af/at",
+      "Живлення: 24-57В; 14 Вт",
+      "PoE",
+      "22 мм",
+      "14 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-10/RB5009UG%2BS%2BIN1.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-10/RB5009UG%2BS%2BIN1.webp"
+    ],
+    "available": true,
+    "price": 10316.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-20016",
     "sku": "99-10034419",
     "category": "Мережеве обладнання",
@@ -166901,6 +167286,31 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 1162.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-2434",
+    "sku": "99-00001058",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Маршрутизатор",
+    "model": "MikroTik hEX PoE lite (RB750UPr2) 5-портовий",
+    "description": "5-портовий маршрутизатор. RouterOS L4, CPU 650 МГц, RAM 64 Мб. Downlink порти: 4x RJ45 (100M); Uplink порти: 1x RJ45 (100M); USB. DC 10-30В, PoE-IN. від -40&ordm; до + 70&ordm;C; 113 х 89 х 28 мм.",
+    "features": [
+      "Живлення від PoE-in: є",
+      "Живлення: DC 8-30В",
+      "Потужність споживання: 3Вт",
+      "Моніторинг напруги: є",
+      "PoE",
+      "28 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/RB750Upr2.jpg",
+    "images": [
+      "https://viatec.ua/upload/images/prod/RB750Upr2.jpg"
+    ],
+    "available": true,
+    "price": 2793.0,
     "source_supplier": "viatec"
   },
   {
@@ -166976,6 +167386,31 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 5162.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-5829",
+    "sku": "99-00008430",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Маршрутизатор",
+    "model": "MikroTik CCR2004-16G-2S+ 18-портовий",
+    "description": "16 портів Ethernet 10/100/1000 Гбіт/с; 2 SFP+ порти; RouterOS (v7); ROM|RAM 128Мб/4 Гб; MTBF 200 000 годин за темп. 25 C; процесор 4 ядра AL32400 1700 мГц; 1 USB 3.0 типу A; моніторинг вольтажу та температури; живлення АС100-240В 35-48 Вт; роб. темп. -20 &deg; C - 60 &deg; C; IP20; 443 x 210 x 44 мм",
+    "features": [
+      "Живлення: 100-240В АС",
+      "Потужність споживання: 48 Вт",
+      "Моніторинг напруги: Підтримує",
+      "IP20",
+      "44 мм",
+      "48 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/CCR2004-16G-2S.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/CCR2004-16G-2S.webp"
+    ],
+    "available": true,
+    "price": 21880.0,
     "source_supplier": "viatec"
   },
   {
@@ -167353,6 +167788,29 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-9945",
+    "sku": "99-00014013",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "MikroTik",
+    "name": "Точка доступу",
+    "model": "Mikrotik Metal 52 ac (RBMetalG-52SHPacn)",
+    "description": "MikroTik Metal 52 ac (RBMetalG-52SHPacn) &ndash; зовнішня дводіапазонна точка доступу у водонепроникному металевому корпусі. Підтримує бездротові стандарти 802.11 b/g/n у частотному діапазоні 2.4 GHz або 802.11 a/n/ac на частоті 5 GHz. Ширина каналу складає 80 MHz. Швидкість Wi-Fi сягає 450 Mbps. Призначена для з'єднань точка-точка, а також може працювати як пристрій, що роздає або клієнтський. Антена &ndash; всеспрямована, знімна з коефіцієнтом посилення 6 dBi на частоті 2.4 GHz та 8 dBi на 5 GHz. Точка доступу оснащена передавачем з максимальною вихідною потужністю 31 dBm та гігабітним 10/100/1000 Ethernet портом. Працює на базі процесора QCA9556 із тактовою частотою 720 MHz та 64 MВ оперативної пам'яті. Передбачена операційна система &ndash; RouterOS L4. Робоча температура пристрою: від -40 до +70&deg;C.",
+    "features": [
+      "Живлення: PoE in",
+      "Wi-Fi",
+      "PoE",
+      "11 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-06/Metal_52_ac.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-06/Metal_52_ac.webp"
+    ],
+    "available": true,
+    "price": 5544.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-21085",
     "sku": "99-10036301",
     "category": "Мережеве обладнання",
@@ -167423,8 +167881,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/27283.png",
       "https://b2b.yugtorg.com/image/data/27283_2.png",
-      "https://b2b.yugtorg.com/image/data/27283_1.png",
-      "https://b2b.yugtorg.com/image/data/27283_3.png"
+      "https://b2b.yugtorg.com/image/data/27283_3.png",
+      "https://b2b.yugtorg.com/image/data/27283_1.png"
     ],
     "available": true,
     "price": 3838.0,
@@ -167450,9 +167908,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33743.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33743.png",
+      "https://b2b.yugtorg.com/image/data/33743_1.png",
       "https://b2b.yugtorg.com/image/data/33743_3.png",
-      "https://b2b.yugtorg.com/image/data/33743_2.png",
-      "https://b2b.yugtorg.com/image/data/33743_1.png"
+      "https://b2b.yugtorg.com/image/data/33743_2.png"
     ],
     "available": true,
     "price": 6380.0,
@@ -167478,9 +167936,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27284.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27284.png",
+      "https://b2b.yugtorg.com/image/data/27284_1.png",
       "https://b2b.yugtorg.com/image/data/27284_3.png",
-      "https://b2b.yugtorg.com/image/data/27284_2.png",
-      "https://b2b.yugtorg.com/image/data/27284_1.png"
+      "https://b2b.yugtorg.com/image/data/27284_2.png"
     ],
     "available": true,
     "price": 6128.0,
@@ -167504,9 +167962,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33851.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33851.png",
-      "https://b2b.yugtorg.com/image/data/33851_3.png",
+      "https://b2b.yugtorg.com/image/data/33851_2.png",
       "https://b2b.yugtorg.com/image/data/33851_1.png",
-      "https://b2b.yugtorg.com/image/data/33851_2.png"
+      "https://b2b.yugtorg.com/image/data/33851_3.png"
     ],
     "available": true,
     "price": 1112.0,
@@ -167531,8 +167989,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/33852.png",
       "https://b2b.yugtorg.com/image/data/33852_2.png",
-      "https://b2b.yugtorg.com/image/data/33852_1.png",
-      "https://b2b.yugtorg.com/image/data/33852_3.png"
+      "https://b2b.yugtorg.com/image/data/33852_3.png",
+      "https://b2b.yugtorg.com/image/data/33852_1.png"
     ],
     "available": true,
     "price": 1112.0,
@@ -167582,9 +168040,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33741.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33741.png",
-      "https://b2b.yugtorg.com/image/data/33741_3.png",
       "https://b2b.yugtorg.com/image/data/33741_1.png",
-      "https://b2b.yugtorg.com/image/data/33741_2.png"
+      "https://b2b.yugtorg.com/image/data/33741_2.png",
+      "https://b2b.yugtorg.com/image/data/33741_3.png"
     ],
     "available": true,
     "price": 2204.0,
@@ -167610,9 +168068,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33745.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33745.png",
+      "https://b2b.yugtorg.com/image/data/33745_3.png",
       "https://b2b.yugtorg.com/image/data/33745_2.png",
-      "https://b2b.yugtorg.com/image/data/33745_1.png",
-      "https://b2b.yugtorg.com/image/data/33745_3.png"
+      "https://b2b.yugtorg.com/image/data/33745_1.png"
     ],
     "available": true,
     "price": 2823.0,
@@ -167740,8 +168198,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33854.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33854.png",
-      "https://b2b.yugtorg.com/image/data/33854_1.png",
       "https://b2b.yugtorg.com/image/data/33854_2.png",
+      "https://b2b.yugtorg.com/image/data/33854_1.png",
       "https://b2b.yugtorg.com/image/data/33854_3.png"
     ],
     "available": true,
@@ -167848,9 +168306,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27282.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27282.png",
-      "https://b2b.yugtorg.com/image/data/27282_2.png",
+      "https://b2b.yugtorg.com/image/data/27282_3.png",
       "https://b2b.yugtorg.com/image/data/27282_1.png",
-      "https://b2b.yugtorg.com/image/data/27282_3.png"
+      "https://b2b.yugtorg.com/image/data/27282_2.png"
     ],
     "available": true,
     "price": 1980.0,
@@ -167926,9 +168384,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33742.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33742.png",
+      "https://b2b.yugtorg.com/image/data/33742_3.png",
       "https://b2b.yugtorg.com/image/data/33742_2.png",
-      "https://b2b.yugtorg.com/image/data/33742_1.png",
-      "https://b2b.yugtorg.com/image/data/33742_3.png"
+      "https://b2b.yugtorg.com/image/data/33742_1.png"
     ],
     "available": true,
     "price": 2484.0,
@@ -168006,8 +168464,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27135.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27135.png",
-      "https://b2b.yugtorg.com/image/data/27135_1.png",
-      "https://b2b.yugtorg.com/image/data/27135_2.png"
+      "https://b2b.yugtorg.com/image/data/27135_2.png",
+      "https://b2b.yugtorg.com/image/data/27135_1.png"
     ],
     "available": true,
     "price": 202.0,
@@ -168031,9 +168489,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27260.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27260.png",
+      "https://b2b.yugtorg.com/image/data/27260_3.png",
       "https://b2b.yugtorg.com/image/data/27260_2.png",
-      "https://b2b.yugtorg.com/image/data/27260_1.png",
-      "https://b2b.yugtorg.com/image/data/27260_3.png"
+      "https://b2b.yugtorg.com/image/data/27260_1.png"
     ],
     "available": true,
     "price": 525.0,
@@ -168082,9 +168540,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27264.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27264.png",
-      "https://b2b.yugtorg.com/image/data/27264_3.png",
       "https://b2b.yugtorg.com/image/data/27264_1.png",
-      "https://b2b.yugtorg.com/image/data/27264_2.png"
+      "https://b2b.yugtorg.com/image/data/27264_2.png",
+      "https://b2b.yugtorg.com/image/data/27264_3.png"
     ],
     "available": true,
     "price": 3599.0,
@@ -168108,9 +168566,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27265.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27265.png",
-      "https://b2b.yugtorg.com/image/data/27265_3.png",
+      "https://b2b.yugtorg.com/image/data/27265_2.png",
       "https://b2b.yugtorg.com/image/data/27265_1.png",
-      "https://b2b.yugtorg.com/image/data/27265_2.png"
+      "https://b2b.yugtorg.com/image/data/27265_3.png"
     ],
     "available": true,
     "price": 4153.0,
@@ -168134,8 +168592,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27262.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27262.png",
-      "https://b2b.yugtorg.com/image/data/27262_3.png",
       "https://b2b.yugtorg.com/image/data/27262_1.png",
+      "https://b2b.yugtorg.com/image/data/27262_3.png",
       "https://b2b.yugtorg.com/image/data/27262_2.png"
     ],
     "available": true,
@@ -168184,9 +168642,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27266.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27266.png",
+      "https://b2b.yugtorg.com/image/data/27266_1.png",
       "https://b2b.yugtorg.com/image/data/27266_3.png",
-      "https://b2b.yugtorg.com/image/data/27266_2.png",
-      "https://b2b.yugtorg.com/image/data/27266_1.png"
+      "https://b2b.yugtorg.com/image/data/27266_2.png"
     ],
     "available": true,
     "price": 4757.0,
@@ -168209,8 +168667,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27281.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27281.png",
-      "https://b2b.yugtorg.com/image/data/27281_3.png",
       "https://b2b.yugtorg.com/image/data/27281_2.png",
+      "https://b2b.yugtorg.com/image/data/27281_3.png",
       "https://b2b.yugtorg.com/image/data/27281_1.png"
     ],
     "available": true,
@@ -171087,31 +171545,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-18869",
-    "sku": "99-10028131",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Ruijie",
-    "name": "Комутатор 20 портів керований",
-    "model": "Ruijie Reyee RG-ES220GS-LP",
-    "description": "● Downlink порти: 18x RJ45 (10/100/1000M) с поддержкою PoE(16);● Uplink порти: 2x 1GE SFP;● Протокол PoE: PoE/PoE+ (IEEE 802.3af/at);● Живлення: 100-240В АС;● Робоча температура: 0&ordm; - + 40&ordm;C;● 300x223x44 мм",
-    "features": [
-      "Живлення: 100-240В АС 6А",
-      "Споживана потужність PoE: 130 Вт",
-      "Потужність споживання: 15-157 Вт",
-      "Швидкість пересилання пакетів: 29.76 мп/с",
-      "29.76 мп",
-      "PoE"
-    ],
-    "image": "https://viatec.ua/upload/2/RG-ES220GS-LP.webp",
-    "images": [
-      "https://viatec.ua/upload/2/RG-ES220GS-LP.webp"
-    ],
-    "available": true,
-    "price": 13649.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-22122",
     "sku": "99-10037762",
     "category": "Мережеве обладнання",
@@ -171572,31 +172005,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-9598",
-    "sku": "99-00012835",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Ruijie",
-    "name": "Комутатор 48 портів керований",
-    "model": "Ruijie Reyee RG-NBS3200-48GT4XS L2+",
-    "description": "Downlink порти: 48x RJ45 (1000M);Uplink порти: 4x SFP+ (10 000M);Живлення: AC 100 - 240В;Робоча температура: 0&ordm; - + 50&ordm;C;440x268x44 мм",
-    "features": [
-      "Живлення: 100 - 240В AC, 2A",
-      "Потужність споживання: 46 Вт",
-      "Швидкість пересилання пакетів: 131 мп/с",
-      "131 мп",
-      "44 мм",
-      "46 Вт"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-04/3200-48GT4XS.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-04/3200-48GT4XS.webp"
-    ],
-    "available": true,
-    "price": 45399.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-9601",
     "sku": "99-00012838",
     "category": "Мережеве обладнання",
@@ -171997,31 +172405,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-14654",
-    "sku": "99-00019848",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Ruijie",
-    "name": "Маршрутизатор",
-    "model": "Ruijie Reyee RG-EG210G-P-V3",
-    "description": "● Downlink порти: 9x(6 фікс.) RJ45 (10/100/1000M);● Uplink порти: 4x(1 фікс.) RJ45 (10/100/1000M);● Комутаційна здатність 600 Мбіт/с (1518 байт, NAT+аудит потоку) 500 Мбіт/с (1518 байт, NAT+автентифікація, ідентифікація програми, аудит потоку та керування потоком) 1000 Мбіт/с (режим Turbo);● PoE 802.3af/at on LAN 0-7 (бюджет 110Вт);● Живлення: 100-240В AC;● 202x108х28мм",
-    "features": [
-      "Живлення: 220В AC",
-      "Потужність споживання: 130 Вт",
-      "PoE",
-      "28 мм",
-      "110Вт",
-      "110 Вт"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-08/RG-EG210G-P-V3.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-08/RG-EG210G-P-V3.webp"
-    ],
-    "available": true,
-    "price": 11849.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-18885",
     "sku": "99-10028135",
     "category": "Мережеве обладнання",
@@ -172419,31 +172802,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 13199.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-14858",
-    "sku": "99-00022209",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Ruijie",
-    "name": "Точка доступу",
-    "model": "Ruijie Reyee RG-RAP72Pro Wi-Fi 7 внутрішня дводіапазонна",
-    "description": "● 5 ГГц Wi-Fi протоколи: Wi-Fi4: IEEE 802.11a/n; Wi-Fi5: IEEE 802.11ac Wave2; Wi-Fi6: IEEE 802.11ax; Wi-Fi7: IEEE 802.11be;● 2,4 ГГц Wi-Fi протоколи: Wi-Fi4: IEEE 802.11b/g/n; Wi-Fi6: IEEE 802.11ax; Wi-Fi7: IEEE 802.11be● Швидкість бездротової передачі даних: 5011 Мбіт/с● Джерело живлення: 802.3at PoE, 12 В/2,5 А постійного струму",
-    "features": [
-      "Живлення: IEEE 802.3at PoE; 12 V, 2.5 A DC",
-      "Потужність споживання: 30 Вт",
-      "Wi-Fi",
-      "PoE",
-      "40 мм",
-      "30 Вт"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-09/RG-RAP72Pro.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-09/RG-RAP72Pro.webp"
-    ],
-    "available": true,
-    "price": 15699.0,
     "source_supplier": "viatec"
   },
   {
@@ -172976,27 +173334,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-37530",
-    "sku": "RG-EG305GH-P-E",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Ruijie Reyee",
-    "name": "5-портовий маршрутизатор PoE з хмарним керуванням Ruijie Reyee RG-EG305GH-P-E",
-    "model": "RG-EG305GH-P-E",
-    "description": "CPU 2 ядра, 1.35 ГГц ROM / RAM RAM 512 Мб Локальне сховище 256 Мб SPI NAND FLASH Ethernet порти (Uplink) WAN 1×10 / 100 / 1000 Base-T; LAN / WAN 3×10 / 100 / 1000 Base-T Ethernet порти (DownLink) 4×10 / 100 / 1000 Base-T Живлення DC 54В / 1.48A Розмір упаковки (Ш х В х Г) 290 x 65 x 310 мм Вага брутто 1.5 кг",
-    "features": [
-      "PoE",
-      "310 мм"
-    ],
-    "image": "https://b2b.yugtorg.com/image/data/37530.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/37530.png"
-    ],
-    "available": true,
-    "price": 16599.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-46660",
     "sku": "RG-ES206GS-P",
     "category": "Мережеве обладнання",
@@ -173217,10 +173554,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26950.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26950.png",
-      "https://b2b.yugtorg.com/image/data/26950_4.png",
       "https://b2b.yugtorg.com/image/data/26950_3.png",
-      "https://b2b.yugtorg.com/image/data/26950_2.png",
-      "https://b2b.yugtorg.com/image/data/26950_1.png"
+      "https://b2b.yugtorg.com/image/data/26950_4.png",
+      "https://b2b.yugtorg.com/image/data/26950_1.png",
+      "https://b2b.yugtorg.com/image/data/26950_2.png"
     ],
     "available": true,
     "price": 1618.0,
@@ -173358,9 +173695,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31225.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31225.png",
-      "https://b2b.yugtorg.com/image/data/31225_2.png",
-      "https://b2b.yugtorg.com/image/data/31225_3.png",
       "https://b2b.yugtorg.com/image/data/31225_4.png",
+      "https://b2b.yugtorg.com/image/data/31225_3.png",
+      "https://b2b.yugtorg.com/image/data/31225_2.png",
       "https://b2b.yugtorg.com/image/data/31225_1.png"
     ],
     "available": true,
@@ -173728,6 +174065,56 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-18035",
+    "sku": "99-10026542",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Teltonika",
+    "name": "Комутатор 8 портів керований",
+    "model": "Teltonika TSW212",
+    "description": "● Порти: 8 x RJ45 10/100/1000M, 2х SFP;● Живлення: 7-57 ВDC;● Робоча температура: -40&ordm; - + 75&ordm;C;● 132x44.2x122.2 мм",
+    "features": [
+      "Живлення: 7 – 57В DC",
+      "Швидкість пересилання пакетів: 14.88 мп/с",
+      "Мережеві стандарти: 802.3i, 802.3u, 802.3ab, 802.3x, 802.3z",
+      "14.88 мп",
+      "IP30",
+      "2 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/tsw2123.webp",
+    "images": [
+      "https://viatec.ua/upload/2/tsw2123.webp"
+    ],
+    "available": true,
+    "price": 7476.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-18021",
+    "sku": "99-10026539",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Teltonika",
+    "name": "Комутатор 8 портів некерований",
+    "model": "Teltonika TSW200",
+    "description": "● Порти: 8 x RJ45 10/100/1000M, 2х SFP;● Протокол PoE: 802.3af/at;● 30Вт на порт, бюджет 240 Вт;● Живлення: 7-57 ВDC;● Робоча температура: -40&ordm; - + 75&ordm;C;● 132x44.2x95.1 мм",
+    "features": [
+      "Живлення: 7 – 57В DC",
+      "Споживана потужність PoE: 30 Вт на порт, 240 Вт бюджет",
+      "Мережеві стандарти: 802.3i, 802.3u, 802.3ab, 802.3x, 802.3az",
+      "IP30",
+      "PoE",
+      "1 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/tsw2003.webp",
+    "images": [
+      "https://viatec.ua/upload/2/tsw2003.webp"
+    ],
+    "available": true,
+    "price": 5767.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-18037",
     "sku": "99-10026544",
     "category": "Мережеве обладнання",
@@ -173908,6 +174295,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-18014",
+    "sku": "99-10026533",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Teltonika",
+    "name": "Промисловий маршрутизатор",
+    "model": "Teltonika RUTX08",
+    "description": "● Порти: 1 x 10/100/1000 Base-T WAN, 3 x 10/100/1000 Base-T LAN;● Статична маршрутизація, динамічна маршрутизація (BGP, OSPF v2, RIP v1/v2, EIGRP, NHRP), маршрутизація на основі політик;● HTTP(S), MQTT, Azure MQTT;● -40 &deg;C - +75 &deg;C, IP30;● DC 9-50В",
+    "features": [
+      "Живлення від PoE-in: Можливість живлення через порт LAN1, не сумісний зі стандартами IEEE802.3af, 802.3at та 802.3bt, режим B, 9 - 50 В пості",
+      "Живлення: 9 - 50В DC",
+      "Потужність споживання: 6 Вт",
+      "IP30",
+      "PoE",
+      "95.2 мм"
+    ],
+    "image": "https://viatec.ua/upload/2/rutx083.webp",
+    "images": [
+      "https://viatec.ua/upload/2/rutx083.webp"
+    ],
+    "available": true,
+    "price": 10786.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-18015",
     "sku": "99-10026534",
     "category": "Мережеве обладнання",
@@ -173933,6 +174345,31 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-18041",
+    "sku": "99-10026547",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Teltonika",
+    "name": "Промисловий маршрутизатор",
+    "model": "Teltonika RUTM10 Wi-Fi 5",
+    "description": "● Порти: 1 x 10/100/1000 Base-T WAN, 3 x 10/100/1000 Base-T LAN;● Wi-Fi 802.11b/g/n/ac Wave 2 (Wi-Fi 5), ), 802.11r fast transition, Access Point (AP), Station (STA);● VPN, включаючи Tailscale, OpenVPN, IPsec, ZeroTier та інші;● Протоколи M2M, включаючи MQTT, Modbus, DNP3, DLMS;● -40 &deg;C - +75 &deg;C, IP30;● DC 9-50В",
+    "features": [
+      "Живлення від PoE-in: Можливість живлення через порт LAN1, несумісний зі стандартами IEEE802.3af, 802.3at та 802.3bt, режим B, 9 - 50 В постій",
+      "Живлення: 9 – 50В DC",
+      "Потужність споживання: 8.65 Вт",
+      "IP30",
+      "Wi-Fi",
+      "PoE"
+    ],
+    "image": "https://viatec.ua/upload/2/rutm103.webp",
+    "images": [
+      "https://viatec.ua/upload/2/rutm103.webp"
+    ],
+    "available": true,
+    "price": 9772.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-18151",
     "sku": "99-10026566",
     "category": "Мережеве обладнання",
@@ -173955,6 +174392,31 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 18155.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-18152",
+    "sku": "99-10026567",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Teltonika",
+    "name": "Промисловий маршрутизатор",
+    "model": "Teltonika RUTM11 Wi-Fi 5",
+    "description": "● Порти: 1 x 10/100/1000 Base-T WAN, 3 x 10/100/1000 Base-T LAN;● VPN, включаючи Tailscale, OpenVPN, IPsec, ZeroTier та інші;● Протоколи M2M, включаючи MQTT, Modbus, DNP3, DLMS;● -40 &deg;C - +75 &deg;C, IP30;● DC 9-50В",
+    "features": [
+      "Живлення від PoE-in: Можливість живлення через порт LAN1, несумісний зі стандартами IEEE802.3af, 802.3at та 802.3bt, режим B, 9 - 50 В постій",
+      "Живлення: 9 – 50В DC",
+      "Потужність споживання: 12.3 Вт",
+      "IP30",
+      "Wi-Fi",
+      "PoE"
+    ],
+    "image": "https://viatec.ua/upload/2/rutm11.webp",
+    "images": [
+      "https://viatec.ua/upload/2/rutm11.webp"
+    ],
+    "available": true,
+    "price": 20878.0,
     "source_supplier": "viatec"
   },
   {
@@ -174340,25 +174802,49 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-14664",
-    "sku": "99-00021698",
+    "id": "viatec-14971",
+    "sku": "99-00022245",
     "category": "Мережеве обладнання",
     "subcategory": "",
     "brand": "Tp-link",
     "name": "Wi-Fi роутер",
-    "model": "TP-LINK TLWR 841N Wi-Fi 4",
-    "description": "● Wi-Fi 4 IEEE 802.11n/b/g 2.4 ГГц;● N300 2.4 ГГц: 300 Мбіт/с (802.11n);● 1&times;100М порт WAN, 4&times;100М порту LAN;● Живлення 9 В 0.6 А",
+    "model": "TP-LINK ARCHER A6",
+    "description": "● Wi-Fi 5: 2,4 ГГц: до 400 Мбіт/с (802.11n); 5 ГГц: до 867 Мбіт/с (802.11ac);● Шифрування WiFi: &nbsp; &nbsp;WPA; WPA2; WPA3; WPA/WPA2-Enterprise (802.1x);● Мережева безпека: Міжмережевий екран SPI; Контроль доступу; Прив'язка IP- та MAC-адрес; Шлюз прикладного рівня;● Живлення: 12 В ⎓ 1 А",
     "features": [
-      "Живлення: 9ВDC/0.6A",
+      "Живлення: 12 В 1 А",
       "Wi-Fi",
-      "33 мм"
+      "WiFi",
+      "32 мм"
     ],
-    "image": "https://viatec.ua/upload/images/prod/2024-08/WR841N.webp",
+    "image": "https://viatec.ua/upload/images/prod/2024-10/TP-LINKArcherA6.webp",
     "images": [
-      "https://viatec.ua/upload/images/prod/2024-08/WR841N.webp"
+      "https://viatec.ua/upload/images/prod/2024-10/TP-LINKArcherA6.webp"
     ],
     "available": true,
-    "price": 850.0,
+    "price": 1859.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-15365",
+    "sku": "99-00022757",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Tp-link",
+    "name": "Wi-Fi роутер",
+    "model": "TP-Link ARCHER C64 Wi-Fi 5",
+    "description": "● Wi-Fi 5 IEEE 802.11ac/n/a 5 ГГц, IEEE 802.11n/b/g 2.4 ГГц;● AC1200 5 ГГц: 867 Мбіт/с (802.11ac), 2,4 ГГц: 400 Мбіт/с (802.11n);● 4 порти LAN 10/100/1000 Мбіт/с/, 1 пора WAN 10/100/1000 Мбіт/с;● Живлення 12 В 1 А",
+    "features": [
+      "Живлення: 12ВDC/1A",
+      "Wi-Fi",
+      "WiFi",
+      "27,9 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-11/archer-c64.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-11/archer-c64.webp"
+    ],
+    "available": true,
+    "price": 1760.0,
     "source_supplier": "viatec"
   },
   {
@@ -174381,6 +174867,31 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 2999.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-16280",
+    "sku": "99-00024478",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Tp-link",
+    "name": "Комутатор 16 портів некерований",
+    "model": "TP-LINK TL-SG1016",
+    "description": "● Порти: 16x RJ45 (1000M);● Живлення: AC 100 - 240В;● Робоча температура: 0&ordm; - + 40&ordm;C;● 440x180x44 мм",
+    "features": [
+      "Живлення: 220В",
+      "Потужність споживання: 10.24 Вт",
+      "Швидкість пересилання пакетів: 23.8 Мпакет/с",
+      "Мережеві стандарти: IEEE 802i, IEEE 802.3u, IEEE 802.3ab, IEEE 802.3x, IEEE 802.1p",
+      "44 мм",
+      "24 Вт"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2025-02/TL-SG1016.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2025-02/TL-SG1016.webp"
+    ],
+    "available": true,
+    "price": 3800.0,
     "source_supplier": "viatec"
   },
   {
@@ -174546,51 +175057,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 850.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-17314",
-    "sku": "99-10025353",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Trinix",
-    "name": "Блок розеток",
-    "model": "Trinix TRX-PDU/8M-16А Black",
-    "description": "● Форм-фактор 1U 19\";● Номінальна напруга AC 220 В, 16 А;● Кількість портів 8 ;● Кабель має довжину 1.8 м;● Розміри 482 х 43 х 43 мм",
-    "features": [
-      "43 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2025-05/trx-pdu-8m-16a-bla.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2025-05/trx-pdu-8m-16a-bla.webp"
-    ],
-    "available": true,
-    "price": 993.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-18250",
-    "sku": "99-10026935",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Ubiquiti",
-    "name": "Точка доступу",
-    "model": "Ubiquiti U7 Lite (U7-Lite) Wi-Fi 7",
-    "description": "● Кількість LAN-портів (RJ-45) 1;● Швидкість LAN портів 2,5 Гбіт/с;● Призначення внутрішні стандарт Wi-Fi 802.11be;● Конструкція антен внутрішні ;● Частота роботи Wi-Fi 5 ГГц + 2.4 ГГц (двохдіапазонний) ;● Підтримка PoE-in",
-    "features": [
-      "Живлення: PoE",
-      "Потужність споживання: 13 Вт",
-      "Wi-Fi",
-      "PoE",
-      "WiFi",
-      "33 мм"
-    ],
-    "image": "https://viatec.ua/upload/2/ubiquiti-u7-lite.webp",
-    "images": [
-      "https://viatec.ua/upload/2/ubiquiti-u7-lite.webp"
-    ],
-    "available": true,
-    "price": 6186.0,
     "source_supplier": "viatec"
   },
   {
@@ -174940,24 +175406,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "yugtorg-19684",
-    "sku": "PCV-V-E520",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "VEGGIEG",
-    "name": "Патч-корд литий VEGGIEG, CCA, UTP, RJ45, Cat.5e, 25m, сірий",
-    "model": "PCV-V-E520",
-    "description": "Технічні характеристики Патч-корд литий VEGGIEG Тип матеріалу: біметал (CCA) Коннектори: RJ45 Тип категорії кабелю: 5Е Довжина: 25 м Сірий колір",
-    "features": [],
-    "image": "https://b2b.yugtorg.com/image/data/19684.png",
-    "images": [
-      "https://b2b.yugtorg.com/image/data/19684.png"
-    ],
-    "available": true,
-    "price": 428.0,
-    "source_supplier": "yugtorg"
-  },
-  {
     "id": "yugtorg-19678",
     "sku": "PCV-V-E514",
     "category": "Мережеве обладнання",
@@ -175086,9 +175534,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33505.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33505.png",
-      "https://b2b.yugtorg.com/image/data/33505_3.png",
       "https://b2b.yugtorg.com/image/data/33505_1.png",
-      "https://b2b.yugtorg.com/image/data/33505_2.png"
+      "https://b2b.yugtorg.com/image/data/33505_2.png",
+      "https://b2b.yugtorg.com/image/data/33505_3.png"
     ],
     "available": true,
     "price": 1230.0,
@@ -175579,8 +176027,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26568.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26568.png",
-      "https://b2b.yugtorg.com/image/data/26568_1.png",
-      "https://b2b.yugtorg.com/image/data/26568_2.png"
+      "https://b2b.yugtorg.com/image/data/26568_2.png",
+      "https://b2b.yugtorg.com/image/data/26568_1.png"
     ],
     "available": true,
     "price": 3189.0,
@@ -175666,9 +176114,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/26498.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/26498.png",
-      "https://b2b.yugtorg.com/image/data/26498_1.png",
+      "https://b2b.yugtorg.com/image/data/26498_3.png",
       "https://b2b.yugtorg.com/image/data/26498_2.png",
-      "https://b2b.yugtorg.com/image/data/26498_3.png"
+      "https://b2b.yugtorg.com/image/data/26498_1.png"
     ],
     "available": true,
     "price": 3450.0,
@@ -175948,8 +176396,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/34969.png",
       "https://b2b.yugtorg.com/image/data/34969_2.png",
-      "https://b2b.yugtorg.com/image/data/34969_1.png",
-      "https://b2b.yugtorg.com/image/data/34969_3.png"
+      "https://b2b.yugtorg.com/image/data/34969_3.png",
+      "https://b2b.yugtorg.com/image/data/34969_1.png"
     ],
     "available": true,
     "price": 234.0,
@@ -176659,8 +177107,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/22654.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/22654.png",
-      "https://b2b.yugtorg.com/image/data/22654_1.png",
-      "https://b2b.yugtorg.com/image/data/22654_2.png"
+      "https://b2b.yugtorg.com/image/data/22654_2.png",
+      "https://b2b.yugtorg.com/image/data/22654_1.png"
     ],
     "available": true,
     "price": 368.0,
@@ -176754,8 +177202,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/24062.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/24062.png",
-      "https://b2b.yugtorg.com/image/data/24062_1.png",
-      "https://b2b.yugtorg.com/image/data/24062_2.png"
+      "https://b2b.yugtorg.com/image/data/24062_2.png",
+      "https://b2b.yugtorg.com/image/data/24062_1.png"
     ],
     "available": true,
     "price": 1150.0,
@@ -176804,8 +177252,8 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/24109.png",
       "https://b2b.yugtorg.com/image/data/24109_1.png",
       "https://b2b.yugtorg.com/image/data/24109_2.png",
-      "https://b2b.yugtorg.com/image/data/24109_3.png",
-      "https://b2b.yugtorg.com/image/data/24109_4.png"
+      "https://b2b.yugtorg.com/image/data/24109_4.png",
+      "https://b2b.yugtorg.com/image/data/24109_3.png"
     ],
     "available": true,
     "price": 1600.0,
@@ -178413,6 +178861,24 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
+    "id": "viatec-6529",
+    "sku": "99-00006968",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "19\", 1U, чорна",
+    "model": "Заглушка",
+    "description": "Заглушка&nbsp;&nbsp;19&quot;,&nbsp;1U,&nbsp;чорна",
+    "features": [],
+    "image": "https://viatec.ua/upload/images/prod/patch1.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/patch1.webp"
+    ],
+    "available": true,
+    "price": 176.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-20851",
     "sku": "99-10035554",
     "category": "Мережеве обладнання",
@@ -178435,31 +178901,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 881.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-22178",
-    "sku": "99-10038382",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "POE спліттер",
-    "model": "802.3at (30Вт) водонепроникний пасивний",
-    "description": "● Підтримуваний стандарт: IEEE 802.3at;● Максимальна потужність: 30Вт;● Напруга: 12 V;● Порти Fast Ethernet: 10/100 Мбіт/с;● Діаметр штекера живлення: 5,5/2,1 мм;● Довжина: 130мм",
-    "features": [
-      "Живлення: 5,5 / 2,1 мм",
-      "Споживана потужність PoE: 30 Вт",
-      "POE",
-      "2,1 мм",
-      "130мм",
-      "30Вт"
-    ],
-    "image": "https://viatec.ua/upload/2/poesplttr1212.webp",
-    "images": [
-      "https://viatec.ua/upload/2/poesplttr1212.webp"
-    ],
-    "available": true,
-    "price": 160.0,
     "source_supplier": "viatec"
   },
   {
@@ -178546,24 +178987,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 182.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-22220",
-    "sku": "99-10039015",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Блок розеток",
-    "model": "19\" 1U 8 розеток з вимикачем",
-    "description": "● Форм-фактор 1U 19\";● Номінальна напруга AC 220 В, 16 А;● Кількість портів 8 ;● Кабель має довжину 1.8 м",
-    "features": [],
-    "image": "https://viatec.ua/upload/2/block-rozt191uu.webp",
-    "images": [
-      "https://viatec.ua/upload/2/block-rozt191uu.webp"
-    ],
-    "available": true,
-    "price": 1051.0,
     "source_supplier": "viatec"
   },
   {
@@ -178828,24 +179251,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-8199",
-    "sku": "99-00010360",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Патч-панель",
-    "model": "19″ 24xRJ-45 FTP кат. 5e",
-    "description": "Патч-панель категорії 5е має 24 роз&#39;єми RJ-45. Призначена для комутації між пасивним та активним обладнанням, комп&#39;ютерами, є відмінним рішенням для упорядкування слаботочних систем.",
-    "features": [],
-    "image": "https://viatec.ua/upload/images/prod/24xRJ-45_FTP.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/24xRJ-45_FTP.webp"
-    ],
-    "available": true,
-    "price": 2566.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-11466",
     "sku": "99-00016416",
     "category": "Мережеве обладнання",
@@ -178905,6 +179310,27 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 2058.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-8205",
+    "sku": "99-00010359",
+    "category": "Мережеве обладнання",
+    "subcategory": "",
+    "brand": "Інший виробник",
+    "name": "Полиця 4 точки кріплення, перфорована, т.м.1.5мм, чорна",
+    "model": "19\" 400мм",
+    "description": "Полиця 19&quot; 4 точки кріпл., 400мм глиб., перфорована, т.м.1.5мм, чорна",
+    "features": [
+      "1.5мм",
+      "400мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/UA-SH4-400B.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/UA-SH4-400B.webp"
+    ],
+    "available": true,
+    "price": 1334.0,
     "source_supplier": "viatec"
   },
   {
@@ -179352,26 +179778,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 3183.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-19112",
-    "sku": "99-10028837",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Шафа телекомунікаційна",
-    "model": "IPCOM СН-12U-060х045-ДС-7035",
-    "description": "● Висота, U 12;● Ширина, мм 600;● Глибина, мм 450;● Крок регулювання монтажних стійок, мм 20;● Кут відкриття дверей 180&deg;;● Колір світло-сірий (RAL 7035);● Ступінь захисту IP20;● Макс. Стат. навантаження 120 кг",
-    "features": [
-      "IP20"
-    ],
-    "image": "https://viatec.ua/upload/2/U0609697_big.webp",
-    "images": [
-      "https://viatec.ua/upload/2/U0609697_big.webp"
-    ],
-    "available": true,
-    "price": 6843.0,
     "source_supplier": "viatec"
   },
   {
@@ -180256,27 +180662,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-19269",
-    "sku": "99-10029102",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "Atis",
-    "name": "Кнопка виходу безконтактна",
-    "model": "ATIS Exit-K6w",
-    "description": "● Спосіб натискання &nbsp; &nbsp;безконтактний;● Контакти &nbsp; &nbsp;NO/NC/COM;● Максимальний струм навантаження, А &nbsp; &nbsp;2;● Індикація &nbsp; &nbsp;світлова;● Функціональні особливості &nbsp; &nbsp;підсвічування кнопок;● Напруга живлення / джерело живлення &nbsp; &nbsp;DC 12 В;● Матеріал &nbsp; &nbsp;металевий сплав;● Колір &nbsp; &nbsp;срібло;● Робоча температура, &deg;C &nbsp; &nbsp;-10 ~ +50;● Розміри, мм &nbsp; &nbsp;78 x 32 x 23,&nbsp;",
-    "features": [
-      "Номінал струму: 2А при 12В",
-      "23 мм"
-    ],
-    "image": "https://viatec.ua/upload/2/atis-exit-k6w-dly.webp",
-    "images": [
-      "https://viatec.ua/upload/2/atis-exit-k6w-dly.webp"
-    ],
-    "available": true,
-    "price": 846.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-5808",
     "sku": "99-00007103",
     "category": "Системи контролю доступу",
@@ -180809,31 +181194,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 6706.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-13643",
-    "sku": "99-00020116",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "CISA",
-    "name": "Замок електромеханічний",
-    "model": "CISA 1.16215.35 (без планки, без серцивини)",
-    "description": "● корпус із оцинкованої сталі;● лицьова планка з нержавіючої сталі;● нікельовані засувки та ригель;● реверсна клямка;● вихід ригеля 29мм;● виліт засувок регулюється від 10мм до 16.5мм;● сторона відкривання &ndash; універсальна;● BackSet (відстань від торцевої планки замка до центру замкової свердловини) 35 мм",
-    "features": [
-      "Живлення: сила струму 3.1; живлення через трансформатор з характеристиками: 15ВТ-12V",
-      "29мм",
-      "10мм",
-      "16.5мм",
-      "35 мм",
-      "15ВТ"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-06/CISA11621525.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-06/CISA11621525.webp"
-    ],
-    "available": true,
-    "price": 3793.0,
     "source_supplier": "viatec"
   },
   {
@@ -183146,28 +183506,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-4306",
-    "sku": "99-00002769",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "Термінал розпізнавання обличчя",
-    "model": "Hikvision DS-K1T642M",
-    "description": "&bull; Дисплей 4.3 дюймів, сенсорний;&bull; Подвійна камера 2МП;&bull; Розблокування за розпізнаванням обличчя та картою доступу, QR кодом;&bull; Карти доступу Mifare;&bull; 6000 обличь\\ 10 000 карт доступу\\ 150 000 подій;&bull; попередження про носіння маски для обличчя; підтримує 6 статусів відвідуваності, включаючи реєстрацію, виписку, вхід, вихід, понаднормовий вхід, понаднормовий вихід ;&bull; Клас захисту відсутній (використання в приміщенні)&nbsp;",
-    "features": [
-      "Живлення: DC 12В/2А",
-      "2МП",
-      "20 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/DS-K1T642M.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/DS-K1T642M.jpg"
-    ],
-    "available": true,
-    "price": 21569.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-22652",
     "sku": "99-00006079",
     "category": "Системи контролю доступу",
@@ -183559,6 +183897,27 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
+    "id": "viatec-13467",
+    "sku": "99-00019203",
+    "category": "Системи контролю доступу",
+    "subcategory": "",
+    "brand": "Ryobi",
+    "name": "Дотягувач",
+    "model": "RYOBI 2000 DS-2055V GREY_ANTHRACITE BC STD_HO_ARM EN_3/4/5",
+    "description": "● Дотягувач дверей RYOBI&reg; серії 2000 модель DS-2055 STD_HO (Японія) накладного типу &ndash; призначений для керування зовнішніми та внутрішніми дверима;● Повністю контролює весь цикл зачинення дверей з роздільно регульованими швидкістями початкового та кінцевого зачинення (прихлопу);● Має регульовану функцію BackCheck (вітрове гальмо), яка затримує відчинення дверей після кута 70-80&deg;, що дозволяє уникнути пошкодження дверей, фурнітури, стін;● У комплекті тяга із фіксацією відчіненого положення дверей. При відкритті дверей до встановленого кута дотягувач працює як завжди, автоматично зачиняючи двері. При відкритті ширше, двері фіксуються у відкритому положенні;● Корпус виготовлений за технологією лиття алюмінію під високим тиском;● Декоративна пластикова кришка у комплекті;● Внутрішній механізм - шестерно-рейкового типу (Rack&amp;Pinion), встановлений на якісних шарикопідшипниках;● Колір обробки - фарба сірий антрацит;● Клас 3/4/5, згідно EN1154, при встановленні із стандартною тягою, в залежності від місця монтажу;● Регулювання початкової та кінцевої швидкостей зачинення;● Ресурс експлуатації 1 000 000 циклів.",
+    "features": [
+      "1250 мм",
+      "49 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2024-06/5/03.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2024-06/5/03.webp"
+    ],
+    "available": true,
+    "price": 4014.0,
+    "source_supplier": "viatec"
+  },
+  {
     "id": "viatec-13481",
     "sku": "99-00019211",
     "category": "Системи контролю доступу",
@@ -183595,6 +183954,27 @@ window.ALTCAM_CATALOG = [
     "image": "https://viatec.ua/upload/images/prod/2023-03/RYOBI%C2%A09900%C2%A09903.webp",
     "images": [
       "https://viatec.ua/upload/images/prod/2023-03/RYOBI%C2%A09900%C2%A09903.webp"
+    ],
+    "available": true,
+    "price": 1453.0,
+    "source_supplier": "viatec"
+  },
+  {
+    "id": "viatec-9254",
+    "sku": "99-00012849",
+    "category": "Системи контролю доступу",
+    "subcategory": "",
+    "brand": "Ryobi",
+    "name": "Дотягувач",
+    "model": "RYOBI *9900 9903 SILVER",
+    "description": "Дотягувач дверей RYOBI&reg; 9903 STD (Японія) накладного типу &ndash; призначений для керування внутрішніми та легкими зовнішніми дверима. Повністю контролює весь цикл зачинення дверей з роздільно регульованими швидкістями початкового та кінцевого зачинення (прихлопу). Корпус виготовлений за технологією лиття алюмінію під високим тиском. Внутрішній механізм - шестерно-рейкового типу (Rack&amp;Pinion). У разі монтажу доводчика по 3 класу, двері максимально відчиняються на 120&deg;. Максимальна вага дверей 65кг. Максимальна ширина дверей 965мм.",
+    "features": [
+      "965мм",
+      "965 мм"
+    ],
+    "image": "https://viatec.ua/upload/images/prod/2023-03/RYOBI%C2%A09900%C2%A09903_SILVER.webp",
+    "images": [
+      "https://viatec.ua/upload/images/prod/2023-03/RYOBI%C2%A09900%C2%A09903_SILVER.webp"
     ],
     "available": true,
     "price": 1453.0,
@@ -183955,27 +184335,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 3370.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-9299",
-    "sku": "99-00012889",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "Ryobi",
-    "name": "Дотягувач",
-    "model": "RYOBI D-2055V BLACK BC UNIV_ARM",
-    "description": "Дотягувач дверей RYOBI&reg; серії 2000 модель D-2055 UNIV (Японія) накладного типу &ndash; призначений для керування зовнішніми та внутрішніми дверима. Повністю контролює весь цикл зачинення дверей з роздільно регульованими швидкістями початкового та кінцевого зачинення (прихлопу). Можліве встановлення зі сторони зачинення дверей на дверну стулку з використанням кронштейну паралельної тяги (4 клас). Має регульовану функцію BackCheck (вітрове гальмо), яка затримує відчинення дверей після кута 70-80&deg;, що дозволяє уникнути пошкодження дверей, фурнітури, стін. Клас 3/4/5, згідно EN1154, при встановленні із стандартною тягою, в залежності від місця монтажу. При встановленні з паралелною тягою відповідає 4 класу. Можливість застосовувати у протипожежних дверях з межею вогнестійкості 60хв. Максимальна вага дверей до 100кг, Максимальна ширина дверей 1250мм.",
-    "features": [
-      "1250мм",
-      "1250 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2023-03/D-2055V_BLACK_BC_UNIV_ARM.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2023-03/D-2055V_BLACK_BC_UNIV_ARM.webp"
-    ],
-    "available": true,
-    "price": 3487.0,
     "source_supplier": "viatec"
   },
   {
@@ -185936,8 +186295,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/33943.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/33943.png",
-      "https://b2b.yugtorg.com/image/data/33943_2.png",
       "https://b2b.yugtorg.com/image/data/33943_3.png",
+      "https://b2b.yugtorg.com/image/data/33943_2.png",
       "https://b2b.yugtorg.com/image/data/33943_1.png"
     ],
     "available": true,
@@ -186039,8 +186398,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17119.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17119.png",
-      "https://b2b.yugtorg.com/image/data/17119_3.png",
       "https://b2b.yugtorg.com/image/data/17119_1.png",
+      "https://b2b.yugtorg.com/image/data/17119_3.png",
       "https://b2b.yugtorg.com/image/data/17119_2.png"
     ],
     "available": true,
@@ -186078,9 +186437,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/17145.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/17145.png",
-      "https://b2b.yugtorg.com/image/data/17145_3.png",
+      "https://b2b.yugtorg.com/image/data/17145_1.png",
       "https://b2b.yugtorg.com/image/data/17145_2.png",
-      "https://b2b.yugtorg.com/image/data/17145_1.png"
+      "https://b2b.yugtorg.com/image/data/17145_3.png"
     ],
     "available": true,
     "price": 274.0,
@@ -186099,10 +186458,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31085.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31085.png",
-      "https://b2b.yugtorg.com/image/data/31085_1.png",
+      "https://b2b.yugtorg.com/image/data/31085_4.png",
       "https://b2b.yugtorg.com/image/data/31085_2.png",
-      "https://b2b.yugtorg.com/image/data/31085_3.png",
-      "https://b2b.yugtorg.com/image/data/31085_4.png"
+      "https://b2b.yugtorg.com/image/data/31085_1.png",
+      "https://b2b.yugtorg.com/image/data/31085_3.png"
     ],
     "available": true,
     "price": 878.0,
@@ -186123,9 +186482,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31087.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31087.png",
-      "https://b2b.yugtorg.com/image/data/31087_1.png",
+      "https://b2b.yugtorg.com/image/data/31087_3.png",
       "https://b2b.yugtorg.com/image/data/31087_2.png",
-      "https://b2b.yugtorg.com/image/data/31087_3.png"
+      "https://b2b.yugtorg.com/image/data/31087_1.png"
     ],
     "available": true,
     "price": 908.0,
@@ -186146,10 +186505,10 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31088.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31088.png",
+      "https://b2b.yugtorg.com/image/data/31088_3.png",
       "https://b2b.yugtorg.com/image/data/31088_2.png",
-      "https://b2b.yugtorg.com/image/data/31088_4.png",
       "https://b2b.yugtorg.com/image/data/31088_1.png",
-      "https://b2b.yugtorg.com/image/data/31088_3.png"
+      "https://b2b.yugtorg.com/image/data/31088_4.png"
     ],
     "available": true,
     "price": 936.0,
@@ -186550,8 +186909,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/31275.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/31275.png",
-      "https://b2b.yugtorg.com/image/data/31275_2.png",
-      "https://b2b.yugtorg.com/image/data/31275_1.png"
+      "https://b2b.yugtorg.com/image/data/31275_1.png",
+      "https://b2b.yugtorg.com/image/data/31275_2.png"
     ],
     "available": true,
     "price": 164.0,
@@ -187612,28 +187971,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-4686",
-    "sku": "99-00005286",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "Yli Electronic",
-    "name": "Контактна кнопка виходу",
-    "model": "Yli Electronic PBK-810B (метал)",
-    "description": "Кнопка виходу, врізна, NO / NC / COM, нержавіюча, макс. напруга і струм комутації 36В / 3A, 500000 спрацьовувань, 86х50х20мм. Підходить монтажна коробка: MBB-811B-M.",
-    "features": [
-      "Вхідна напруга: 36В DC",
-      "Номінал струму: 3А",
-      "Матеріал: нержавіюча сталь"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/knopka-vykhoda-yli-electronic-pbk-810b-120002.jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/knopka-vykhoda-yli-electronic-pbk-810b-120002.jpg"
-    ],
-    "available": true,
-    "price": 423.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-5065",
     "sku": "99-00005931",
     "category": "Системи контролю доступу",
@@ -188393,29 +188730,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-4725",
-    "sku": "99-00005216",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "Yli Electronic",
-    "name": "Ригельний замок на скляні двері без рами",
-    "model": "YB-500U(LED)",
-    "description": "Накладний електроригельний замок з нержавіючої сталі з підсвічуванням, для установки на скляні двері без рами, сила утримання 1000кг. Нормально відкритий (NO). Максимальна відстань спрацювання 8мм. Робочий струм: 960мА, в режимі очікування: 180мА. Живлення 12В. Розміри 150x40x37мм.",
-    "features": [
-      "Без живлення: відкрит",
-      "Живлення: DC 12 В 800мА",
-      "8мм",
-      "13 мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/YB-500U(LED).jpg",
-    "images": [
-      "https://viatec.ua/upload/images/prod/YB-500U(LED).jpg"
-    ],
-    "available": true,
-    "price": 3036.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-4739",
     "sku": "99-00005399",
     "category": "Системи контролю доступу",
@@ -188499,8 +188813,8 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/30134.png",
       "https://b2b.yugtorg.com/image/data/30134_3.png",
-      "https://b2b.yugtorg.com/image/data/30134_2.png",
-      "https://b2b.yugtorg.com/image/data/30134_1.png"
+      "https://b2b.yugtorg.com/image/data/30134_1.png",
+      "https://b2b.yugtorg.com/image/data/30134_2.png"
     ],
     "available": true,
     "price": 1989.0,
@@ -188655,8 +188969,8 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/27288.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/27288.png",
-      "https://b2b.yugtorg.com/image/data/27288_1.png",
-      "https://b2b.yugtorg.com/image/data/27288_2.png"
+      "https://b2b.yugtorg.com/image/data/27288_2.png",
+      "https://b2b.yugtorg.com/image/data/27288_1.png"
     ],
     "available": true,
     "price": 819.0,
@@ -188739,9 +189053,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30126.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30126.png",
-      "https://b2b.yugtorg.com/image/data/30126_3.png",
       "https://b2b.yugtorg.com/image/data/30126_2.png",
-      "https://b2b.yugtorg.com/image/data/30126_1.png"
+      "https://b2b.yugtorg.com/image/data/30126_1.png",
+      "https://b2b.yugtorg.com/image/data/30126_3.png"
     ],
     "available": true,
     "price": 8400.0,
@@ -188761,9 +189075,9 @@ window.ALTCAM_CATALOG = [
     "images": [
       "https://b2b.yugtorg.com/image/data/21309.png",
       "https://b2b.yugtorg.com/image/data/21309_3.png",
-      "https://b2b.yugtorg.com/image/data/21309_4.png",
       "https://b2b.yugtorg.com/image/data/21309_2.png",
-      "https://b2b.yugtorg.com/image/data/21309_1.png"
+      "https://b2b.yugtorg.com/image/data/21309_1.png",
+      "https://b2b.yugtorg.com/image/data/21309_4.png"
     ],
     "available": true,
     "price": 8400.0,
@@ -188782,9 +189096,9 @@ window.ALTCAM_CATALOG = [
     "image": "https://b2b.yugtorg.com/image/data/30123.png",
     "images": [
       "https://b2b.yugtorg.com/image/data/30123.png",
+      "https://b2b.yugtorg.com/image/data/30123_3.png",
       "https://b2b.yugtorg.com/image/data/30123_2.png",
-      "https://b2b.yugtorg.com/image/data/30123_1.png",
-      "https://b2b.yugtorg.com/image/data/30123_3.png"
+      "https://b2b.yugtorg.com/image/data/30123_1.png"
     ],
     "available": true,
     "price": 4305.0,
@@ -189989,28 +190303,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 22.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-17729",
-    "sku": "99-00023593",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "Інший виробник",
-    "name": "Комплект інфрачервоних фотоелементів",
-    "model": "Came DIR10",
-    "description": "● Максимальна дальність дії: 10 м;● Максимально комутований струм при 24В: 500 мА;● Живлення: AC/DC 12/24V; ● Споживання: 60 мА;● Клас захисту: IP54; ● Діапазон температур: - 20&deg;C - +55&deg;C; ● Матеріал: ABS-пластик, полікарбонат; ● Розміри: 46 x 108 x 23 мм",
-    "features": [
-      "Живлення: AC/DC 12/24V 60 мА",
-      "IP54",
-      "23 мм"
-    ],
-    "image": "https://viatec.ua/upload/2/fotoelementov-dir1.webp",
-    "images": [
-      "https://viatec.ua/upload/2/fotoelementov-dir1.webp"
-    ],
-    "available": true,
-    "price": 2152.0,
     "source_supplier": "viatec"
   },
   {
