@@ -27527,6 +27527,120 @@
           "id": "122146005297226993",
           "post_id": "962902993572061_122146005321226993"
         }
+      },
+      "telegram": {
+        "published_at": "2026-12-09T01:29:07.126440+00:00",
+        "result": {
+          "photo": {
+            "ok": true,
+            "result": {
+              "message_id": 326,
+              "sender_chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "date": 1796779747,
+              "photo": [
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAUZrGK7i-SuNEh83szM5ytRmXwYtkAAC0CprG8_CwUh_q6P3lHTNWQEAAwIAA3MAAz0E",
+                  "file_unique_id": "AQAD0CprG8_CwUh4",
+                  "file_size": 2050,
+                  "width": 72,
+                  "height": 90
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAUZrGK7i-SuNEh83szM5ytRmXwYtkAAC0CprG8_CwUh_q6P3lHTNWQEAAwIAA20AAz0E",
+                  "file_unique_id": "AQAD0CprG8_CwUhy",
+                  "file_size": 31614,
+                  "width": 256,
+                  "height": 320
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAUZrGK7i-SuNEh83szM5ytRmXwYtkAAC0CprG8_CwUh_q6P3lHTNWQEAAwIAA3gAAz0E",
+                  "file_unique_id": "AQAD0CprG8_CwUh9",
+                  "file_size": 132448,
+                  "width": 640,
+                  "height": 800
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAUZrGK7i-SuNEh83szM5ytRmXwYtkAAC0CprG8_CwUh_q6P3lHTNWQEAAwIAA3kAAz0E",
+                  "file_unique_id": "AQAD0CprG8_CwUh-",
+                  "file_size": 265940,
+                  "width": 1024,
+                  "height": 1280
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAUZrGK7i-SuNEh83szM5ytRmXwYtkAAC0CprG8_CwUh_q6P3lHTNWQEAAwIAA3cAAz0E",
+                  "file_unique_id": "AQAD0CprG8_CwUh8",
+                  "file_size": 275869,
+                  "width": 1080,
+                  "height": 1350
+                }
+              ],
+              "caption": "🔌 Потрібно підключити мережеве обладнання через оптоволокно?\n\nMikroTik S-35LC20D / S-3553LC20D — комплект SFP-модулів Rx/Tx для оптичного мережевого з’єднання.\n\nОсновне:\n\nкомплект із 2 SFP-модулів\nробота в парі Rx / Tx\nшвидкість передачі даних — 1,25 Гбіт/с\nмодель — S-35LC20D / S-3553LC20D\n\nПотрібно перевірити сумісність із вашим комутатором, маршрутизатором або іншим мережевим обладнанням? Напишіть «SFP» у повідомлення ALT-CAM Security UA — допоможемо підібрати потрібний варіант.\n\n🌐 https://alt-cam.net.ua\n\n#ALTCAM #ALTCAMSecurityUA #MikroTik #SFP #Оптоволокно #МережевеОбладнання #ОптичнаМережа #Телекомунікації\n\n🤖 https://t.me/AltCamSecurityUaBot",
+              "caption_entities": [
+                {
+                  "offset": 491,
+                  "length": 22,
+                  "type": "url"
+                },
+                {
+                  "offset": 515,
+                  "length": 7,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 523,
+                  "length": 17,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 541,
+                  "length": 9,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 551,
+                  "length": 4,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 556,
+                  "length": 12,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 569,
+                  "length": 19,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 589,
+                  "length": 14,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 604,
+                  "length": 16,
+                  "type": "hashtag"
+                },
+                {
+                  "offset": 625,
+                  "length": 32,
+                  "type": "url"
+                }
+              ]
+            }
+          }
+        }
       }
     }
   }
