@@ -88,6 +88,16 @@ const payload = catalogPayload(data);
 const compact = payload.script;
 await fs.writeFile(path.join(out,'data',payload.file),payload.descriptions);
 await fs.writeFile(path.join(out, 'catalog-data.js'), compact);
+await fs.writeFile(path.join(out,'data',payload.fullFile),compact);
+await fs.writeFile(path.join(out,'data',payload.previewFile),payload.preview);
+const catalogPage=path.join(out,'catalog.html');
+const catalogHtml=await fs.readFile(catalogPage,'utf8');
+const storefront=await fs.readFile(path.join(out,'catalog.js'));
+const storefrontName=`catalog-${createHash('sha256').update(storefront).digest('hex').slice(0,12)}.js`;
+await fs.writeFile(path.join(out,storefrontName),storefront);
+await fs.writeFile(catalogPage,catalogHtml
+  .replace(/src="catalog-data\.js\?[^"]+"/,`src="data/${payload.previewFile}"`)
+  .replace(/src="catalog\.js\?[^"]+"/,`src="${storefrontName}"`));
 await fs.mkdir(path.join(out, 'admin'), { recursive: true });
 const admin = await fs.readFile('admin.html', 'utf8');
 await fs.writeFile(path.join(out, 'admin/index.html'), admin.replace('<head>', '<head><base href="../">'));
@@ -121,4 +131,17 @@ async function finalizeContacts(directory) {
   }
 }
 await finalizeContacts(out);
+// This 24 KB stylesheet group is specific to the catalog entry. Inlining
+// removes three render-blocking requests without a flash of unstyled content.
+const paintCss = ['catalog.css', 'service-prices.css', 'regional-links.css'];
+let catalogFirstPaint = await fs.readFile(catalogPage, 'utf8');
+for (const name of paintCss) {
+  const css = await fs.readFile(path.join(out, name), 'utf8');
+  if (/<\/style|@import\b/i.test(css)) throw new Error(`Unexpected inline CSS asset: ${name}`);
+  const quotedName = name.replaceAll('.', '\\.');
+  const tag = new RegExp(`<link rel="stylesheet" href="/?${quotedName}(?:\\?[^"]*)?">`);
+  if (!tag.test(catalogFirstPaint)) throw new Error(`Missing catalog stylesheet: ${name}`);
+  catalogFirstPaint = catalogFirstPaint.replace(tag, () => `<style data-catalog-css="${name}">${css}</style>`);
+}
+await fs.writeFile(catalogPage, catalogFirstPaint);
 console.log(`Catalog: ${Buffer.byteLength(source)} → ${Buffer.byteLength(compact)} bytes; ${data.length} products preserved`);
