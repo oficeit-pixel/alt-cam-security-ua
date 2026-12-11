@@ -173,7 +173,9 @@ function renderProducts(){
   grid.hidden=false;grid.removeAttribute('aria-busy');
   renderCategoryIntro();
   const query=search.value.trim().toLowerCase();
-  let list=fullCatalogReady?products.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||textOf(item).includes(query))&&matchesAdvanced(item)):products;
+  const codeQuery=/^(\d{3})[-–— ]?(\d{3})$/.exec(query);
+  const publicCode=codeQuery?codeQuery[1]+'-'+codeQuery[2]:'';
+  let list=fullCatalogReady?products.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||(publicCode&&internalCode(item)===publicCode)||textOf(item).includes(query))&&matchesAdvanced(item)):products;
   if(sort.value==='name')list.sort((a,b)=>compareUkrainian(clean(`${a.name} ${a.model||''}`),clean(`${b.name} ${b.model||''}`)));
   else if(sort.value==='price-asc')list.sort((a,b)=>(Number(publicPrices[a.id]||a.price)||Infinity)-(Number(publicPrices[b.id]||b.price)||Infinity));
   else if(sort.value==='price-desc')list.sort((a,b)=>(Number(publicPrices[b.id]||b.price)||0)-(Number(publicPrices[a.id]||a.price)||0));
