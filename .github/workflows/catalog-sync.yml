@@ -7,6 +7,11 @@ on:
 
 permissions:
   contents: write
+  actions: write
+
+concurrency:
+  group: catalog-sync-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -16,6 +21,8 @@ jobs:
       GOOGLE_CONTACTS_SPREADSHEET_ID: 1xWC-Ma6iUOKvAaMFnnT_CtHsVpG0gez79jQA-HVEQnc
     steps:
       - uses: actions/checkout@v4
+      - name: Check catalog deployment recovery
+        run: bash tests/reconcile-catalog-pages.test.sh
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -49,7 +56,8 @@ jobs:
       - name: Upload reports and normalized catalog to Google Drive
         if: env.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON != ''
         run: python scripts/upload_catalog_to_drive.py
-      - name: Publish refreshed site and Meta feed
+      - name: Commit refreshed catalog and Meta feed
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -58,3 +66,8 @@ jobs:
             git commit -m "Refresh ALT-CAM product catalog [skip ci]"
             git push
           fi
+      - name: Reconcile the published Pages catalog
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/reconcile-catalog-pages.sh
