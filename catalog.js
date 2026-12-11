@@ -1,7 +1,11 @@
 const fallbackServices=[{id:'service-survey',title:'Обстеження та проєктування',description:'Зони контролю, кабельні траси, живлення та архів.',includes:['Консультація','Схема розміщення','Кошторис']}];
 const services=Array.isArray(window.ALTCAM_SERVICES)?window.ALTCAM_SERVICES:fallbackServices;
 if(new URLSearchParams(location.search).get('section')==='services') requestAnimationFrame(()=>document.getElementById('services')?.scrollIntoView());
-const allProducts=(Array.isArray(window.ALTCAM_CATALOG)?window.ALTCAM_CATALOG:[]).filter(item=>!/^(?:viatec|югторг|yugtorg|nadzor)$/i.test(item.brand||''));
+const catalogPreview=window.ALTCAM_CATALOG_PREVIEW;
+let fullCatalogReady=Array.isArray(window.ALTCAM_CATALOG), fullCatalogRequest=null;
+const publicProducts=rows=>rows.filter(item=>!/^(?:viatec|югторг|yugtorg|nadzor)$/i.test(item.brand||''));
+let allProducts=publicProducts(fullCatalogReady?window.ALTCAM_CATALOG:(catalogPreview?.featured||[]));
+let allProductsById=new Map(allProducts.map(item=>[String(item.id),item]));
 const RECOMMENDED_PRODUCT_IDS=['viatec-6975','viatec-6973','viatec-6974','viatec-2979','viatec-5239','viatec-10624','viatec-11351','viatec-19095','viatec-10170','viatec-4169','viatec-12721','viatec-10255','viatec-12726','viatec-12725','viatec-15423','viatec-16787','viatec-11806','viatec-8110','viatec-11228','viatec-20734','viatec-2367','viatec-2371','viatec-2324','viatec-2369','viatec-2392','viatec-2330','viatec-2331','viatec-11735','viatec-18470','viatec-18474','viatec-21283','viatec-8447','viatec-4453','viatec-12718','viatec-9154','viatec-20816','viatec-17360','viatec-3742','viatec-7867','viatec-7868','viatec-18321','viatec-3055','viatec-1797','viatec-1742','viatec-1781','viatec-3990','viatec-1764','viatec-13636','viatec-13709','viatec-5166','viatec-7255','viatec-18496','viatec-19255','viatec-21187'];
 const CATEGORY_LABELS=['Комплекти відеоспостереження','Камери відеоспостереження','Відеореєстратори та накопичувачі','Комплекти домофонії','Домофони та викличні панелі','Системи контролю доступу','Ajax та охоронна сигналізація','Альтернативна енергетика','Літієві акумулятори','Зарядні пристрої','Аксесуари для енергосистем','Акумулятори та елементи живлення','Аварійне електроживлення','Адаптери та блоки живлення','Мережеве обладнання','Кабельна продукція','Кронштейни та монтажні коробки','Аксесуари та витратні матеріали для монтажу','Електрика','Інструменти','Аксесуари для систем безпеки'];
 const CATEGORY_GROUPS={video:['Комплекти відеоспостереження','Камери відеоспостереження','Відеореєстратори та накопичувачі'],ajax:['Ajax та охоронна сигналізація'],access:['Комплекти домофонії','Домофони та викличні панелі','Системи контролю доступу'],energy:['Альтернативна енергетика','Літієві акумулятори','Зарядні пристрої','Аксесуари для енергосистем','Акумулятори та елементи живлення','Аварійне електроживлення','Адаптери та блоки живлення'],network:['Мережеве обладнання'],electrical:['Електрика','Інструменти'],install:['Кабельна продукція','Кронштейни та монтажні коробки','Аксесуари та витратні матеріали для монтажу','Аксесуари для систем безпеки']};
@@ -31,18 +35,27 @@ const CONTEXT_OPTIONS={
   network:{connection:[['poe','Підтримка PoE'],['wifi','Wi‑Fi']]}
 };
 const recommendedRank=new Map(RECOMMENDED_PRODUCT_IDS.map((id,index)=>[id,index]));
-const rankedProducts=[...allProducts].sort((a,b)=>(recommendedRank.get(String(a.id))??99999)-(recommendedRank.get(String(b.id))??99999)||String(a.name).localeCompare(String(b.name),'uk'));
+const compareUkrainian=new Intl.Collator('uk').compare;
 const identity=item=>String(item.sku||item.id||item.slug||`${item.brand}|${item.model||item.name}`).trim().toLowerCase();
-const products=[];const seen=new Set();
-for(const item of rankedProducts){const key=identity(item);if(key&&!seen.has(key)){seen.add(key);products.push(item);}}
 function publicCategory(item){return CATEGORY_LABELS.includes(item.category)?item.category:'Аксесуари для систем безпеки';}
-products.forEach((item,index)=>{item.publicCategory=publicCategory(item);item.recommendationOrder=index;});
+function prepareProducts(rows,rank){
+  const ranked=rank?[...rows].sort((a,b)=>(recommendedRank.get(String(a.id))??99999)-(recommendedRank.get(String(b.id))??99999)||compareUkrainian(String(a.name),String(b.name))):rows;
+  const seen=new Set(), result=[];
+  for(const item of ranked){
+    const key=identity(item);
+    if(key&&!seen.has(key)){
+      seen.add(key);item.publicCategory=publicCategory(item);item.recommendationOrder=result.length;result.push(item);
+    }
+  }
+  return result;
+}
+let products=prepareProducts(allProducts,fullCatalogReady);
 const API=(window.ALTCAM_CONTACTS?.apiBase||'https://alt-cam-crm-api.onrender.com').replace(/\/$/,''),TELEGRAM='https://t.me/AltCamSecurityUaBot';
 const CONTACTS=window.ALTCAM_CONTACTS||{};
 const catalogPhone=document.querySelector('.js-catalog-phone');
 const catalogTelegram=document.querySelector('.js-catalog-telegram');
 if(CONTACTS.phone){catalogPhone.hidden=false;catalogPhone.href=`tel:${CONTACTS.phone}`;catalogPhone.textContent=CONTACTS.phoneLabel||CONTACTS.phone;}
-catalogTelegram.href=CONTACTS.consultantUrl || TELEGRAM;
+if (catalogTelegram) catalogTelegram.href=CONTACTS.consultantUrl || TELEGRAM;
 catalogPhone?.addEventListener('click',()=>track('click_phone',{location:'catalog_header'}));
 catalogTelegram?.addEventListener('click',()=>track('click_telegram',{location:'catalog_header'}));
 let sessionId=String(Date.now());try{sessionId=localStorage.getItem('altcam-session')||sessionId;localStorage.setItem('altcam-session',sessionId);}catch{}
@@ -50,40 +63,77 @@ let publicPrices={},cart=window.AltcamCart.read(),visibleCount=12,activeGroup=''
 const $=selector=>document.querySelector(selector),grid=$('#product-grid'),search=$('#catalog-search'),category=$('#category-filter'),brand=$('#brand-filter'),sort=$('#sort-filter'),resolution=$('#resolution-filter'),connection=$('#connection-filter'),placement=$('#placement-filter'),capability=$('#capability-filter'),price=$('#price-filter'),loadMore=$('#load-more');
 const typeField=document.createElement('fieldset');typeField.dataset.filter='type';typeField.innerHTML='<legend id="type-filter-label">Тип обладнання</legend><select id="type-filter" aria-labelledby="type-filter-label"><option value="">Усі типи</option></select>';brand.closest('label').after(typeField);const type=$('#type-filter');
 resolution.closest('fieldset').dataset.filter='resolution';connection.closest('fieldset').dataset.filter='connection';placement.closest('fieldset').dataset.filter='placement';capability.closest('fieldset').dataset.filter='capability';price.closest('fieldset').dataset.filter='price';
-const priceField=price.closest('fieldset'),catalogMaxPrice=Math.max(10000,Math.ceil(Math.max(...products.map(item=>Number(item.price)||0))/1000)*1000);price.hidden=true;priceField.insertAdjacentHTML('beforeend',`<div class="price-range"><div class="price-inputs"><label>Від<input id="price-from" type="number" min="0" max="${catalogMaxPrice}" step="100" value="0"></label><label>До<input id="price-to" type="number" min="0" max="${catalogMaxPrice}" step="100" value="${catalogMaxPrice}"></label></div><div class="range-sliders"><input id="price-from-range" type="range" min="0" max="${catalogMaxPrice}" step="100" value="0" aria-label="Мінімальна ціна"><input id="price-to-range" type="range" min="0" max="${catalogMaxPrice}" step="100" value="${catalogMaxPrice}" aria-label="Максимальна ціна"></div></div>`);const priceFrom=$('#price-from'),priceTo=$('#price-to'),priceFromRange=$('#price-from-range'),priceToRange=$('#price-to-range');
+const priceField=price.closest('fieldset'),catalogMaxPrice=Math.max(10000,Math.ceil((catalogPreview?.maxPrice||products.reduce((max,item)=>Math.max(max,Number(item.price)||0),0))/1000)*1000);price.hidden=true;priceField.insertAdjacentHTML('beforeend',`<div class="price-range"><div class="price-inputs"><label>Від<input id="price-from" type="number" min="0" max="${catalogMaxPrice}" step="100" value="0"></label><label>До<input id="price-to" type="number" min="0" max="${catalogMaxPrice}" step="100" value="${catalogMaxPrice}"></label></div><div class="range-sliders"><input id="price-from-range" type="range" min="0" max="${catalogMaxPrice}" step="100" value="0" aria-label="Мінімальна ціна"><input id="price-to-range" type="range" min="0" max="${catalogMaxPrice}" step="100" value="${catalogMaxPrice}" aria-label="Максимальна ціна"></div></div>`);const priceFrom=$('#price-from'),priceTo=$('#price-to'),priceFromRange=$('#price-from-range'),priceToRange=$('#price-to-range');
 const entityDecoder=document.createElement('textarea');
 const cleanCache=new Map();
-const clean=value=>{const source=String(value||'');if(cleanCache.has(source))return cleanCache.get(source);entityDecoder.innerHTML=source;const result=entityDecoder.value.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(cleanCache.size<40000)cleanCache.set(source,result);return result;};
+const clean=value=>{const source=String(value||'');if(cleanCache.has(source))return cleanCache.get(source);let text=source;if(/[&<>]/.test(source)){entityDecoder.innerHTML=source;text=entityDecoder.value;}const result=text.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(cleanCache.size<40000)cleanCache.set(source,result);return result;};
 function inferFeatures(item){const text=clean(`${item.model||''} ${item.name} ${item.description}`),patterns=[/\b\d+(?:[.,]\d+)?\s*(?:Мп|MP)\b/ig,/\b(?:ІЧ|IR)\s*(?:до\s*)?\d+\s*м\b/ig,/\bIP\d{2}\b/ig,/\b(?:PoE|Wi[‑-]?Fi|HDCVI|HD[‑-]?TVI|AHD|ONVIF|ColorVu|AcuSense|Jeweller)\b/ig];return[...new Set(patterns.flatMap(pattern=>text.match(pattern)||[]))].slice(0,3);}
-products.forEach(item=>{if(!Array.isArray(item.features)||!item.features.length)item.features=inferFeatures(item);});
+const featuresOf=item=>Array.isArray(item.features)&&item.features.length?item.features:inferFeatures(item);
 const money=value=>new Intl.NumberFormat('uk-UA',{maximumFractionDigits:0}).format(value)+' ₴';
 const searchTextCache=new WeakMap();
-const textOf=item=>{if(!searchTextCache.has(item))searchTextCache.set(item,clean([item.name,item.model,item.brand,item.description,...(item.features||[])].join(' ')).toLowerCase());return searchTextCache.get(item);};
-const categoryCounts=new Map(),brandCounts=new Map();
-products.forEach(item=>{categoryCounts.set(item.publicCategory,(categoryCounts.get(item.publicCategory)||0)+1);if(item.brand)brandCounts.set(item.brand,(brandCounts.get(item.brand)||0)+1);});
-CATEGORY_LABELS.filter(value=>categoryCounts.has(value)).forEach(value=>category.add(new Option(`${value} (${categoryCounts.get(value)})`,value)));
+const textOf=item=>{if(!searchTextCache.has(item))searchTextCache.set(item,clean([item.name,item.model,item.brand,item.sku,item.id,item.description,...featuresOf(item)].join(' ')).toLowerCase());return searchTextCache.get(item);};
+function populateCategories(){
+  const selected=category.value, counts=new Map();
+  if(fullCatalogReady)products.forEach(p=>counts.set(p.publicCategory,(counts.get(p.publicCategory)||0)+1));
+  else for(const label of Object.keys(catalogPreview?.counts?.categories||{}))counts.set(publicCategory({category:label}),true);
+  category.options.length=1;
+  for(const label of CATEGORY_LABELS)if(counts.has(label))category.add(new Option(fullCatalogReady?`${label} (${counts.get(label)})`:label,label));
+  category.value=Array.from(category.options).some(o=>o.value===selected)?selected:'';
+}
+populateCategories();
 function scopedProducts(){return products.filter(item=>(!activeGroup||CATEGORY_GROUPS[activeGroup]?.includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value));}
-function refreshBrands(){const selected=brand.value,counts=new Map();scopedProducts().forEach(item=>{if(item.brand)counts.set(item.brand,(counts.get(item.brand)||0)+1);});brand.innerHTML='<option value="">Усі виробники</option>';[...counts.entries()].filter(([,count])=>count>=9).sort(([a],[b])=>a.localeCompare(b,'uk')).forEach(([value,count])=>brand.add(new Option(`${value} (${count})`,value)));brand.value=[...brand.options].some(option=>option.value===selected)?selected:'';}
+function refreshBrands(){const selected=brand.value,counts=new Map();if(fullCatalogReady)scopedProducts().forEach(item=>{if(item.brand)counts.set(item.brand,(counts.get(item.brand)||0)+1);});else for(const [name,count] of Object.entries(catalogPreview?.counts?.brands||{}))counts.set(name,count);brand.innerHTML='<option value="">Усі виробники</option>';[...counts.entries()].filter(([value,count])=>count>=9||value===selected).sort(([a],[b])=>compareUkrainian(a,b)).forEach(([value,count])=>brand.add(new Option(fullCatalogReady?`${value} (${count})`:value,value)));brand.value=[...brand.options].some(option=>option.value===selected)?selected:'';}
 refreshBrands();
 function track(event,data={}){if(!window.altcamAnalyticsAllowed?.())return;window.altcamAnalytics?.(event,data);fetch(API+'/api/analytics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,session_id:sessionId,page:location.pathname,data}),keepalive:true}).catch(()=>{});}
 const viewedProducts=new Set();
 const productObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.dataset.productId;if(id&&!viewedProducts.has(id)){viewedProducts.add(id);track('product_view',{id});}productObserver.unobserve(entry.target);}}),{threshold:.55}):null;
 function observeProducts(){document.querySelectorAll('[data-product-id]').forEach(card=>{if(productObserver&&!viewedProducts.has(card.dataset.productId))productObserver.observe(card);});}
 function currentGroup(){if(activeGroup)return activeGroup;return Object.keys(CATEGORY_GROUPS).find(group=>CATEGORY_GROUPS[group].includes(category.value))||'';}
-function matchesAdvanced(item){const text=textOf(item),amount=Number(publicPrices[item.id]||item.price||0),profile=FILTER_PROFILES[currentGroup()],min=Number(priceFrom.value)||0,max=Number(priceTo.value)||catalogMaxPrice;if(type.value&&profile&&!profile.types.find(option=>option[0]===type.value)?.[2].test(text))return false;if(resolution.value&&!new RegExp(`\\b${resolution.value}\\s*(мп|mp)\\b`,'i').test(text))return false;if(connection.value==='poe'&&!/\bpoe\b/i.test(text))return false;if(connection.value==='wifi'&&!/wi[‑-]?fi/i.test(text))return false;if(connection.value==='analog'&&!/(hdcvi|hdtvi|hd-tvi|ahd|аналог)/i.test(text))return false;if(placement.value==='outdoor'&&!/(вулич|зовніш|ip6[5-9]|outdoor)/i.test(text))return false;if(placement.value==='indoor'&&!/(внутріш|приміщ|indoor)/i.test(text))return false;if(capability.value==='night'&&!/(нічн|інфрачерв|\bіч\b|\bir\b)/i.test(text))return false;if(capability.value==='audio'&&!/(мікрофон|аудіо|audio|динамік)/i.test(text))return false;if(capability.value==='storage'&&!/(micro\s*sd|карта пам|\bhdd\b|\bssd\b|накопичувач)/i.test(text))return false;if(capability.value==='backup'&&!/(\bups\b|\bдбж\b|безперебійн|резервн)/i.test(text))return false;if(capability.value==='solar'&&!/(соняч|solar|\bmppt\b|\bpwm\b)/i.test(text))return false;if(capability.value==='touch'&&!/(сенсорн|touch)/i.test(text))return false;if((min>0||max<catalogMaxPrice)&&(!amount||amount<min||amount>max))return false;return true;}
+function matchesAdvanced(item){const text=type.value||resolution.value||connection.value||placement.value||capability.value?textOf(item):'',amount=Number(publicPrices[item.id]||item.price||0),profile=FILTER_PROFILES[currentGroup()],min=Number(priceFrom.value)||0,max=Number(priceTo.value)||catalogMaxPrice;if(type.value&&profile&&!profile.types.find(option=>option[0]===type.value)?.[2].test(text))return false;if(resolution.value&&!new RegExp(`\\b${resolution.value}\\s*(мп|mp)\\b`,'i').test(text))return false;if(connection.value==='poe'&&!/\bpoe\b/i.test(text))return false;if(connection.value==='wifi'&&!/wi[‑-]?fi/i.test(text))return false;if(connection.value==='analog'&&!/(hdcvi|hdtvi|hd-tvi|ahd|аналог)/i.test(text))return false;if(placement.value==='outdoor'&&!/(вулич|зовніш|ip6[5-9]|outdoor)/i.test(text))return false;if(placement.value==='indoor'&&!/(внутріш|приміщ|indoor)/i.test(text))return false;if(capability.value==='night'&&!/(нічн|інфрачерв|\bіч\b|\bir\b)/i.test(text))return false;if(capability.value==='audio'&&!/(мікрофон|аудіо|audio|динамік)/i.test(text))return false;if(capability.value==='storage'&&!/(micro\s*sd|карта пам|\bhdd\b|\bssd\b|накопичувач)/i.test(text))return false;if(capability.value==='backup'&&!/(\bups\b|\bдбж\b|безперебійн|резервн)/i.test(text))return false;if(capability.value==='solar'&&!/(соняч|solar|\bmppt\b|\bpwm\b)/i.test(text))return false;if(capability.value==='touch'&&!/(сенсорн|touch)/i.test(text))return false;if((min>0||max<catalogMaxPrice)&&(!amount||amount<min||amount>max))return false;return true;}
 function matchesContextOption(text,key,value){const patterns={connection:{poe:/\bpoe\b/i,wifi:/wi[‑-]?fi/i,analog:/(hdcvi|hdtvi|hd-tvi|ahd|аналог)/i},capability:{night:/(нічн|інфрачерв|\bіч\b|\bir\b)/i,audio:/(мікрофон|аудіо|audio|динамік)/i,storage:/(micro\s*sd|карта пам|\bhdd\b|\bssd\b|накопичувач)/i,backup:/(\bups\b|\bдбж\b|безперебійн|резервн)/i,solar:/(соняч|solar|\bmppt\b|\bpwm\b)/i,touch:/(сенсорн|touch)/i}};return patterns[key]?.[value]?.test(text)||false;}
 function fillContextSelect(select,scopeKey,options,placeholder,key,scope){if(select.dataset.profile===scopeKey)return;select.dataset.profile=scopeKey;select.innerHTML='';select.add(new Option(placeholder,''));(options||[]).forEach(([value,label])=>{const count=scope.filter(item=>matchesContextOption(textOf(item),key,value)).length;if(count)select.add(new Option(`${label} (${count})`,value));});}
 function renderCategoryIntro(){const group=currentGroup(),fallback=GROUP_DESCRIPTIONS[group]||GROUP_DESCRIPTIONS[''],selected=category.value,title=selected||fallback[0],description=selected?`Добірка «${selected}» із актуального асортименту ALT-CAM. Показані лише параметри, доречні для цієї категорії.`:fallback[1];$('#category-intro').innerHTML=`<b>${title}</b>${description}`;refreshBrands();const profile=FILTER_PROFILES[group],visible=new Set(profile?.filters||['price']),scopeKey=`${group}|${selected}`,scope=scopedProducts();document.querySelectorAll('.filter-sidebar [data-filter]').forEach(field=>{field.hidden=!visible.has(field.dataset.filter);if(field.hidden)field.querySelector('select').value='';});if(type.dataset.profile!==scopeKey){type.dataset.profile=scopeKey;type.innerHTML='<option value="">Усі типи</option>';if(profile){$('#type-filter-label').textContent=profile.label;profile.types.forEach(([value,label,pattern])=>{const count=scope.filter(item=>pattern.test(textOf(item))).length;if(count)type.add(new Option(`${label} (${count})`,value));});}}const options=CONTEXT_OPTIONS[group]||{};fillContextSelect(connection,scopeKey,options.connection,'Будь-яке','connection',scope);fillContextSelect(capability,scopeKey,options.capability,'Будь-яка','capability',scope);}
 function productSchema(item,amount){if(!Number.isFinite(amount)||amount<=0)return '';return JSON.stringify({'@context':'https://schema.org','@type':'Product',name:clean(`${item.name} ${item.model||''}`),image:item.image,brand:{'@type':'Brand',name:item.brand==='ALT-CAM'?'Інший виробник':item.brand},offers:{'@type':'Offer',priceCurrency:'UAH',price:amount,availability:availability(item).schema,url:`https://alt-cam.net.ua/catalog.html?product=${encodeURIComponent(item.id)}`}}).replace(/</g,'\\u003c');}
 function productImages(item){return[...new Set([item.image,...(Array.isArray(item.images)?item.images:[])].map(clean).filter(Boolean))];}
 function productGallery(item,title,modal=false){const images=productImages(item);if(!images.length)return'<div class="product-placeholder"><span>▣</span>Фото незабаром</div>';const thumbs=images.length>1?`<div class="product-thumbs">${images.map((url,index)=>`<button type="button" data-gallery-image="${url}" aria-label="Фото ${index+1}" class="${index?'':'is-active'}"><img src="${url}" alt="" loading="lazy"></button>`).join('')}</div>`:'';return`<div class="${modal?'product-modal-gallery':'product-card-gallery'}"><img class="product-main-image" src="${images[0]}" alt="${title}" loading="lazy">${thumbs}</div>`;}
-function shortDescription(item){const text=clean(item.description),name=clean(`${item.name||''} ${item.model||''}`).toLowerCase();let fragments=text.split(/[;●\n]/).map(clean).filter(Boolean).filter((value,index,list)=>list.findIndex(other=>other.toLowerCase()===value.toLowerCase())===index).filter(value=>!name.includes(value.toLowerCase()));const result=fragments.slice(0,2).join(' · ')||clean((item.features||[]).slice(0,3).join(' · '))||'Характеристики уточнюйте в інженера ALT-CAM.';return result.length>150?`${result.slice(0,147).replace(/\s+\S*$/,'')}…`:result;}
+function shortDescription(item){const text=clean(item.description),name=clean(`${item.name||''} ${item.model||''}`).toLowerCase();let fragments=text.split(/[;●\n]/).map(clean).filter(Boolean).filter((value,index,list)=>list.findIndex(other=>other.toLowerCase()===value.toLowerCase())===index).filter(value=>!name.includes(value.toLowerCase()));const result=fragments.slice(0,2).join(' · ')||clean(featuresOf(item).slice(0,3).join(' · '))||'Характеристики уточнюйте в інженера ALT-CAM.';return result.length>150?`${result.slice(0,147).replace(/\s+\S*$/,'')}…`:result;}
 function internalCode(item){let hash=2166136261;for(const char of String(item.id||item.sku||item.name)){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619);}const digits=String(100000+(hash>>>0)%900000);return`${digits.slice(0,3)}-${digits.slice(3)}`;}
-function hoverFeatures(item){const values=[...(item.features||[])];if(values.length<4)values.push(...clean(item.description).split(/[;●.]/));return[...new Set(values.map(clean).filter(value=>value.length>2&&value.length<90))].slice(0,6);}
+function hoverFeatures(item){const values=[...featuresOf(item)];if(values.length<4)values.push(...clean(item.description).split(/[;●.]/));return[...new Set(values.map(clean).filter(value=>value.length>2&&value.length<90))].slice(0,6);}
 // Supplier snapshots are not a real-time stock guarantee; match static product pages.
 function availability(item){return{label:'Уточнюйте наявність',schema:'https://schema.org/PreOrder',className:'is-order'};}
 function productWord(count){const lastTwo=count%100,last=count%10;if(lastTwo>=11&&lastTwo<=14)return'товарів';if(last===1)return'товар';if(last>=2&&last<=4)return'товари';return'товарів';}
-let descriptionsLoaded=!window.ALTCAM_CATALOG_DESCRIPTIONS, descriptionsRequest=null;
+let descriptionsLoaded=fullCatalogReady&&!window.ALTCAM_CATALOG_DESCRIPTIONS, descriptionsRequest=null;
+function ensureFullCatalog(){
+  if(fullCatalogReady)return Promise.resolve();
+  if(fullCatalogRequest)return fullCatalogRequest;
+  fullCatalogRequest=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const fail=()=>{clearTimeout(timer);script.remove();reject(new Error('Catalog listing unavailable'));};
+    const timer=setTimeout(fail,25000);
+    script.src=catalogPreview?.src||'catalog-data.js';
+    script.onerror=fail;
+    script.onload=()=>{
+      if(!Array.isArray(window.ALTCAM_CATALOG)||(catalogPreview&&window.ALTCAM_CATALOG.length!==catalogPreview.count)){fail();return;}
+      clearTimeout(timer);script.remove();
+      allProducts=publicProducts(window.ALTCAM_CATALOG);
+      allProductsById=new Map(allProducts.map(item=>[String(item.id),item]));
+      products=prepareProducts(allProducts,true);
+      fullCatalogReady=true;
+      descriptionsLoaded=!window.ALTCAM_CATALOG_DESCRIPTIONS;
+      populateCategories();
+      window.AltcamUpdateCanonical?.(window.ALTCAM_CATALOG);
+      resolve();
+    };
+    document.head.append(script);
+  }).finally(()=>{fullCatalogRequest=null;});
+  return fullCatalogRequest;
+}
+// Warm the HTTP cache only on a fast connection, without parsing the full listing on first paint.
+function prefetchCatalog(){
+  const net=navigator.connection;
+  if(!catalogPreview?.src||fullCatalogReady||fullCatalogRequest||document.hidden||!net||net.saveData||net.effectiveType!=='4g')return;
+  const link=document.createElement('link');link.rel='prefetch';link.as='script';link.href=catalogPreview.src;document.head.append(link);
+}
 function loadDescriptions(){
   if(descriptionsLoaded)return Promise.resolve();
   if(descriptionsRequest)return descriptionsRequest;
@@ -105,25 +155,37 @@ function loadDescriptions(){
 let pendingCatalogRender=false;
 function renderProducts(){
   const needsDescriptions=search.value.trim()||type.value||resolution.value||connection.value||placement.value||capability.value;
-  if(!descriptionsLoaded&&needsDescriptions){
+  const hasPriceFilter=Number(priceFrom.value)>0||Number(priceTo.value)<catalogMaxPrice;
+  const needsFull=needsDescriptions||hasPriceFilter||activeGroup||category.value||brand.value||sort.value!=='featured'||visibleCount>12||!catalogPreview;
+  if((!fullCatalogReady&&needsFull)||(fullCatalogReady&&!descriptionsLoaded&&needsDescriptions)){
     if(pendingCatalogRender)return;
-    pendingCatalogRender=true;grid.hidden=true;grid.setAttribute('aria-busy','true');
-    $('#result-count').textContent='Завантажуємо характеристики для точного пошуку…';
-    loadDescriptions().then(()=>{pendingCatalogRender=false;renderProducts();}).catch(()=>{
+    pendingCatalogRender=true;grid.setAttribute('aria-busy','true');
+    const status=$('#result-count');
+    status.textContent='Завантажуємо повний каталог…';
+    ensureFullCatalog().then(()=>needsDescriptions?loadDescriptions():undefined).then(()=>{
+      pendingCatalogRender=false;renderProducts();
+    }).catch(()=>{
       pendingCatalogRender=false;grid.removeAttribute('aria-busy');
-      const status=$('#result-count');status.textContent='Не вдалося завантажити характеристики. ';
+      status.textContent='Не вдалося завантажити дані каталогу. ';
       const retry=document.createElement('button');retry.type='button';retry.textContent='Повторити';retry.onclick=renderProducts;status.append(retry);
     });return;
   }
   grid.hidden=false;grid.removeAttribute('aria-busy');
   renderCategoryIntro();
   const query=search.value.trim().toLowerCase();
-  let list=products.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||textOf(item).includes(query))&&matchesAdvanced(item));
-  if(sort.value==='name')list.sort((a,b)=>clean(`${a.name} ${a.model||''}`).localeCompare(clean(`${b.name} ${b.model||''}`),'uk'));
+  let list=fullCatalogReady?products.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||textOf(item).includes(query))&&matchesAdvanced(item)):products;
+  if(sort.value==='name')list.sort((a,b)=>compareUkrainian(clean(`${a.name} ${a.model||''}`),clean(`${b.name} ${b.model||''}`)));
   else if(sort.value==='price-asc')list.sort((a,b)=>(Number(publicPrices[a.id]||a.price)||Infinity)-(Number(publicPrices[b.id]||b.price)||Infinity));
   else if(sort.value==='price-desc')list.sort((a,b)=>(Number(publicPrices[b.id]||b.price)||0)-(Number(publicPrices[a.id]||a.price)||0));
-  else{const priced=list.map(item=>Number(publicPrices[item.id]||item.price)||0).filter(Boolean).sort((a,b)=>a-b),median=priced.length?priced[Math.floor(priced.length/2)]:0,score=item=>{const amount=Number(publicPrices[item.id]||item.price)||0,quality=(productImages(item).length?4:0)+(clean(item.description).length>60?2:0)+((item.features||[]).length?2:0)+(availability(item).className?0:2),distance=amount&&median?Math.abs(Math.log(amount/median)):4;return quality-distance;};list.sort((a,b)=>score(b)-score(a)||a.recommendationOrder-b.recommendationOrder);}
-  $('#result-count').textContent=`Знайдено: ${list.length} ${productWord(list.length)}`;
+  else if(fullCatalogReady){
+    const priced=list.map(item=>Number(publicPrices[item.id]||item.price)||0).filter(Boolean).sort((a,b)=>a-b),median=priced.length?priced[Math.floor(priced.length/2)]:0;
+    list=list.map(item=>{
+      const amount=Number(publicPrices[item.id]||item.price)||0;
+      const quality=(productImages(item).length?4:0)+(clean(item.description).length>60?2:0)+(featuresOf(item).length?2:0)+(availability(item).className?0:2);
+      return {item,score:quality-(amount&&median?Math.abs(Math.log(amount/median)):4)};
+    }).sort((a,b)=>b.score-a.score||a.item.recommendationOrder-b.item.recommendationOrder).map(row=>row.item);
+  }
+  $('#result-count').textContent=fullCatalogReady?`Знайдено: ${list.length} ${productWord(list.length)}`:'Добірка обладнання · шукайте по всьому каталогу';
   const visible=list.slice(0,visibleCount);
   grid.innerHTML=visible.length?visible.map(item=>{
     const amount=Number(publicPrices[item.id]||item.price||0);
@@ -133,7 +195,7 @@ function renderProducts(){
     const detailItems=(details.length?details:['Точні параметри підкаже інженер ALT-CAM']).map(value=>`<li>${value}</li>`).join('');
     return`<article class="product-card" tabindex="0" data-product-id="${clean(item.id)}"><div class="product-image">${image}</div><div class="product-copy"><span class="product-brand">${clean(item.brand||'ALT-CAM')}</span><span class="product-code">Код ALT-CAM: ${code}</span><h3 title="${title}">${title}</h3><p class="product-summary">${shortDescription(item)}</p><strong class="product-price">${amount?'від '+money(amount):'Ціна за запитом'}</strong><span class="availability ${stock.className}">● ${stock.label}</span><span class="product-trust">✓ Підбір і супровід ALT-CAM</span><div class="product-actions"><button class="price-button" data-consult="${item.id}">Отримати точну ціну</button><button class="add-button" data-add="${item.id}">У кошик</button></div><button class="product-more" data-details="${item.id}">Докладніше</button>${productSchema(item,amount)?`<script type="application/ld+json">${productSchema(item,amount)}</script>`:''}</div><aside class="product-hover-panel"><b>Характеристики</b><ul>${detailItems}</ul><small>Перевіримо сумісність із вашою системою перед замовленням.</small></aside></article>`;
   }).join(''):'<div class="no-results"><b>Нічого не знайдено.</b><br>Скиньте фільтри або напишіть інженеру — підберемо аналог.</div>';
-  loadMore.hidden=visible.length>=list.length;observeProducts();
+  loadMore.hidden=fullCatalogReady&&visible.length>=list.length;observeProducts();
 }
 const SOLUTIONS=[
 {id:'solution-home-video',badge:'Популярне',title:'Відеоспостереження для приватного будинку — 4 камери',description:'Для будинку, двору, входу та периметра.',items:['4 камери','Реєстратор і HDD','Живлення та аксесуари','Налаштування доступу']},
@@ -163,7 +225,7 @@ try{const v=JSON.parse(localStorage.getItem('altcam-installation')||'null');if(v
 window.addEventListener('storage',event=>{if(event.key==='altcam-cart'){cart=window.AltcamCart.read();renderCart();}});
 function saveCart(){const saved=window.AltcamCart.write(cart);renderCart();if(!saved)$('#order-status').textContent='Кошик не зберігається у браузері. Не закривайте сторінку до надсилання заявки.';}
 function add(id,type='product',name=''){const existing=cart.find(item=>item.id===id&&item.type===type);if(existing)existing.quantity=(existing.quantity||1)+1;else cart.push({id,type,name,quantity:1});saveCart();track('add_to_cart',{id,type});}
-function findCartItem(entry){return entry.type==='service'?services.find(x=>x.id===entry.id):allProducts.find(x=>String(x.id)===String(entry.id));}
+function findCartItem(entry){return entry.type==='service'?services.find(x=>x.id===entry.id):allProductsById.get(String(entry.id));}
 function renderCart(){let total=0,unknown=false;const rows=cart.map(entry=>{const item=findCartItem(entry),name=item?.model||item?.title||item?.name||entry.name,quantity=entry.quantity||1,amount=Number(publicPrices[entry.id]||item?.price||item?.priceFrom||0);if(entry.type!=='service')total+=amount*quantity;if(!amount)unknown=true;return name?`<div class="cart-item"><div><b>${clean(name)}</b><br><small>${entry.type==='service'?'Послуга ALT-CAM':clean(item?.brand||'Готове рішення')}</small>${amount?`<em>${money(amount)}</em>`:''}</div><div class="cart-controls"><button type="button" data-qty="-1" data-id="${entry.id}">−</button><b>${quantity}</b><button type="button" data-qty="1" data-id="${entry.id}">+</button><button type="button" class="cart-remove" data-remove="${entry.id}">×</button></div></div>`:'';}).join('');$('#cart-items').innerHTML=rows||'<div class="cart-empty">Кошик порожній.<br>Додайте обладнання або послугу.</div>';$('#cart-count').textContent=cart.reduce((sum,x)=>sum+(x.quantity||1),0);const work=installationEstimate();if($('#needs-installation').checked&&!work)unknown=true;$('#cart-equipment').textContent=money(total);$('#cart-installation').textContent=$('#needs-installation').checked&&!work?'за розрахунком':money(work);$('#cart-total').textContent=unknown&&!(total+work)?'за розрахунком':money(total+work)+(unknown?' + за розрахунком':'');window.AltcamCart.refresh();}
 let cartReturnFocus=null;
 function openCart(){cartReturnFocus=document.activeElement;window.AltcamLead.warmup();$('#cart').classList.add('is-open');$('#cart').setAttribute('aria-hidden','false');$('#cart-close').focus();}
@@ -210,7 +272,31 @@ $('#consult-form').addEventListener('submit',async event=>{
 });
 async function loadPrices(){try{const response=await fetch(API+'/api/catalog/prices');if(response.ok)publicPrices=await response.json();}catch{}renderProducts();renderCart();}
 const requestedGroup=new URLSearchParams(location.search).get('group');if(Object.hasOwn(CATEGORY_GROUPS,requestedGroup)){activeGroup=requestedGroup;document.querySelectorAll('[data-group]').forEach(button=>button.classList.toggle('is-active',button.dataset.group===activeGroup));}
-const requested=new URLSearchParams(location.search).get('product');if(requested){const item=products.find(value=>String(value.id)===requested);if(item){if(!cart.some(entry=>entry.id===String(item.id)))add(String(item.id));setTimeout(openCart,0);}}
-const linkedCart=window.AltcamCartLink?.parse(location.search)||[];if(linkedCart.length){const added=window.AltcamCartLink.apply(cart,linkedCart,id=>allProducts.find(x=>String(x.id)===id));if(added){saveCart();track('cart_link_opened',{items:added});setTimeout(openCart,0);}const params=new URLSearchParams(location.search);params.delete('cart');history.replaceState(null,'',location.pathname+(params.toString()?`?${params}`:'')+location.hash);}
-renderSolutions();renderServices();renderCart();renderProducts();loadPrices();track('page_view');
+const requested=new URLSearchParams(location.search).get('product');
+const linkedCart=window.AltcamCartLink?.parse(location.search)||[];
+async function resolveCartLinks(){
+  if((requested&&!allProductsById.has(requested))||linkedCart.some(row=>!allProductsById.has(String(row.id)))||cart.some(row=>row.type!=='service'&&!allProductsById.has(String(row.id)))){
+    await ensureFullCatalog();
+    renderProducts();
+  }
+  if(requested&&allProductsById.has(requested)){
+    if(!cart.some(entry=>entry.id===requested))add(requested);
+    setTimeout(openCart,0);
+  }
+  if(linkedCart.length){
+    const added=window.AltcamCartLink.apply(cart,linkedCart,id=>allProductsById.get(String(id)));
+    if(added){saveCart();track('cart_link_opened',{items:added});setTimeout(openCart,0);}
+    const params=new URLSearchParams(location.search);params.delete('cart');history.replaceState(null,'',location.pathname+(params.toString()?`?${params}`:'')+location.hash);
+  }
+  renderCart();
+}
+function startCartLinks(){
+  resolveCartLinks().catch(()=>{
+    const status=$('#result-count');
+    status.textContent='Не вдалося завантажити дані для кошика. ';
+    const retry=document.createElement('button');retry.type='button';retry.textContent='Повторити';retry.onclick=startCartLinks;status.append(retry);
+  });
+}
+renderSolutions();renderServices();renderCart();renderProducts();startCartLinks();loadPrices();track('page_view');
 if(location.hash==='#cart')openCart();
+setTimeout(prefetchCatalog,12000);
