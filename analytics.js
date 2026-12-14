@@ -51,7 +51,14 @@
     if (event.startsWith('click_')) params.method=event.slice(6);
     if (names[event]==='generate_lead') params.lead_type=({submit_lead:'contact',submit_quiz:'quiz',submit_calculator:'calculator',checkout_completed:'order',consultation_sent:'consultation'})[event];
     if (/^(?:yugtorg|viatec)-[\w-]+$/.test(String(data.id||''))) params.items=[{item_id:String(data.id)}];
-    window.gtag('event',direct.has(canonical)?canonical:names[event],params);
+    const legacy=direct.has(canonical)?canonical:names[event];
+    window.gtag('event',legacy,params);
+    // Keep existing funnel event names; send the recommended conversion only
+    // from the successful producer events in names, not from generic form aliases.
+    const recommended=names[event];
+    if(recommended!==legacy&&(recommended==='generate_lead'||recommended==='contact_click')){
+      window.gtag('event',recommended,params);
+    }
   };
   function choose(value) {
     try { localStorage.setItem(key,value); } catch {}
@@ -61,13 +68,13 @@
   }
   document.addEventListener('click', event => {
     const anchor = event.target.closest?.('a[href]');
-    if (!enabled || !anchor) return;
+    if (!window.altcamAnalyticsAllowed() || !anchor) return;
     let url;
     try { url = new URL(anchor.href); } catch { return; }
     if(url.protocol==='tel:')window.altcamAnalytics('click_phone');
-    else if(url.hostname==='t.me')window.altcamAnalytics('click_telegram');
+    else if(url.hostname==='t.me' && !/^\/(?:s\/)?altcam_security_ua(?:\/\d+)?\/?$/i.test(url.pathname))window.altcamAnalytics('click_telegram');
     else if(url.hostname==='wa.me'||url.hostname==='api.whatsapp.com')window.altcamAnalytics('click_whatsapp');
-    if (url.hostname !== 't.me' || url.pathname.replace(/\/$/, '') !== '/altcam_security_ua') return;
+    if (url.hostname !== 't.me' || !/^\/(?:s\/)?altcam_security_ua(?:\/\d+)?\/?$/i.test(url.pathname)) return;
     window.gtag('event', 'telegram_channel_click', {
       page_location: location.origin + location.pathname,
       link_placement: anchor.dataset.channelCta === 'local_block' ? 'local_block' : 'other',
