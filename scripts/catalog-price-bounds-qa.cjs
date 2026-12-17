@@ -1,3 +1,4 @@
+// Isolated Chromium regression. Serve the production build from disk; no network or orders.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -5,7 +6,7 @@ const path = require('node:path');
 (async () => {
   const origin = 'http://catalog-qa.invalid';
   const dist = path.resolve('_site');
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, channel: process.env.PW_CHANNEL || undefined, headless: true });
   try {
     for (const width of [390, 1440]) {
       const page = await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
