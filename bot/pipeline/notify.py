@@ -4,12 +4,14 @@ from __future__ import annotations
 import logging
 from html import escape
 
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from bot.config import get_settings
-from bot.db.models import Inquiry, WebOrder
-from bot.pipeline import service
+from bot.db.models import Inquiry, InquiryEvent, WebOrder
+from bot.pipeline import order_details, service
 from bot.pipeline.statuses import PAYMENT_METHODS, STATUSES, label, next_actions
 from bot.pipeline.texts import TEMPLATES
 
@@ -51,6 +53,9 @@ def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | No
         delivery = order.delivery or {}
         if delivery.get("label"):
             lines.append(f"Доставка: {escape(str(delivery.get('label'))[:200])}")
+        missing = order_details.needs(getattr(order, "customer", None) or {}, delivery)
+        if missing:
+            lines.append("⚠️ Уточнити перед відправкою: " + ", ".join(order_details.LABELS[key] for key in missing))
     if inquiry.payment_method:
         lines.append(f"Оплата: {escape(PAYMENT_METHODS.get(inquiry.payment_method, inquiry.payment_method))}")
     if inquiry.ttn:
@@ -66,7 +71,7 @@ def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None) -> InlineKey
     p = f"inq:{inquiry.id}"
     rows: list[list[InlineKeyboardButton]] = []
     first = []
-    if inquiry.status not in {"closed", "rejected"}:
+    if inquiry.status == "new":
         first.append(InlineKeyboardButton(text="👤 Взяти в роботу", callback_data=f"{p}:take"))
     if inquiry.client_chat_id:
         first.append(InlineKeyboardButton(text="✍️ Відповісти", callback_data=f"{p}:reply"))
@@ -96,7 +101,10 @@ def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None) -> InlineKey
         rows.append(status_buttons[start:start + 2])
     last = [InlineKeyboardButton(text="🔄 Оновити картку", callback_data=f"{p}:card")]
     if get_settings().ai_active and inquiry.client_tg_id and inquiry.status not in {"closed", "rejected"}:
-        last.append(InlineKeyboardButton(text="🤖 AI вимк/увімк", callback_data=f"{p}:ai"))
+        rows.append([
+            InlineKeyboardButton(text="🤖 Вимкнути AI", callback_data=f"{p}:ai:off"),
+            InlineKeyboardButton(text="▶️ Увімкнути AI", callback_data=f"{p}:ai:on"),
+        ])
     rows.append(last)
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
@@ -145,6 +153,34 @@ async def send_owner_card(bot, session: AsyncSession, inquiry: Inquiry, *, heade
                                 owner_message_id=message.message_id)
         sent += 1
     return sent
+
+
+async def refresh_order_cards(bot, session: AsyncSession, inquiry: Inquiry, order: WebOrder | None, *,
+                              header: str | None = None, create_if_missing: bool = False) -> None:
+    """Edit one existing manager card per destination. Call with the inquiry locked when creating."""
+    text, keyboard = owner_card(inquiry, order, header), owner_keyboard(inquiry, order)
+    for chat_id in escalation_targets(1):
+        message_id = await session.scalar(select(InquiryEvent.owner_message_id).where(
+            InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "owner_notified",
+            InquiryEvent.owner_chat_id == chat_id, InquiryEvent.owner_message_id.is_not(None),
+        ).order_by(InquiryEvent.id.desc()).limit(1))
+        if message_id is not None:
+            try:
+                await bot.edit_message_text(text=text, chat_id=chat_id, message_id=message_id,
+                                            reply_markup=keyboard, disable_web_page_preview=True)
+                continue
+            except TelegramBadRequest as exc:
+                desc = str(exc).lower()
+                if "message is not modified" in desc:
+                    continue
+                if "message to edit not found" not in desc:
+                    logger.warning("manager_card_refresh_failed inquiry_id=%s (%s)", inquiry.id, type(exc).__name__)
+                    continue
+            except Exception as exc:
+                logger.warning("manager_card_refresh_failed inquiry_id=%s (%s)", inquiry.id, type(exc).__name__)
+                continue
+        if create_if_missing:
+            await send_owner_card(bot, session, inquiry, header=header, targets=[chat_id])
 
 
 async def mirror_manager_text(bot, session, inquiry: Inquiry, text: str, label: str) -> bool:

@@ -95,3 +95,27 @@ workspace: один постоянно бодрствующий сервис р�
 
 `python -m pytest tests/backend -q`; сквозные сценарии с реальной БД (в т.ч. Telegram Business и авторегистрация):
 `TEST_PIPELINE_POSTGRES_URL=postgresql://postgres@localhost/postgres python -m pytest tests/backend/test_pipeline_db.py`.
+
+## Manager-card feedback and acceptance checklist
+
+- Successful actions return a Telegram confirmation to the manager and show the
+  concrete result on the edited card when it changes a status. Manual marks for
+  stock, invoice, supplier order or payment do not perform the underlying task.
+- A supplier stock check shows progress followed by the result in the manager
+  chat. Feed data is not a reservation. A failed check is not marked successful.
+- Repeated claims, status changes, payment marks and successful template sends
+  must not repeat their outcome. Opening reply/TTN input does not send a client
+  message or mark dispatch. Refresh remains repeatable. AI controls use separate
+  on/off buttons so replaying one does not invert the result.
+- For a linked test web order with missing recipient details, confirm that the
+  customer bot requests only those fields in order. A postal code is not a
+  branch number. Confirm the same manager message ID is edited and the total
+  is unchanged. The customer must first open the order link in the bot.
+- On the isolated environment use a test bot, test manager/chat, separate
+  database and test AI configuration. Confirm one manager card, one client
+  acknowledgment despite repeat clicks, and escalation rather than a stock
+  promise when supplier evidence is absent. Confirm manager sees rejection,
+  stale-card and failed-delivery messages. Do not use real customer data.
+- Release only after the isolated run. The public static-site build cannot
+  deploy Python bot code; verify the separate backend deployment and a
+  non-mutating production smoke check. Preserve the previous deploy for rollback.

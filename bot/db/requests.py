@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import delete, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from bot.db.models import (
@@ -26,10 +27,21 @@ async def get_or_create_user(
         if full_name and user.full_name != full_name:
             user.full_name = full_name
         return user
-    user = User(telegram_id=telegram_id, full_name=full_name, role=role)
-    session.add(user)
-    await session.flush()
-    return user
+    # Two first interactions from the same Telegram user can arrive concurrently.
+    # Keep the winning row and role instead of aborting the second transaction.
+    inserted = await session.scalar(
+        insert(User)
+        .values(telegram_id=telegram_id, full_name=full_name, role=role)
+        .on_conflict_do_nothing(index_elements=[User.telegram_id])
+        .returning(User)
+    )
+    if inserted is not None:
+        return inserted
+    result = await session.execute(select(User).where(User.telegram_id == telegram_id))
+    existing = result.scalar_one()
+    if full_name and existing.full_name != full_name:
+        existing.full_name = full_name
+    return existing
 
 
 async def accept_terms(session: AsyncSession, telegram_id: int) -> None:

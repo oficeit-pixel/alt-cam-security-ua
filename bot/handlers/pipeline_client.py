@@ -11,12 +11,13 @@ from aiogram import F, Router
 from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import CommandObject, CommandStart, StateFilter
 from aiogram.types import CallbackQuery, Message
+from sqlalchemy import select
 
 from bot.config import get_settings
 from bot.db.base import SessionLocal
 from bot.db.models import Inquiry, SiteLead, WebOrder
 from bot.handlers.admin import is_admin
-from bot.pipeline import links, notify, service, texts
+from bot.pipeline import links, notify, order_details, service, texts
 from bot.pipeline.statuses import can_transition
 from bot.states.states import CaptchaState, TermsState
 
@@ -197,6 +198,58 @@ async def register_contact(message: Message) -> None:
     await message.answer("\n".join(lines))
 
 
+@router.message(F.chat.type == "private", F.reply_to_message.text.startswith(order_details.MARKER), F.text)
+async def receive_order_detail(message: Message) -> None:
+    if not get_settings().pipeline_enabled or message.from_user is None:
+        return
+    reply = message.reply_to_message
+    if (not reply or not reply.from_user or reply.from_user.id != message.bot.id
+            or not message.text or message.text.startswith("/")):
+        return
+    match = order_details.PROMPT_PATTERN.match(reply.text or "")
+    if not match:
+        return
+    async with SessionLocal() as session:
+        inquiry = await session.scalar(select(Inquiry).join(WebOrder, Inquiry.web_order_id == WebOrder.id)
+            .where(WebOrder.order_number == match[1], Inquiry.client_tg_id == message.from_user.id,
+                   Inquiry.client_chat_id == message.chat.id).with_for_update(of=Inquiry))
+        if inquiry is None:
+            return
+        order = await session.get(WebOrder, inquiry.web_order_id, with_for_update=True)
+        if order is None or not order_details.can_clarify(inquiry, order):
+            return
+        customer, delivery = dict(order.customer or {}), dict(order.delivery or {})
+        prompt = delivery.get(order_details.PROMPT_KEY)
+        missing = order_details.needs(customer, delivery)
+        if (not isinstance(prompt, dict) or prompt.get("chat") != message.chat.id
+                or prompt.get("message") != reply.message_id or not missing or prompt.get("field") != missing[0]):
+            return  # Ignore retries, copied links and stale prompts without changing another order.
+        field = missing[0]
+        if not order_details.apply_answer(customer, delivery, field, message.text):
+            await message.answer(f"Не вдалося перевірити відповідь. {order_details.QUESTIONS[field]} "
+                                 "Відповідайте на попереднє повідомлення з питанням.")
+            return
+        delivery.pop(order_details.PROMPT_KEY, None)
+        order.customer, order.delivery = customer, delivery
+        if field == "name":
+            inquiry.client_name = customer["name"]
+        if field == "phone":
+            inquiry.phone = customer["phone"]
+        await service.add_event(session, inquiry.id, "delivery_detail_updated", "client", field)
+        await session.commit()  # Persist the accepted field even if Telegram is briefly unavailable.
+        await session.refresh(inquiry, with_for_update=True)
+        await session.refresh(order, with_for_update=True)
+        if not order_details.can_clarify(inquiry, order):
+            return
+        missing = order_details.needs(order.customer or {}, order.delivery or {})
+        await notify.refresh_order_cards(message.bot, session, inquiry, order)
+        if missing:
+            await order_details.ask_field(message.bot, message.chat.id, order, missing)
+        else:
+            await safe_ack(message, "Дякуємо! Дані доставки збережено в цьому замовленні.")
+        await session.commit()
+
+
 PIPELINE_START = r"^/start(@\w+)? ((site|order|buy|consult)[\w-]*|[ol]\d{1,12}_[A-Za-z0-9]{10})$"
 
 
@@ -217,6 +270,7 @@ async def start_deeplink(message: Message, command: CommandObject) -> None:
     kind, object_id = parsed
     user = message.from_user
     async with SessionLocal() as session:
+        order = None
         if kind == "o":
             order = await session.get(WebOrder, object_id)
             inquiry = await service.inquiry_for_web_order(session, object_id) if order else None
@@ -229,16 +283,27 @@ async def start_deeplink(message: Message, command: CommandObject) -> None:
             await message.answer("Посилання застаріло. Просто напишіть нам тут — менеджер відповість.",
                                  reply_markup=notify.client_faq_keyboard())
             return
+        await session.refresh(inquiry, with_for_update=True)
         if inquiry.client_tg_id is not None and inquiry.client_tg_id != user.id:
             await safe_ack(message, "Цей запит уже прив’язаний до іншого акаунта. Зверніться до менеджера.")
             return
+        was_bound = inquiry.client_tg_id is not None
         service.bind_client(inquiry, tg_id=user.id, chat_id=message.chat.id, username=user.username, full_name=user.full_name)
-        await service.add_event(session, inquiry.id, "client_bound", "client", f"tg:{user.id}")
+        if not was_bound:
+            await service.add_event(session, inquiry.id, "client_bound", "client", f"tg:{user.id}")
         await session.commit()
-        await notify.send_owner_card(message.bot, session, inquiry, header="🔗 Клієнт підключив Telegram до запиту",
-                                     targets=notify.escalation_targets(1))
+        await session.refresh(inquiry, with_for_update=True)
+        if order is not None:
+            await session.refresh(order, with_for_update=True)
+        # The website usually created the manager card. Link the chat on that card rather than
+        # posting another one; only send if the manager never received it or it was deleted.
+        await notify.refresh_order_cards(message.bot, session, inquiry, order,
+            header="🔗 Клієнт підключив Telegram до запиту", create_if_missing=True)
+        asked = kind == "o" and order_details.can_clarify(inquiry, order) and await order_details.ask_field(
+            message.bot, message.chat.id, order, order_details.needs(order.customer or {}, order.delivery or {}))
         await session.commit()
-    await message.answer(texts.site_order_bound_text(title), reply_markup=notify.client_faq_keyboard())
+    if not asked:
+        await message.answer(texts.site_order_bound_text(title), reply_markup=notify.client_faq_keyboard())
 
 
 FAQ = {"pay": texts.faq_payment, "dlv": texts.faq_delivery, "war": texts.faq_warranty}
