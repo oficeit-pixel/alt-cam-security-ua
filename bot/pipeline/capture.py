@@ -11,7 +11,7 @@ from sqlalchemy import select
 from bot.db.models import Inquiry, InquiryEvent, SiteLead, WebOrder
 from bot.pipeline.statuses import TERMINAL
 from bot.pipeline.delivery import send_client_text
-from bot.pipeline import links, notify, service
+from bot.pipeline import links, notify, order_details, service
 
 logger = logging.getLogger("altcam.pipeline")
 
@@ -106,6 +106,16 @@ async def capture_site_order(bot, order: WebOrder, *, context=None) -> str | Non
             else:
                 await notify.send_owner_card(bot, session, inquiry, header=header)
             await session.commit()
+            if linked and bot:
+                # The checkout context has verified the same private Telegram account.
+                await session.refresh(inquiry, with_for_update=True)
+                stored = await session.get(WebOrder, order.id, with_for_update=True)
+                if (stored is not None and inquiry.client_chat_id
+                        and inquiry.client_chat_id == inquiry.client_tg_id and not inquiry.business_connection_id
+                        and order_details.can_clarify(inquiry, stored)):
+                    await order_details.ask_field(bot, inquiry.client_chat_id, stored,
+                        order_details.needs(stored.customer or {}, stored.delivery or {}))
+                await session.commit()
         return links.bot_link("o", order.id)
     except Exception as exc:
         logger.warning("pipeline_capture_order_failed order=%s (%s)", order.order_number, type(exc).__name__)
