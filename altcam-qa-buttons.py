@@ -77,6 +77,7 @@ async def journey(token, manager, *, rehearsal=False, start_update=None):
     mirrored = []
     qa_card = None
     live_action = None
+    repeat_action = None
     live_callback = None
     live_stage = 0
     delivered_answers = 0
@@ -84,8 +85,9 @@ async def journey(token, manager, *, rehearsal=False, start_update=None):
     def qa_keyboard():
         if not live_action or live_stage >= 2:
             return None
-        label = "✅ Взяти в роботу (тест)" if live_stage == 0 else "🔁 Повторити те саме (тест)"
-        return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=label, callback_data=live_action)]])
+        repeat = [InlineKeyboardButton(text="2. Повторити те саме (тест)", callback_data=repeat_action)]
+        first = [InlineKeyboardButton(text="1. Взяти в роботу (тест)", callback_data=live_action)]
+        return InlineKeyboardMarkup(inline_keyboard=([first, repeat] if live_stage == 0 else [repeat]))
 
     class ObservedSession(BaseSession):
         def __init__(self):
@@ -218,6 +220,7 @@ async def journey(token, manager, *, rehearsal=False, start_update=None):
         phase = "DELIVERY"
         if not rehearsal:
             live_action = f"inq:{iid}:take"
+            repeat_action = "qa-repeat:" + secrets.token_hex(9)
         await send(201, text="/start " + start_arg)
         name = await prompt("прізвище", oid)
         await send(202, text="Олена Тестова", reply_to=name)
@@ -255,20 +258,34 @@ async def journey(token, manager, *, rehearsal=False, start_update=None):
                     cb = update.callback_query
                     message = cb.message if cb else None
                     if not (cb and message and cb.from_user.id == manager and message.chat.type == "private"
-                            and message.chat.id == manager and message.message_id == qa_card and cb.data == live_action):
+                            and message.chat.id == manager and message.message_id == qa_card
+                            and cb.data in {live_action, repeat_action}):
                         continue
                     if live_stage >= 2:
                         break
+                    if live_stage == 0 and cb.data == repeat_action:
+                        await bot.session.telegram.make_request(bot, AnswerCallbackQuery(
+                            callback_query_id=cb.id, text="Спочатку натисніть кнопку 1.",show_alert=True),12)
+                        continue
+                    event = update.model_copy(update={"callback_query": cb.model_copy(update={"data": live_action})})
                     live_stage += 1
                     live_callback = cb.id
                     try:
-                        await dp.feed_update(bot, update)
+                        await dp.feed_update(bot, event)
                     finally:
                         live_callback = None
                     if live_stage == 1:
                         check(delivered_answers == 1)
                         check(any(isinstance(m,AnswerCallbackQuery) and "надіслано" in (m.text or "") for m in actions))
                         print("QA_JOURNEY LIVE_FIRST_CLICK_OK",flush=True)
+                        if any(isinstance(m,AnswerCallbackQuery) and "Картку не оновлено" in (m.text or "") for m in actions):
+                            print("QA_JOURNEY FIRST_CARD_EDIT_FAILED",flush=True)
+                            try:
+                                await bot.session.telegram.make_request(bot, EditMessageReplyMarkup(
+                                    chat_id=manager,message_id=qa_card,reply_markup=qa_keyboard()),12)
+                                print("QA_JOURNEY REPEAT_KEYBOARD_RESTORED",flush=True)
+                            except Exception as exc:
+                                print("QA_JOURNEY REPEAT_KEYBOARD_CHECK_" + type(exc).__name__,flush=True)
                 if not updates:
                     await asyncio.sleep(0.3)
             # Never leave an active-looking keyboard on a completed or expired test.
@@ -300,6 +317,16 @@ def run(rehearsal=False):
     token = "12345:QA-only" if rehearsal else os.getenv("QA_TELEGRAM_TOKEN","")
     destination,status = ((111,0),"LOCAL_FIXTURE") if rehearsal else approved_dest(token)
     print("QA_JOURNEY " + status,flush=True)
+    if not destination and not rehearsal and status == 'OWNER_START_NOT_FOUND':
+        print('QA_JOURNEY WAITING_FOR_FRESH_START', flush=True)
+        wait_until = time.monotonic() + 8 * 60
+        while time.monotonic() < wait_until and not destination:
+            time.sleep(4)
+            destination,status = approved_dest(token)
+            if status not in {'OWNER_START_NOT_FOUND','OWNER_START_CONFIRMED'}:
+                print('QA_JOURNEY ' + status,flush=True)
+                return
+        print('QA_JOURNEY ' + status,flush=True)
     if not destination:
         return
     manager,start_update = destination
