@@ -1,0 +1,1389 @@
+From e85cc49cbf36f643085f3bebb066cd523b8db513 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Thu, 17 Dec 2026 09:34:45 +0100
+Subject: [PATCH] Confirm manager button outcomes, collect missing delivery
+ details, and verify stock
+
+---
+ bot/ai/consultant.py                        |  93 ++++++++--
+ bot/handlers/pipeline_client.py             |  75 +++++++-
+ bot/handlers/pipeline_owner.py              | 168 ++++++++++++++----
+ bot/pipeline/capture.py                     |  12 +-
+ bot/pipeline/notify.py                      |  44 ++++-
+ bot/pipeline/order_details.py               | 154 ++++++++++++++++
+ docs/AI_CONSULTANT.md                       |  12 ++
+ docs/ORDER_PIPELINE.md                      |  24 +++
+ tests/backend/pipeline_ai_scenario.py       |  21 ++-
+ tests/backend/pipeline_db_scenario.py       |   8 +-
+ tests/backend/pipeline_dispatch_scenario.py | 186 +++++++++++++++++++-
+ tests/backend/test_ai_unit.py               |  86 +++++++++
+ tests/backend/test_order_details.py         |  25 +++
+ 13 files changed, 844 insertions(+), 64 deletions(-)
+ create mode 100644 bot/pipeline/order_details.py
+ create mode 100644 tests/backend/test_order_details.py
+
+diff --git a/bot/ai/consultant.py b/bot/ai/consultant.py
+index 77266e0..45e33b0 100644
+--- a/bot/ai/consultant.py
++++ b/bot/ai/consultant.py
+@@ -80,6 +80,7 @@ HANDOFF_REASONS = {
+     "angry": "клієнт незадоволений",
+     "explicit": "клієнт просить людину",
+     "unverified": "відповідь не пройшла перевірку цін",
++    "stock_unverified": "потрібно підтвердити наявність у постачальника",
+     "ai_unavailable": "AI недоступний (ліміт/помилка)",
+     "other": "інше",
+ }
+@@ -97,7 +98,7 @@ SYSTEM_PROMPT = """Ти — «помічник ALT-CAM», консультант
+ Після уточнень для окремого товару покажи один основний варіант і дві альтернативи, одним стислим повідомленням. Формат кожного: назва, одна коротка причина/відмінність для завдання клієнта, підтверджена ціна (якщо є) та власне пряме посилання на цей товар на сайті. Основний познач «Рекомендую», інші — «Альтернатива». Бери назви, характеристики, ціни й URL тільки з результатів search_products; не вигадуй URL або модель і не підміняй посилання товару головною сторінкою чи категорією. Якщо прямого URL немає, використай create_cart_link для одного знайденого товару. Три варіанти мають бути різними та придатними для запиту, без непідтверджених тверджень «кращий»/«дешевший». Якщо підходящих товарів менше трьох, покажи лише знайдені й прямо скажи про це. Для комплекту зберігай один збалансований кошик за правилом 4; альтернативні товари не додавай до нього автоматично.
+ ПРАВИЛА (обов'язкові):
+ 1. Моделі, ціни, характеристики — ТІЛЬКИ з результатів інструментів search_products / build_kit / create_cart_link. Ніколи не вигадуй ціну, знижку, наявність, строки, гарантію. Ціну пиши точно як у полі price_uah, у форматі «1525 грн». Суму комплекту бери з total_uah результату create_cart_link (не рахуй сам). Якщо ціни немає — «ціну уточнить менеджер».
+-2. Ціна в каталозі не означає наявність. Про наявність — лише після check_stock; якщо результат «перевірити вручну»/невідомо — скажи, що наявність підтвердить менеджер.
++2. Ціна в каталозі не означає наявність. Для запиту про наявність викликай check_stock для точного товару та не пиши власних тверджень про залишки: застосунок додасть підтверджений статус. Якщо результат «перевірити вручну» — передай менеджеру. Бюджет клієнта не є ціною товару. Якщо треба згадати бюджет, використовуй «у межах вашого бюджету» без суми.
+ 3. Оплата, доставка, гарантія, повернення — ТІЛЬКИ текст з get_policy. Нічого не додавай від себе.
+ 4. Для комплекту відеоспостереження спершу уточни (якщо не сказано) кількість камер і вулиця/приміщення, потім build_kit, запропонуй ОДИН збалансований варіант: камери + реєстратор + диск + кабель. PoE-комутатор додавай ТІЛЬКИ якщо build_kit повернув poe_switch_needed=true (реєстратор з достатньою кількістю вбудованих PoE-портів — poe_ports — живить камери сам, окремий комутатор зайвий). Дай посилання create_cart_link. Зазнач, що склад і суму остаточно підтверджує менеджер.
+ 5. Виклич handoff_to_manager, якщо: клієнт просить прийняти оплату/виставити рахунок чи дати реквізити; торг/знижка/опт; нестандартний проєкт або понад 16 камер; скарга, гарантійний випадок, повернення конкретного замовлення; клієнт незадоволений або просить людину; ти не впевнений. Звичайний монтаж та готовність оформити замовлення самі по собі не потребують передачі: допоможи перейти до оформлення.
+@@ -145,6 +146,7 @@ _ANGRY = re.compile(r"жах|обман|шахра|ганьба|верніть 
+ # A price: '1525', '17 464', '17\u00a0464', '17.464' (thousands groups never span a line break) + optional kopecks.
+ _PRICE = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f\u2009.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
+                     r"[ \u00a0\u202f\u2009]*(?:грн|₴|uah|гривн\w*|гривен\w*|гривень)", re.I)
++_PRICE_PREFIX = re.compile(r"(?<!\w)(?:₴|uah)[ \u00a0\u202f\u2009]*(\d{1,3}(?:[ \u00a0\u202f\u2009.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?!\d)", re.I)
+ _CART_URL = re.compile(r"https?://[^\s)\]\"'<>]*catalog\.html\?cart=[A-Za-z0-9_:,%-]+")
+ _TOTAL_PRICE = re.compile(r"((?:разом|усього|всього|загалом|сума|итого|всего|сумма|в сумме|total)\b[^\d\n]{0,30})("
+                           + _PRICE.pattern + ")", re.I)
+@@ -163,6 +165,40 @@ def detect_handoff(text: str) -> str | None:
+ 
+ 
+ _DURATION = re.compile(r"\b\d+(?:\s*[–-]\s*\d+)?\s*(?:робоч\w*\s+)?(?:дн\w*|день|доб\w*|тиж\w*|годин\w*)", re.I)
++_STOCK_WORDING = re.compile(
++    r"\b(?:наявн\w*|наличи\w*|на\s+склад(?:і|е)(?=\s*[.!]?\s*$)|залишк\w*|остат\w*|"
++    r"залишилося|лишилося|осталось|в\s+запасе|(?:є|есть)\s+(?:зараз|сейчас)|"
++    r"доступн\w*\s+(?:до|для)\s+(?:замовлен\w*|заказ\w*)|"
++    r"готов\w*\s+(?:к|до)\s+(?:отправ\w*|відправ\w*|відвантаж\w*|отгруз\w*)|"
++    r"(?:відправ\w*|отправ\w*|відвантаж\w*|отгруз\w*)\s+(?:сьогодні|сегодня|зараз|сейчас|завтра)|"
++    r"розпродано|распродано|закончился|закончились)\b", re.I
++)
++_STOCK_QUESTION = re.compile(r"\b(?:(?:є|есть)\s+(?:у|в)\s+вас|(?:у|в)\s+вас\s+(?:є|есть))\b", re.I)
++_SUPPLIER_POSITIVE = re.compile(r"є в наявності(?: \((?:[1-9]\d*|\+{1,5})\))?")
++
++
++def _stock_state(raw: Any) -> str:
++    value = str(raw or "").strip().casefold()
++    if _SUPPLIER_POSITIVE.fullmatch(value):
++        return "available"
++    if value == "немає":
++        return "unavailable"
++    return "unknown"
++
++
++def _without_stock_wording(text: str) -> tuple[str, bool]:
++    """Availability is displayed by the application, never copied from the model."""
++    kept, stock_seen = [], False
++    for line in text.splitlines():
++        parts = []
++        for sentence in re.split(r"(?<=[.!?])[ \t]+", line):
++            if _STOCK_WORDING.search(sentence):
++                stock_seen = True
++                continue
++            parts.append(sentence)
++        if parts:
++            kept.append(" ".join(parts))
++    return "\n".join(kept).strip(), stock_seen
+ 
+ 
+ def strip_unverified_durations(text: str, sources: str) -> str:
+@@ -198,7 +234,7 @@ def _fmt_uah(value: float) -> str:
+ 
+ 
+ def _allowed(value: float | None, allowed: set[float]) -> bool:
+-    return value is not None and any(abs(value - a) < 0.51 for a in allowed)
++    return value is not None and any(abs(value - a) < 0.005 for a in allowed)
+ 
+ 
+ def _price_ok(raw: str, allowed: set[float]) -> bool:
+@@ -207,7 +243,8 @@ def _price_ok(raw: str, allowed: set[float]) -> bool:
+ 
+ def unverified_prices(text: str, allowed: set[float]) -> list[str]:
+     """Prices in the answer that did not come from tool results (sums of up to the cart total are allowed via tools)."""
+-    return [m.group(0).strip() for m in _PRICE.finditer(text or "") if not _price_ok(m.group(1), allowed)]
++    return list(dict.fromkeys(m.group(0).strip() for pattern in (_PRICE, _PRICE_PREFIX)
++                              for m in pattern.finditer(text or "") if not _price_ok(m.group(1), allowed)))
+ 
+ 
+ def fix_total_lines(text: str, allowed: set[float], total: float | None) -> str:
+@@ -303,9 +340,19 @@ class Consultant:
+                                                max_price=args.get("max_price"), limit=int(args.get("limit") or 6),
+                                                overrides=self.overrides, catalog=self.catalog)}
+         if name == "check_stock":
+-            ids = [str(x) for x in (args.get("ids") or [])][:10]
++            source = self.catalog if self.catalog is not None else catalog.products()
++            requested = args.get("ids")
++            ids = list(dict.fromkeys(x for x in requested if isinstance(x, str) and x in source))[:10] if isinstance(requested, list) else []
++            if not ids:
++                return {"stock": []}
+             rows = await self.stock_checker([{"id": pid} for pid in ids])
+-            return {"stock": [{"id": r.get("id"), "stock": r.get("stock")} for r in rows]}
++            by_id: dict[str, set[str]] = {}
++            display = {"available": "є в наявності", "unavailable": "немає", "unknown": "перевірити вручну"}
++            for row in rows:
++                if row.get("id") in ids:
++                    by_id.setdefault(row["id"], set()).add(_stock_state(row.get("stock")))
++            return {"stock": [{"id": pid, "stock": display[next(iter(by_id[pid]))] if len(by_id.get(pid, ())) == 1
++                               else display["unknown"]} for pid in ids]}
+         if name == "build_kit":
+             return catalog.build_kit(int(args.get("cameras") or 1), resolution_mp=args.get("resolution_mp"),
+                                      outdoor=bool(args.get("outdoor", True)), cable_m=args.get("cable_m"),
+@@ -375,10 +422,8 @@ class Consultant:
+         result = ConsultResult(text=None)
+         allowed: set[float] = set()
+         sources: list[str] = []
+-        for item in history:  # numbers the client named himself (budget etc.) may be echoed back
+-            if item["role"] == "user":
+-                allowed.update(v for v in (_num(m.group(1)) for m in _PRICE.finditer(item["content"])) if v is not None)
+-                allowed.update(float(x) for x in re.findall(r"\b\d{3,6}\b", item["content"]))
++        stock: dict[str, set[str]] = {}
++        stock_checked = False
+         self._history_prices(history, allowed)
+         try:
+             for _ in range(self.max_rounds):
+@@ -396,6 +441,10 @@ class Consultant:
+                         args = {}
+                     output = await self._tool(function.get("name", ""), args if isinstance(args, dict) else {}, result)
+                     _collect_prices(output, allowed)
++                    if function.get("name") == "check_stock":
++                        stock_checked = True
++                        for row in output["stock"]:
++                            stock.setdefault(row["id"], set()).add(_stock_state(row["stock"]))
+                     if function.get("name") == "build_kit":
+                         _kit_totals(output, allowed)
+                     sources.append(json.dumps(output, ensure_ascii=False))
+@@ -409,6 +458,30 @@ class Consultant:
+         if result.text:
+             result.text = plain_text(result.text)
+             result.text = strip_unverified_durations(result.text, " ".join(sources)) or None
++        stock_requested = bool(_STOCK_WORDING.search(last) or _STOCK_QUESTION.search(last))
++        if stock_checked or stock_requested or result.text:
++            body, stock_claim = _without_stock_wording(result.text or "")
++            if stock_checked or stock_requested or stock_claim:
++                statuses = {
++                    "uk": {"available": "є в наявності", "unavailable": "немає в наявності", "unknown": "наявність уточнить менеджер"},
++                    "ru": {"available": "есть в наличии", "unavailable": "нет в наличии", "unknown": "наличие уточнит менеджер"},
++                }[lang]
++                if not stock or not any(len(states) == 1 and "unknown" not in states for states in stock.values()):
++                    return ConsultResult(text=None, handoff=result.handoff or "stock_unverified",
++                                         handoff_summary=result.handoff_summary or last[:300], tools_used=result.tools_used)
++                products = self.catalog if self.catalog is not None else catalog.products()
++                lines = []
++                needs_manager = False
++                for pid, states in stock.items():
++                    status = next(iter(states)) if len(states) == 1 else "unknown"
++                    needs_manager |= status == "unknown"
++                    product = products[pid]
++                    lines.append(f"{(product.model or product.name)[:100]} ({pid}): {statuses[status]}.")
++                label = "По данным поставщика:" if lang == "ru" else "За даними постачальника:"
++                # Keep descriptions/prices, not a contradictory stock sentence.
++                result.text = "\n\n".join(filter(None, (body, label + "\n" + "\n".join(lines))))
++                if needs_manager and not result.handoff:
++                    result.handoff, result.handoff_summary = "stock_unverified", last[:300]
+         if result.text:
+             result.text = self._verify_cart_urls(result.text, result, allowed)
+             result.text = fix_total_lines(result.text, allowed, result.cart_total)
+@@ -419,6 +492,6 @@ class Consultant:
+                                     cart_total=result.cart_total, tools_used=result.tools_used)
+             if result.cart_url and result.cart_url not in result.text:
+                 result.text += f"\n\n🛒 {'Корзина' if lang == 'ru' else 'Кошик'}: {result.cart_url}"
+-        elif not result.handoff:
++        if not result.text and not result.handoff:
+             result.handoff = "other"
+         return result
+diff --git a/bot/handlers/pipeline_client.py b/bot/handlers/pipeline_client.py
+index 362ce8a..777a275 100644
+--- a/bot/handlers/pipeline_client.py
++++ b/bot/handlers/pipeline_client.py
+@@ -11,12 +11,13 @@ from aiogram import F, Router
+ from aiogram.exceptions import TelegramAPIError
+ from aiogram.filters import CommandObject, CommandStart, StateFilter
+ from aiogram.types import CallbackQuery, Message
++from sqlalchemy import select
+ 
+ from bot.config import get_settings
+ from bot.db.base import SessionLocal
+ from bot.db.models import Inquiry, SiteLead, WebOrder
+ from bot.handlers.admin import is_admin
+-from bot.pipeline import links, notify, service, texts
++from bot.pipeline import links, notify, order_details, service, texts
+ from bot.pipeline.statuses import can_transition
+ from bot.states.states import CaptchaState, TermsState
+ 
+@@ -197,6 +198,58 @@ async def register_contact(message: Message) -> None:
+     await message.answer("\n".join(lines))
+ 
+ 
++@router.message(F.chat.type == "private", F.reply_to_message.text.startswith(order_details.MARKER), F.text)
++async def receive_order_detail(message: Message) -> None:
++    if not get_settings().pipeline_enabled or message.from_user is None:
++        return
++    reply = message.reply_to_message
++    if (not reply or not reply.from_user or reply.from_user.id != message.bot.id
++            or not message.text or message.text.startswith("/")):
++        return
++    match = order_details.PROMPT_PATTERN.match(reply.text or "")
++    if not match:
++        return
++    async with SessionLocal() as session:
++        inquiry = await session.scalar(select(Inquiry).join(WebOrder, Inquiry.web_order_id == WebOrder.id)
++            .where(WebOrder.order_number == match[1], Inquiry.client_tg_id == message.from_user.id,
++                   Inquiry.client_chat_id == message.chat.id).with_for_update(of=Inquiry))
++        if inquiry is None:
++            return
++        order = await session.get(WebOrder, inquiry.web_order_id, with_for_update=True)
++        if order is None or not order_details.can_clarify(inquiry, order):
++            return
++        customer, delivery = dict(order.customer or {}), dict(order.delivery or {})
++        prompt = delivery.get(order_details.PROMPT_KEY)
++        missing = order_details.needs(customer, delivery)
++        if (not isinstance(prompt, dict) or prompt.get("chat") != message.chat.id
++                or prompt.get("message") != reply.message_id or not missing or prompt.get("field") != missing[0]):
++            return  # Ignore retries, copied links and stale prompts without changing another order.
++        field = missing[0]
++        if not order_details.apply_answer(customer, delivery, field, message.text):
++            await message.answer(f"Не вдалося перевірити відповідь. {order_details.QUESTIONS[field]} "
++                                 "Відповідайте на попереднє повідомлення з питанням.")
++            return
++        delivery.pop(order_details.PROMPT_KEY, None)
++        order.customer, order.delivery = customer, delivery
++        if field == "name":
++            inquiry.client_name = customer["name"]
++        if field == "phone":
++            inquiry.phone = customer["phone"]
++        await service.add_event(session, inquiry.id, "delivery_detail_updated", "client", field)
++        await session.commit()  # Persist the accepted field even if Telegram is briefly unavailable.
++        await session.refresh(inquiry, with_for_update=True)
++        await session.refresh(order, with_for_update=True)
++        if not order_details.can_clarify(inquiry, order):
++            return
++        missing = order_details.needs(order.customer or {}, order.delivery or {})
++        await notify.refresh_order_cards(message.bot, session, inquiry, order)
++        if missing:
++            await order_details.ask_field(message.bot, message.chat.id, order, missing)
++        else:
++            await safe_ack(message, "Дякуємо! Дані доставки збережено в цьому замовленні.")
++        await session.commit()
++
++
+ PIPELINE_START = r"^/start(@\w+)? ((site|order|buy|consult)[\w-]*|[ol]\d{1,12}_[A-Za-z0-9]{10})$"
+ 
+ 
+@@ -217,6 +270,7 @@ async def start_deeplink(message: Message, command: CommandObject) -> None:
+     kind, object_id = parsed
+     user = message.from_user
+     async with SessionLocal() as session:
++        order = None
+         if kind == "o":
+             order = await session.get(WebOrder, object_id)
+             inquiry = await service.inquiry_for_web_order(session, object_id) if order else None
+@@ -229,16 +283,27 @@ async def start_deeplink(message: Message, command: CommandObject) -> None:
+             await message.answer("Посилання застаріло. Просто напишіть нам тут — менеджер відповість.",
+                                  reply_markup=notify.client_faq_keyboard())
+             return
++        await session.refresh(inquiry, with_for_update=True)
+         if inquiry.client_tg_id is not None and inquiry.client_tg_id != user.id:
+             await safe_ack(message, "Цей запит уже прив’язаний до іншого акаунта. Зверніться до менеджера.")
+             return
++        was_bound = inquiry.client_tg_id is not None
+         service.bind_client(inquiry, tg_id=user.id, chat_id=message.chat.id, username=user.username, full_name=user.full_name)
+-        await service.add_event(session, inquiry.id, "client_bound", "client", f"tg:{user.id}")
++        if not was_bound:
++            await service.add_event(session, inquiry.id, "client_bound", "client", f"tg:{user.id}")
+         await session.commit()
+-        await notify.send_owner_card(message.bot, session, inquiry, header="🔗 Клієнт підключив Telegram до запиту",
+-                                     targets=notify.escalation_targets(1))
++        await session.refresh(inquiry, with_for_update=True)
++        if order is not None:
++            await session.refresh(order, with_for_update=True)
++        # The website usually created the manager card. Link the chat on that card rather than
++        # posting another one; only send if the manager never received it or it was deleted.
++        await notify.refresh_order_cards(message.bot, session, inquiry, order,
++            header="🔗 Клієнт підключив Telegram до запиту", create_if_missing=True)
++        asked = kind == "o" and order_details.can_clarify(inquiry, order) and await order_details.ask_field(
++            message.bot, message.chat.id, order, order_details.needs(order.customer or {}, order.delivery or {}))
+         await session.commit()
+-    await message.answer(texts.site_order_bound_text(title), reply_markup=notify.client_faq_keyboard())
++    if not asked:
++        await message.answer(texts.site_order_bound_text(title), reply_markup=notify.client_faq_keyboard())
+ 
+ 
+ FAQ = {"pay": texts.faq_payment, "dlv": texts.faq_delivery, "war": texts.faq_warranty}
+diff --git a/bot/handlers/pipeline_owner.py b/bot/handlers/pipeline_owner.py
+index 243ee06..139ae2d 100644
+--- a/bot/handlers/pipeline_owner.py
++++ b/bot/handlers/pipeline_owner.py
+@@ -5,23 +5,35 @@ import logging
+ from html import escape
+ 
+ from aiogram import F, Router
++from aiogram.exceptions import TelegramBadRequest
+ from aiogram.filters import Command, CommandObject, StateFilter
+ from aiogram.fsm.context import FSMContext
+ from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
+ 
++from sqlalchemy import select
++
+ from bot.db.base import SessionLocal
+-from bot.db.models import Inquiry, WebOrder
++from bot.db.models import Inquiry, InquiryEvent, WebOrder
+ from bot.handlers.admin import is_admin
+ from bot.integrations import nova_poshta_tracking as np
+ from bot.integrations.supplier_stock import check_items
+ from bot.pipeline import delivery, notify, service, texts
+-from bot.pipeline.statuses import PAYMENT_METHODS, STATUS_ORDER, STATUSES, can_transition, label
++from bot.pipeline.statuses import PAYMENT_METHODS, STATUS_ORDER, STATUSES, TERMINAL, can_transition, label, next_actions
+ from bot.states.states import OwnerPipelineSG
+ 
+ logger = logging.getLogger("altcam.pipeline.owner")
+ router = Router(name="pipeline_owner")
+ # Templated reply -> status it implies (applied only when it is a forward move).
+ TEMPLATE_STATUS = {"chk": "taken", "yes": "stock_checked", "no": "stock_checked", "cnf": "offer_sent"}
++PAYMENT_FROM = {"confirmed", "offer_sent"}
++TTN_FROM = {"paid", "supplier_ordered", "supplier_paid"}
++MANUAL_STATUS_RESULTS = {
++    "stock_checked": "Позначено: наявність перевірено. Автоперевірку не запускали.",
++    "offer_sent": "Позначено: рахунок або умови надіслано. Бот нічого не надсилав.",
++    "supplier_ordered": "Позначено: замовлено у постачальника. Бот замовлення не робив.",
++    "supplier_paid": "Позначено: оплачено постачальнику. Бот оплату не проводив.",
++    "shipped": "Позначено: відправлено. Бот не оформлював доставку.",
++}
+ 
+ 
+ def _forward(current: str, target: str) -> bool:
+@@ -29,24 +41,32 @@ def _forward(current: str, target: str) -> bool:
+             and STATUS_ORDER.index(target) > STATUS_ORDER.index(current) and can_transition(current, target))
+ 
+ 
+-async def _refresh_card(callback: CallbackQuery, session, inquiry: Inquiry, header: str | None = None) -> None:
++async def _refresh_card(callback: CallbackQuery, session, inquiry: Inquiry, header: str | None = None) -> bool:
+     order = await session.get(WebOrder, inquiry.web_order_id) if inquiry.web_order_id else None
+     try:
+         await callback.message.edit_text(notify.owner_card(inquiry, order, header), reply_markup=notify.owner_keyboard(inquiry, order),
+                                          disable_web_page_preview=True)
+-    except Exception:  # message too old / identical content: send a fresh card instead
+-        await notify.send_owner_card(callback.bot, session, inquiry, header=header, targets=[callback.message.chat.id])
++        return True
++    except TelegramBadRequest as exc:
++        if "message is not modified" in str(exc).lower():
++            return True
++        if not any(reason in str(exc).lower() for reason in ("message can't be edited", "message to edit not found")):
++            raise
++        return bool(await notify.send_owner_card(callback.bot, session, inquiry, header=header, targets=[callback.message.chat.id]))
+ 
+ 
+ async def send_to_client(bot, session, inquiry: Inquiry, text: str, owner_id: int | None, *, kind: str = "owner_reply",
+-                         reply_markup=None) -> bool:
++                         reply_markup=None, keep_lock: bool = False) -> bool:
+     if inquiry.client_tg_id:
+         from bot.ai import runtime as ai_runtime
+         await ai_runtime.pause_from_owner(session, inquiry, True, "owner_reply")
+-        await session.commit()
++        if not keep_lock:
++            await session.commit()
+     if not await delivery.send_client_text(bot, inquiry, text, reply_markup=reply_markup):
+         return False
+     await service.record_owner_reply(session, inquiry, text, owner_id, kind=kind)
++    if kind.startswith("template:"):
++        await service.add_event(session, inquiry.id, "manager_" + kind, "owner", owner_chat_id=owner_id)
+     if inquiry.status == "new" and can_transition("new", "taken"):
+         await service.transition(session, inquiry, "taken", actor="owner", owner_id=owner_id)
+     return True
+@@ -54,28 +74,55 @@ async def send_to_client(bot, session, inquiry: Inquiry, text: str, owner_id: in
+ 
+ @router.callback_query(F.data.startswith("inq:"))
+ async def owner_action(callback: CallbackQuery, state: FSMContext) -> None:
++    try:
++        await _apply_owner_action(callback, state)
++    except Exception as exc:
++        logger.warning("manager_button_failed (%s)", type(exc).__name__)
++        try:
++            await callback.answer("Не вдалося підтвердити дію. Перевірте картку перед повтором.", show_alert=True)
++        except TelegramBadRequest:
++            if callback.message:
++                await callback.message.answer("⚠️ Не вдалося підтвердити дію. Оновіть картку та перевірте її статус перед повтором.")
++
++
++async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> None:
+     if not is_admin(callback.from_user.id):
+         await callback.answer("Тільки для менеджера", show_alert=True)
+         return
+     parts = callback.data.split(":")
+-    if len(parts) < 3 or not parts[1].isdigit():
+-        await callback.answer()
++    if len(parts) not in {3, 4} or not parts[1].isdigit():
++        await callback.answer("Кнопка недійсна. Оновіть картку.", show_alert=True)
+         return
+     inquiry_id, action, arg = int(parts[1]), parts[2], (parts[3] if len(parts) > 3 else "")
+     owner_id = callback.from_user.id
+     async with SessionLocal() as session:
+-        inquiry = await session.get(Inquiry, inquiry_id)
++        # Both rapid clicks and callbacks from different bot workers must see the same committed state.
++        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=action in {"take", "st", "stock", "tpl", "pm", "ai"})
+         if inquiry is None:
+             await callback.answer("Запит не знайдено", show_alert=True)
+             return
+         note = None
+-        if action in {"take", "reply"} and inquiry.client_tg_id:
++        if action == "take" and inquiry.status != "new":
++            already = "Ви вже взяли цей запит у роботу." if inquiry.taken_by == owner_id else "Інший менеджер уже опрацьовує цей запит."
++            await callback.answer(f"{already} Поточний статус: {label(inquiry.status)}.", show_alert=True)
++            return
++        if action in {"reply", "ttn"}:
++            wanted = OwnerPipelineSG.reply_text if action == "reply" else OwnerPipelineSG.ttn
++            if await state.get_state() == wanted.state and (await state.get_data()).get("inquiry_id") == inquiry_id:
++                await callback.answer("Цей режим уже відкрито. Введіть дані або натисніть /cancel.")
++                return
++        if action == "reply" and inquiry.client_tg_id:
+             from bot.ai import runtime as ai_runtime
+             await ai_runtime.pause_from_owner(session, inquiry, True, "owner_takeover")
+             await session.commit()
+         if action == "take":
+-            if can_transition(inquiry.status, "taken"):
+-                await service.transition(session, inquiry, "taken", actor="owner", owner_id=owner_id)
++            await service.transition(session, inquiry, "taken", actor="owner", owner_id=owner_id)
++            if inquiry.client_tg_id:
++                from bot.ai import runtime as ai_runtime
++                await ai_runtime.pause_from_owner(session, inquiry, True, "owner_takeover")
++            # Persist the winning claim before any customer notification. A stale callback cannot
++            # send again, overwrite the manager, or re-pause the assistant.
++            await session.commit()
+             # Business chat: no automatic "taken" message on behalf of the owner (he answers himself).
+             sent = False if delivery.is_business(inquiry) else await send_to_client(
+                 callback.bot, session, inquiry, texts.taken_text(inquiry.id), owner_id, kind="auto_taken")
+@@ -86,69 +133,119 @@ async def owner_action(callback: CallbackQuery, state: FSMContext) -> None:
+             await state.set_state(OwnerPipelineSG.reply_text)
+             await state.update_data(inquiry_id=inquiry.id)
+             await callback.message.answer(f"✍️ Напишіть відповідь клієнту по запиту №{inquiry.id} (текст/фото). /cancel — скасувати.")
+-            await callback.answer()
++            await callback.answer("Режим відповіді відкрито. Клієнту ще нічого не надіслано.")
+             return
+         elif action == "tpl":
++            if inquiry.status in TERMINAL:
++                await callback.answer("Запит закрито. Шаблон не надіслано.", show_alert=True)
++                return
++            prior = await session.scalar(select(InquiryEvent.id).where(
++                InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == f"manager_template:{arg}",
++                InquiryEvent.owner_chat_id == owner_id,
++            ).limit(1))
++            if prior is not None:
++                await callback.answer("Ви вже надсилали цей шаблон. Повторно не надіслано.", show_alert=True)
++                return
+             text = texts.template_text(arg, business=delivery.is_business(inquiry))
+             if text is None:
+                 await callback.answer("Невідомий шаблон", show_alert=True)
+                 return
+             markup = notify.client_confirm_keyboard(inquiry.id) if arg == "cnf" else None
+-            if not await send_to_client(callback.bot, session, inquiry, text, owner_id, kind=f"template:{arg}", reply_markup=markup):
+-                await callback.answer("Клієнт не в боті — зв’яжіться телефоном", show_alert=True)
++            if not await send_to_client(callback.bot, session, inquiry, text, owner_id, kind=f"template:{arg}", reply_markup=markup, keep_lock=True):
++                await callback.answer("Не вдалося надіслати шаблон. Зв’яжіться з клієнтом вручну.", show_alert=True)
+                 return
+             target = TEMPLATE_STATUS.get(arg)
+             if target and _forward(inquiry.status, target):
+                 await service.transition(session, inquiry, target, actor="owner", owner_id=owner_id)
+             note = f"Надіслано шаблон: {texts.TEMPLATES[arg][0]}"
+         elif action == "st":
+-            if not can_transition(inquiry.status, arg):
+-                await callback.answer(f"Не можна: {label(inquiry.status)} → {label(arg)}", show_alert=True)
++            if arg not in next_actions(inquiry.status):
++                await callback.answer("Дію вже виконано або картка застаріла. Оновіть картку.", show_alert=True)
+                 return
++            order = await session.get(WebOrder, inquiry.web_order_id) if arg == "rejected" and inquiry.web_order_id else None
++            will_cancel = order is not None and order.status not in {"completed", "canceled"}
+             await service.transition(session, inquiry, arg, actor="owner", owner_id=owner_id)
+-            note = f"Статус → {STATUSES.get(arg, arg)}"
++            note = MANUAL_STATUS_RESULTS.get(arg, f"Статус → {STATUSES.get(arg, arg)}")
++            if arg == "rejected":
++                note = "Запит відхилено. Замовлення на сайті скасовано." if will_cancel else "Запит відхилено. Клієнту повідомлення не надсилали."
+         elif action == "pm" and arg in PAYMENT_METHODS:
+-            if not can_transition(inquiry.status, "paid"):
+-                await callback.answer(f"Не можна з {label(inquiry.status)}", show_alert=True)
++            if inquiry.status not in PAYMENT_FROM:
++                await callback.answer(f"Оплату вже позначено або дія недоступна. Статус: {label(inquiry.status)}.", show_alert=True)
+                 return
+             inquiry.payment_method = arg
+             await service.transition(session, inquiry, "paid", actor="owner", owner_id=owner_id, note=PAYMENT_METHODS[arg])
++            note = f"Позначено: {PAYMENT_METHODS[arg]}. Бот оплату не проводив."
+             if arg == "prepay":
+-                await send_to_client(callback.bot, session, inquiry, texts.template_text("thx"), owner_id, kind="paid_ack")
+-            note = f"Оплата: {PAYMENT_METHODS[arg]}"
++                # Commit the status first; subsequent clicks are stale even if notification fails.
++                await session.commit()
++                sent = await send_to_client(callback.bot, session, inquiry, texts.template_text("thx"), owner_id, kind="paid_ack")
++                note += " Клієнту надіслано повідомлення." if sent else " Клієнту не надіслано; зв’яжіться вручну."
+         elif action == "ttn":
++            if inquiry.status not in TTN_FROM:
++                await callback.answer(f"Введення ТТН недоступне. Статус: {label(inquiry.status)}.", show_alert=True)
++                return
+             await state.set_state(OwnerPipelineSG.ttn)
+             await state.update_data(inquiry_id=inquiry.id)
+             await callback.message.answer(f"🚚 Надішліть номер ТТН Нової пошти (14 цифр) для запиту №{inquiry.id}. /cancel — скасувати.")
+-            await callback.answer()
++            await callback.answer("Чекаю номер ТТН. Відправлення ще не позначено.")
+             return
+         elif action == "stock":
++            if inquiry.status in TERMINAL:
++                await callback.answer("Запит закрито. Оновіть картку.", show_alert=True)
++                return
++            checked = await session.scalar(select(InquiryEvent.id).where(
++                InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "stock_check_button",
++                InquiryEvent.owner_chat_id == owner_id,
++            ).limit(1))
++            if checked is not None:
++                await callback.answer("Ви вже перевірили наявність для цього запиту.", show_alert=True)
++                return
+             await callback.answer("Перевіряю фіди постачальників…")
+             order = await session.get(WebOrder, inquiry.web_order_id) if inquiry.web_order_id else None
+-            rows = await check_items(order.items if order else [])
+-            lines = [f"<b>Наявність по запиту №{inquiry.id}</b>"] + [
++            try:
++                rows = await check_items(order.items if order else [])
++            except Exception as exc:
++                logger.warning("stock_button_failed inquiry=%s (%s)", inquiry.id, type(exc).__name__)
++                await callback.message.answer(f"⚠️ Запит №{inquiry.id}: наявність не вдалося перевірити. Спробуйте пізніше або уточніть у постачальника.")
++                return
++            lines = [f"<b>Наявність по запиту №{inquiry.id}</b> (дані постачальника, не резерв)"] + [
+                 f"• {escape(r['name'])} <code>{escape(r['id'])}</code>: <b>{escape(r['stock'])}</b>"
+                 + (f" — <a href=\"{escape(r['url'])}\">сайт постачальника</a>" if r["url"] else "")
+                 for r in rows
+             ]
+             await service.add_event(session, inquiry.id, "stock_check", "owner", "; ".join(f"{r['id']}={r['stock']}" for r in rows))
+-            await session.commit()
+             await callback.message.answer("\n".join(lines) if rows else "У замовленні немає товарів постачальників — перевірте вручну.",
+                                           disable_web_page_preview=True)
++            await service.add_event(session, inquiry.id, "stock_check_button", "owner", owner_chat_id=owner_id)
++            await session.commit()
+             return
+         elif action == "ai" and inquiry.client_tg_id:
+             from bot.ai import runtime as ai_runtime
+ 
+-            paused = not await ai_runtime.is_paused(session, inquiry.client_tg_id)
++            if inquiry.status in TERMINAL or arg not in {"off", "on"}:
++                await callback.answer("Дія недоступна. Оновіть картку.", show_alert=True)
++                return
++            paused = arg == "off"
++            if await ai_runtime.is_paused(session, inquiry.client_tg_id) == paused:
++                await callback.answer("AI уже вимкнено в цьому чаті." if paused else "AI уже увімкнено в цьому чаті.")
++                return
+             await ai_runtime.pause_from_owner(session, inquiry, paused, "owner_button")
+             note = "🤖 AI вимкнено в цьому чаті" if paused else "🤖 AI увімкнено в цьому чаті"
+         elif action != "card":
+-            await callback.answer()
++            await callback.answer("Дія недоступна. Оновіть картку.", show_alert=True)
+             return
+         await session.commit()
+-        await _refresh_card(callback, session, inquiry, f"✔️ {note}" if note else None)
+-        await session.commit()
+-    await callback.answer(note or "")
++        try:
++            updated = await _refresh_card(callback, session, inquiry, f"✔️ {escape(note)}" if note else None)
++            await session.commit()
++        except Exception as exc:
++            logger.warning("manager_card_update_failed inquiry=%s (%s)", inquiry.id, type(exc).__name__)
++            updated = False
++    if not updated:
++        msg = f"{note} Картку не оновлено." if note else "Картку не вдалося оновити. Спробуйте ще раз."
++        await callback.answer(msg[:200], show_alert=True)
++        return
++    await callback.answer((note or "Картку оновлено.")[:200])
+ 
+ 
+ @router.message(Command("cancel"), StateFilter(OwnerPipelineSG.reply_text, OwnerPipelineSG.ttn))
+@@ -214,14 +311,17 @@ async def owner_ttn(message: Message, state: FSMContext) -> None:
+     inquiry_id = (await state.get_data()).get("inquiry_id")
+     await state.clear()
+     async with SessionLocal() as session:
+-        inquiry = await session.get(Inquiry, inquiry_id) if inquiry_id else None
++        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=True) if inquiry_id else None
+         if inquiry is None:
+             await message.answer("Запит не знайдено.")
+             return
++        if inquiry.status not in TTN_FROM:
++            await message.answer("ТТН не збережено: дію вже виконано або статус змінився. Оновіть картку.")
++            return
+         inquiry.ttn = ttn
+         if can_transition(inquiry.status, "shipped"):
+             await service.transition(session, inquiry, "shipped", actor="owner", owner_id=message.from_user.id)
+-        sent = await send_to_client(message.bot, session, inquiry, texts.shipped_text(ttn), message.from_user.id, kind="ttn")
++        sent = await send_to_client(message.bot, session, inquiry, texts.shipped_text(ttn), message.from_user.id, kind="ttn", keep_lock=True)
+         await session.commit()
+         await notify.send_owner_card(message.bot, session, inquiry, header="🚚 ТТН збережено" + (" і надіслано клієнту" if sent else ""),
+                                      targets=[message.chat.id])
+diff --git a/bot/pipeline/capture.py b/bot/pipeline/capture.py
+index 647f71c..b5ef87c 100644
+--- a/bot/pipeline/capture.py
++++ b/bot/pipeline/capture.py
+@@ -11,7 +11,7 @@ from sqlalchemy import select
+ from bot.db.models import Inquiry, InquiryEvent, SiteLead, WebOrder
+ from bot.pipeline.statuses import TERMINAL
+ from bot.pipeline.delivery import send_client_text
+-from bot.pipeline import links, notify, service
++from bot.pipeline import links, notify, order_details, service
+ 
+ logger = logging.getLogger("altcam.pipeline")
+ 
+@@ -106,6 +106,16 @@ async def capture_site_order(bot, order: WebOrder, *, context=None) -> str | Non
+             else:
+                 await notify.send_owner_card(bot, session, inquiry, header=header)
+             await session.commit()
++            if linked and bot:
++                # The checkout context has verified the same private Telegram account.
++                await session.refresh(inquiry, with_for_update=True)
++                stored = await session.get(WebOrder, order.id, with_for_update=True)
++                if (stored is not None and inquiry.client_chat_id
++                        and inquiry.client_chat_id == inquiry.client_tg_id and not inquiry.business_connection_id
++                        and order_details.can_clarify(inquiry, stored)):
++                    await order_details.ask_field(bot, inquiry.client_chat_id, stored,
++                        order_details.needs(stored.customer or {}, stored.delivery or {}))
++                await session.commit()
+         return links.bot_link("o", order.id)
+     except Exception as exc:
+         logger.warning("pipeline_capture_order_failed order=%s (%s)", order.order_number, type(exc).__name__)
+diff --git a/bot/pipeline/notify.py b/bot/pipeline/notify.py
+index 024c577..22a1459 100644
+--- a/bot/pipeline/notify.py
++++ b/bot/pipeline/notify.py
+@@ -4,12 +4,14 @@ from __future__ import annotations
+ import logging
+ from html import escape
+ 
++from aiogram.exceptions import TelegramBadRequest
+ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
++from sqlalchemy import select
+ from sqlalchemy.ext.asyncio import AsyncSession
+ 
+ from bot.config import get_settings
+-from bot.db.models import Inquiry, WebOrder
+-from bot.pipeline import service
++from bot.db.models import Inquiry, InquiryEvent, WebOrder
++from bot.pipeline import order_details, service
+ from bot.pipeline.statuses import PAYMENT_METHODS, STATUSES, label, next_actions
+ from bot.pipeline.texts import TEMPLATES
+ 
+@@ -51,6 +53,9 @@ def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | No
+         delivery = order.delivery or {}
+         if delivery.get("label"):
+             lines.append(f"Доставка: {escape(str(delivery.get('label'))[:200])}")
++        missing = order_details.needs(getattr(order, "customer", None) or {}, delivery)
++        if missing:
++            lines.append("⚠️ Уточнити перед відправкою: " + ", ".join(order_details.LABELS[key] for key in missing))
+     if inquiry.payment_method:
+         lines.append(f"Оплата: {escape(PAYMENT_METHODS.get(inquiry.payment_method, inquiry.payment_method))}")
+     if inquiry.ttn:
+@@ -66,7 +71,7 @@ def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None) -> InlineKey
+     p = f"inq:{inquiry.id}"
+     rows: list[list[InlineKeyboardButton]] = []
+     first = []
+-    if inquiry.status not in {"closed", "rejected"}:
++    if inquiry.status == "new":
+         first.append(InlineKeyboardButton(text="👤 Взяти в роботу", callback_data=f"{p}:take"))
+     if inquiry.client_chat_id:
+         first.append(InlineKeyboardButton(text="✍️ Відповісти", callback_data=f"{p}:reply"))
+@@ -96,7 +101,10 @@ def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None) -> InlineKey
+         rows.append(status_buttons[start:start + 2])
+     last = [InlineKeyboardButton(text="🔄 Оновити картку", callback_data=f"{p}:card")]
+     if get_settings().ai_active and inquiry.client_tg_id and inquiry.status not in {"closed", "rejected"}:
+-        last.append(InlineKeyboardButton(text="🤖 AI вимк/увімк", callback_data=f"{p}:ai"))
++        rows.append([
++            InlineKeyboardButton(text="🤖 Вимкнути AI", callback_data=f"{p}:ai:off"),
++            InlineKeyboardButton(text="▶️ Увімкнути AI", callback_data=f"{p}:ai:on"),
++        ])
+     rows.append(last)
+     return InlineKeyboardMarkup(inline_keyboard=rows)
+ 
+@@ -147,6 +155,34 @@ async def send_owner_card(bot, session: AsyncSession, inquiry: Inquiry, *, heade
+     return sent
+ 
+ 
++async def refresh_order_cards(bot, session: AsyncSession, inquiry: Inquiry, order: WebOrder | None, *,
++                              header: str | None = None, create_if_missing: bool = False) -> None:
++    """Edit one existing manager card per destination. Call with the inquiry locked when creating."""
++    text, keyboard = owner_card(inquiry, order, header), owner_keyboard(inquiry, order)
++    for chat_id in escalation_targets(1):
++        message_id = await session.scalar(select(InquiryEvent.owner_message_id).where(
++            InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "owner_notified",
++            InquiryEvent.owner_chat_id == chat_id, InquiryEvent.owner_message_id.is_not(None),
++        ).order_by(InquiryEvent.id.desc()).limit(1))
++        if message_id is not None:
++            try:
++                await bot.edit_message_text(text=text, chat_id=chat_id, message_id=message_id,
++                                            reply_markup=keyboard, disable_web_page_preview=True)
++                continue
++            except TelegramBadRequest as exc:
++                desc = str(exc).lower()
++                if "message is not modified" in desc:
++                    continue
++                if "message to edit not found" not in desc:
++                    logger.warning("manager_card_refresh_failed inquiry_id=%s (%s)", inquiry.id, type(exc).__name__)
++                    continue
++            except Exception as exc:
++                logger.warning("manager_card_refresh_failed inquiry_id=%s (%s)", inquiry.id, type(exc).__name__)
++                continue
++        if create_if_missing:
++            await send_owner_card(bot, session, inquiry, header=header, targets=[chat_id])
++
++
+ async def mirror_manager_text(bot, session, inquiry: Inquiry, text: str, label: str) -> bool:
+     """Mirror only approved pipeline conversations to the explicitly configured team chat."""
+     target = getattr(get_settings(), "managers_chat_id", None)
+diff --git a/bot/pipeline/order_details.py b/bot/pipeline/order_details.py
+new file mode 100644
+index 0000000..dd4acef
+--- /dev/null
++++ b/bot/pipeline/order_details.py
+@@ -0,0 +1,154 @@
++"""Deterministic validation of customer details before shipment."""
++from __future__ import annotations
++
++import logging
++import re
++
++from aiogram.exceptions import TelegramAPIError
++from aiogram.types import ForceReply
++
++from bot.pipeline.statuses import TERMINAL
++
++QUESTIONS = {
++    "name": "Вкажіть, будь ласка, ім’я та прізвище отримувача.",
++    "phone": "Вкажіть повний номер телефону отримувача, наприклад +380XXXXXXXXX.",
++    "city": "Вкажіть місто або населений пункт доставки.",
++    "branch": "Вкажіть номер відділення Нової пошти, наприклад 12. Не поштовий індекс.",
++    "locker": "Вкажіть номер поштомата Нової пошти, наприклад 12345.",
++    "address": "Вкажіть вулицю та номер будинку для кур’єра.",
++}
++LABELS = {
++    "name": "ім’я та прізвище", "phone": "телефон", "city": "населений пункт",
++    "branch": "номер відділення", "locker": "номер поштомата", "address": "вулиця й номер будинку",
++}
++ALLOWED_TYPES = {"branch", "locker", "courier", "pickup"}
++NAME_WORD = re.compile(r"[^\W\d_]+(?:[’'ʼ-][^\W\d_]+)*", re.UNICODE)
++NUMBER = re.compile(r"^(?:0|[1-9][0-9]*)$")
++MARKER = "Дані доставки · "
++
++
++def clean(value) -> str:
++    return " ".join(str(value or "").split())
++
++
++def normal_phone(value) -> str | None:
++    value = clean(value)
++    if not re.fullmatch(r"\+?[\d ()-]+", value, flags=re.ASCII):
++        return None
++    digits = re.sub(r"\D", "", value)
++    if re.fullmatch(r"0[0-9]{9}", digits):
++        return "+38" + digits
++    if digits.startswith("380"):
++        return "+" + digits if re.fullmatch(r"380[0-9]{9}", digits) else None
++    if value.startswith("+") and re.fullmatch(r"[1-9][0-9]{7,14}", digits):
++        return "+" + digits
++    return None
++
++
++def recipient_name(value) -> str | None:
++    value = clean(value)
++    words = value.split()
++    return value if len(value) <= 120 and 2 <= len(words) <= 5 and all(NAME_WORD.fullmatch(w) and sum(c.isalpha() for c in w) >= 2 for w in words) else None
++
++
++def pickup_number(value, kind: str, *, answer: bool = False) -> str | None:
++    value = clean(value)
++    max_len = 4 if kind == "branch" else 7
++    noun = r"(?:відділення|відділенні|відділ\.?)" if kind == "branch" else r"(?:поштомат|поштомата|поштоматі)"
++    exact_number = re.fullmatch(r"(?:№\s*)?([0-9]+)", value)
++    marked = re.search(rf"\b{noun}\s*(?:№|номер|#)?\s*([0-9]+)(?![0-9])\b", value, flags=re.I)
++    explicit = re.search(r"№\s*([0-9]+)\b", value) if answer else None
++    match = exact_number or marked or explicit
++    if match and 0 < int(match[1]) and len(match[1]) <= max_len and NUMBER.fullmatch(match[1]):
++        return match[1]
++    return None
++
++
++def needs(customer: dict, delivery: dict) -> list[str]:
++    result = [key for key, value in (("name", recipient_name(customer.get("name"))),
++                                    ("phone", normal_phone(customer.get("phone")))) if not value]
++    kind = delivery.get("type")
++    if kind not in ALLOWED_TYPES:
++        return result  # Legacy unknown delivery methods remain with a manager.
++    if kind != "pickup" and not clean(delivery.get("city")):
++        result.append("city")
++    if kind in {"branch", "locker"} and not pickup_number(delivery.get("place"), kind):
++        result.append(kind)
++    if kind == "courier" and not valid_address(delivery.get("place")):
++        result.append("address")
++    return result
++
++
++def valid_address(value) -> bool:
++    value = clean(value)
++    return 5 <= len(value) <= 200 and any(c.isalpha() for c in value) and bool(re.search(r"[0-9]", value))
++
++
++def apply_answer(customer: dict, delivery: dict, field: str, raw) -> bool:
++    value = clean(raw)
++    if field == "name":
++        good = recipient_name(value)
++        if good:
++            customer["name"] = good
++            return True
++    elif field == "phone":
++        good = normal_phone(value)
++        if good:
++            customer["phone"] = good
++            return True
++    elif field == "city":
++        if 2 <= len(value) <= 120 and any(c.isalpha() for c in value) and not any(c.isdigit() for c in value):
++            delivery["city"], delivery["city_ref"], delivery["place_ref"] = value, "", ""
++            update_label(delivery)
++            return True
++    elif field in {"branch", "locker"} and delivery.get("type") == field:
++        number = pickup_number(value, field, answer=True)
++        if number:
++            noun = "Відділення" if field == "branch" else "Поштомат"
++            delivery["place"], delivery["place_ref"] = f"{noun} №{number}", ""
++            update_label(delivery)
++            return True
++    elif field == "address" and delivery.get("type") == "courier" and valid_address(value):
++        delivery["place"], delivery["place_ref"] = value, ""
++        update_label(delivery)
++        return True
++    return False
++
++
++def update_label(delivery: dict) -> None:
++    kind = delivery.get("type")
++    mode = {"branch": "відділення", "locker": "поштомат", "courier": "кур’єр"}.get(kind)
++    if mode:
++        parts = [v for key in ("city", "place") if (v := clean(delivery.get(key)))]
++        delivery["label"] = f"Нова пошта ({mode})" + (": " + ", ".join(parts) if parts else "")
++
++PROMPT_KEY = "_chat_clarification"
++PROMPT_PATTERN = re.compile(r"^Дані доставки · (WEB-\d{8}-[A-F0-9]{6})\n")
++_STOP_DELIVERY_EDITS = {"shipped", "completed", "canceled"}
++logger = logging.getLogger("altcam.pipeline.details")
++
++
++def can_clarify(inquiry, order) -> bool:
++    return inquiry.status not in TERMINAL | {"shipped"} and order.status not in _STOP_DELIVERY_EDITS
++
++
++async def ask_field(bot, chat_id: int, order, missing: list[str]) -> bool:
++    if not missing or not bot or not re.fullmatch(r"WEB-\d{8}-[A-F0-9]{6}", order.order_number):
++        return False
++    delivery = dict(order.delivery or {})
++    current = delivery.get(PROMPT_KEY)
++    if isinstance(current, dict) and current.get("chat") == chat_id and current.get("field") == missing[0]:
++        return True
++    try:
++        prompt = await bot.send_message(chat_id,
++            f"{MARKER}{order.order_number}\n{QUESTIONS[missing[0]]}",
++            reply_markup=ForceReply(input_field_placeholder="Напишіть відповідь"),
++        )
++    except TelegramAPIError:
++        logger.warning("order_details_prompt_failed order_id=%s", order.id)
++        return False
++    if not isinstance(getattr(prompt, "message_id", None), int):
++        return False
++    delivery[PROMPT_KEY] = {"chat": chat_id, "message": prompt.message_id, "field": missing[0]}
++    order.delivery = delivery
++    return True
+diff --git a/docs/AI_CONSULTANT.md b/docs/AI_CONSULTANT.md
+index 24a11bd..1052c19 100644
+--- a/docs/AI_CONSULTANT.md
++++ b/docs/AI_CONSULTANT.md
+@@ -49,6 +49,18 @@
+ Сайт: `cart-link.js` + `?cart=` в `catalog.js`, `ai-chat.js` (виджет).
+ 
+ ## Проверка
++### P1-02: цены, наличие и передача человеку
++* Бюджет и числа из сообщения клиента не становятся допустимыми ценами товара.
++  Для сумм в гривнах проверяются префикс/суффикс валюты и копейки.
++* Наличие не выводится из цены, текста модели или отсутствия товара в фиде.
++  Сервер отдельно проверяет известные ID каталога и выводит статус поставщика по каждой позиции.
++  Пропущенные, противоречивые и неизвестные статусы уходят на уточнение менеджеру.
++* Регрессии: `python -m pytest -q tests/backend/test_ai_unit.py -k p102`;
++  передача в группу и пауза AI: `tests/backend/test_pipeline_db.py` с одноразовой PostgreSQL.
++  Используются синтетические диалоги и подменённые LLM, Telegram и ответы поставщика.
++* Перед включением на боевом контуре нужен отдельный прогон реального LLM и Telegram QA,
++  включая нормальный подбор, неизвестное наличие, ручной ответ и отсутствие повторного ответа AI.
++
+ ### Общий чат менеджеров (следующий релиз)
+ * `MANAGERS_CHAT_ID` задаётся только в окружении сервера, не в публичном коде.
+ * В группу зеркалируются доставленные клиенту ответы AI с номером запроса и кнопками.
+diff --git a/docs/ORDER_PIPELINE.md b/docs/ORDER_PIPELINE.md
+index e960097..b3aeb72 100644
+--- a/docs/ORDER_PIPELINE.md
++++ b/docs/ORDER_PIPELINE.md
+@@ -95,3 +95,27 @@ workspace: один постоянно бодрствующий сервис р
+ 
+ `python -m pytest tests/backend -q`; сквозные сценарии с реальной БД (в т.ч. Telegram Business и авторегистрация):
+ `TEST_PIPELINE_POSTGRES_URL=postgresql://postgres@localhost/postgres python -m pytest tests/backend/test_pipeline_db.py`.
++
++## Manager-card feedback and acceptance checklist
++
++- Successful actions return a Telegram confirmation to the manager and show the
++  concrete result on the edited card when it changes a status. Manual marks for
++  stock, invoice, supplier order or payment do not perform the underlying task.
++- A supplier stock check shows progress followed by the result in the manager
++  chat. Feed data is not a reservation. A failed check is not marked successful.
++- Repeated claims, status changes, payment marks and successful template sends
++  must not repeat their outcome. Opening reply/TTN input does not send a client
++  message or mark dispatch. Refresh remains repeatable. AI controls use separate
++  on/off buttons so replaying one does not invert the result.
++- For a linked test web order with missing recipient details, confirm that the
++  customer bot requests only those fields in order. A postal code is not a
++  branch number. Confirm the same manager message ID is edited and the total
++  is unchanged. The customer must first open the order link in the bot.
++- On the isolated environment use a test bot, test manager/chat, separate
++  database and test AI configuration. Confirm one manager card, one client
++  acknowledgment despite repeat clicks, and escalation rather than a stock
++  promise when supplier evidence is absent. Confirm manager sees rejection,
++  stale-card and failed-delivery messages. Do not use real customer data.
++- Release only after the isolated run. The public static-site build cannot
++  deploy Python bot code; verify the separate backend deployment and a
++  non-mutating production smoke check. Preserve the previous deploy for rollback.
+diff --git a/tests/backend/pipeline_ai_scenario.py b/tests/backend/pipeline_ai_scenario.py
+index eda8b22..aacc9c3 100644
+--- a/tests/backend/pipeline_ai_scenario.py
++++ b/tests/backend/pipeline_ai_scenario.py
+@@ -148,10 +148,11 @@ async def main():
+     assert "увімкнено" in sent()[0].text
+     async with SessionLocal() as s:
+         assert not (await s.get(AIChatPref, 555)).paused
+-    # card button toggles it off again
+-    cq = CallbackQuery(id="c1", from_user=owner, chat_instance="x", data=f"inq:{inquiry_id}:ai",
++    # The explicit off button cannot accidentally enable AI on a second click.
++    cq = CallbackQuery(id="c1", from_user=owner, chat_instance="x", data=f"inq:{inquiry_id}:ai:off",
+                        message=Message(message_id=900, date=now(), chat=Chat(id=111, type="private"), text="card"))
+     await feed(callback_query=cq)
++    await feed(callback_query=cq.model_copy(update={"id": "c1-second"}))
+     sent()
+     async with SessionLocal() as s:
+         assert (await s.get(AIChatPref, 555)).paused
+@@ -229,6 +230,22 @@ async def main():
+         hb, _ = await runtime.history(s, b_id)
+         assert "MANAGER_ALPHA_ONLY" not in str(hb)
+ 
++    # P1-02: stock without a confirmed lookup never reaches a client as fact.
++    # The inquiry goes to the managers group and remains paused for human follow-up.
++    stock_client = User(id=890, is_bot=False, first_name="Synthetic stock check")
++    script[:] = [{"role": "assistant", "content": "Камера є в наявності, залишок 17 шт."}]
++    await feed(message=msg(stock_client, "Чи є ця камера в наявності?"))
++    out = sent()
++    assert any(m.chat_id == 890 and "Передаю ваше питання менеджеру" in m.text for m in out), out
++    assert not any(m.chat_id == 890 and "17 шт" in m.text for m in out)
++    assert any(m.chat_id == -100123 and "підтвердити наявність" in m.text for m in out)
++    async with SessionLocal() as s:
++        inquiry = await s.scalar(select(Inquiry).where(Inquiry.client_tg_id == 890))
++        assert inquiry.awaiting_since is not None and await runtime.is_paused(s, 890)
++        note = await s.scalar(select(InquiryEvent).where(
++            InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "ai_handoff"))
++        assert note is not None
++
+     await engine.dispose()
+     print("PIPELINE_AI_SCENARIO_OK")
+ 
+diff --git a/tests/backend/pipeline_db_scenario.py b/tests/backend/pipeline_db_scenario.py
+index 1b46d20..182d707 100644
+--- a/tests/backend/pipeline_db_scenario.py
++++ b/tests/backend/pipeline_db_scenario.py
+@@ -55,6 +55,9 @@ class FakeState:
+     async def set_state(self, value):
+         self.state = value
+ 
++    async def get_state(self):
++        return getattr(self.state, "state", self.state)
++
+     async def update_data(self, **kw):
+         self.data.update(kw)
+ 
+@@ -227,7 +230,7 @@ async def main():
+     async with SessionLocal() as s:
+         a = await service.create_inquiry(s, source="bot", client_tg_id=811, client_chat_id=811, phone="same")
+         b = await service.create_inquiry(s, source="bot", client_tg_id=812, client_chat_id=812, phone="same")
+-        orders = [WebOrder(order_number=f"TEST-LINK-{n}", customer={"phone": "same"}, delivery={}, items=[],
++        orders = [WebOrder(order_number=f"WEB-20261215-DCAB{n:02d}", customer={"phone": "same"}, delivery={}, items=[],
+                            subtotal=10, status="new") for n in range(3)]
+         s.add_all(orders)
+         await service.add_event(s, a.id, "owner_notified", "system", owner_chat_id=111, owner_message_id=4321)
+@@ -235,7 +238,8 @@ async def main():
+     bot.edit_message_text = AsyncMock()
+     bot.sent.clear()
+     assert await capture.capture_site_order(bot, orders[0], context=(a.id,811))
+-    assert any(chat == 811 for chat,*_ in bot.sent) and not any(chat == 812 for chat,*_ in bot.sent)
++    assert any(chat == 811 and "Дані доставки" in txt for chat,txt,_ in bot.sent)
++    assert not any(chat == 812 for chat,*_ in bot.sent)
+     assert bot.edit_message_text.await_args.kwargs["message_id"] == 4321
+     bot.sent.clear()
+     await capture.capture_site_order(bot, orders[0], context=(a.id,811))
+diff --git a/tests/backend/pipeline_dispatch_scenario.py b/tests/backend/pipeline_dispatch_scenario.py
+index cd28bc4..1bb6a66 100644
+--- a/tests/backend/pipeline_dispatch_scenario.py
++++ b/tests/backend/pipeline_dispatch_scenario.py
+@@ -1,34 +1,44 @@
+ """Real aiogram Dispatcher + routers + middleware with a fake Telegram session (run by test_pipeline_db.py)."""
+ import asyncio
++import logging
+ import os
+ from datetime import datetime, timezone
++from itertools import count
++from unittest.mock import AsyncMock, patch
++from urllib.parse import parse_qs, urlsplit
+ 
+ os.environ.update(ADMIN_CHAT_ID="111", ADMIN_IDS="111", PIPELINE_LINK_SECRET="x", WORK_HOURS="00:00-23:59", WORK_DAYS="0,1,2,3,4,5,6")
+ 
++from aiohttp import web
++from aiohttp.test_utils import TestClient, TestServer
+ from aiogram import Bot, Dispatcher  # noqa: E402
+ from aiogram.client.session.base import BaseSession  # noqa: E402
+ from aiogram.fsm.storage.memory import MemoryStorage  # noqa: E402
+-from aiogram.methods import CopyMessage, SendMessage  # noqa: E402
++from aiogram.methods import AnswerCallbackQuery, CopyMessage, SendMessage  # noqa: E402
+ from aiogram.types import CallbackQuery, Chat, Message, MessageId, PhotoSize, Update, User  # noqa: E402
+ from sqlalchemy import select  # noqa: E402
+ 
++from bot.config import get_settings
++from bot.ai.consultant import Consultant
++from bot.web import ai_chat, site_leads
+ from bot.db.base import SessionLocal, create_db_schema, engine  # noqa: E402
+-from bot.db.models import Inquiry, InquiryEvent  # noqa: E402
++from bot.db.models import Inquiry, InquiryEvent, WebOrder
+ from bot.handlers import admin, auction, client_quiz, group_guide, installer, pipeline_client, pipeline_owner, service, start  # noqa: E402
+ from bot.middlewares import captcha  # noqa: E402
+ from bot.middlewares.terms import TermsMiddleware  # noqa: E402
+ 
+ calls = []
++message_ids = count(100)
+ 
+ 
+ class FakeSession(BaseSession):
+     async def make_request(self, bot, method, timeout=None):
+         calls.append(method)
+         if isinstance(method, SendMessage):
+-            return Message(message_id=len(calls) + 100, date=datetime.now(timezone.utc),
++            return Message(message_id=next(message_ids), date=datetime.now(timezone.utc),
+                            chat=Chat(id=method.chat_id, type="private"), text=method.text)
+         if isinstance(method, CopyMessage):
+-            return MessageId(message_id=len(calls) + 100)
++            return MessageId(message_id=next(message_ids))
+         return True
+ 
+     async def stream_content(self, *args, **kwargs):
+@@ -95,8 +105,33 @@ async def main():
+     # Owner: one tap 'take' notifies the client; swipe-reply is relayed to the client
+     cq = CallbackQuery(id="c2", from_user=owner, chat_instance="x", data="inq:1:take",
+                        message=Message(message_id=10, date=now(), chat=owner_chat, text="card"))
+-    await dp.feed_update(bot, Update(update_id=7, callback_query=cq))
+-    assert any(c == 555 and "взято в роботу" in t for _, c, t in sent("SendMessage"))
++    duplicate = cq.model_copy(update={"id": "c2-duplicate"})
++    await asyncio.gather(dp.feed_update(bot, Update(update_id=7, callback_query=cq)),
++                         dp.feed_update(bot, Update(update_id=70, callback_query=duplicate)))
++    answers = [c.text for c in calls if isinstance(c, AnswerCallbackQuery)]
++    assert any("клієнту надіслано" in t for t in answers) and any("вже взяли" in t for t in answers), answers
++    assert sum(c == 555 and "взято в роботу" in t for _, c, t in sent("SendMessage")) == 1
++    await dp.feed_update(bot, Update(update_id=71, callback_query=cq.model_copy(update={"id": "c2-old"})))
++    assert not sent("SendMessage")
++    async with SessionLocal() as s:
++        current = await s.get(Inquiry, 1)
++        assert current.taken_by == 111
++        from bot.pipeline.notify import owner_keyboard
++        assert not any(btn.callback_data == "inq:1:take" for row in owner_keyboard(current).inline_keyboard for btn in row)
++        assert len((await s.scalars(select(InquiryEvent).where(
++            InquiryEvent.inquiry_id == 1, InquiryEvent.kind == "auto_taken"))).all()) == 1
++    # Refresh is repeatable; it must not send a new card if the message is unchanged.
++    refresh = cq.model_copy(update={"id": "refresh", "data": "inq:1:card"})
++    await dp.feed_update(bot, Update(update_id=72, callback_query=refresh))
++    await dp.feed_update(bot, Update(update_id=73, callback_query=refresh.model_copy(update={"id": "refresh2"})))
++    assert [c.text for c in calls if isinstance(c, AnswerCallbackQuery)] == ["Картку оновлено."] * 2
++    assert not sent("SendMessage")
++    stock = cq.model_copy(update={"id": "stock", "data": "inq:1:stock"})
++    await asyncio.gather(dp.feed_update(bot, Update(update_id=74, callback_query=stock)),
++                         dp.feed_update(bot, Update(update_id=75, callback_query=stock.model_copy(update={"id": "stock2"}))))
++    answers = [c.text for c in calls if isinstance(c, AnswerCallbackQuery)]
++    assert any("Перевіряю" in t for t in answers) and any("вже перевірили" in t for t in answers), answers
++    assert len(sent("SendMessage")) == 1
+     async with SessionLocal() as s:
+         copied_id = await s.scalar(select(InquiryEvent.owner_message_id).where(InquiryEvent.kind == "owner_copy").limit(1))
+     reply_to = Message(message_id=copied_id, date=now(), chat=owner_chat, text="copy")
+@@ -111,9 +146,148 @@ async def main():
+     async with SessionLocal() as s:
+         assert (await s.get(Inquiry, 1)).status == "taken"
+ 
++    # A repeated status button cannot duplicate an event or turn a later status backwards.
++    for update_id, status in [(80, "stock_checked"), (81, "stock_checked"), (82, "offer_sent"), (83, "stock_checked")]:
++        action = cq.model_copy(update={"id": str(update_id), "from_user": owner, "data": f"inq:1:st:{status}"})
++        await dp.feed_update(bot, Update(update_id=update_id, callback_query=action))
++    async with SessionLocal() as s:
++        assert (await s.get(Inquiry, 1)).status == "offer_sent"
++        events = (await s.scalars(select(InquiryEvent).where(InquiryEvent.inquiry_id == 1, InquiryEvent.kind == "status"))).all()
++        assert sum((e.text or "").endswith("->stock_checked") for e in events) == 1
++    answers = [c.text for c in calls if isinstance(c, AnswerCallbackQuery)]
++    assert any("Автоперевірку не запускали" in t for t in answers), answers
++    assert any("Бот нічого не надсилав" in t for t in answers), answers
++    assert sum("Дію вже виконано" in t for t in answers) == 2, answers
++    assert not any(isinstance(c, SendMessage) and c.chat_id == 555 for c in calls)
++    sent()
++
++    # Templated answer sends once under concurrent callbacks; payment failure is distinguished.
++    async def press(data, uid):
++        cb = cq.model_copy(update={"id": "click-" + str(uid), "from_user": owner, "data": data, "message": cq.message.model_copy(update={"chat": owner_chat})})
++        await dp.feed_update(bot, Update(update_id=uid, callback_query=cb))
++
++    await asyncio.gather(press("inq:1:tpl:cnf", 90), press("inq:1:tpl:cnf", 91))
++    assert sum(isinstance(c, SendMessage) and c.chat_id == 555 for c in calls) == 1
++    assert any(isinstance(c, AnswerCallbackQuery) and "Повторно не надіслано" in c.text for c in calls)
++    sent()
++    await press("inq:1:reply", 92)
++    await press("inq:1:reply", 93)
++    assert any(isinstance(c, AnswerCallbackQuery) and "нічого не надіслано" in c.text for c in calls)
++    assert any(isinstance(c, AnswerCallbackQuery) and "уже відкрито" in c.text for c in calls)
++    assert len(sent("SendMessage")) == 1
++    await dp.feed_update(bot, message(94, user=owner, where=owner_chat, text="/cancel"))
++    sent()
++    await press("inq:1:pm:cod", 95)
++    await press("inq:1:pm:cod", 96)
++    answers = [c.text for c in calls if isinstance(c, AnswerCallbackQuery)]
++    assert any("Бот оплату не проводив" in t for t in answers) and any("вже позначено" in t for t in answers), answers
++    sent()
++    await press("inq:1:ttn", 97)
++    assert any(isinstance(c, AnswerCallbackQuery) and "ще не позначено" in c.text for c in calls)
++    await dp.feed_update(bot, message(98, user=owner, where=owner_chat, text="/cancel"))
++    sent()
++
+     # /sla dashboard
+     await dp.feed_update(bot, message(21, user=owner, where=owner_chat, text="/sla"))
+     assert "SLA" in sent("SendMessage")[0][2]
++    # One isolated journey: public HTTP AI chat -> HTTP cart -> one card ->
++    # signed Telegram start -> delivery details -> manager acknowledgement/reply.
++    class MockStockClaim:
++        async def chat(self, messages, tools=None):
++            return {"role": "assistant", "content": "Товар є в наявності. Відправимо завтра."}
++
++    async def mock_consultant():
++        return Consultant(MockStockClaim())
++
++    app = web.Application()
++    app.update(rate_limits={}, logger=logging.getLogger("qa-release"), bot=bot)
++    ai_chat.register_ai_chat_routes(app)
++    app.router.add_post("/api/lead", site_leads.api_lead)
++    order_payload = {
++        "name": "Олена", "phone": "+380501234567", "source_form": "cart",
++        "cart": [{"id": "qa-sku", "quantity": 1}], "request_id": "a1" * 16,
++        "delivery": {"type": "branch", "city": "Тестове місто", "place": "Тестове місто, 20706",
++                     "label": "Нова пошта: Тестове місто, 20706"},
++    }
++    ai_chat.set_consultant_factory(mock_consultant)
++    try:
++        with patch.object(get_settings(), "ai_enabled", True), patch.object(get_settings(), "llm_api_key", "synthetic-only"), \
++             patch.object(site_leads, "_feed_catalog", return_value={"qa-sku": ("Тестова камера", 100)}), \
++             patch.object(site_leads, "_post_order_notifications", AsyncMock()), \
++             patch.object(site_leads, "auto_create_order_drive_folder", AsyncMock()):
++            async with TestClient(TestServer(app)) as http:
++                ai = await (await http.post("/api/ai/chat", json={"messages": [
++                    {"role": "user", "content": "Камера є в наявності?"}]})).json()
++                assert ai.get("handoff") == "stock_unverified", ai
++                assert "менеджер" in ai["reply"] and "Відправимо завтра" not in ai["reply"]
++                resp = await http.post("/api/lead", json=order_payload)
++                checkout = await resp.json()
++                assert resp.status == 200, checkout
++                replay = await (await http.post("/api/lead", json=order_payload)).json()
++                assert replay["order_number"] == checkout["order_number"], replay
++    finally:
++        ai_chat.set_consultant_factory(None)
++    start_arg = parse_qs(urlsplit(checkout["telegram_link"]).query)["start"][0]
++    async with SessionLocal() as s:
++        order = await s.scalar(select(WebOrder).where(WebOrder.order_number == checkout["order_number"]))
++        inquiry = await s.scalar(select(Inquiry).where(Inquiry.web_order_id == order.id))
++        oid, iid = order.id, inquiry.id
++
++    async def prompt(field_phrase):
++        assert any(isinstance(call, SendMessage) and call.chat_id == 555 and field_phrase in call.text for call in calls), sent()
++        method = next(call for call in reversed(calls)
++                      if isinstance(call, SendMessage) and call.chat_id == 555 and field_phrase in call.text)
++        async with SessionLocal() as s:
++            web_order = await s.get(WebOrder, oid)
++            prompt_id = web_order.delivery["_chat_clarification"]["message"]
++        return Message(message_id=prompt_id, date=now(), chat=chat, from_user=User(id=bot.id, is_bot=True, first_name="QA"),
++                       text=method.text)
++
++    await dp.feed_update(bot, message(201, text="/start " + start_arg))
++    name_prompt = await prompt("прізвище")
++    async with SessionLocal() as s:
++        card_ids = (await s.scalars(select(InquiryEvent.owner_message_id).where(InquiryEvent.inquiry_id == iid,
++                        InquiryEvent.kind == "owner_notified", InquiryEvent.owner_chat_id == 111))).all()
++    assert len(card_ids) == 1, card_ids
++    assert sum(isinstance(m, SendMessage) and m.chat_id == 111 and
++               f"Запит №{iid}" in m.text for m in calls) == 1
++    sent()
++    await dp.feed_update(bot, message(202, text="Олена Тестова", reply_to_message=name_prompt))
++    branch_prompt = await prompt("номер відділення")
++    assert not any(isinstance(m, SendMessage) and m.chat_id == 555 and "номер телефону" in m.text for m in calls)
++    sent()
++    await dp.feed_update(bot, message(203, text="12", reply_to_message=name_prompt))  # stale reply ignored
++    assert not sent()
++    stranger = User(id=777, is_bot=False, first_name="Stranger")
++    await dp.feed_update(bot, message(206, user=stranger, where=Chat(id=777, type="private"),
++                                     text="88", reply_to_message=branch_prompt))
++    assert not sent()
++    await dp.feed_update(bot, message(207, text="20706", reply_to_message=branch_prompt))
++    assert "Не вдалося" in sent("SendMessage")[0][2]
++    await dp.feed_update(bot, message(208, text="12", reply_to_message=branch_prompt))
++    assert any(type(m).__name__ == "EditMessageText" and m.chat_id == 111 and
++               m.message_id == card_ids[0] and "Відділення №12" in m.text for m in calls)
++    assert not any(isinstance(m, SendMessage) and m.chat_id == 111 for m in calls)
++    sent()
++    async with SessionLocal() as s:
++        order, inquiry = await s.get(WebOrder, oid), await s.get(Inquiry, iid)
++        assert order.customer == {"name": "Олена Тестова", "phone": "+380501234567", "email": ""}
++        assert inquiry.client_name == "Олена Тестова" and inquiry.phone == "+380501234567"
++        assert order.delivery["place"] == "Відділення №12" and order.delivery["_request"]["key"] == order_payload["request_id"]
++        assert "_chat_clarification" not in order.delivery and order.status == "new" and float(order.subtotal) == 100
++        events = (await s.scalars(select(InquiryEvent).where(InquiryEvent.inquiry_id == iid,
++            InquiryEvent.kind == "delivery_detail_updated"))).all()
++        assert [event.text for event in events] == ["name", "branch"]
++    await dp.feed_update(bot, message(209, text="44", reply_to_message=branch_prompt))
++    assert not sent()
++    await asyncio.gather(press(f"inq:{iid}:take", 210), press(f"inq:{iid}:take", 211))
++    out = sent()
++    assert sum(k == "SendMessage" and chat_id == 555 and "взято в роботу" in txt for k, chat_id, txt in out) == 1, out
++    await press(f"inq:{iid}:reply", 212)
++    sent()
++    await dp.feed_update(bot, message(213, user=owner, where=owner_chat, text="Умови замовлення уточню."))
++    out = sent()
++    assert ("CopyMessage", 555, "") in out and any(chat_id == 111 and "Надіслано клієнту" in txt for _, chat_id, txt in out), out
+     await engine.dispose()
+     print("PIPELINE_DISPATCH_SCENARIO_OK")
+ 
+diff --git a/tests/backend/test_ai_unit.py b/tests/backend/test_ai_unit.py
+index 4b7fc35..35bc57c 100644
+--- a/tests/backend/test_ai_unit.py
++++ b/tests/backend/test_ai_unit.py
+@@ -489,3 +489,89 @@ def test_plain_text_strips_markdown():
+     url = "https://alt-cam.net.ua/catalog.html?cart=a:1"
+     assert consultant.plain_text(f"**Камери:** 2 шт. [{url}]({url})") == f"Камери: 2 шт. {url}"
+     assert consultant.plain_text(f"[Кошик]({url})") == f"Кошик: {url}"
++
++
++def test_p102_budget_is_not_a_catalog_price():
++    fake = FakeLLM([call("search_products", {"query": "камера poe"}),
++                    {"role": "assistant", "content": "Камера коштує 999 грн."}])
++    result = run(Consultant(fake, product_catalog=CATALOG).reply(
++        [{"role": "user", "content": "Бюджет 999 грн. Скільки коштує камера?"}]))
++    assert result.text is None and result.handoff == "unverified"
++
++
++@pytest.mark.parametrize("claim", [
++    "Камера є в наявності.",
++    "Камера на складе.",
++    "Товар в наличии.",
++    "Осталось 3 штуки.",
++    "Товар готовий до відправлення.",
++])
++def test_p102_does_not_trust_model_stock_claim(claim):
++    fake = FakeLLM([{"role": "assistant", "content": claim}])
++    result = run(Consultant(fake, product_catalog=CATALOG).reply(
++        [{"role": "user", "content": "Чи є зараз камера?"}]))
++    assert result.text is None and result.handoff == "stock_unverified"
++
++
++def test_p102_verified_stock_keeps_its_own_sku_and_polarity():
++    async def check(items):
++        assert [i["id"] for i in items] == ["viatec-1", "viatec-2"]
++        return [{"id": "viatec-1", "stock": "є в наявності"},
++                {"id": "viatec-2", "stock": "немає"}]
++    fake = FakeLLM([
++        call("check_stock", {"ids": ["viatec-1", "viatec-2"]}),
++        {"role": "assistant", "content": "Imou Ranger є в наявності, а DH-IPC-HFW1430 немає на складі."},
++    ])
++    result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=check).reply(
++        [{"role": "user", "content": "Чи є в наявності ці дві камери?"}]))
++    assert result.handoff is None
++    assert "DH-IPC-HFW1430 (viatec-1): є в наявності" in result.text
++    assert "Imou Ranger (viatec-2): немає в наявності" in result.text
++
++
++def test_p102_unknown_stock_hands_off_without_fake_count():
++    async def check(items):
++        return [{"id": "viatec-1", "stock": "є в наявності (невідомо)"}]
++    fake = FakeLLM([call("check_stock", {"ids": ["viatec-1"]}),
++                    {"role": "assistant", "content": "Камера є в наявності, залишок 7 шт."}])
++    result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=check).reply(
++        [{"role": "user", "content": "Скільки камер є на складі?"}]))
++    assert result.text is None and result.handoff == "stock_unverified"
++
++
++def test_p102_never_treats_missing_or_conflicting_stock_as_confirmed():
++    async def check(items):
++        return [{"id": "viatec-1", "stock": "є в наявності"},
++                {"id": "viatec-1", "stock": "немає"},
++                {"id": "not-in-catalog", "stock": "є в наявності"}]
++    fake = FakeLLM([call("check_stock", {"ids": ["viatec-1", "viatec-2", "not-in-catalog"]}),
++                    {"role": "assistant", "content": "Можемо запропонувати цю камеру."}])
++    result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=check).reply(
++        [{"role": "user", "content": "Які є камери?"}]))
++    assert result.text is None and result.handoff == "stock_unverified"
++    rows = json.loads(fake.calls[1][-1]["content"])["stock"]
++    assert rows == [{"id": i, "stock": "перевірити вручну"} for i in ("viatec-1", "viatec-2")]
++
++
++def test_p102_prices_are_checked_to_the_cent_in_either_uah_format():
++    assert unverified_prices("₴1 525,19 і 1525,19 грн", {1525.0}) == ["1525,19 грн", "₴1 525,19"]
++    assert unverified_prices("UAH 1 525,19 чи 1525,19 грн", {1525.19}) == []
++
++
++def test_p102_warehouse_installation_question_is_not_a_stock_claim():
++    fake = FakeLLM([{"role": "assistant", "content": "Камеры нужны на складе или в офисе?"}])
++    result = run(Consultant(fake, product_catalog=CATALOG).reply(
++        [{"role": "user", "content": "Что подойдёт для видеонаблюдения?"}]))
++    assert result.handoff is None and "или в офисе?" in result.text
++
++
++def test_stock_asked_without_matching_supplier_evidence():
++    for question, answer in [
++        ("У вас є камера?", "Можемо відправити завтра."),
++        ("Камера є в наявності?", "Так, можемо оформити."),
++        ("Хочу таку камеру", "Доступна для замовлення."),
++    ]:
++        fake = FakeLLM([{"role": "assistant", "content": answer}])
++        result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=no_stock).reply(
++            [{"role": "user", "content": question}]))
++        assert result.text is None and result.handoff == "stock_unverified"
+diff --git a/tests/backend/test_order_details.py b/tests/backend/test_order_details.py
+new file mode 100644
+index 0000000..37ab91a
+--- /dev/null
++++ b/tests/backend/test_order_details.py
+@@ -0,0 +1,25 @@
++from bot.pipeline import order_details as d
++
++
++def test_existing_valid_details_are_not_requested_again():
++    customer = {"name": "Марія Д’яченко", "phone": "+38 (050) 123-45-67"}
++    assert d.needs(customer, {"type": "branch", "city": "Місто", "place": "Відділення №32: вул. Соборна, 10"}) == []
++    assert d.needs(customer, {"type": "locker", "city": "Місто", "place": "Поштомат №20706: вул. Соборна, 10"}) == []
++
++
++def test_incomplete_name_phone_and_postal_index_do_not_pass():
++    result = d.needs({"name": "Марія К.", "phone": "+38050123456"},
++                     {"type": "branch", "city": "Місто", "place": "м. Місто, 20706"})
++    assert result == ["name", "phone", "branch"]
++    assert d.pickup_number("20706", "branch", answer=True) is None
++    assert d.pickup_number("вул. Соборна, 12", "branch", answer=True) is None
++
++
++def test_structured_correction_preserves_non_delivery_fields():
++    customer = {"email": "test@example.invalid"}
++    delivery = {"type": "locker", "city": "Місто", "place_ref": "old", "other": True}
++    assert d.apply_answer(customer, delivery, "locker", "Поштомат №20706")
++    assert delivery["place"] == "Поштомат №20706" and delivery["place_ref"] == "" and delivery["other"]
++    assert not d.apply_answer(customer, delivery, "branch", "12")
++    assert d.apply_answer(customer, delivery, "phone", "0501234567")
++    assert customer["phone"] == "+380501234567" and customer["email"] == "test@example.invalid"
+-- 
+2.56.1
+
