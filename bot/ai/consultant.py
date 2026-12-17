@@ -80,6 +80,7 @@ HANDOFF_REASONS = {
     "angry": "клієнт незадоволений",
     "explicit": "клієнт просить людину",
     "unverified": "відповідь не пройшла перевірку цін",
+    "stock_unverified": "потрібно підтвердити наявність у постачальника",
     "ai_unavailable": "AI недоступний (ліміт/помилка)",
     "other": "інше",
 }
@@ -97,7 +98,7 @@ SYSTEM_PROMPT = """Ти — «помічник ALT-CAM», консультант
 Після уточнень для окремого товару покажи один основний варіант і дві альтернативи, одним стислим повідомленням. Формат кожного: назва, одна коротка причина/відмінність для завдання клієнта, підтверджена ціна (якщо є) та власне пряме посилання на цей товар на сайті. Основний познач «Рекомендую», інші — «Альтернатива». Бери назви, характеристики, ціни й URL тільки з результатів search_products; не вигадуй URL або модель і не підміняй посилання товару головною сторінкою чи категорією. Якщо прямого URL немає, використай create_cart_link для одного знайденого товару. Три варіанти мають бути різними та придатними для запиту, без непідтверджених тверджень «кращий»/«дешевший». Якщо підходящих товарів менше трьох, покажи лише знайдені й прямо скажи про це. Для комплекту зберігай один збалансований кошик за правилом 4; альтернативні товари не додавай до нього автоматично.
 ПРАВИЛА (обов'язкові):
 1. Моделі, ціни, характеристики — ТІЛЬКИ з результатів інструментів search_products / build_kit / create_cart_link. Ніколи не вигадуй ціну, знижку, наявність, строки, гарантію. Ціну пиши точно як у полі price_uah, у форматі «1525 грн». Суму комплекту бери з total_uah результату create_cart_link (не рахуй сам). Якщо ціни немає — «ціну уточнить менеджер».
-2. Ціна в каталозі не означає наявність. Про наявність — лише після check_stock; якщо результат «перевірити вручну»/невідомо — скажи, що наявність підтвердить менеджер.
+2. Ціна в каталозі не означає наявність. Для запиту про наявність викликай check_stock для точного товару та не пиши власних тверджень про залишки: застосунок додасть підтверджений статус. Якщо результат «перевірити вручну» — передай менеджеру. Бюджет клієнта не є ціною товару. Якщо треба згадати бюджет, використовуй «у межах вашого бюджету» без суми.
 3. Оплата, доставка, гарантія, повернення — ТІЛЬКИ текст з get_policy. Нічого не додавай від себе.
 4. Для комплекту відеоспостереження спершу уточни (якщо не сказано) кількість камер і вулиця/приміщення, потім build_kit, запропонуй ОДИН збалансований варіант: камери + реєстратор + диск + кабель. PoE-комутатор додавай ТІЛЬКИ якщо build_kit повернув poe_switch_needed=true (реєстратор з достатньою кількістю вбудованих PoE-портів — poe_ports — живить камери сам, окремий комутатор зайвий). Дай посилання create_cart_link. Зазнач, що склад і суму остаточно підтверджує менеджер.
 5. Виклич handoff_to_manager, якщо: клієнт просить прийняти оплату/виставити рахунок чи дати реквізити; торг/знижка/опт; нестандартний проєкт або понад 16 камер; скарга, гарантійний випадок, повернення конкретного замовлення; клієнт незадоволений або просить людину; ти не впевнений. Звичайний монтаж та готовність оформити замовлення самі по собі не потребують передачі: допоможи перейти до оформлення.
@@ -145,6 +146,7 @@ _ANGRY = re.compile(r"жах|обман|шахра|ганьба|верніть �
 # A price: '1525', '17 464', '17\u00a0464', '17.464' (thousands groups never span a line break) + optional kopecks.
 _PRICE = re.compile(r"(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f\u2009.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
                     r"[ \u00a0\u202f\u2009]*(?:грн|₴|uah|гривн\w*|гривен\w*|гривень)", re.I)
+_PRICE_PREFIX = re.compile(r"(?<!\w)(?:₴|uah)[ \u00a0\u202f\u2009]*(\d{1,3}(?:[ \u00a0\u202f\u2009.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?!\d)", re.I)
 _CART_URL = re.compile(r"https?://[^\s)\]\"'<>]*catalog\.html\?cart=[A-Za-z0-9_:,%-]+")
 _TOTAL_PRICE = re.compile(r"((?:разом|усього|всього|загалом|сума|итого|всего|сумма|в сумме|total)\b[^\d\n]{0,30})("
                           + _PRICE.pattern + ")", re.I)
@@ -163,6 +165,40 @@ def detect_handoff(text: str) -> str | None:
 
 
 _DURATION = re.compile(r"\b\d+(?:\s*[–-]\s*\d+)?\s*(?:робоч\w*\s+)?(?:дн\w*|день|доб\w*|тиж\w*|годин\w*)", re.I)
+_STOCK_WORDING = re.compile(
+    r"\b(?:наявн\w*|наличи\w*|на\s+склад(?:і|е)(?=\s*[.!]?\s*$)|залишк\w*|остат\w*|"
+    r"залишилося|лишилося|осталось|в\s+запасе|(?:є|есть)\s+(?:зараз|сейчас)|"
+    r"доступн\w*\s+(?:до|для)\s+(?:замовлен\w*|заказ\w*)|"
+    r"готов\w*\s+(?:к|до)\s+(?:отправ\w*|відправ\w*|відвантаж\w*|отгруз\w*)|"
+    r"(?:відправ\w*|отправ\w*|відвантаж\w*|отгруз\w*)\s+(?:сьогодні|сегодня|зараз|сейчас|завтра)|"
+    r"розпродано|распродано|закончился|закончились)\b", re.I
+)
+_STOCK_QUESTION = re.compile(r"\b(?:(?:є|есть)\s+(?:у|в)\s+вас|(?:у|в)\s+вас\s+(?:є|есть))\b", re.I)
+_SUPPLIER_POSITIVE = re.compile(r"є в наявності(?: \((?:[1-9]\d*|\+{1,5})\))?")
+
+
+def _stock_state(raw: Any) -> str:
+    value = str(raw or "").strip().casefold()
+    if _SUPPLIER_POSITIVE.fullmatch(value):
+        return "available"
+    if value == "немає":
+        return "unavailable"
+    return "unknown"
+
+
+def _without_stock_wording(text: str) -> tuple[str, bool]:
+    """Availability is displayed by the application, never copied from the model."""
+    kept, stock_seen = [], False
+    for line in text.splitlines():
+        parts = []
+        for sentence in re.split(r"(?<=[.!?])[ \t]+", line):
+            if _STOCK_WORDING.search(sentence):
+                stock_seen = True
+                continue
+            parts.append(sentence)
+        if parts:
+            kept.append(" ".join(parts))
+    return "\n".join(kept).strip(), stock_seen
 
 
 def strip_unverified_durations(text: str, sources: str) -> str:
@@ -198,7 +234,7 @@ def _fmt_uah(value: float) -> str:
 
 
 def _allowed(value: float | None, allowed: set[float]) -> bool:
-    return value is not None and any(abs(value - a) < 0.51 for a in allowed)
+    return value is not None and any(abs(value - a) < 0.005 for a in allowed)
 
 
 def _price_ok(raw: str, allowed: set[float]) -> bool:
@@ -207,7 +243,8 @@ def _price_ok(raw: str, allowed: set[float]) -> bool:
 
 def unverified_prices(text: str, allowed: set[float]) -> list[str]:
     """Prices in the answer that did not come from tool results (sums of up to the cart total are allowed via tools)."""
-    return [m.group(0).strip() for m in _PRICE.finditer(text or "") if not _price_ok(m.group(1), allowed)]
+    return list(dict.fromkeys(m.group(0).strip() for pattern in (_PRICE, _PRICE_PREFIX)
+                              for m in pattern.finditer(text or "") if not _price_ok(m.group(1), allowed)))
 
 
 def fix_total_lines(text: str, allowed: set[float], total: float | None) -> str:
@@ -303,9 +340,19 @@ class Consultant:
                                                max_price=args.get("max_price"), limit=int(args.get("limit") or 6),
                                                overrides=self.overrides, catalog=self.catalog)}
         if name == "check_stock":
-            ids = [str(x) for x in (args.get("ids") or [])][:10]
+            source = self.catalog if self.catalog is not None else catalog.products()
+            requested = args.get("ids")
+            ids = list(dict.fromkeys(x for x in requested if isinstance(x, str) and x in source))[:10] if isinstance(requested, list) else []
+            if not ids:
+                return {"stock": []}
             rows = await self.stock_checker([{"id": pid} for pid in ids])
-            return {"stock": [{"id": r.get("id"), "stock": r.get("stock")} for r in rows]}
+            by_id: dict[str, set[str]] = {}
+            display = {"available": "є в наявності", "unavailable": "немає", "unknown": "перевірити вручну"}
+            for row in rows:
+                if row.get("id") in ids:
+                    by_id.setdefault(row["id"], set()).add(_stock_state(row.get("stock")))
+            return {"stock": [{"id": pid, "stock": display[next(iter(by_id[pid]))] if len(by_id.get(pid, ())) == 1
+                               else display["unknown"]} for pid in ids]}
         if name == "build_kit":
             return catalog.build_kit(int(args.get("cameras") or 1), resolution_mp=args.get("resolution_mp"),
                                      outdoor=bool(args.get("outdoor", True)), cable_m=args.get("cable_m"),
@@ -375,10 +422,8 @@ class Consultant:
         result = ConsultResult(text=None)
         allowed: set[float] = set()
         sources: list[str] = []
-        for item in history:  # numbers the client named himself (budget etc.) may be echoed back
-            if item["role"] == "user":
-                allowed.update(v for v in (_num(m.group(1)) for m in _PRICE.finditer(item["content"])) if v is not None)
-                allowed.update(float(x) for x in re.findall(r"\b\d{3,6}\b", item["content"]))
+        stock: dict[str, set[str]] = {}
+        stock_checked = False
         self._history_prices(history, allowed)
         try:
             for _ in range(self.max_rounds):
@@ -396,6 +441,10 @@ class Consultant:
                         args = {}
                     output = await self._tool(function.get("name", ""), args if isinstance(args, dict) else {}, result)
                     _collect_prices(output, allowed)
+                    if function.get("name") == "check_stock":
+                        stock_checked = True
+                        for row in output["stock"]:
+                            stock.setdefault(row["id"], set()).add(_stock_state(row["stock"]))
                     if function.get("name") == "build_kit":
                         _kit_totals(output, allowed)
                     sources.append(json.dumps(output, ensure_ascii=False))
@@ -409,6 +458,30 @@ class Consultant:
         if result.text:
             result.text = plain_text(result.text)
             result.text = strip_unverified_durations(result.text, " ".join(sources)) or None
+        stock_requested = bool(_STOCK_WORDING.search(last) or _STOCK_QUESTION.search(last))
+        if stock_checked or stock_requested or result.text:
+            body, stock_claim = _without_stock_wording(result.text or "")
+            if stock_checked or stock_requested or stock_claim:
+                statuses = {
+                    "uk": {"available": "є в наявності", "unavailable": "немає в наявності", "unknown": "наявність уточнить менеджер"},
+                    "ru": {"available": "есть в наличии", "unavailable": "нет в наличии", "unknown": "наличие уточнит менеджер"},
+                }[lang]
+                if not stock or not any(len(states) == 1 and "unknown" not in states for states in stock.values()):
+                    return ConsultResult(text=None, handoff=result.handoff or "stock_unverified",
+                                         handoff_summary=result.handoff_summary or last[:300], tools_used=result.tools_used)
+                products = self.catalog if self.catalog is not None else catalog.products()
+                lines = []
+                needs_manager = False
+                for pid, states in stock.items():
+                    status = next(iter(states)) if len(states) == 1 else "unknown"
+                    needs_manager |= status == "unknown"
+                    product = products[pid]
+                    lines.append(f"{(product.model or product.name)[:100]} ({pid}): {statuses[status]}.")
+                label = "По данным поставщика:" if lang == "ru" else "За даними постачальника:"
+                # Keep descriptions/prices, not a contradictory stock sentence.
+                result.text = "\n\n".join(filter(None, (body, label + "\n" + "\n".join(lines))))
+                if needs_manager and not result.handoff:
+                    result.handoff, result.handoff_summary = "stock_unverified", last[:300]
         if result.text:
             result.text = self._verify_cart_urls(result.text, result, allowed)
             result.text = fix_total_lines(result.text, allowed, result.cart_total)
@@ -419,6 +492,6 @@ class Consultant:
                                     cart_total=result.cart_total, tools_used=result.tools_used)
             if result.cart_url and result.cart_url not in result.text:
                 result.text += f"\n\n🛒 {'Корзина' if lang == 'ru' else 'Кошик'}: {result.cart_url}"
-        elif not result.handoff:
+        if not result.text and not result.handoff:
             result.handoff = "other"
         return result
