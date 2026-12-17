@@ -489,3 +489,89 @@ def test_plain_text_strips_markdown():
     url = "https://alt-cam.net.ua/catalog.html?cart=a:1"
     assert consultant.plain_text(f"**Камери:** 2 шт. [{url}]({url})") == f"Камери: 2 шт. {url}"
     assert consultant.plain_text(f"[Кошик]({url})") == f"Кошик: {url}"
+
+
+def test_p102_budget_is_not_a_catalog_price():
+    fake = FakeLLM([call("search_products", {"query": "камера poe"}),
+                    {"role": "assistant", "content": "Камера коштує 999 грн."}])
+    result = run(Consultant(fake, product_catalog=CATALOG).reply(
+        [{"role": "user", "content": "Бюджет 999 грн. Скільки коштує камера?"}]))
+    assert result.text is None and result.handoff == "unverified"
+
+
+@pytest.mark.parametrize("claim", [
+    "Камера є в наявності.",
+    "Камера на складе.",
+    "Товар в наличии.",
+    "Осталось 3 штуки.",
+    "Товар готовий до відправлення.",
+])
+def test_p102_does_not_trust_model_stock_claim(claim):
+    fake = FakeLLM([{"role": "assistant", "content": claim}])
+    result = run(Consultant(fake, product_catalog=CATALOG).reply(
+        [{"role": "user", "content": "Чи є зараз камера?"}]))
+    assert result.text is None and result.handoff == "stock_unverified"
+
+
+def test_p102_verified_stock_keeps_its_own_sku_and_polarity():
+    async def check(items):
+        assert [i["id"] for i in items] == ["viatec-1", "viatec-2"]
+        return [{"id": "viatec-1", "stock": "є в наявності"},
+                {"id": "viatec-2", "stock": "немає"}]
+    fake = FakeLLM([
+        call("check_stock", {"ids": ["viatec-1", "viatec-2"]}),
+        {"role": "assistant", "content": "Imou Ranger є в наявності, а DH-IPC-HFW1430 немає на складі."},
+    ])
+    result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=check).reply(
+        [{"role": "user", "content": "Чи є в наявності ці дві камери?"}]))
+    assert result.handoff is None
+    assert "DH-IPC-HFW1430 (viatec-1): є в наявності" in result.text
+    assert "Imou Ranger (viatec-2): немає в наявності" in result.text
+
+
+def test_p102_unknown_stock_hands_off_without_fake_count():
+    async def check(items):
+        return [{"id": "viatec-1", "stock": "є в наявності (невідомо)"}]
+    fake = FakeLLM([call("check_stock", {"ids": ["viatec-1"]}),
+                    {"role": "assistant", "content": "Камера є в наявності, залишок 7 шт."}])
+    result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=check).reply(
+        [{"role": "user", "content": "Скільки камер є на складі?"}]))
+    assert result.text is None and result.handoff == "stock_unverified"
+
+
+def test_p102_never_treats_missing_or_conflicting_stock_as_confirmed():
+    async def check(items):
+        return [{"id": "viatec-1", "stock": "є в наявності"},
+                {"id": "viatec-1", "stock": "немає"},
+                {"id": "not-in-catalog", "stock": "є в наявності"}]
+    fake = FakeLLM([call("check_stock", {"ids": ["viatec-1", "viatec-2", "not-in-catalog"]}),
+                    {"role": "assistant", "content": "Можемо запропонувати цю камеру."}])
+    result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=check).reply(
+        [{"role": "user", "content": "Які є камери?"}]))
+    assert result.text is None and result.handoff == "stock_unverified"
+    rows = json.loads(fake.calls[1][-1]["content"])["stock"]
+    assert rows == [{"id": i, "stock": "перевірити вручну"} for i in ("viatec-1", "viatec-2")]
+
+
+def test_p102_prices_are_checked_to_the_cent_in_either_uah_format():
+    assert unverified_prices("₴1 525,19 і 1525,19 грн", {1525.0}) == ["1525,19 грн", "₴1 525,19"]
+    assert unverified_prices("UAH 1 525,19 чи 1525,19 грн", {1525.19}) == []
+
+
+def test_p102_warehouse_installation_question_is_not_a_stock_claim():
+    fake = FakeLLM([{"role": "assistant", "content": "Камеры нужны на складе или в офисе?"}])
+    result = run(Consultant(fake, product_catalog=CATALOG).reply(
+        [{"role": "user", "content": "Что подойдёт для видеонаблюдения?"}]))
+    assert result.handoff is None and "или в офисе?" in result.text
+
+
+def test_stock_asked_without_matching_supplier_evidence():
+    for question, answer in [
+        ("У вас є камера?", "Можемо відправити завтра."),
+        ("Камера є в наявності?", "Так, можемо оформити."),
+        ("Хочу таку камеру", "Доступна для замовлення."),
+    ]:
+        fake = FakeLLM([{"role": "assistant", "content": answer}])
+        result = run(Consultant(fake, product_catalog=CATALOG, stock_checker=no_stock).reply(
+            [{"role": "user", "content": question}]))
+        assert result.text is None and result.handoff == "stock_unverified"

@@ -55,6 +55,9 @@ class FakeState:
     async def set_state(self, value):
         self.state = value
 
+    async def get_state(self):
+        return getattr(self.state, "state", self.state)
+
     async def update_data(self, **kw):
         self.data.update(kw)
 
@@ -227,7 +230,7 @@ async def main():
     async with SessionLocal() as s:
         a = await service.create_inquiry(s, source="bot", client_tg_id=811, client_chat_id=811, phone="same")
         b = await service.create_inquiry(s, source="bot", client_tg_id=812, client_chat_id=812, phone="same")
-        orders = [WebOrder(order_number=f"TEST-LINK-{n}", customer={"phone": "same"}, delivery={}, items=[],
+        orders = [WebOrder(order_number=f"WEB-20261215-DCAB{n:02d}", customer={"phone": "same"}, delivery={}, items=[],
                            subtotal=10, status="new") for n in range(3)]
         s.add_all(orders)
         await service.add_event(s, a.id, "owner_notified", "system", owner_chat_id=111, owner_message_id=4321)
@@ -235,7 +238,8 @@ async def main():
     bot.edit_message_text = AsyncMock()
     bot.sent.clear()
     assert await capture.capture_site_order(bot, orders[0], context=(a.id,811))
-    assert any(chat == 811 for chat,*_ in bot.sent) and not any(chat == 812 for chat,*_ in bot.sent)
+    assert any(chat == 811 and "Дані доставки" in txt for chat,txt,_ in bot.sent)
+    assert not any(chat == 812 for chat,*_ in bot.sent)
     assert bot.edit_message_text.await_args.kwargs["message_id"] == 4321
     bot.sent.clear()
     await capture.capture_site_order(bot, orders[0], context=(a.id,811))

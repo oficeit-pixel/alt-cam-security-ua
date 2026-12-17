@@ -148,10 +148,11 @@ async def main():
     assert "увімкнено" in sent()[0].text
     async with SessionLocal() as s:
         assert not (await s.get(AIChatPref, 555)).paused
-    # card button toggles it off again
-    cq = CallbackQuery(id="c1", from_user=owner, chat_instance="x", data=f"inq:{inquiry_id}:ai",
+    # The explicit off button cannot accidentally enable AI on a second click.
+    cq = CallbackQuery(id="c1", from_user=owner, chat_instance="x", data=f"inq:{inquiry_id}:ai:off",
                        message=Message(message_id=900, date=now(), chat=Chat(id=111, type="private"), text="card"))
     await feed(callback_query=cq)
+    await feed(callback_query=cq.model_copy(update={"id": "c1-second"}))
     sent()
     async with SessionLocal() as s:
         assert (await s.get(AIChatPref, 555)).paused
@@ -228,6 +229,22 @@ async def main():
         assert not await runtime.is_paused(s, 889)
         hb, _ = await runtime.history(s, b_id)
         assert "MANAGER_ALPHA_ONLY" not in str(hb)
+
+    # P1-02: stock without a confirmed lookup never reaches a client as fact.
+    # The inquiry goes to the managers group and remains paused for human follow-up.
+    stock_client = User(id=890, is_bot=False, first_name="Synthetic stock check")
+    script[:] = [{"role": "assistant", "content": "Камера є в наявності, залишок 17 шт."}]
+    await feed(message=msg(stock_client, "Чи є ця камера в наявності?"))
+    out = sent()
+    assert any(m.chat_id == 890 and "Передаю ваше питання менеджеру" in m.text for m in out), out
+    assert not any(m.chat_id == 890 and "17 шт" in m.text for m in out)
+    assert any(m.chat_id == -100123 and "підтвердити наявність" in m.text for m in out)
+    async with SessionLocal() as s:
+        inquiry = await s.scalar(select(Inquiry).where(Inquiry.client_tg_id == 890))
+        assert inquiry.awaiting_since is not None and await runtime.is_paused(s, 890)
+        note = await s.scalar(select(InquiryEvent).where(
+            InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "ai_handoff"))
+        assert note is not None
 
     await engine.dispose()
     print("PIPELINE_AI_SCENARIO_OK")
