@@ -10,8 +10,12 @@ test('checkout adapter preserves structured installation',()=>{
  context.URL=URL;context.URLSearchParams=URLSearchParams;
  vm.runInNewContext(fs.readFileSync('lead-payload.js','utf8'),context);
  const config={indoor:2,outdoor:2,nvr:true,mobile:true};
- const payload=context.window.AltcamLead.apiPayload({customer:{name:'Test',phone:'0630000000'},needs_installation:true,installation:config,items:[]},true);
+ const payload=context.window.AltcamLead.apiPayload({customer:{name:'Test',phone:'0630000000'},needs_installation:true,installation:config,delivery:{comment:'Примітка клієнта',electrical_installation_requested:true},items:[]},true);
  assert.equal(payload.installation,config);
  assert.equal(payload.needs_installation,true);
+ assert.equal(payload.delivery.electrical_installation_requested,true);
+ assert.equal(payload.delivery.comment,'Примітка клієнта');
+ const ordinary=context.window.AltcamLead.apiPayload({delivery:{comment:'Без підключення'}},true);
+ assert.equal(Object.hasOwn(ordinary.delivery,'electrical_installation_requested'),false);
  assert.match(fs.readFileSync('catalog.js','utf8'),/installation:needsInstallation\?installationConfig\(\):null/);
 });
