@@ -1,5 +1,6 @@
 import shutil
 import subprocess
+from struct import unpack_from
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -27,6 +28,9 @@ async def test_telegram_opus_reaches_transcriber_as_wav(monkeypatch):
 
     async def fake_provider(wav, key, name):
         assert wav.startswith(b"RIFF") and b"WAVE" in wav[:12]
+        data_size_offset = wav.index(b"data", 12) + 4
+        assert unpack_from("<I", wav, 4)[0] == len(wav) - 8
+        assert unpack_from("<I", wav, data_size_offset)[0] == len(wav) - data_size_offset - 4
         assert key == "test-only" and name == "gemini-test"
         return "Потрібно 50 метрів кабелю"
 
