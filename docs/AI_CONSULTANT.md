@@ -78,3 +78,23 @@
 
 * `python -m pytest tests/backend -q` (LLM замокан; ключи из окружения тестами игнорируются).
 * Живой smoke: `AI_CONSULTANT_ENABLED=true GEMINI_API_KEY=… python scripts/ai_smoke.py "Потрібно 4 камери на будинок"`.
+
+## Telegram voice notes
+
+In the private sales bot, an eligible voice note can be decoded from Ogg/Opus
+in memory to mono WAV, transcribed through the native Gemini API, and fed
+through the same text consultation and stock checks as a typed question.
+The limit is 60 seconds and 2 MiB; voice notes are not used to silently change
+structured delivery details. The original Telegram message is still copied
+to the existing manager destination. If audio is too long, Gemini is disabled,
+the chat's AI is paused, or recognition fails, the bot clearly offers text
+or a manager instead of asking a generic follow-up.
+
+`GEMINI_VOICE_ENABLED` defaults to `false`. Before enabling it for customers,
+disclose that audio is sent to Google Gemini for transcription and provide a
+text/manager alternative; check the applicable data-processing settings for
+the account. Use an AI-enabled separate test bot with synthetic speech first.
+This mode reuses the configured Google Gemini key and Flash model; custom
+OpenAI-compatible providers receive no audio. Raw audio is not written to
+application storage, and audio content is not logged. The transcript, when
+available, uses the existing inquiry history.
