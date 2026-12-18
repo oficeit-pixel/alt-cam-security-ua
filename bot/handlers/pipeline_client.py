@@ -44,7 +44,7 @@ async def safe_ack(message: Message, text: str, *, compact: bool = False) -> boo
 
 def _message_summary(message: Message) -> str:
     text = message.text or message.caption or ""
-    if message.voice:
+    if getattr(message, "voice", None):
         return "[голосове повідомлення]"
     if message.photo:
         text = "[фото] " + text
@@ -73,14 +73,15 @@ async def capture_client_message(message: Message) -> Inquiry:
     settings = get_settings()
     user = message.from_user
     now = service.utcnow()
+    voice = getattr(message, "voice", None)
     spoken = None
-    if message.voice and settings.ai_active and settings.ai_voice_enabled:
+    if voice and settings.ai_active and settings.ai_voice_enabled:
         from bot.ai import runtime as ai_runtime
         from bot.ai.transcription import transcription
         async with SessionLocal() as check_session:
             paused = await ai_runtime.is_paused(check_session, user.id)
         if not paused:
-            spoken = await transcription(message.bot, message.voice, settings)
+            spoken = await transcription(message.bot, voice, settings)
     summary = spoken or _message_summary(message)
     async with SessionLocal() as session:
         inquiry = await service.find_open_for_client(session, user.id, now)
@@ -102,11 +103,11 @@ async def capture_client_message(message: Message) -> Inquiry:
         )
         await session.commit()
         ai_state = "disabled"
-        if settings.ai_active and (not message.voice or spoken):
+        if settings.ai_active and (not voice or spoken):
             from bot.ai import runtime as ai_runtime
 
             ai_state = await ai_runtime.respond(message.bot, session, inquiry, now=now)
-        if message.voice and not spoken:
+        if voice and not spoken:
             if await safe_ack(message, "Голосове отримано. Автоматично не вдалося розпізнати. "
                                        "Можете написати питання текстом або скористатися кнопкою «Покликати менеджера».",
                               compact=True):
@@ -126,7 +127,7 @@ async def capture_client_message(message: Message) -> Inquiry:
             except TelegramAPIError as exc:
                 logger.warning("client_ack_failed (%s)", type(exc).__name__)
         header = "🆕 <b>Новий запит у боті</b>" if is_new else f"💬 Нове повідомлення у запиті №{inquiry.id}"
-        if message.voice and not spoken:
+        if voice and not spoken:
             header = f"🎙 Голосове без розшифровки · запит №{inquiry.id}"
         if ai_state == "replied":
             header += " · 🤖 AI відповів"
