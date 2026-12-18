@@ -461,6 +461,9 @@ async def create_order(request: web.Request) -> web.Response:
     telegram_username = _clean(raw_customer.get("telegram"), "").lstrip("@")[:64]
     customer = {"name": name, "phone": phone, "email": email}
     delivery = {key: _clean(raw_delivery.get(key), "")[:500] for key in ("type", "label", "city", "city_ref", "place", "place_ref", "comment")}
+    electrical_installation = raw_delivery.get("electrical_installation_requested") is True
+    if electrical_installation:
+        delivery["electrical_installation_requested"] = True
     if "validated_lead" in request:
         delivery["lead_context"] = request["validated_lead"]
     delivery_type = str(delivery.get("type", ""))
@@ -517,7 +520,7 @@ async def create_order(request: web.Request) -> web.Response:
         return web.json_response({"ok": False, "error": "invalid_order"}, status=422, headers=_cors_headers())
     equipment_total = sum(item["price"] * item["quantity"] for item in normalized_items)
     work_total = 0
-    quote_required = any(item["type"] == "service" or not item["price"] for item in normalized_items)
+    quote_required = electrical_installation or any(item["type"] == "service" or not item["price"] for item in normalized_items)
     if payload.get("needs_installation"):
         config = payload.get("installation")
         if config is None:
@@ -555,8 +558,11 @@ async def create_order(request: web.Request) -> web.Response:
         f"Клієнт: <b>{escape(name)}</b>",
         f"Телефон: <code>{escape(phone)}</code>",
         f"Email: {escape(_clean(customer.get('email')))}",
-        f"Доставка: {escape(_clean(delivery.get('label') or delivery_type))}", "", "<b>Позиції</b>",
+        f"Доставка: {escape(_clean(delivery.get('label') or delivery_type))}",
     ]
+    if electrical_installation:
+        lines.append("⚡ Потрібне підключення або налаштування обладнання · за погодженням")
+    lines.extend(["", "<b>Позиції</b>"])
     for index, item in enumerate(normalized_items, 1):
         if not isinstance(item, dict):
             continue
