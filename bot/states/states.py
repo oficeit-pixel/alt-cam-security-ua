@@ -37,5 +37,6 @@ class AuctionBidSG(StatesGroup):
 
 
 class OwnerPipelineSG(StatesGroup):
+    invoice_pdf = State()
     reply_text = State()
     ttn = State()
