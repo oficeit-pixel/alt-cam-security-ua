@@ -5,6 +5,7 @@ import io
 import logging
 import re
 import shutil
+import wave
 from urllib.parse import urlsplit
 
 import aiohttp
@@ -37,7 +38,7 @@ async def _to_wav(ogg: bytes) -> bytes:
     proc = await asyncio.create_subprocess_exec(
         ffmpeg, "-nostdin", "-v", "error", "-protocol_whitelist", "pipe", "-f", "ogg", "-i", "pipe:0",
         "-map", "0:a:0", "-t", str(MAX_SECONDS), "-ac", "1", "-ar", "16000",
-        "-c:a", "pcm_s16le", "-f", "wav", "pipe:1",
+        "-c:a", "pcm_s16le", "-f", "s16le", "pipe:1",
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
     )
     try:
@@ -50,9 +51,15 @@ async def _to_wav(ogg: bytes) -> bytes:
                 pass
         await proc.wait()
         raise
-    if proc.returncode or not result.startswith(b"RIFF") or not 100 < len(result) <= MAX_BYTES:
+    if proc.returncode or len(result) % 2 or not 100 < len(result) <= MAX_SECONDS * 16000 * 2:
         raise ValueError("voice audio invalid")
-    return result
+    # ffmpeg cannot seek on stdout to fill in RIFF and data sizes.
+    # Wrap the bounded PCM in a seekable buffer with exact sizes for Gemini.
+    with io.BytesIO() as wav:
+        with wave.open(wav, "wb") as writer:
+            writer.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+            writer.writeframes(result)
+        return wav.getvalue()
 
 
 async def _recognize(wav: bytes, api_key: str, model: str) -> str:
