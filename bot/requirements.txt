@@ -8,3 +8,4 @@ pydantic-settings==2.6.1
 APScheduler==3.10.4
 aiogoogle==5.13.2
 gspread-asyncio==2.0.0
+imageio-ffmpeg==0.6.0
