@@ -45,3 +45,4 @@ jobs:
           name: lighthouse-mobile
           path: lighthouse-reports/*.json
           if-no-files-found: ignore
+          retention-days: 7
