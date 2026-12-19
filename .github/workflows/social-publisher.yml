@@ -6,6 +6,10 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
+      verify_only:
+        description: "Check credentials without publishing or persisting state"
+        type: boolean
+        default: false
       force_post_id:
         description: "Optional post ID to process now"
         required: false
@@ -78,7 +82,7 @@ jobs:
         run: node social-posts/tiktok-automation/cloud_refresh_token.mjs
 
       - name: Check publisher setup
-        continue-on-error: true
+        continue-on-error: ${{ !inputs.verify_only }}
         run: python social-posts/meta-automation/check_setup.py
 
       - name: Check publisher regressions
@@ -87,7 +91,10 @@ jobs:
           python social-posts/meta-automation/test_setup.py
 
       - name: Publish due posts
-        if: env.PUBLISHING_PAUSED != 'true'
+        if: ${{ !inputs.verify_only && env.PUBLISHING_PAUSED != 'true' }}
+        env:
+          # Keep expired channels on hold until the stale backlog is reviewed.
+          DISABLED_PLATFORMS: "${{ env.DISABLED_PLATFORMS }},instagram,threads"
         shell: bash
         run: |
           args=()
@@ -100,7 +107,7 @@ jobs:
           python social-posts/meta-automation/publish_due.py "${args[@]}"
 
       - name: Save publication state
-        if: always()
+        if: ${{ always() && !inputs.verify_only }}
         run: |
           if [ -f "$SOCIAL_STATE_FILE" ]; then
             git config user.name "github-actions[bot]"
