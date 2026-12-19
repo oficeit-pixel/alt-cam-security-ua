@@ -4,18 +4,19 @@ Router order matters: `deeplink_router` goes before `start.router`, `router` (ca
 """
 from __future__ import annotations
 
+import hashlib
 import logging
 from datetime import timedelta
 
 from aiogram import F, Router
 from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import CommandObject, CommandStart, StateFilter
-from aiogram.types import CallbackQuery, Message
-from sqlalchemy import select
+from aiogram.types import CallbackQuery, Message, ReplyParameters
+from sqlalchemy import func, select
 
 from bot.config import get_settings
 from bot.db.base import SessionLocal
-from bot.db.models import Inquiry, SiteLead, WebOrder
+from bot.db.models import Inquiry, InquiryEvent, SiteLead, WebOrder
 from bot.handlers.admin import is_admin
 from bot.pipeline import links, notify, order_details, service, texts
 from bot.pipeline.statuses import can_transition
@@ -55,19 +56,85 @@ def _message_summary(message: Message) -> str:
     return text.strip()[:3000] or "[повідомлення]"
 
 
-async def _copy_to_owner(message: Message, session, inquiry: Inquiry, header: str | None, force_card: bool = False) -> None:
+async def _copy_to_owner(message: Message, session, inquiry: Inquiry, header: str | None, force_card: bool = False,
+                         *, attach_to_card: bool = False) -> int:
+    delivered = 0
     for owner in notify.escalation_targets(1):
-        if header and (force_card or await service.card_is_stale(session, inquiry.id, owner, CARD_REPEAT)):
+        extra = {}
+        if attach_to_card:
+            card_query = select(InquiryEvent.owner_message_id).where(
+                InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "owner_notified",
+                InquiryEvent.owner_chat_id == owner, InquiryEvent.owner_message_id.is_not(None),
+            ).order_by(InquiryEvent.id.desc()).limit(1)
+            card_id = await session.scalar(card_query)
+            if card_id is None:
+                if not await notify.send_owner_card(message.bot, session, inquiry, header=header, targets=[owner]):
+                    continue
+                card_id = await session.scalar(card_query)
+            if card_id is None:
+                continue
+            extra["reply_parameters"] = ReplyParameters(message_id=card_id)
+        elif header and (force_card or await service.card_is_stale(session, inquiry.id, owner, CARD_REPEAT)):
             await notify.send_owner_card(message.bot, session, inquiry, header=header, targets=[owner])
         try:
-            copied = await message.bot.copy_message(owner, message.chat.id, message.message_id)
+            copied = await message.bot.copy_message(owner, message.chat.id, message.message_id, **extra)
             await service.add_event(session, inquiry.id, "owner_copy", "system", None, owner_chat_id=owner,
                                     owner_message_id=copied.message_id)
+            delivered += 1
         except Exception as exc:
             logger.warning("owner_copy_failed inquiry=%s (%s)", inquiry.id, type(exc).__name__)
+    return delivered
+
+
+async def _capture_voice_for_manager(message: Message) -> Inquiry:
+    """Telegram-only voice intake. Persist one receipt before any external side effect."""
+    user = message.from_user
+    now = service.utcnow()
+    receipt = hashlib.sha256(f"{message.bot.id}:{message.chat.id}:{message.message_id}".encode()).hexdigest()
+    async with SessionLocal() as session:
+        # Serialize voice intake per private chat, including the first inquiry creation.
+        await session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(
+            f"altcam-voice:{message.bot.id}:{message.chat.id}", 0))))
+        existing = await session.scalar(select(InquiryEvent.inquiry_id).where(
+            InquiryEvent.kind == "voice_intake", InquiryEvent.text == receipt).limit(1))
+        if existing is not None:
+            return await session.get(Inquiry, existing)
+        inquiry = await service.find_open_for_client(session, user.id, now)
+        if inquiry is None:
+            inquiry = await service.create_inquiry(
+                session, source="bot", summary="[Голосове для менеджера · без розшифрування]",
+                client_tg_id=user.id, client_chat_id=message.chat.id, client_username=user.username,
+                client_name=user.full_name, now=now)
+        else:
+            # An audio caption is not structured order data or a prompt for the AI.
+            inquiry.last_client_msg_at = now
+            if inquiry.awaiting_since is None:
+                inquiry.awaiting_since = now
+                inquiry.reminder_level = 0
+            inquiry.business_connection_id = None
+        await service.add_event(session, inquiry.id, "voice_intake", "client", receipt)
+        inquiry_id = inquiry.id
+        await session.commit()
+    async with SessionLocal() as session:
+        # Distinct notes can arrive at once. Only one may create a missing manager card.
+        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=True)
+        sent = await _copy_to_owner(message, session, inquiry, "🎙️ <b>Голосове для менеджера</b>",
+                                   attach_to_card=True)
+        if not sent:
+            await service.add_event(session, inquiry.id, "voice_delivery_failed", "system")
+        await session.commit()
+    if sent:
+        answer = f"Голосове отримано й передано менеджеру в запиті №{inquiry_id}. Автоматично його не розшифровуємо."
+    else:
+        answer = (f"Голосове отримано в запиті №{inquiry_id}, але не вдалося підтвердити передачу менеджеру. "
+                  "Напишіть, будь ласка, коротко текстом.")
+    await safe_ack(message, answer, compact=True)
+    return inquiry
 
 
 async def capture_client_message(message: Message) -> Inquiry:
+    if getattr(message, "voice", None) is not None or getattr(message, "audio", None) is not None:
+        return await _capture_voice_for_manager(message)
     settings = get_settings()
     user = message.from_user
     now = service.utcnow()

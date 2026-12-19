@@ -4,7 +4,7 @@ import logging
 import os
 from datetime import datetime, timezone
 from itertools import count
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, PropertyMock, patch
 from urllib.parse import parse_qs, urlsplit
 
 os.environ.update(ADMIN_CHAT_ID="111", ADMIN_IDS="[111,222]", PIPELINE_LINK_SECRET="x", WORK_HOURS="00:00-23:59", WORK_DAYS="0,1,2,3,4,5,6")
@@ -15,7 +15,7 @@ from aiogram import Bot, Dispatcher  # noqa: E402
 from aiogram.client.session.base import BaseSession  # noqa: E402
 from aiogram.fsm.storage.memory import MemoryStorage  # noqa: E402
 from aiogram.methods import AnswerCallbackQuery, CopyMessage, EditMessageText, GetFile, SendDocument, SendMessage  # noqa: E402
-from aiogram.types import CallbackQuery, Chat, Document, File, Message, MessageId, PhotoSize, Update, User  # noqa: E402
+from aiogram.types import Audio, CallbackQuery, Chat, Document, File, Message, MessageId, PhotoSize, Update, User, Voice  # noqa: E402
 from sqlalchemy import select  # noqa: E402
 
 from bot.config import get_settings
@@ -42,6 +42,8 @@ class FakeSession(BaseSession):
         if isinstance(method, SendDocument) and method.document == "ambiguous.pdf":
             raise TimeoutError("synthetic transport ambiguity")
         if isinstance(method, CopyMessage):
+            if method.message_id == 1197:
+                raise TimeoutError("synthetic manager delivery uncertainty")
             return MessageId(message_id=next(message_ids))
         return True
 
@@ -404,6 +406,62 @@ async def main():
     async with SessionLocal() as s:
         flow = await mw.Workflow().load(s, inquiry_id)
         assert flow.attempt and not flow.sent and (await s.get(Inquiry, inquiry_id)).status == "stock_checked"
+
+    # Voice on an existing linked order bypasses AI, preserves fields, and replies to the same card.
+    from bot.pipeline import notify
+    voice_user, voice_chat = User(id=4401, is_bot=False, first_name="Test"), Chat(id=4401, type="private")
+    sealed_customer = {"name": "Test Delivery", "phone": "+380000000002"}
+    sealed_delivery = {"method": "branch", "city": "Test City", "branch_number": "5"}
+    async with SessionLocal() as session:
+        web_order = WebOrder(order_number="WEB-VOICE-TEST", subtotal=10, status="new",
+                             customer=sealed_customer, delivery=sealed_delivery,
+                             items=[{"id": "viatec-20", "name": "Test", "quantity": 1, "price": 10}])
+        session.add(web_order)
+        await session.flush()
+        current = await pipeline_service.create_inquiry(session, source="site_order", web_order_id=web_order.id,
+                                                        client_tg_id=4401, client_chat_id=4401)
+        vid, oid = current.id, web_order.id
+        await notify.send_owner_card(bot, session, current)
+        card_id = await session.scalar(select(InquiryEvent.owner_message_id).where(
+            InquiryEvent.inquiry_id == vid, InquiryEvent.kind == "owner_notified"))
+        await session.commit()
+    calls.clear()
+    allowed_voice = Voice(file_id="voice-file", file_unique_id="voice-unique", duration=6)
+    incoming = message(1190, user=voice_user, where=voice_chat, voice=allowed_voice,
+                       caption="Контакт: НЕ ПРИЙМАТИ ЯК НОВУ АДРЕСУ")
+    with patch.object(type(get_settings()), "ai_active", new_callable=PropertyMock, return_value=True), \
+            patch("bot.ai.runtime.respond", new_callable=AsyncMock) as ai:
+        await asyncio.gather(dp.feed_update(bot, incoming), dp.feed_update(bot, incoming))
+        await dp.feed_update(bot, incoming)
+        ai.assert_not_awaited()
+    assert not any(isinstance(c, GetFile) for c in calls)
+    copies = [c for c in calls if isinstance(c, CopyMessage)]
+    assert len(copies) == 1 and copies[0].reply_parameters.message_id == card_id
+    assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 4401
+                and "передано менеджеру" in c.text]) == 1
+    assert not any(isinstance(c, SendMessage) and c.chat_id == 111 for c in calls)
+    async with SessionLocal() as session:
+        assert list(await session.scalars(select(Inquiry.id).where(Inquiry.client_tg_id == 4401))) == [vid]
+        saved = await session.get(WebOrder, oid)
+        assert saved.customer == sealed_customer and saved.delivery == sealed_delivery
+        events = (await session.scalars(select(InquiryEvent).where(InquiryEvent.inquiry_id == vid))).all()
+        assert sum(e.kind == "voice_intake" for e in events) == sum(e.kind == "owner_copy" for e in events) == 1
+        assert not any(e.kind == "client_message" for e in events)
+    # Audio attachments also create exactly one inquiry/card if first and are never downloaded.
+    calls.clear()
+    first_user, first_chat = User(id=4402, is_bot=False, first_name="Test"), Chat(id=4402, type="private")
+    audio = Audio(file_id="audio-file", file_unique_id="audio-unique", duration=7)
+    initial = message(1195, user=first_user, where=first_chat, audio=audio)
+    await asyncio.gather(dp.feed_update(bot, initial), dp.feed_update(bot, initial))
+    assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 111]) == 1
+    assert len([c for c in calls if isinstance(c, CopyMessage)]) == 1
+    calls.clear()
+    failed = message(1197, user=voice_user, where=voice_chat, voice=allowed_voice)
+    await dp.feed_update(bot, failed)
+    await dp.feed_update(bot, failed)
+    assert len([c for c in calls if isinstance(c, CopyMessage)]) == 1
+    assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 4401
+                and "не вдалося підтвердити" in c.text]) == 1
 
     await engine.dispose()
     print("PIPELINE_DISPATCH_SCENARIO_OK")
