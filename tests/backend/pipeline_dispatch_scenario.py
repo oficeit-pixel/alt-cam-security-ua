@@ -7,15 +7,15 @@ from itertools import count
 from unittest.mock import AsyncMock, patch
 from urllib.parse import parse_qs, urlsplit
 
-os.environ.update(ADMIN_CHAT_ID="111", ADMIN_IDS="111", PIPELINE_LINK_SECRET="x", WORK_HOURS="00:00-23:59", WORK_DAYS="0,1,2,3,4,5,6")
+os.environ.update(ADMIN_CHAT_ID="111", ADMIN_IDS="[111,222]", PIPELINE_LINK_SECRET="x", WORK_HOURS="00:00-23:59", WORK_DAYS="0,1,2,3,4,5,6")
 
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 from aiogram import Bot, Dispatcher  # noqa: E402
 from aiogram.client.session.base import BaseSession  # noqa: E402
 from aiogram.fsm.storage.memory import MemoryStorage  # noqa: E402
-from aiogram.methods import AnswerCallbackQuery, CopyMessage, SendMessage  # noqa: E402
-from aiogram.types import CallbackQuery, Chat, Message, MessageId, PhotoSize, Update, User  # noqa: E402
+from aiogram.methods import AnswerCallbackQuery, CopyMessage, EditMessageText, GetFile, SendDocument, SendMessage  # noqa: E402
+from aiogram.types import CallbackQuery, Chat, Document, File, Message, MessageId, PhotoSize, Update, User  # noqa: E402
 from sqlalchemy import select  # noqa: E402
 
 from bot.config import get_settings
@@ -37,12 +37,16 @@ class FakeSession(BaseSession):
         if isinstance(method, SendMessage):
             return Message(message_id=next(message_ids), date=datetime.now(timezone.utc),
                            chat=Chat(id=method.chat_id, type="private"), text=method.text)
+        if isinstance(method, GetFile):
+            return File(file_id=method.file_id, file_unique_id=method.file_id, file_path="synthetic/" + method.file_id)
+        if isinstance(method, SendDocument) and method.document == "ambiguous.pdf":
+            raise TimeoutError("synthetic transport ambiguity")
         if isinstance(method, CopyMessage):
             return MessageId(message_id=next(message_ids))
         return True
 
     async def stream_content(self, *args, **kwargs):
-        yield b""
+        yield b"%PDF-1.4\n%%EOF" if str(args[0] if args else kwargs.get("url", "")).endswith(".pdf") else b"not a PDF"
 
     async def close(self):
         pass
@@ -288,6 +292,119 @@ async def main():
     await dp.feed_update(bot, message(213, user=owner, where=owner_chat, text="Умови замовлення уточню."))
     out = sent()
     assert ("CopyMessage", 555, "") in out and any(chat_id == 111 and "Надіслано клієнту" in txt for _, chat_id, txt in out), out
+    # Same-card manager workflow with synthetic Telegram transport and real PostgreSQL.
+    from bot.pipeline import manager_workflow as mw
+    from bot.pipeline import service as pipeline_service
+    async with SessionLocal() as s:
+        order = WebOrder(order_number="WEB-MGR-TEST", subtotal=370, status="new",
+                         customer={"name": "Private Test", "phone": "+380000000001"},
+                         delivery={}, items=[{"id": "yugtorg-40769", "type": "product",
+                                              "name": "Synthetic product", "quantity": 2, "price": 185}])
+        s.add(order)
+        await s.flush()
+        inquiry = await pipeline_service.create_inquiry(s, source="site_order", web_order_id=order.id, phone="+380000000001",
+                                                        client_chat_id=777)
+        inquiry_id, order_id = inquiry.id, order.id
+        await s.commit()
+    prefix = f"inq:{inquiry_id}"
+    calls.clear()
+    await press(prefix + ":take", 1000)
+    keyboard = next(c.reply_markup for c in calls if isinstance(c, EditMessageText))
+    assert {prefix + ":dialogue", prefix + ":contact"} <= {
+        b.callback_data for row in keyboard.inline_keyboard for b in row}
+    calls.clear()
+    async with SessionLocal() as s:
+        await pipeline_service.add_event(s, inquiry_id, "client_message", "client", "Synthetic client dialogue history")
+        await s.commit()
+    await press(prefix + ":dialogue", 10001)
+    assert any(isinstance(c, SendMessage) and c.chat_id == 111 and "Synthetic client dialogue history" in c.text for c in calls)
+    assert not any(isinstance(c, SendMessage) and c.chat_id == 777 for c in calls)
+    async with SessionLocal() as s:
+        record = await s.get(Inquiry, inquiry_id)
+        record.taken_by = 222
+        await s.commit()
+    await dp.feed_update(bot, message(10002, user=owner, where=owner_chat, text="Synthetic stale dialog message"))
+    assert not any(isinstance(c, CopyMessage) and c.chat_id == 777 for c in calls)
+    async with SessionLocal() as s:
+        record = await s.get(Inquiry, inquiry_id)
+        record.taken_by = 111
+        await s.commit()
+    await press(prefix + ":contact", 1001)
+    assert any(isinstance(c, AnswerCallbackQuery) and "+380000000001" in c.text for c in calls)
+    unauthorized = cq.model_copy(update={"id": "other-manager", "from_user": User(id=222, is_bot=False, first_name="Other"),
+                                         "data": prefix + ":supdraft:yugtorg", "message": cq.message.model_copy(update={"chat": owner_chat})})
+    calls.clear()
+    await dp.feed_update(bot, Update(update_id=1002, callback_query=unauthorized))
+    assert any(isinstance(c, AnswerCallbackQuery) and "відповідальному" in c.text for c in calls)
+    assert not any(isinstance(c, SendMessage) for c in calls)
+    calls.clear()
+    await press(prefix + ":supdraft:yugtorg", 1003)
+    await press(prefix + ":supdraft:yugtorg", 1004)
+    drafts = [c for c in calls if isinstance(c, SendMessage) and "Чернетка для" in c.text]
+    assert len(drafts) == 1 and "40769 × 2" in drafts[0].text
+    assert all(x not in drafts[0].text for x in ("Private Test", "+380000000001", "370", "185"))
+    await press(prefix + ":supwait:yugtorg", 1005)
+    await press(prefix + ":supgot:yugtorg", 1006)
+    await press(prefix + ":invprep", 1007)
+    assert any(isinstance(c, AnswerCallbackQuery) and "Спершу підтвердьте" in c.text for c in calls)
+    calls.clear()
+    await press(prefix + ":st:stock_checked", 10080)
+    await press(prefix + ":ordconfirm", 1008)
+    await press(prefix + ":invprep", 1009)
+    await press(prefix + ":invprep", 1010)
+    assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 111 and "WEB-MGR-TEST" in c.text]) == 1
+    doc = lambda fname: Document(file_id=fname, file_unique_id=fname, file_name=fname, mime_type="application/pdf", file_size=64)
+    await dp.feed_update(bot, message(1011, user=owner, where=owner_chat, document=doc("wrong.bin")))
+    assert any(isinstance(c, SendMessage) and "PDF до" in c.text for c in calls)
+    await dp.feed_update(bot, message(1012, user=owner, where=owner_chat, document=doc("official.pdf")))
+    async with SessionLocal() as s:
+        stored = await mw.Workflow().load(s, inquiry_id)
+        assert stored.invoice and stored.suppliers == {"yugtorg": "received"}
+        send_action = prefix + ":invsend:" + stored.invoice["key"]
+    assert not any(isinstance(c, SendDocument) for c in calls)
+    # Changing even a single order amount invalidates an old approved PDF.
+    async with SessionLocal() as s:
+        row = await s.get(WebOrder, order_id)
+        row.subtotal = 372
+        row.items = [{**row.items[0], "price": 186}]
+        await s.commit()
+    await press(send_action, 1013)
+    assert not any(isinstance(c, SendDocument) for c in calls)
+    await press(prefix + ":ordconfirm", 1014)
+    await press(prefix + ":invprep", 1015)
+    await dp.feed_update(bot, message(1016, user=owner, where=owner_chat, document=doc("official.pdf")))
+    async with SessionLocal() as s:
+        send_action = prefix + ":invsend:" + (await mw.Workflow().load(s, inquiry_id)).invoice["key"]
+    await asyncio.gather(press(send_action, 1017), press(send_action, 1018))
+    actual = [c for c in calls if isinstance(c, SendDocument)]
+    assert [(c.chat_id, c.document) for c in actual] == [(777, "official.pdf")]
+    async with SessionLocal() as s:
+        assert (await s.get(Inquiry, inquiry_id)).status == "offer_sent"
+        assert (await mw.Workflow().load(s, inquiry_id)).sent
+    # An unknown Telegram send result must not cause another external send.
+    async with SessionLocal() as s:
+        order = WebOrder(order_number="WEB-MGR-UNCERTAIN", subtotal=70, status="new", customer={}, delivery={},
+                         items=[{"id": "viatec-20", "type": "product", "name": "Test", "quantity": 1, "price": 70}])
+        s.add(order)
+        await s.flush()
+        inquiry = await pipeline_service.create_inquiry(s, source="site_order", web_order_id=order.id, client_chat_id=778)
+        inquiry_id, order_id = inquiry.id, order.id
+        await s.commit()
+    prefix = f"inq:{inquiry_id}"
+    await press(prefix + ":take", 1020)
+    await press(prefix + ":st:stock_checked", 10210)
+    await press(prefix + ":ordconfirm", 1021)
+    await press(prefix + ":invprep", 1022)
+    await dp.feed_update(bot, message(1023, user=owner, where=owner_chat, document=doc("ambiguous.pdf")))
+    async with SessionLocal() as s:
+        send_action = prefix + ":invsend:" + (await mw.Workflow().load(s, inquiry_id)).invoice["key"]
+    await press(send_action, 1024)
+    await press(send_action, 1025)
+    assert len([c for c in calls if isinstance(c, SendDocument) and c.chat_id == 778]) == 1
+    async with SessionLocal() as s:
+        flow = await mw.Workflow().load(s, inquiry_id)
+        assert flow.attempt and not flow.sent and (await s.get(Inquiry, inquiry_id)).status == "stock_checked"
+
     await engine.dispose()
     print("PIPELINE_DISPATCH_SCENARIO_OK")
 

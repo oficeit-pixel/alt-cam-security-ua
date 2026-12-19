@@ -1,7 +1,12 @@
 """Owner side: one-tap buttons on inquiry cards, templated replies, relay, TTN, stock, /sla."""
 from __future__ import annotations
 
+import json
 import logging
+import re
+from dataclasses import replace
+from io import BytesIO
+from secrets import token_hex
 from html import escape
 
 from aiogram import F, Router
@@ -17,7 +22,7 @@ from bot.db.models import Inquiry, InquiryEvent, WebOrder
 from bot.handlers.admin import is_admin
 from bot.integrations import nova_poshta_tracking as np
 from bot.integrations.supplier_stock import check_items
-from bot.pipeline import delivery, notify, service, texts
+from bot.pipeline import delivery, manager_workflow as mw, notify, service, texts
 from bot.pipeline.statuses import PAYMENT_METHODS, STATUS_ORDER, STATUSES, TERMINAL, can_transition, label, next_actions
 from bot.states.states import OwnerPipelineSG
 
@@ -26,6 +31,8 @@ router = Router(name="pipeline_owner")
 # Templated reply -> status it implies (applied only when it is a forward move).
 TEMPLATE_STATUS = {"chk": "taken", "yes": "stock_checked", "no": "stock_checked", "cnf": "offer_sent"}
 PAYMENT_FROM = {"confirmed", "offer_sent"}
+NEW_ACTIONS = {"contact", "dialogue", "ordconfirm", "invprep", "invsend", "supdraft", "supwait", "supgot"}
+MAX_INVOICE_PDF_BYTES = 8 * 1024 * 1024
 TTN_FROM = {"paid", "supplier_ordered", "supplier_paid"}
 MANUAL_STATUS_RESULTS = {
     "stock_checked": "Позначено: наявність перевірено. Автоперевірку не запускали.",
@@ -43,8 +50,9 @@ def _forward(current: str, target: str) -> bool:
 
 async def _refresh_card(callback: CallbackQuery, session, inquiry: Inquiry, header: str | None = None) -> bool:
     order = await session.get(WebOrder, inquiry.web_order_id) if inquiry.web_order_id else None
+    workflow = await mw.Workflow().load(session, inquiry.id) if inquiry.taken_by and order is not None else None
     try:
-        await callback.message.edit_text(notify.owner_card(inquiry, order, header), reply_markup=notify.owner_keyboard(inquiry, order),
+        await callback.message.edit_text(notify.owner_card(inquiry, order, header, workflow=workflow), reply_markup=notify.owner_keyboard(inquiry, order, workflow=workflow),
                                          disable_web_page_preview=True)
         return True
     except TelegramBadRequest as exc:
@@ -97,9 +105,16 @@ async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> Non
     owner_id = callback.from_user.id
     async with SessionLocal() as session:
         # Both rapid clicks and callbacks from different bot workers must see the same committed state.
-        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=action in {"take", "st", "stock", "tpl", "pm", "ai"})
+        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=action in ({"take", "st", "stock", "tpl", "pm", "ai", "reply"} | NEW_ACTIONS))
         if inquiry is None:
             await callback.answer("Запит не знайдено", show_alert=True)
+            return
+        if action in NEW_ACTIONS and (inquiry.taken_by != owner_id or inquiry.status in TERMINAL):
+            await callback.answer("Дія доступна лише відповідальному менеджеру відкритої заявки.", show_alert=True)
+            return
+        if action == "reply" and (inquiry.status in TERMINAL or not inquiry.client_chat_id or (
+                inquiry.taken_by and inquiry.taken_by != owner_id)):
+            await callback.answer("Діалог недоступний. Перевірте прив’язку Telegram та відповідального.", show_alert=True)
             return
         note = None
         if action == "take" and inquiry.status != "new":
@@ -115,7 +130,23 @@ async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> Non
             from bot.ai import runtime as ai_runtime
             await ai_runtime.pause_from_owner(session, inquiry, True, "owner_takeover")
             await session.commit()
-        if action == "take":
+        if action in NEW_ACTIONS:
+            if action == "contact":
+                phone = str(inquiry.phone or "")
+                if re.fullmatch(r"[+()0-9 -]{9,24}", phone) and 10 <= len(re.sub(r"\D", "", phone)) <= 15:
+                    await callback.answer(f"Телефон клієнта: {phone}. Номер також можна скопіювати з картки.", show_alert=True)
+                elif inquiry.client_chat_id:
+                    await callback.answer("Повного номера немає. Скористайтеся кнопкою «Відкрити діалог».", show_alert=True)
+                else:
+                    await callback.answer("Немає повного номера або прив’язаного Telegram клієнта.", show_alert=True)
+                return
+            if action == "dialogue":
+                await _open_dialogue(callback, state, session, inquiry, owner_id)
+                return
+            note = await _workflow_action(action, arg, callback, state, session, inquiry, owner_id)
+            if note is None:
+                return
+        elif action == "take":
             await service.transition(session, inquiry, "taken", actor="owner", owner_id=owner_id)
             if inquiry.client_tg_id:
                 from bot.ai import runtime as ai_runtime
@@ -218,6 +249,14 @@ async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> Non
                                           disable_web_page_preview=True)
             await service.add_event(session, inquiry.id, "stock_check_button", "owner", owner_chat_id=owner_id)
             await session.commit()
+            if rows:
+                try:
+                    await _refresh_card(callback, session, inquiry,
+                                        "✔️ Фіди перевірено. Підтвердьте потрібну кількість і ціну вручну.")
+                    await session.commit()
+                except Exception as exc:
+                    logger.warning("manager_stock_card_update_failed inquiry=%s (%s)", inquiry.id, type(exc).__name__)
+                    await callback.message.answer("Наявність перевірено. Щоб побачити нові дії, оновіть картку.")
             return
         elif action == "ai" and inquiry.client_tg_id:
             from bot.ai import runtime as ai_runtime
@@ -248,17 +287,197 @@ async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> Non
     await callback.answer((note or "Картку оновлено.")[:200])
 
 
-@router.message(Command("cancel"), StateFilter(OwnerPipelineSG.reply_text, OwnerPipelineSG.ttn))
+async def _open_dialogue(callback, state, session, inquiry, owner_id):
+    if not inquiry.client_chat_id or delivery.business_blocked(inquiry):
+        await callback.answer("Клієнт не підключений до доступного чату. Скористайтеся телефоном.", show_alert=True)
+        return
+    private_state = FSMContext(storage=state.storage, key=replace(state.key, chat_id=owner_id, user_id=owner_id, thread_id=None))
+    if ((await private_state.get_state()) == OwnerPipelineSG.reply_text.state
+            and (await private_state.get_data()).get("inquiry_id") == inquiry.id):
+        await callback.answer("Діалог уже відкрито в приватному чаті з ботом.")
+        return
+    if (await private_state.get_state()) == OwnerPipelineSG.invoice_pdf.state:
+        await callback.answer("Спершу завершіть прикріплення PDF або натисніть /cancel у приватному чаті.", show_alert=True)
+        return
+    history = (await session.execute(select(InquiryEvent.actor, InquiryEvent.text).where(
+        InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind.in_({"client_message", "owner_reply"}),
+        InquiryEvent.text.is_not(None)).order_by(InquiryEvent.id.desc()).limit(4))).all()
+    snippets = []
+    for actor, text in reversed(history):
+        snippets.append(f"{'Клієнт' if actor == 'client' else 'Менеджер'}: {escape(text[:220])}")
+    body = f"<b>Діалог із клієнтом · запит №{inquiry.id}</b>\n" + "\n".join(snippets)
+    body += "\n\nНапишіть повідомлення тут, бот передасть клієнту. /cancel — вийти."
+    try:
+        private_message = await callback.bot.send_message(owner_id, body)
+    except TelegramBadRequest:
+        await callback.answer("Спершу відкрийте приватний чат із ботом і натисніть Start.", show_alert=True)
+        return
+    await service.add_event(session, inquiry.id, "mgr_dialogue", "owner", owner_chat_id=owner_id,
+                            owner_message_id=private_message.message_id)
+    await session.commit()
+    await private_state.set_state(OwnerPipelineSG.reply_text)
+    await private_state.update_data(inquiry_id=inquiry.id, expected_recipient=mw.recipient(inquiry))
+    await callback.answer("Діалог відкрито в приватному чаті з ботом. Клієнту ще нічого не надіслано.")
+
+
+async def _workflow_action(action, arg, callback, state, session, inquiry, owner_id):
+    order = await session.get(WebOrder, inquiry.web_order_id, with_for_update=True) if inquiry.web_order_id else None
+    flow = await mw.Workflow().load(session, inquiry.id)
+    current = mw.order_snapshot(order)
+    if action.startswith("sup"):
+        draft = mw.supplier_draft(order, arg)
+        if not draft or inquiry.status not in {"taken", "stock_checked", "offer_sent", "confirmed", "paid"}:
+            await callback.answer("Для цього постачальника немає підтверджених артикулів і кількості.", show_alert=True)
+            return None
+        previous = flow.suppliers.get(arg)
+        if action == "supdraft":
+            if previous:
+                await callback.answer("Чернетку вже підготовлено. Перевірте картку.", show_alert=True)
+                return None
+            await callback.message.answer(f"<b>Чернетка для {mw.SUPPLIERS[arg]}:</b>\n\n{escape(draft)}\n\nНічого не надіслано. Перевірте контакт постачальника перед відправленням.")
+            target = "draft"
+        elif action == "supwait" and previous == "draft":
+            target = "waiting"
+        elif action == "supgot" and previous == "waiting":
+            target = "received"
+        else:
+            await callback.answer("Дію вже виконано або вона недоступна.", show_alert=True)
+            return None
+        await service.add_event(session, inquiry.id, "mgr_supplier", "owner", f"{arg}:{target}", owner_chat_id=owner_id)
+        return f"{mw.SUPPLIERS[arg]}: {mw.SUPPLIER_STATUS[target]}. Бот нічого не надсилав і не оплачував."
+
+    if inquiry.status not in mw.INVOICE_ACTION_STATUSES or not current or flow.attempt:
+        await callback.answer("Дія недоступна: перевірте кількість, повну ціну та статус рахунку.", show_alert=True)
+        return None
+    digest, amount = current
+    if action == "ordconfirm":
+        if inquiry.status == "taken" and not flow.stock_reviewed:
+            await callback.answer("Спершу перевірте наявність у фіді або позначте ручну перевірку.", show_alert=True)
+            return None
+        if flow.approved == digest:
+            await callback.answer("Кількість і ціну вже підтверджено.")
+            return None
+        await service.add_event(session, inquiry.id, "mgr_order_confirmed", "owner", digest, owner_chat_id=owner_id)
+        if inquiry.status == "taken":
+            await service.transition(session, inquiry, "stock_checked", actor="owner", owner_id=owner_id,
+                                     note="Менеджер підтвердив наявність потрібної кількості та ціну")
+        return f"Підтверджено кількість і вартість: {amount} грн. Клієнту нічого не надіслано."
+    if flow.approved != digest:
+        await callback.answer("Заявку змінено. Спершу підтвердьте наявність та ціну ще раз.", show_alert=True)
+        return None
+    if action == "invprep":
+        private_state = FSMContext(storage=state.storage, key=replace(state.key, chat_id=owner_id, user_id=owner_id, thread_id=None))
+        if ((await private_state.get_state()) == OwnerPipelineSG.invoice_pdf.state
+                and (await private_state.get_data()).get("inquiry_id") == inquiry.id):
+            await callback.answer("У приватному чаті вже очікую цей PDF.")
+            return None
+        if flow.invoice.get("snapshot") == digest and flow.invoice.get("recipient") == mw.recipient(inquiry):
+            await callback.answer("PDF уже прикріплено. Скористайтеся кнопкою надсилання.")
+            return None
+        try:
+            await callback.bot.send_message(owner_id, f"🧾 Чернетка для запиту №{inquiry.id}, замовлення {escape(order.order_number)}. "
+                f"Підтверджена сума: {amount} грн. Прикріпіть як документ офіційний PDF із реквізитами продавця, "
+                "цим номером замовлення, позиціями та погодженими послугами. Перевірте деталі перед прикріпленням. "
+                "/cancel — скасувати. Клієнту нічого не надіслано.")
+        except TelegramBadRequest:
+            await callback.answer("Спочатку відкрийте приватний чат із ботом і натисніть Start.", show_alert=True)
+            return None
+        await private_state.set_state(OwnerPipelineSG.invoice_pdf)
+        await private_state.update_data(inquiry_id=inquiry.id, snapshot=digest, card_chat=callback.message.chat.id,
+                                        card_message=callback.message.message_id)
+        return "Чернетка готова. PDF очікую в приватному чаті менеджера."
+    if (action != "invsend" or flow.invoice.get("key") != arg or flow.invoice.get("snapshot") != digest
+            or flow.invoice.get("recipient") != mw.recipient(inquiry)):
+        await callback.answer("Цей PDF не прикріплено або картка застаріла.", show_alert=True)
+        return None
+    if (not inquiry.client_chat_id or delivery.business_blocked(inquiry)
+            or (delivery.is_business(inquiry) and not inquiry.business_connection_id)):
+        await callback.answer("Немає доступного чату клієнта. Рахунок не надіслано.", show_alert=True)
+        return None
+    if inquiry.client_tg_id:
+        from bot.ai import runtime as ai_runtime
+        await ai_runtime.pause_from_owner(session, inquiry, True, "owner_invoice")
+    chat_id = inquiry.client_chat_id
+    business = {"business_connection_id": inquiry.business_connection_id} if inquiry.business_connection_id else {}
+    await service.add_event(session, inquiry.id, "mgr_invoice_attempt", "owner", arg, owner_chat_id=owner_id)
+    # Commit reservation before dispatch. An ambiguous Telegram timeout must never trigger a duplicate.
+    await session.commit()
+    try:
+        await callback.bot.send_document(chat_id, flow.invoice["file"], caption=f"Рахунок для замовлення {escape(order.order_number)}.", **business)
+    except Exception as exc:
+        logger.warning("manager_invoice_dispatch_unconfirmed inquiry=%s (%s)", inquiry.id, type(exc).__name__)
+        return "Telegram не підтвердив надсилання. Перевірте чат клієнта; повтор заблоковано."
+    await service.add_event(session, inquiry.id, "mgr_invoice_sent", "owner", arg, owner_chat_id=owner_id)
+    # Reload under lock: a concurrent rejection must not be reversed by the successful send event.
+    await session.refresh(inquiry, with_for_update=True)
+    if _forward(inquiry.status, "offer_sent"):
+        await service.transition(session, inquiry, "offer_sent", actor="owner", owner_id=owner_id, note="PDF рахунок надіслано")
+    return "Рахунок надіслано клієнту. Оплату не позначено."
+
+
+@router.message(Command("cancel"), StateFilter(OwnerPipelineSG.reply_text, OwnerPipelineSG.ttn, OwnerPipelineSG.invoice_pdf))
 async def owner_cancel(message: Message, state: FSMContext) -> None:
     await state.clear()
     await message.answer("Скасовано.")
+
+
+@router.message(StateFilter(OwnerPipelineSG.invoice_pdf), F.chat.type == "private")
+async def owner_invoice_document(message: Message, state: FSMContext) -> None:
+    if not is_admin(message.from_user.id):
+        return
+    doc = message.document
+    if (not doc or doc.mime_type != "application/pdf" or not (doc.file_name or "").lower().endswith(".pdf")
+            or not doc.file_size or doc.file_size > MAX_INVOICE_PDF_BYTES):
+        await message.answer("Прикріпіть рахунок як документ PDF до 8 МБ або натисніть /cancel.")
+        return
+    data = await state.get_data()
+    inquiry_id = data.get("inquiry_id")
+    try:
+        buffer = BytesIO()
+        await message.bot.download(doc, destination=buffer, timeout=15)
+        content = buffer.getvalue()
+        if len(content) > MAX_INVOICE_PDF_BYTES or not content.startswith(b"%PDF-") or not content.rstrip().endswith(b"%%EOF"):
+            raise ValueError("Invalid PDF header or size")
+    except Exception:
+        await message.answer("Не вдалося перевірити цей PDF. Прикріпіть інший; рахунок не надіслано.")
+        return
+    async with SessionLocal() as session:
+        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=True) if inquiry_id else None
+        if not inquiry or inquiry.taken_by != message.from_user.id or inquiry.status not in mw.INVOICE_ACTION_STATUSES:
+            await state.clear()
+            await message.answer("Ви не відповідальний менеджер активної заявки.")
+            return
+        order = await session.get(WebOrder, inquiry.web_order_id, with_for_update=True) if inquiry.web_order_id else None
+        snapshot = mw.order_snapshot(order)
+        flow = await mw.Workflow().load(session, inquiry.id)
+        if (not snapshot or snapshot[0] != data.get("snapshot") or flow.approved != snapshot[0]
+                or flow.attempt or (flow.invoice.get("snapshot") == snapshot[0]
+                and flow.invoice.get("recipient") == mw.recipient(inquiry))):
+            await state.clear()
+            await message.answer("Заявка змінилася або PDF вже прикріплено. Оновіть картку.")
+            return
+        flow.invoice = {"file": doc.file_id, "key": token_hex(6), "snapshot": snapshot[0], "recipient": mw.recipient(inquiry)}
+        await service.add_event(session, inquiry.id, "mgr_invoice_ready", "owner", json.dumps(flow.invoice),
+                                owner_chat_id=message.from_user.id)
+        await session.commit()
+        await state.clear()
+        try:
+            await message.bot.edit_message_text(
+                chat_id=data["card_chat"], message_id=data["card_message"],
+                text=notify.owner_card(inquiry, order, "✔️ PDF прикріплено. Клієнту ще нічого не надіслано.", workflow=flow),
+                reply_markup=notify.owner_keyboard(inquiry, order, workflow=flow))
+        except Exception:
+            await message.answer("PDF прикріплено. Якщо картка не змінилася, натисніть «Оновити картку» перед надсиланням.")
+        else:
+            await message.answer("PDF прикріплено. Після перевірки документа надішліть його з картки.")
 
 
 @router.message(StateFilter(OwnerPipelineSG.reply_text))
 async def owner_reply_text(message: Message, state: FSMContext) -> None:
     if not is_admin(message.from_user.id):
         return
-    inquiry_id = (await state.get_data()).get("inquiry_id")
+    state_data = await state.get_data()
+    inquiry_id = state_data.get("inquiry_id")
     if message.reply_to_message:
         async with SessionLocal() as session:
             quoted = await service.inquiry_by_owner_message(
@@ -268,19 +487,23 @@ async def owner_reply_text(message: Message, state: FSMContext) -> None:
             await message.answer("Не надіслано: цитата не відповідає обраному запиту. Натисніть «Відповісти» на потрібній картці.")
             return
     await state.clear()
-    await relay_owner_message(message, inquiry_id)
+    await relay_owner_message(message, inquiry_id, expected_recipient=state_data.get("expected_recipient"))
 
 
-async def relay_owner_message(message: Message, inquiry_id: int | None) -> None:
+async def relay_owner_message(message: Message, inquiry_id: int | None, *, expected_recipient=None) -> None:
     async with SessionLocal() as session:
-        inquiry = await session.get(Inquiry, inquiry_id) if inquiry_id else None
+        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=True) if inquiry_id else None
         if inquiry is None or not inquiry.client_chat_id:
             await message.answer("Не вдалося: клієнт не підключений до бота.")
+            return
+        if (inquiry.status in TERMINAL or (inquiry.taken_by and inquiry.taken_by != message.from_user.id)
+                or (expected_recipient is not None and (inquiry.taken_by != message.from_user.id
+                    or expected_recipient != mw.recipient(inquiry)))):
+            await message.answer("Не надіслано: заявка, відповідальний або контакт клієнта змінилися.")
             return
         if inquiry.client_tg_id:
             from bot.ai import runtime as ai_runtime
             await ai_runtime.pause_from_owner(session, inquiry, True, "owner_relay")
-            await session.commit()
         try:
             if delivery.is_business(inquiry):
                 if not message.text:

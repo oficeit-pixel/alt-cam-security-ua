@@ -11,8 +11,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from bot.config import get_settings
 from bot.db.models import Inquiry, InquiryEvent, WebOrder
-from bot.pipeline import order_details, service
-from bot.pipeline.statuses import PAYMENT_METHODS, STATUSES, label, next_actions
+from bot.pipeline import manager_workflow as mw, order_details, service
+from bot.pipeline.statuses import PAYMENT_METHODS, STATUSES, TERMINAL, label, next_actions
 from bot.pipeline.texts import TEMPLATES
 
 logger = logging.getLogger("altcam.pipeline")
@@ -30,7 +30,7 @@ def supplier_codes(order: WebOrder | None) -> list[str]:
     return codes
 
 
-def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | None = None, now=None) -> str:
+def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | None = None, now=None, *, workflow: mw.Workflow | None = None) -> str:
     now = now or service.utcnow()
     lines = [header] if header else []
     lines.append(f"<b>Запит №{inquiry.id}</b> · {escape(SOURCE_LABELS.get(inquiry.source, inquiry.source))}")
@@ -47,6 +47,8 @@ def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | No
         if (order.delivery or {}).get("price_breakdown", {}).get("quote_required"):
             amount = (amount + " + за розрахунком") if order.subtotal else "за розрахунком"
         lines.append(f"Замовлення: <b>{escape(order.order_number)}</b> · {amount}")
+        if (order.delivery or {}).get("electrical_installation_requested") is True:
+            lines.append("⚡ Потрібне підключення або налаштування обладнання · за погодженням")
         for index, item in enumerate((order.items or [])[:10], 1):
             if isinstance(item, dict):
                 lines.append(f"  {index}. {escape(str(item.get('name', ''))[:120])} × {item.get('quantity', 1)} <code>{escape(str(item.get('id', '')))}</code>")
@@ -62,19 +64,35 @@ def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | No
         lines.append(f"ТТН: <code>{escape(inquiry.ttn)}</code>")
     if inquiry.awaiting_since:
         lines.append(f"⏱ Чекає відповіді: {int((now - inquiry.awaiting_since).total_seconds() // 60)} хв")
+    if workflow:
+        snapshot = mw.order_snapshot(order)
+        if snapshot and workflow.approved == snapshot[0]:
+            lines.append("✔️ Кількість і ціна підтверджені менеджером.")
+        if workflow.sent:
+            lines.append("🧾 Рахунок надіслано клієнту.")
+        elif workflow.attempt:
+            lines.append("⚠️ Результат надсилання рахунку не підтверджено. Перевірте чат; повтор заблоковано.")
+        elif workflow.invoice and snapshot and workflow.invoice.get("snapshot") == snapshot[0]:
+            lines.append("🧾 Рахунок PDF прикріплено. Очікує підтвердження надсилання.")
+        for vendor, state in workflow.suppliers.items():
+            if vendor in mw.SUPPLIERS and state in mw.SUPPLIER_STATUS:
+                lines.append(f"🏭 {mw.SUPPLIERS[vendor]}: {mw.SUPPLIER_STATUS[state]}.")
     if inquiry.summary:
         lines.extend(["", escape(inquiry.summary[:1500])])
     return "\n".join(lines)[:4000]
 
 
-def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None) -> InlineKeyboardMarkup:
+def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None, *, workflow: mw.Workflow | None = None) -> InlineKeyboardMarkup:
     p = f"inq:{inquiry.id}"
     rows: list[list[InlineKeyboardButton]] = []
     first = []
     if inquiry.status == "new":
         first.append(InlineKeyboardButton(text="👤 Взяти в роботу", callback_data=f"{p}:take"))
-    if inquiry.client_chat_id:
-        first.append(InlineKeyboardButton(text="✍️ Відповісти", callback_data=f"{p}:reply"))
+    assigned = bool(getattr(inquiry, "taken_by", None)) and inquiry.status not in TERMINAL
+    if assigned:
+        first.append(InlineKeyboardButton(text="📞 Зв’язатися з клієнтом", callback_data=f"{p}:contact"))
+    if inquiry.client_chat_id and inquiry.status not in TERMINAL:
+        first.append(InlineKeyboardButton(text="✍️ Відкрити діалог" if assigned else "✍️ Відповісти", callback_data=f"{p}:dialogue" if assigned else f"{p}:reply"))
     if first:
         rows.append(first)
     if inquiry.client_chat_id and inquiry.status not in {"closed", "rejected"}:
@@ -93,8 +111,31 @@ def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None) -> InlineKey
             InlineKeyboardButton(text="💳 Оплачено (передоплата)", callback_data=f"{p}:pm:prepay"),
             InlineKeyboardButton(text="📮 НП (накладений)", callback_data=f"{p}:pm:cod"),
         ])
+    if assigned and order is not None:
+        flow = workflow or mw.Workflow()
+        snap = mw.order_snapshot(order)
+        if (inquiry.status in mw.INVOICE_ACTION_STATUSES and (flow.stock_reviewed or inquiry.status != "taken")
+                and snap and not flow.attempt):
+            if flow.approved != snap[0]:
+                rows.append([InlineKeyboardButton(text="✔️ Підтвердити кількість і ціну", callback_data=f"{p}:ordconfirm")])
+            elif (flow.invoice.get("snapshot") == snap[0] and inquiry.client_chat_id
+                  and flow.invoice.get("recipient") == mw.recipient(inquiry)):
+                rows.append([InlineKeyboardButton(text="🧾 Надіслати рахунок", callback_data=f"{p}:invsend:{flow.invoice['key']}")])
+            else:
+                rows.append([InlineKeyboardButton(text="🧾 Підготувати рахунок клієнту", callback_data=f"{p}:invprep")])
+        if inquiry.status in {"taken", "stock_checked", "offer_sent", "confirmed", "paid"}:
+            for vendor in supplier_codes(order):
+                if not mw.supplier_draft(order, vendor):
+                    continue
+                label_vendor = mw.SUPPLIERS[vendor]
+                state = flow.suppliers.get(vendor)
+                rows.append([InlineKeyboardButton(text=f"🏭 Запит рахунку: {label_vendor}", callback_data=f"{p}:supdraft:{vendor}")])
+                if state == "draft":
+                    rows.append([InlineKeyboardButton(text=f"✓ Запит надіслано вручну: {label_vendor}", callback_data=f"{p}:supwait:{vendor}")])
+                elif state == "waiting":
+                    rows.append([InlineKeyboardButton(text=f"✓ Рахунок отримано: {label_vendor}", callback_data=f"{p}:supgot:{vendor}")])
     status_buttons = [
-        InlineKeyboardButton(text=STATUSES[s], callback_data=f"{p}:st:{s}")
+        InlineKeyboardButton(text="Умови надіслано вручну" if s == "offer_sent" else STATUSES[s], callback_data=f"{p}:st:{s}")
         for s in next_actions(inquiry.status) if s != "paid" and not (s == "taken" and inquiry.status == "new")
     ]
     for start in range(0, len(status_buttons), 2):
@@ -141,7 +182,8 @@ async def send_owner_card(bot, session: AsyncSession, inquiry: Inquiry, *, heade
     if bot is None:
         return 0
     order = await session.get(WebOrder, inquiry.web_order_id) if inquiry.web_order_id else None
-    text, keyboard = owner_card(inquiry, order, header), owner_keyboard(inquiry, order)
+    workflow = await mw.Workflow().load(session, inquiry.id) if inquiry.taken_by and order is not None else None
+    text, keyboard = owner_card(inquiry, order, header, workflow=workflow), owner_keyboard(inquiry, order, workflow=workflow)
     sent = 0
     for chat_id in targets if targets is not None else escalation_targets(level):
         try:
@@ -158,7 +200,8 @@ async def send_owner_card(bot, session: AsyncSession, inquiry: Inquiry, *, heade
 async def refresh_order_cards(bot, session: AsyncSession, inquiry: Inquiry, order: WebOrder | None, *,
                               header: str | None = None, create_if_missing: bool = False) -> None:
     """Edit one existing manager card per destination. Call with the inquiry locked when creating."""
-    text, keyboard = owner_card(inquiry, order, header), owner_keyboard(inquiry, order)
+    workflow = await mw.Workflow().load(session, inquiry.id) if inquiry.taken_by and order is not None else None
+    text, keyboard = owner_card(inquiry, order, header, workflow=workflow), owner_keyboard(inquiry, order, workflow=workflow)
     for chat_id in escalation_targets(1):
         message_id = await session.scalar(select(InquiryEvent.owner_message_id).where(
             InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "owner_notified",

@@ -119,3 +119,13 @@ workspace: один постоянно бодрствующий сервис р�
 - Release only after the isolated run. The public static-site build cannot
   deploy Python bot code; verify the separate backend deployment and a
   non-mutating production smoke check. Preserve the previous deploy for rollback.
+
+## Checkout: electrical hookup requests
+
+- When the customer asks for help connecting or setting up electrical equipment,
+  the cart sends `delivery.electrical_installation_requested: true`. This is an
+  optional consultation, not an installation order or a fee.
+- The server keeps the equipment total unchanged and makes the work quote-only.
+  A mixed cart may include the separately calculated camera work.
+- The manager sees the hookup request in the associated order card, even if the
+  order is linked to a Telegram conversation that already existed.

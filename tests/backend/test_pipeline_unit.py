@@ -327,3 +327,18 @@ def test_np_job_disabled_without_key(monkeypatch):
     scheduler = AsyncIOScheduler()
     jobs.setup_pipeline_jobs(scheduler, object())
     assert "pipeline_np_tracking" in {job.id for job in scheduler.get_jobs()}
+
+
+
+def test_manager_invoice_snapshot_counts_calculated_camera_installation_once():
+    from bot.pipeline.manager_workflow import order_snapshot
+    order = SimpleNamespace(order_number="MGR-1", subtotal="170.00", status="new",
+                            delivery={"price_breakdown": {"installation": "50.00", "quote_required": False}},
+                            items=[{"id": "viatec-10", "name": "Camera", "quantity": 2, "price": "60.00"},
+                                   {"id": "calculated-installation", "type": "service", "name": "Camera install",
+                                    "quantity": 1, "price": "50.00"}])
+    assert order_snapshot(order)[1] == "170.00"
+    order.delivery["price_breakdown"]["installation"] = "60"
+    assert order_snapshot(order) is None
+    order.delivery["price_breakdown"].update(installation="50", quote_required=True)
+    assert order_snapshot(order) is None
