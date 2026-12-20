@@ -18,7 +18,7 @@ from bot.config import get_settings
 from bot.db.base import SessionLocal
 from bot.db.models import Inquiry, InquiryEvent, SiteLead, WebOrder
 from bot.handlers.admin import is_admin
-from bot.pipeline import links, notify, order_details, service, texts
+from bot.pipeline import links, notify, order_details, service, texts, web_channels
 from bot.pipeline.statuses import can_transition
 from bot.states.states import CaptchaState, TermsState
 
@@ -99,7 +99,7 @@ async def _capture_voice_for_manager(message: Message) -> Inquiry:
             InquiryEvent.kind == "voice_intake", InquiryEvent.text == receipt).limit(1))
         if existing is not None:
             return await session.get(Inquiry, existing)
-        inquiry = await service.find_open_for_client(session, user.id, now)
+        inquiry = await web_channels.linked_for_user(session, user.id) or await service.find_open_for_client(session, user.id, now)
         if inquiry is None:
             inquiry = await service.create_inquiry(
                 session, source="bot", summary="[Голосове для менеджера · без розшифрування]",
@@ -140,7 +140,7 @@ async def capture_client_message(message: Message) -> Inquiry:
     now = service.utcnow()
     summary = _message_summary(message)
     async with SessionLocal() as session:
-        inquiry = await service.find_open_for_client(session, user.id, now)
+        inquiry = await web_channels.linked_for_user(session, user.id) or await service.find_open_for_client(session, user.id, now)
         is_new = inquiry is None
         new_wait = is_new or inquiry.awaiting_since is None
         if is_new:
@@ -191,7 +191,7 @@ async def _start_site(message: Message) -> None:
     user = message.from_user
     now = service.utcnow()
     async with SessionLocal() as session:
-        inquiry = await service.find_open_for_client(session, user.id, now)
+        inquiry = await web_channels.linked_for_user(session, user.id) or await service.find_open_for_client(session, user.id, now)
         if inquiry is None:
             inquiry = await service.create_inquiry(
                 session, source="bot", summary="Перейшов із сайту (кнопка Telegram)", client_tg_id=user.id,
@@ -317,7 +317,7 @@ async def receive_order_detail(message: Message) -> None:
         await session.commit()
 
 
-PIPELINE_START = r"^/start(@\w+)? ((site|order|buy|consult)[\w-]*|[ol]\d{1,12}_[A-Za-z0-9]{10})$"
+PIPELINE_START = r"^/start(@\w+)? ((site|order|buy|consult)[\w-]*|[ol]\d{1,12}_[A-Za-z0-9]{10}|w[A-Za-z0-9_-]{43})$"
 
 
 @deeplink_router.message(CommandStart(deep_link=True), F.chat.type == "private", F.text.regexp(PIPELINE_START))
@@ -326,6 +326,19 @@ async def start_deeplink(message: Message, command: CommandObject) -> None:
         from aiogram.dispatcher.event.bases import SkipHandler
         raise SkipHandler()
     args = (command.args or "").strip()
+    if args.startswith("w"):
+        async with SessionLocal() as session:
+            inquiry = await web_channels.claim_telegram(session, args, message.chat, message.from_user)
+            if not inquiry:
+                await safe_ack(message, "Не вдалося прив’язати чат. Створіть нове посилання на сайті або продовжіть там.")
+                return
+            await session.commit()
+            await session.refresh(inquiry, with_for_update=True)
+            await notify.refresh_order_cards(message.bot, session, inquiry, None,
+                header="🔗 Клієнт підключив Telegram до вебчату", create_if_missing=True)
+            await session.commit()
+        await safe_ack(message, "Telegram підключено до вашого запиту. Чат на сайті теж доступний.")
+        return
     parsed = links.parse_start_param(args)
     if parsed is None:
         if args.startswith(SITE_START_PREFIXES):

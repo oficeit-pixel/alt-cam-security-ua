@@ -10,7 +10,7 @@ from secrets import token_hex
 from html import escape
 
 from aiogram import F, Router
-from aiogram.exceptions import TelegramBadRequest
+from aiogram.exceptions import TelegramAPIError, TelegramBadRequest
 from aiogram.filters import Command, CommandObject, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
@@ -22,7 +22,7 @@ from bot.db.models import Inquiry, InquiryEvent, WebOrder
 from bot.handlers.admin import is_admin
 from bot.integrations import nova_poshta_tracking as np
 from bot.integrations.supplier_stock import check_items
-from bot.pipeline import delivery, manager_workflow as mw, notify, service, texts
+from bot.pipeline import delivery, manager_workflow as mw, notify, service, texts, web_channels
 from bot.pipeline.statuses import PAYMENT_METHODS, STATUS_ORDER, STATUSES, TERMINAL, can_transition, label, next_actions
 from bot.states.states import OwnerPipelineSG
 
@@ -31,7 +31,7 @@ router = Router(name="pipeline_owner")
 # Templated reply -> status it implies (applied only when it is a forward move).
 TEMPLATE_STATUS = {"chk": "taken", "yes": "stock_checked", "no": "stock_checked", "cnf": "offer_sent"}
 PAYMENT_FROM = {"confirmed", "offer_sent"}
-NEW_ACTIONS = {"contact", "dialogue", "ordconfirm", "invprep", "invsend", "supdraft", "supwait", "supgot"}
+NEW_ACTIONS = {"contact", "dialogue", "webreply", "wadraft", "ordconfirm", "invprep", "invsend", "supdraft", "supwait", "supgot"}
 MAX_INVOICE_PDF_BYTES = 8 * 1024 * 1024
 TTN_FROM = {"paid", "supplier_ordered", "supplier_paid"}
 MANUAL_STATUS_RESULTS = {
@@ -51,8 +51,10 @@ def _forward(current: str, target: str) -> bool:
 async def _refresh_card(callback: CallbackQuery, session, inquiry: Inquiry, header: str | None = None) -> bool:
     order = await session.get(WebOrder, inquiry.web_order_id) if inquiry.web_order_id else None
     workflow = await mw.Workflow().load(session, inquiry.id) if inquiry.taken_by and order is not None else None
+    thread = await web_channels.for_inquiry(session, inquiry)
     try:
-        await callback.message.edit_text(notify.owner_card(inquiry, order, header, workflow=workflow), reply_markup=notify.owner_keyboard(inquiry, order, workflow=workflow),
+        await callback.message.edit_text(notify.owner_card(inquiry, order, header, workflow=workflow, web_thread=thread),
+                                         reply_markup=notify.owner_keyboard(inquiry, order, workflow=workflow, web_thread=thread),
                                          disable_web_page_preview=True)
         return True
     except TelegramBadRequest as exc:
@@ -131,6 +133,16 @@ async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> Non
             await ai_runtime.pause_from_owner(session, inquiry, True, "owner_takeover")
             await session.commit()
         if action in NEW_ACTIONS:
+            if action in {"webreply", "wadraft"}:
+                thread = await web_channels.for_inquiry(session, inquiry)
+                if not thread:
+                    await callback.answer("Вебчат недоступний. Оновіть картку.", show_alert=True)
+                    return
+                if action == "wadraft":
+                    await _whatsapp_draft(callback, session, inquiry, thread, owner_id)
+                else:
+                    await _open_web_reply(callback, state, inquiry, owner_id)
+                return
             if action == "contact":
                 phone = str(inquiry.phone or "")
                 if re.fullmatch(r"[+()0-9 -]{9,24}", phone) and 10 <= len(re.sub(r"\D", "", phone)) <= 15:
@@ -159,7 +171,14 @@ async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> Non
                 callback.bot, session, inquiry, texts.taken_text(inquiry.id), owner_id, kind="auto_taken")
             if not sent:  # site lead without Telegram: taking still stops the escalation
                 await service.record_owner_reply(session, inquiry, "taken (no client chat)", owner_id, kind="taken")
-            note = "Взято в роботу" + (" · клієнту надіслано повідомлення" if sent else " · зателефонуйте клієнту")
+            if sent:
+                note = "Взято в роботу · клієнту надіслано повідомлення"
+            elif await web_channels.for_inquiry(session, inquiry):
+                note = "Взято в роботу · можна відповісти у вебчаті"
+            elif inquiry.phone:
+                note = "Взято в роботу · зателефонуйте клієнту"
+            else:
+                note = "Взято в роботу · канал клієнта недоступний"
         elif action == "reply":
             await state.set_state(OwnerPipelineSG.reply_text)
             await state.update_data(inquiry_id=inquiry.id)
@@ -285,6 +304,47 @@ async def _apply_owner_action(callback: CallbackQuery, state: FSMContext) -> Non
         await callback.answer(msg[:200], show_alert=True)
         return
     await callback.answer((note or "Картку оновлено.")[:200])
+
+
+async def _whatsapp_draft(callback, session, inquiry, thread, owner_id):
+    phone = web_channels.whatsapp_recipient(thread)
+    if not phone:
+        await callback.answer("Клієнт не погодився на WhatsApp або контакт недоступний.", show_alert=True)
+        return
+    consent_version = web_channels.digest(thread.whatsapp_consented_at.isoformat())
+    prior = await session.scalar(select(InquiryEvent.id).where(
+        InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "web_wa_draft",
+        InquiryEvent.owner_chat_id == owner_id, InquiryEvent.text == consent_version).limit(1))
+    if prior:
+        await callback.answer("Чернетку для цієї згоди вже підготовлено в приватному чаті. У WhatsApp нічого не надіслано.")
+        return
+    ref = escape(thread.whatsapp_reference or f"#{inquiry.id}")
+    draft = (f"💬 <b>WhatsApp · лише приватна чернетка</b>\nНомер, який надав клієнт: <code>{escape(phone)}</code>\n\n"
+             f"Вітаю! Пишу щодо вашого звернення до ALT-CAM, код {ref}. Чи зручно продовжити тут?\n\n"
+             "У WhatsApp нічого не надіслано. Якщо доречно, надішліть вручну з робочого акаунта.")
+    try:
+        await callback.bot.send_message(owner_id, draft, protect_content=True)
+    except TelegramAPIError:
+        await callback.answer("Відкрийте приватний чат із ботом, щоб отримати чернетку.", show_alert=True)
+        return
+    await service.add_event(session, inquiry.id, "web_wa_draft", "owner", consent_version, owner_chat_id=owner_id)
+    await session.commit()
+    await callback.answer("Чернетка в приватному чаті. Повідомлення клієнту не надсилали.")
+
+
+async def _open_web_reply(callback, state, inquiry, owner_id):
+    private = FSMContext(storage=state.storage, key=replace(state.key, chat_id=owner_id, user_id=owner_id, thread_id=None))
+    if await private.get_state() is not None:
+        await callback.answer("Завершіть попередню дію у приватному чаті або натисніть /cancel.", show_alert=True)
+        return
+    try:
+        await callback.bot.send_message(owner_id, f"Напишіть текст для вебчату запиту №{inquiry.id}. /cancel — скасувати.")
+    except TelegramAPIError:
+        await callback.answer("Відкрийте приватний чат із ботом і натисніть Start.", show_alert=True)
+        return
+    await private.set_state(OwnerPipelineSG.web_reply_text)
+    await private.set_data({"inquiry_id": inquiry.id})
+    await callback.answer("Режим відповіді відкрито у приватному чаті.")
 
 
 async def _open_dialogue(callback, state, session, inquiry, owner_id):
@@ -415,10 +475,42 @@ async def _workflow_action(action, arg, callback, state, session, inquiry, owner
     return "Рахунок надіслано клієнту. Оплату не позначено."
 
 
-@router.message(Command("cancel"), StateFilter(OwnerPipelineSG.reply_text, OwnerPipelineSG.ttn, OwnerPipelineSG.invoice_pdf))
+@router.message(Command("cancel"), StateFilter(OwnerPipelineSG.reply_text, OwnerPipelineSG.ttn, OwnerPipelineSG.invoice_pdf, OwnerPipelineSG.web_reply_text))
 async def owner_cancel(message: Message, state: FSMContext) -> None:
     await state.clear()
     await message.answer("Скасовано.")
+
+
+@router.message(StateFilter(OwnerPipelineSG.web_reply_text), F.chat.type == "private")
+async def owner_web_reply(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not is_admin(message.from_user.id):
+        return
+    text = (message.text or "").strip()
+    if not text or len(text) > 1500 or text.startswith("/"):
+        await message.answer("Надішліть текст до 1500 символів або натисніть /cancel.")
+        return
+    inquiry_id = (await state.get_data()).get("inquiry_id")
+    if not isinstance(inquiry_id, int):
+        await state.clear()
+        return
+    async with SessionLocal() as session:
+        result, inquiry = await web_channels.owner_reply(session, inquiry_id, message.from_user.id, message.message_id, text)
+        await session.commit()
+        if result == "saved":
+            try:
+                await session.refresh(inquiry, with_for_update=True)
+                await notify.refresh_order_cards(message.bot, session, inquiry, None,
+                                                 header="✔️ Відповідь збережено у вебчаті")
+                await session.commit()
+            except Exception as exc:
+                logger.warning("web_reply_card_refresh_failed (%s)", type(exc).__name__)
+    await state.clear()
+    if result == "saved":
+        await message.answer(f"✅ Відповідь збережено у вебчаті №{inquiry_id}. Прочитання не підтверджено.")
+    elif result == "duplicate":
+        await message.answer("Цю відповідь уже збережено.")
+    else:
+        await message.answer("Не надіслано: відповідальний або доступність вебчату змінилися.")
 
 
 @router.message(StateFilter(OwnerPipelineSG.invoice_pdf), F.chat.type == "private")
