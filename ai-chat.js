@@ -297,9 +297,9 @@
   async function init() {
     let status = {};
     const controller = new AbortController();
-    const timeout = root.setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), 12000);
     try { status = await (await root.fetch(API + '/api/ai/status', {cache:'no-store',signal:controller.signal})).json(); } catch {}
-    finally { root.clearTimeout(timeout); }
+    finally { clearTimeout(timeout); }
     if (status?.manager_chat === true) {
       return build({managerChat:true,aiEnabled:status.enabled === true,whatsappPreference:status.whatsapp_preference === true});
     }
