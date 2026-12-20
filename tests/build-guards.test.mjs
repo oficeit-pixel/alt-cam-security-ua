@@ -16,7 +16,7 @@ test('valid output passes',async t=>assert.deepEqual(await checkBuild(await fixt
 test('rejects inconsistent phone and unconfigured messenger',async t=>{
   const root=await fixture(t);
   await fs.writeFile(path.join(root,'contacts.html'),'<a href="tel:+111">Call</a><a href="https://wa.me/111">WA</a>');
-  const errors=await checkBuild(root);
+  const errors=await checkBuild(root,{phone:'+380630607088',whatsapp:''});
   assert(errors.some(e=>e.includes('inconsistent phone')));
   assert(errors.some(e=>e.includes('unconfigured WhatsApp')));
 });
