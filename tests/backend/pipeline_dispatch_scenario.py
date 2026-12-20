@@ -340,11 +340,36 @@ async def main():
     assert any(isinstance(c, AnswerCallbackQuery) and "відповідальному" in c.text for c in calls)
     assert not any(isinstance(c, SendMessage) for c in calls)
     calls.clear()
-    await press(prefix + ":supdraft:yugtorg", 1003)
+    group = Chat(id=-10012345, type="supergroup", title="QA Managers")
+    from_group = cq.model_copy(update={"id": "supplier-group", "from_user": owner,
+        "data": prefix + ":supdraft:yugtorg", "message": cq.message.model_copy(update={"chat": group})})
+    await dp.feed_update(bot, Update(update_id=1003, callback_query=from_group))
     await press(prefix + ":supdraft:yugtorg", 1004)
     drafts = [c for c in calls if isinstance(c, SendMessage) and "Чернетка для" in c.text]
-    assert len(drafts) == 1 and "40769 × 2" in drafts[0].text
+    assert len(drafts) == 1 and drafts[0].chat_id == 111 and "40769 × 2" in drafts[0].text
+    assert "+380983403034" in drafts[0].text
     assert all(x not in drafts[0].text for x in ("Private Test", "+380000000001", "370", "185"))
+    email, edit, portal = (row[0] for row in drafts[0].reply_markup.inline_keyboard)
+    mail = parse_qs(urlsplit(email.url).query)
+    assert mail["to"] == ["trade@yugtorg.com"] and "40769 × 2" in mail["body"][0]
+    assert all(x not in mail["body"][0] for x in ("Private Test", "+380000000001", "370", "185"))
+    assert portal.url == "https://b2b.yugtorg.com/"
+    await press(edit.callback_data, 10030)
+    await press(edit.callback_data, 10031)
+    assert any(isinstance(c, AnswerCallbackQuery) and "попередню дію" in c.text for c in calls)
+    await dp.feed_update(bot, message(10032, user=owner, where=owner_chat, text="OTHER-40769=7"))
+    assert any(isinstance(c, SendMessage) and "Не збережено" in c.text for c in calls)
+    await dp.feed_update(bot, message(10033, user=owner, where=owner_chat, text="40769=3"))
+    update = next(c for c in calls if isinstance(c, EditMessageText) and "40769 × 3" in c.text)
+    assert update.chat_id == 111
+    assert "40769 × 3" in parse_qs(urlsplit(update.reply_markup.inline_keyboard[0][0].url).query)["body"][0]
+    async with SessionLocal() as s:
+        row = await s.get(WebOrder, order_id)
+        assert row.items[0]["quantity"] == 2
+        f = await mw.Workflow().load(s, inquiry_id)
+        assert f.supplier_draft_items["yugtorg"]["items"] == {"40769": 3}
+        assert f.suppliers == {"yugtorg": "draft"}
+    assert not any(isinstance(c, SendMessage) and c.chat_id not in {111} for c in calls)
     await press(prefix + ":supwait:yugtorg", 1005)
     await press(prefix + ":supgot:yugtorg", 1006)
     await press(prefix + ":invprep", 1007)

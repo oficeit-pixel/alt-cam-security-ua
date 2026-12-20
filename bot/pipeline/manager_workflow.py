@@ -13,8 +13,9 @@ from bot.db.models import InquiryEvent
 
 SUPPLIERS = {"viatec": "VIATEC", "yugtorg": "Югторг"}
 INVOICE_ACTION_STATUSES = {"taken", "stock_checked", "offer_sent"}
+SUPPLIER_ACTION_STATUSES = {"taken", "stock_checked", "offer_sent", "confirmed", "paid"}
 SUPPLIER_STATUS = {"draft": "Запит підготовлено", "waiting": "Очікуємо рахунок постачальника", "received": "Рахунок отримано"}
-EVENTS = {"mgr_order_confirmed", "mgr_invoice_ready", "mgr_invoice_attempt", "mgr_invoice_sent", "mgr_supplier", "stock_check_button"}
+EVENTS = {"mgr_order_confirmed", "mgr_invoice_ready", "mgr_invoice_attempt", "mgr_invoice_sent", "mgr_supplier", "mgr_supplier_draft_items", "stock_check_button"}
 SKU = re.compile(r"[A-Za-z0-9_.-]{1,80}")
 
 
@@ -26,6 +27,7 @@ class Workflow:
     attempt: str = ""
     sent: str = ""
     suppliers: dict = field(default_factory=dict)
+    supplier_draft_items: dict = field(default_factory=dict)
 
     async def load(self, session, inquiry_id: int) -> Workflow:
         records = await session.execute(select(InquiryEvent.kind, InquiryEvent.text).where(
@@ -42,8 +44,17 @@ class Workflow:
             elif kind == "mgr_invoice_sent":
                 self.sent = data or ""
             elif kind == "mgr_supplier":
-                vendor, state = data.split(":", 1)
-                self.suppliers[vendor] = state
+                vendor, _, state = (data or "").partition(":")
+                if vendor in SUPPLIERS and state in SUPPLIER_STATUS:
+                    self.suppliers[vendor] = state
+            elif kind == "mgr_supplier_draft_items":
+                try:
+                    edit = json.loads(data or "{}")
+                    vendor = edit["vendor"]
+                    if vendor in SUPPLIERS:
+                        self.supplier_draft_items[vendor] = edit
+                except (TypeError, ValueError, KeyError):
+                    continue
         return self
 
 
@@ -97,9 +108,9 @@ def recipient(inquiry) -> list:
     return [inquiry.client_chat_id, inquiry.business_connection_id]
 
 
-def supplier_draft(order, vendor: str) -> str:
+def supplier_items(order, vendor: str) -> dict[str, int]:
     if vendor not in SUPPLIERS:
-        return ""
+        return {}
     quantities: dict[str, int] = {}
     for item in (order.items if order else []) or []:
         if not isinstance(item, dict) or item.get("type") == "service":
@@ -109,10 +120,18 @@ def supplier_draft(order, vendor: str) -> str:
             continue
         try:
             if not SKU.fullmatch(sku):
-                return ""
-            quantities[sku] = quantities.get(sku, 0) + positive_qty(item.get("quantity"))
+                return {}
+            quantities[sku] = positive_qty(quantities.get(sku, 0) + positive_qty(item.get("quantity")))
         except (TypeError, ValueError):
-            return ""
+            return {}
+    return quantities
+
+
+def supplier_draft(order, vendor: str) -> str:
+    return format_supplier_items(supplier_items(order, vendor))
+
+
+def format_supplier_items(quantities: dict[str, int]) -> str:
     if not quantities:
         return ""
     items = "\n".join(f"• Код позиції у вашому каталозі: {sku} × {qty} шт." for sku, qty in quantities.items())
