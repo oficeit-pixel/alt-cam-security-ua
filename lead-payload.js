@@ -151,7 +151,7 @@
     if (!success) {
       root.altcamAnalytics?.('lead_fallback_shown');
       const instructions = doc.createElement('p');
-      instructions.textContent = 'Скопіюйте заявку нижче, відкрийте Telegram і вставте її в чат. Автоматично текст не передається.';
+      instructions.textContent = 'Скопіюйте заявку нижче, відкрийте зручний месенджер і вставте її в чат. Автоматично текст не передається.';
       status.append(instructions);
       const draft = doc.createElement('textarea');
       draft.value = message; draft.readOnly = true;
@@ -161,7 +161,7 @@
       const links = [];
       if (contacts.consultantUrl) links.push(['Telegram', contacts.consultantUrl]);
       else if (contacts.telegram) links.push(['Telegram', `https://t.me/${encodeURIComponent(contacts.telegram.replace(/^@/, ''))}?text=${encodeURIComponent(message)}`]);
-      if (contacts.whatsapp) links.push(['WhatsApp', `https://wa.me/${contacts.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`]);
+      if (contacts.whatsapp) links.push(['WhatsApp', `https://wa.me/${contacts.whatsapp.replace(/\D/g, '')}`]);
       if (contacts.viber) links.push(['Viber', `viber://chat?number=${encodeURIComponent(contacts.viber)}`]);
       if (contacts.phone) links.push(['Зателефонувати', `tel:${normalizePhone(contacts.phone)}`]);
       for (const [label, url] of links) {
