@@ -126,7 +126,7 @@ const widgetSource = await fs.readFile(path.join(out,'contact-widget.js')); cons
         }
       }
       if(!internal&&!updated.includes('src="/cart-state.js"')&&!updated.includes('src="cart-state.js"'))updated=updated.replace('</body>','<script src="/cart-state.js"></script></body>');
-      if(!internal) updated=updated.replace(/(src="/?)contact-widget.js(?:?[^"]*)?"/g, (_tag,prefix)=>prefix+widgetName+'"'); if(updated!==html)await fs.writeFile(file,updated);
+      if(!internal) for(const prefix of ['src="/','src="']) for(const suffix of ['"','?v=1"']) updated=updated.replaceAll(prefix+'contact-widget.js'+suffix,prefix+widgetName+'"'); if(updated!==html)await fs.writeFile(file,updated);
     }
   }
 }
