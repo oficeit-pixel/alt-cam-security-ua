@@ -9,10 +9,14 @@ const {chromium}=require('playwright');
   for(const c of [first,second]) await c.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   const p=await first.newPage();
   await p.goto(origin);
-  const btn=page=>page.getByRole('button',{name:'💬 Чат із менеджером'});
+  const openChat=async page=>{
+   await page.getByRole('button',{name:'Напишіть нам',exact:true}).click();
+   await page.getByRole('button',{name:'Чат із менеджером',exact:true}).click();
+   await page.getByRole('textbox',{name:'Ваше запитання'}).waitFor();
+  };
   const msg='QA: потрібне підключення камери до телефону.';
   const reply='Менеджер: QA: це відповідь у вихідному чаті.';
-  await btn(p).click();
+  await openChat(p);
   const input=p.getByRole('textbox',{name:'Ваше запитання'});
   await input.fill(msg);
   // Let both requests hit the real HTTP server but hide the first response from the browser.
@@ -36,9 +40,9 @@ const {chromium}=require('playwright');
   await p.getByText(reply,{exact:true}).waitFor();
   assert.equal(await p.getByText(reply,{exact:true}).count(),1);
   await p.reload();
-  await btn(p).click();
+  await openChat(p);
   await p.getByText(reply,{exact:true}).waitFor();
-  const other=await second.newPage();await other.goto(origin);await btn(other).click();
+  const other=await second.newPage();await other.goto(origin);await openChat(other);
   assert.equal(await other.getByText(reply,{exact:true}).count(),0);
   console.log('ALT_CAM_REAL_BROWSER_FLOW_OK: 1 lead, 1 manager card, double-click safe, 1 visible reply, isolated second browser, no external Telegram.');
  }finally{await browser.close();}

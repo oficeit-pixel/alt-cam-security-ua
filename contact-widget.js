@@ -13,6 +13,9 @@
   .cw-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.cw h2{margin:0;font-size:21px}.cw p{font-size:14px;margin:12px 0}.cw-quick,.cw-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.cw-quick button,.cw-quick a,.cw-links a{font-size:14px}
   .cw label{display:block;margin-top:10px}.cw input,.cw textarea{display:block;width:100%;border:1px solid #888;border-radius:7px;background:#fff;color:#111;padding:9px;min-height:42px}.cw textarea{resize:vertical}.cw-submit{margin-top:12px;background:#ffcf00!important;color:#111!important}.cw form a{color:#ffdc36}.cw-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
   .messenger-dock,.aic-fab,.aic-offer{display:none!important}
+  .aic-panel{z-index:9001!important}
+  body:has(.aic-panel:not([hidden])) .cw-launch{display:none!important}
+  @media(max-width:760px){.aic-panel{bottom:max(12px,env(safe-area-inset-bottom))!important;height:min(560px,calc(100dvh - 24px))!important}}
   body.modal-open .cw,body:has(#cart.is-open) .cw{display:none!important}
   body.modal-open .ga-settings,body:has(#cart.is-open) .ga-settings{display:none!important}
   @media(max-width:700px){body.cw-ready{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.cw-launch{right:12px;bottom:calc(22px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.cw-panel{position:fixed;left:12px;right:12px;top:auto;bottom:var(--cw-bottom,calc(12px + env(safe-area-inset-bottom)));max-height:calc(100dvh - 90px - var(--cw-bottom,12px));width:auto;margin:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}body.cw-open .calc-fab{display:none!important}.ga-consent{box-sizing:border-box;max-width:calc(100vw - 32px)!important}}
@@ -23,7 +26,8 @@
   <div class="cw-panel" id="cw-panel" role="dialog" aria-modal="false" aria-labelledby="cw-title" hidden>
     <div class="cw-head"><h2 id="cw-title">Напишіть нам</h2><button type="button" class="cw-close" aria-label="Закрити контакти">×</button></div>
     <p>ШІ допоможе підібрати рішення. За потреби долучиться менеджер. Діалог приватний.</p>
-    <div class="cw-links" aria-label="Написати без форми"></div>
+    <div class="cw-links" aria-label="Написати без форми"><button class="cw-web-chat" type="button">Чат із менеджером</button></div>
+    <p class="cw-web-status" role="status" hidden></p>
     <p>Або залиште заявку:</p>
     <div class="cw-quick" aria-label="Тема звернення"><button type="button" data-topic="Підібрати камери">Підібрати камери</button><button type="button" data-topic="Порахувати кошторис за фото">Порахувати кошторис за фото</button><button type="button" data-topic="Резервне живлення">Резервне живлення</button></div>
     <form id="contact-widget-form">
@@ -68,6 +72,33 @@
   launch.onclick=()=>{
     if(!panel.hidden){close();return;}panel.hidden=false;panel.scrollTop=0;launch.setAttribute('aria-expanded','true');document.body.classList.add('cw-open');launch.hidden=mobile.matches;
     root.querySelector('.cw-close').focus({preventScroll:true});track('widget_open');
+  };
+  const chatButton=root.querySelector('.cw-web-chat'), chatStatus=root.querySelector('.cw-web-status');
+  let webChatLoader;
+  function loadWebChat(){
+    if(window.AltcamWebChatReady)return window.AltcamWebChatReady;
+    if(!webChatLoader)webChatLoader=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='/ai-chat.js?v=web-manager-entry-1';
+      script.onload=()=>resolve(window.AltcamWebChatReady);
+      script.onerror=()=>{script.remove();webChatLoader=null;reject(new Error('chat unavailable'));};
+      document.head.append(script);
+    });
+    return webChatLoader;
+  }
+  chatButton.onclick=async()=>{
+    if(chatButton.disabled)return;
+    chatButton.disabled=true;chatStatus.hidden=false;chatStatus.textContent='Відкриваємо чат…';
+    try{
+      const chat=await loadWebChat();
+      if(panel.hidden)return;
+      if(typeof chat?.openManager!=='function')throw new Error('chat unavailable');
+      chatStatus.hidden=true;
+      close();
+      chat.openManager(()=>launch.focus({preventScroll:true}));
+    }catch{
+      chatStatus.textContent='Вебчат зараз недоступний. Напишіть у Telegram чи WhatsApp або залиште заявку.';
+    }finally{chatButton.disabled=false;}
   };
   root.querySelector('.cw-close').onclick=close;
   mobile.addEventListener('change',()=>{launch.hidden=mobile.matches&&!panel.hidden;});
