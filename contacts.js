@@ -17,7 +17,7 @@ window.ALTCAM_CONTACTS = Object.freeze({
   telegram: "AltCamSecurityUaBot",
   consultantUrl: "https://t.me/AltCamSecurityUaBot",
   telegramChannel: "altcam_security_ua",
-  whatsapp: "",
+  whatsapp: "380680609088",
   phone: "+380630607088",
   phoneLabel: "+380 63 060 70 88",
   email: "altcam.ua@gmail.com",
