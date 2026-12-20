@@ -52,9 +52,11 @@ async def main():
     register(app)
 
     async def page(request):
-        return web.Response(content_type="text/html", text='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><script>window.ALTCAM_CONTACTS={apiBase:location.origin}</script><body><script src="/ai-chat.js"></script>')
+        return web.Response(content_type="text/html", text='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><script>window.ALTCAM_CONTACTS={apiBase:location.origin}</script><body><script src="/contact-widget.js"></script>')
     async def widget(request):
         return web.FileResponse(root / "ai-chat.js")
+    async def contact_widget(request):
+        return web.FileResponse(root / "contact-widget.js")
     async def manager_fixture(request):
         initial_cards = [m for m in calls if isinstance(m, SendMessage) and m.chat_id == 111 and m.reply_markup]
         assert len(initial_cards) == 1
@@ -86,6 +88,7 @@ async def main():
 
     app.router.add_get("/", page)
     app.router.add_get("/ai-chat.js", widget)
+    app.router.add_get("/contact-widget.js", contact_widget)
     app.router.add_post("/__local_qa_manager", manager_fixture)
     runner = web.AppRunner(app)
     await runner.setup()

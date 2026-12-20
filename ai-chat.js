@@ -235,6 +235,7 @@
       });
       log.append(box); log.scrollTop = log.scrollHeight;
     }
+    let returnFocus = null;
     function open(state) {
       panel.hidden = !state; fab.setAttribute('aria-expanded', String(state));
       if (state) {
@@ -244,6 +245,8 @@
         }
         if (managerChat) ensureThread().then(poll).catch(() => {});
         setTimeout(() => input.focus(), 50); track('ai_chat_open');
+      } else if (returnFocus) {
+        const restore = returnFocus; returnFocus = null; restore();
       }
     }
     fab.addEventListener('click', () => open(panel.hidden));
@@ -284,13 +287,21 @@
         if (error.message !== 'rate' && !managerChat) leadForm('');
       } finally { clearTimeout(timer); delete form.dataset.busy; }
     });
+    return managerChat ? { openManager(restore) {
+      returnFocus = restore;
+      open(true);
+      if (!thread.handed && !humanMode) void inviteManager();
+    } } : null;
   }
 
   async function init() {
     let status = {};
-    try { status = await (await root.fetch(API + '/api/ai/status', {cache:'no-store'})).json(); } catch {}
+    const controller = new AbortController();
+    const timeout = root.setTimeout(() => controller.abort(), 12000);
+    try { status = await (await root.fetch(API + '/api/ai/status', {cache:'no-store',signal:controller.signal})).json(); } catch {}
+    finally { root.clearTimeout(timeout); }
     if (status?.manager_chat === true) {
-      build({managerChat:true,aiEnabled:status.enabled === true,whatsappPreference:status.whatsapp_preference === true}); return;
+      return build({managerChat:true,aiEnabled:status.enabled === true,whatsappPreference:status.whatsapp_preference === true});
     }
     if (root.ALTCAM_CONTACTS?.consultantUrl) {
       css();
@@ -336,5 +347,7 @@
     }
     if (status?.enabled === true) build();
   }
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+  root.AltcamWebChatReady = doc.readyState === 'loading'
+    ? new Promise(resolve => doc.addEventListener('DOMContentLoaded', () => resolve(init()), {once:true}))
+    : init();
 })(typeof window !== 'undefined' ? window : globalThis);
