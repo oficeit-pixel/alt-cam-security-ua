@@ -61,7 +61,7 @@
   const links=root.querySelector('.cw-links');
   link('ШІ-консультант у Telegram',c.consultantUrl || (c.telegram ? 'https://t.me/'+c.telegram : ''),links);
   link('WhatsApp',c.whatsapp ? (/^https:/.test(c.whatsapp)?c.whatsapp:'https://wa.me/'+c.whatsapp.replace(/\D/g,'')) : '',links);
-  link('Viber',c.viber,links);
+  link('Менеджер у Telegram','https://t.me/AltCamSupportUA',links); link('Viber',c.viber,links);
   link('Зателефонувати',c.phone ? 'tel:'+c.phone : '',root.querySelector('.cw-quick'));
   const track=name=>{if(window.altcamAnalyticsAllowed?.())window.altcamAnalytics?.(name);};
   function close(){panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');document.body.classList.remove('cw-open');launch.focus({preventScroll:true});}
