@@ -43,33 +43,33 @@ let bundledHome = await fs.readFile(homePath, 'utf8');
 for (const name of calculatorFiles.slice(0,-1)) bundledHome = bundledHome.replace(new RegExp('<script src="'+name.replaceAll('.', '\\.')+'(?:\\?[^"<]*)?"></script>'), '');
 bundledHome = bundledHome.replace(/<script src="script\.js[^"<]*"><\/script>/, `<script src="${calculatorName}"></script>`);
 await fs.writeFile(homePath, bundledHome);
-await fs.mkdir(path.join(out, 'data'), { recursive: true });
-for (const name of ['service-rates.js', 'services.js', 'calc-core.js', 'price-calculator.js', 'package-configs.js']) {
-  await fs.copyFile(path.join(root, 'data', name), path.join(out, 'data', name));
+await  fs.mkdir ( path.join ( out , ' data ' ) , { recursive : true } ) ;​​  
+for  ( const  name  of  [ 'service-rates.js' , 'services.js' , 'calc-core.js' , 'price-calculator.js' , 'package-configs.js' ] )  {
+  await  fs.copyFile ( path.join ( root , ' data ' , name ) , path.join ( out , ' data ' , name ) ) ;​​
 }
-await fs.rm(path.join(out, 'service-rates-draft.js'), { force: true });
-for (const name of files.filter(name => name.endsWith('.html') && !name.startsWith('admin') && !name.startsWith('tiktok'))) {
-  const file=path.join(out,name);
-  let html=(await fs.readFile(file,'utf8')).replaceAll('https://oficeit-pixel.github.io/alt-cam-security-ua/','https://alt-cam.net.ua/');
-  html=html.replace(/<body([^>]*)>/i,'<body$1><script src="/analytics.js"></script>');
-  await fs.writeFile(file,html);
+await  fs.rm ( path.join ( out , ' service-rates - draft.js ' ) , { force : true } ) ;  
+for  ( const  name  of  files . filter ( name => name . endsWith ( '.html' ) && ! name . startsWith ( 'admin' ) && ! name . startsWith ( 'tiktok' ) ) )  {
+  const  file = path.join ( out , name ) ;​​
+  let  html = ( await  fs . readFile ( file , 'utf8' ) ) . replaceAll ( 'https://oficeit-pixel.github.io/alt-cam-security-ua/' , 'https://alt-cam.net.ua/' ) ;
+  html = html.replace ( /<body( [ ^>]*)>/i , '<body$1><script src="/analytics.js"></script> ' ) ;
+  await  fs.writeFile ( file , html ) ;​​
 }
-for (const name of ['sitemap.xml','robots.txt']) {
-  const file=path.join(out,name);await fs.writeFile(file,(await fs.readFile(file,'utf8')).replaceAll('https://oficeit-pixel.github.io/alt-cam-security-ua/','https://alt-cam.net.ua/'));
+for  ( const  name  of  [ 'sitemap.xml' , 'robots.txt' ] )  {
+  const  file = path.join ( out , name ) ; await fs.writeFile ( file , ( await fs.readFile ( file , ' utf8 ' ) ) .replaceAll ( ' https://oficeit-pixel.github.io/alt-cam-security-ua/ ' , ' https://alt-cam.net.ua/ ' ) ) ;​  
 }
-for (const name of ['assets', 'blanks']) await fs.cp(path.join(root, name), path.join(out, name), { recursive: true });
-await fs.mkdir(path.join(out, 'feeds'), { recursive: true });
-await fs.copyFile('feeds/meta-catalog.csv', path.join(out, 'feeds/meta-catalog.csv'));
-await fs.cp('social-posts', path.join(out, 'social-posts'), {
-  recursive: true,
-  filter: async source => (await fs.stat(source)).isDirectory() || /\.(?:webp|png|jpe?g|gif|mp4)$/i.test(source)
-});
-// Only the reviewed photo calendar is public; publisher state stays excluded.
-for (const name of ['photo-publications-autopost.html', 'photo-publications-autopost-data.js']) {
-  await fs.mkdir(path.join(out, 'social-posts/calendar'), { recursive: true });
-  await fs.copyFile(path.join('social-posts/calendar', name), path.join(out, 'social-posts/calendar', name));
+for  ( const  name  of  [ 'assets' , 'blanks' ] )  await  fs . cp ( path . join ( root , name ) , path . join ( out , name ) , {  recursive : true  } ) ;
+await  fs.mkdir ( path.join ( out , ' feeds ' ) , { recursive : true } ) ;​​  
+await  fs.copyFile ( ' feeds/meta-catalog.csv' , path.join ( out , ' feeds /meta-catalog.csv ' ) ) ;
+await  fs.cp ( ' social - posts' , path.join ( out , ' social-posts ' ) , {
+  рекурсивный : true ,
+  filter : async  source => ( await  fs . stat ( source ) ) . isDirectory ( ) || /\.(?:webp|png|jpe?g|gif|mp4)$/i . test ( source )
+} ) ;
+// В открытом доступе находится только проверенный фотокалендарь; информация об издателе не учитывается.
+for  ( const  name  of  [ 'photo-publications-autopost.html' , 'photo-publications-autopost-data.js' ] )  {
+  await  fs.mkdir ( path.join ( out , ' social - posts/calendar ' ) , { recursive : true } ) ;  
+  await  fs.copyFile ( path.join ( ' social-posts/calendar' , name ) , path.join ( out , ' social - posts / calendar' , name ) ) ;
 }
-for (const name of ['publishing-posts.json', 'READY_POSTS.md', 'import-report.json']) {
+for  ( const  name  of  [ 'publishing-posts.json' , 'READY_POSTS.md' , 'import-report.json' ] )  {
   const relative = path.join('social-posts/content-plans/2026-09-14-photo-publications', name);
   await fs.copyFile(relative, path.join(out, relative));
 }
@@ -102,7 +102,7 @@ await fs.mkdir(path.join(out, 'admin'), { recursive: true });
 const admin = await fs.readFile('admin.html', 'utf8');
 await fs.writeFile(path.join(out, 'admin/index.html'), admin.replace('<head>', '<head><base href="../">'));
 await finalizeSeo(out);
-async function finalizeContacts(directory) {
+const widgetSource = await fs.readFile(path.join(out,'contact-widget.js')); const widgetName = `contact-widget-${createHash('sha256').update(widgetSource).digest('hex').slice(0,12)}.js`; await fs.writeFile(path.join(out,widgetName),widgetSource); async function finalizeContacts(directory) {
   for(const entry of await fs.readdir(directory,{withFileTypes:true})){
     const file=path.join(directory,entry.name);
     if(entry.isDirectory())await finalizeContacts(file);
@@ -126,7 +126,7 @@ async function finalizeContacts(directory) {
         }
       }
       if(!internal&&!updated.includes('src="/cart-state.js"')&&!updated.includes('src="cart-state.js"'))updated=updated.replace('</body>','<script src="/cart-state.js"></script></body>');
-      if(updated!==html)await fs.writeFile(file,updated);
+      if(!internal) updated=updated.replace(/(src="/?)contact-widget.js(?:?[^"]*)?"/g, (_tag,prefix)=>prefix+widgetName+'"'); if(updated!==html)await fs.writeFile(file,updated);
     }
   }
 }
