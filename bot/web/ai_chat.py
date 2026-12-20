@@ -98,7 +98,11 @@ def _handoff_text(lang: str) -> str:
 
 
 async def ai_status(request: web.Request) -> web.Response:
-    return web.json_response({"enabled": get_settings().ai_web_active}, headers=_cors(request))
+    from bot.pipeline import web_channels
+    flags = {"enabled": get_settings().ai_web_active}
+    if web_channels.enabled():
+        flags.update(manager_chat=True, whatsapp_preference=web_channels.whatsapp_enabled())
+    return web.json_response(flags, headers=_cors(request))
 
 
 async def ai_chat(request: web.Request) -> web.Response:

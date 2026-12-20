@@ -1,0 +1,13 @@
+# ALT-CAM: closed-contact QA, do not deploy
+
+This is a local reconstruction on public base 7ecf121 after scratch reset, not the earlier local c612fea commit. It adds the browser/Telegram handoff and optional, manual WhatsApp preference. No customer message is automatically sent to WhatsApp; a private manager draft never means sent, delivered, or read. All flags default off; no business WhatsApp phone is supplied by this package.
+
+- From the site widget, a bearer-token thread does not create an inquiry until the first explicit message to a human; a replay does not duplicate the inquiry or client/manager message. A conversation token has seven-day access and is used only in an Authorization header.
+- The assigned manager may answer the same web thread. Explicit customer Telegram consent generates a separate short-lived, one-use code linking just that inquiry when the client presses Start. Neither a phone number nor a similarly named lead creates a Telegram link. Telephone-only leads retain their existing phone fallback.
+- In the web chat, WhatsApp is optional. Opt-in requires an international phone and an affirmative unchecked-by-default checkbox. Consent is recorded separately from the phone. Withdraw consent to clear both and suppress further drafts. A previously created private preview cannot be recalled from a manager who already opened it.
+- Only the assigned manager receives a protected private Telegram preview with the validated, volunteered number and neutral draft. Manager groups get neither number nor draft. No message is sent or marked sent to a client by opening any preview.
+- Company WhatsApp action is absent until the company has verified ownership and explicitly configured its number. When configured, wa.me contains only the company destination and a random case reference (not the browser bearer, phone, name, address, or conversation text). It opens a composer; the customer alone decides whether to send.
+- Production values must remain disabled. For disposable staging only: `WEB_MANAGER_CHAT_ENABLED=true`, `WHATSAPP_MANUAL_ENABLED=true`; keep `WHATSAPP_COMPANY_VERIFIED=false` and `WHATSAPP_COMPANY_E164` empty unless a separately confirmed number is used. The test fixtures use reserved fictional NANP numbers and never navigate to wa.me/t.me.
+
+## QA
+Use the existing test checkout with PostgreSQL started on localhost only. Run `TEST_PIPELINE_POSTGRES_URL=postgresql://agent@127.0.0.1:<port>/postgres python -m pytest -q tests/backend/test_pipeline_db.py tests/backend/test_pipeline_unit.py tests/backend/test_ai_web.py tests/backend/test_lead_api_contract.py`. The dispatcher is real; Telegram transport and contacts are simulated. Never use a production database or credentials.

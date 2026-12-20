@@ -310,3 +310,17 @@ class AIChatPref(Base):
     paused: Mapped[bool] = mapped_column(Boolean, default=False)
     reason: Mapped[str | None] = mapped_column(String(64))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class WebChatThread(Base):
+    __tablename__ = "web_chat_threads"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    inquiry_id: Mapped[int | None] = mapped_column(ForeignKey("inquiries.id", ondelete="SET NULL"), unique=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    telegram_code_hash: Mapped[str | None] = mapped_column(String(64), unique=True, index=True)
+    telegram_code_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    whatsapp_phone: Mapped[str | None] = mapped_column(String(16))
+    whatsapp_consented_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    whatsapp_reference: Mapped[str | None] = mapped_column(String(22), unique=True)

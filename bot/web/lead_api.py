@@ -59,9 +59,12 @@ def normalize_api_lead(data):
                    ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content")}
     attribution["referrer"] = referrer
     comment = field("comment", 4000)
+    # Preserve submitted details; avoid displaying the same raw comment twice.
+    visible_details = {k: v for k, v in details.items()
+                       if v not in ("", None) and not (isinstance(v, str) and v.strip() == comment)}
     message = comment + "\n" + "\n".join(
         label + ": " + json.dumps(value, ensure_ascii=False)
-        for label, value in (("Об’єкт", details), ("Розрахунок", calculation), ("Сторінка", page))
+        for label, value in (("Об’єкт", visible_details), ("Розрахунок", calculation), ("Сторінка", page))
         if value
     )
     return {**({"request_id": data["request_id"]} if "request_id" in data else {}), "type": source, "source_form": source,

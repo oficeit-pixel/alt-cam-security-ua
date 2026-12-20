@@ -7,7 +7,7 @@ from itertools import count
 from unittest.mock import AsyncMock, PropertyMock, patch
 from urllib.parse import parse_qs, urlsplit
 
-os.environ.update(ADMIN_CHAT_ID="111", ADMIN_IDS="[111,222]", PIPELINE_LINK_SECRET="x", WORK_HOURS="00:00-23:59", WORK_DAYS="0,1,2,3,4,5,6")
+os.environ.update(ADMIN_CHAT_ID="111", ADMIN_IDS="[111,222]", PIPELINE_LINK_SECRET="x", WORK_HOURS="00:00-23:59", WORK_DAYS="0,1,2,3,4,5,6", WEB_MANAGER_CHAT_ENABLED="true", WHATSAPP_MANUAL_ENABLED="true")
 
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
@@ -462,6 +462,117 @@ async def main():
     assert len([c for c in calls if isinstance(c, CopyMessage)]) == 1
     assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 4401
                 and "не вдалося підтвердити" in c.text]) == 1
+
+    from bot.web.web_channels import register as register_web_channels
+    from bot.pipeline import web_channels
+    from bot.db.models import WebChatThread
+    app = web.Application()
+    app["bot"], app["rate_limits"] = bot, {}
+    register_web_channels(app)
+    async with TestClient(TestServer(app)) as browser:
+        first = await (await browser.post("/api/web-chat/start")).json()
+        second = await (await browser.post("/api/web-chat/start")).json()
+        assert first["token"] != second["token"]
+        a = {"Authorization": "Bearer " + first["token"]}
+        b = {"Authorization": "Bearer " + second["token"]}
+        assert (await browser.get("/api/web-chat/inbox?token=" + first["token"])).status == 401
+        async with SessionLocal() as db:
+            assert not await db.scalar(select(Inquiry.id).where(Inquiry.source == "web_chat"))
+        calls.clear()
+        send_body = {"message":"Synthetic website inquiry","request_id":"same-test-message-201000"}
+        responses = await asyncio.gather(*(browser.post("/api/web-chat/messages", json=send_body, headers=a) for _ in range(2)))
+        assert {r.status for r in responses} == {200}
+        assert len([m for m in calls if isinstance(m, SendMessage) and m.chat_id == 111]) == 1
+        assert not (await (await browser.get("/api/web-chat/inbox", headers=b)).json())["messages"]
+        async with SessionLocal() as db:
+            q = await db.scalar(select(Inquiry).where(Inquiry.source == "web_chat"))
+            tid = await db.scalar(select(WebChatThread.id).where(WebChatThread.inquiry_id == q.id))
+            q.phone = "+12025550111"  # legacy telephone is not WA consent
+            t = await db.get(WebChatThread, tid)
+            t.whatsapp_phone = "+12025550122"  # even separate unconsented value cannot create draft
+            wid = q.id
+            await db.commit()
+        calls.clear()
+        await press(f"inq:{wid}:take", 3010)
+        assert any(isinstance(m, EditMessageText) and any(b.callback_data == f"inq:{wid}:webreply"
+            for row in m.reply_markup.inline_keyboard for b in row) for m in calls)
+        ignored = [b.callback_data for m in calls if isinstance(m, EditMessageText)
+                   for row in m.reply_markup.inline_keyboard for b in row]
+        assert f"inq:{wid}:wadraft" not in ignored
+        calls.clear()
+        await press(f"inq:{wid}:wadraft", 3011)
+        assert not any(isinstance(m, SendMessage) for m in calls)
+
+        bad = await browser.post("/api/web-chat/whatsapp", json={"phone":"+12025550123"}, headers=a)
+        assert bad.status == 400
+        bad = await browser.post("/api/web-chat/whatsapp", json={"consent":True,"phone":"123"}, headers=a)
+        assert bad.status == 400
+        shaped = await browser.post("/api/web-chat/whatsapp", json={"consent":True,"phone":"+12025550123"}, headers=b)
+        assert shaped.status == 409
+        calls.clear()
+        accepted = await browser.post("/api/web-chat/whatsapp", json={"consent":True,"phone":"+1 202-555-0123"}, headers=a)
+        assert accepted.status == 200
+        assert all("+12025550123" not in str(getattr(m,"text","")) for m in calls)
+        inbox_body = await (await browser.get("/api/web-chat/inbox", headers=a)).json()
+        assert inbox_body["whatsapp_opted_in"] and inbox_body["whatsapp_url"] is None
+        assert "+12025550123" not in str(inbox_body)
+        with patch.dict(os.environ, {"WHATSAPP_COMPANY_E164":"+12025550107","WHATSAPP_COMPANY_VERIFIED":"true"}):
+            get_settings.cache_clear()
+            seeded = await (await browser.get("/api/web-chat/inbox", headers=a)).json()
+            u = urlsplit(seeded["whatsapp_url"])
+            assert u.hostname == "wa.me" and u.path == "/12025550107"
+            assert web_channels.REF.fullmatch(parse_qs(u.query)["text"][0])
+            assert "+12025550123" not in seeded["whatsapp_url"] and "Synthetic" not in seeded["whatsapp_url"]
+            get_settings.cache_clear()
+        get_settings.cache_clear()
+
+        other = User(id=222,is_bot=False,first_name="Other")
+        mgr_group = Chat(id=-9990100,type="supergroup")
+        fake_card=Message(message_id=44000,date=now(),chat=mgr_group,text="Synthetic")
+        cb = CallbackQuery(id="web-draft-other",from_user=other,chat_instance="qa",data=f"inq:{wid}:wadraft",message=fake_card)
+        calls.clear()
+        await dp.feed_update(bot, Update(update_id=3012, callback_query=cb))
+        assert not any(isinstance(m, SendMessage) for m in calls)
+        actual = cb.model_copy(update={"id":"web-draft-owner","from_user":owner})
+        calls.clear()
+        async with SessionLocal() as db:
+            before = (await db.get(Inquiry,wid)).status
+        await dp.feed_update(bot, Update(update_id=3013, callback_query=actual))
+        await dp.feed_update(bot, Update(update_id=3113, callback_query=actual.model_copy(update={"id":"repeat-qa-wa-draft"})))
+        drafts = [c for c in calls if isinstance(c, SendMessage)]
+        assert len(drafts) == 1 and drafts[0].chat_id == 111 and drafts[0].protect_content
+        assert "+12025550123" in drafts[0].text and "нічого не надіслано" in drafts[0].text
+        async with SessionLocal() as db:
+            assert (await db.get(Inquiry,wid)).status == before
+        revoked = await browser.post("/api/web-chat/whatsapp", json={"consent":False}, headers=a)
+        assert revoked.status == 200
+        calls.clear()
+        await dp.feed_update(bot, Update(update_id=3014, callback_query=actual.model_copy(update={"id":"after-optout"})))
+        assert not any(isinstance(m, SendMessage) for m in calls)
+        async with SessionLocal() as db:
+            t = await db.get(WebChatThread, tid)
+            assert t.whatsapp_phone is None and t.whatsapp_consented_at is None
+
+        calls.clear()
+        await press(f"inq:{wid}:webreply", 3020)
+        reply = message(3021,user=owner,where=owner_chat,text="Synthetic web reply")
+        await asyncio.gather(dp.feed_update(bot,reply),dp.feed_update(bot,reply))
+        rows = (await (await browser.get("/api/web-chat/inbox", headers=a)).json())["messages"]
+        assert [r["role"] for r in rows] == ["user","manager"] and rows[-1]["text"] == "Synthetic web reply"
+        assert not (await (await browser.get("/api/web-chat/inbox", headers=b)).json())["messages"]
+
+        assert (await browser.post("/api/web-chat/telegram", json={"consent":False}, headers=a)).status == 400
+        link = await (await browser.post("/api/web-chat/telegram", json={"consent":True}, headers=a)).json()
+        code = parse_qs(urlsplit(link["url"]).query)["start"][0]
+        who, private = User(id=7999,is_bot=False,first_name="Test"),Chat(id=7999,type="private")
+        await dp.feed_update(bot,message(3022,user=who,where=private,text="/start "+code))
+        await dp.feed_update(bot,message(3023,user=who,where=private,text="/start "+code))
+        async with SessionLocal() as db:
+            assert (await db.get(Inquiry,wid)).client_chat_id == who.id
+            assert len((await db.scalars(select(InquiryEvent.id).where(
+                InquiryEvent.inquiry_id == wid, InquiryEvent.kind == "web_tg_bound"))).all()) == 1
+        assert (await (await browser.get("/api/web-chat/inbox", headers=a)).json())["telegram_linked"]
+        assert not (await (await browser.get("/api/web-chat/inbox", headers=b)).json())["telegram_linked"]
 
     await engine.dispose()
     print("PIPELINE_DISPATCH_SCENARIO_OK")

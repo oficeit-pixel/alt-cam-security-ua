@@ -46,7 +46,7 @@
     }
   }
 
-  function build() {
+  function build({managerChat = false, aiEnabled = true, whatsappPreference = false} = {}) {
     css();
     const fab = doc.createElement('button');
     fab.type = 'button'; fab.className = 'aic-fab'; fab.setAttribute('aria-expanded', 'false');
@@ -64,9 +64,154 @@
     function bubble(role, text) {
       const p = doc.createElement('p');
       p.className = 'aic-msg ' + (role === 'user' ? 'aic-user' : 'aic-bot');
-      if (role === 'user') p.textContent = text; else linkify(p, text);
+      if (role === 'user' || role === 'manager') p.textContent = text; else linkify(p, text);
       log.append(p); log.scrollTop = log.scrollHeight; return p;
     }
+    const managerButton = panel.querySelector('.aic-manager');
+    const threadKey = 'altcam-private-web-thread';
+    let thread = {};
+    try { thread = JSON.parse(root.sessionStorage.getItem(threadKey) || '{}') || {}; } catch {}
+    if (!/^[A-Za-z0-9_-]{43}$/.test(thread.token || '')) thread = {};
+    const saveThread = () => { try { root.sessionStorage.setItem(threadKey, JSON.stringify(thread)); } catch {} };
+    let humanMode = managerChat && !aiEnabled, cursor = '0', starter, busyPoll = false, contacts;
+    if (managerChat) panel.querySelector('.aic-note').textContent =
+      'Натисніть «Покликати менеджера», щоб отримувати відповіді в чаті сайту. Telegram і WhatsApp не підключаються автоматично.';
+    if (!aiEnabled) fab.textContent = '💬 Чат із менеджером';
+
+    async function request(path, data, privateRoute = true) {
+      const headers = {'Accept': 'application/json'};
+      if (privateRoute) headers.Authorization = 'Bearer ' + thread.token;
+      if (data !== undefined) headers['Content-Type'] = 'application/json';
+      const ctrl = new AbortController();
+      const deadline = root.setTimeout(() => ctrl.abort(), 14000);
+      try {
+        const res = await root.fetch(API + '/api/web-chat/' + path, {method: data === undefined ? 'GET' : 'POST',
+          headers, cache: 'no-store', signal: ctrl.signal, body: data === undefined ? undefined : JSON.stringify(data)});
+        const value = await res.json().catch(() => ({}));
+        if (!res.ok || !value.ok) throw Object.assign(new Error(value.error || 'network'), {status: res.status});
+        return value;
+      } finally { root.clearTimeout(deadline); }
+    }
+
+    async function ensureThread() {
+      if (thread.token) return;
+      if (!starter) starter = request('start', {}, false).then(value => {
+        if (!/^[A-Za-z0-9_-]{43}$/.test(value.token || '')) throw new Error('thread');
+        thread = {token: value.token}; saveThread();
+      }).finally(() => { starter = null; });
+      await starter;
+    }
+
+    function option(text, action) {
+      const el = doc.createElement('button'); el.textContent = text; el.type = 'button'; el.addEventListener('click', action); return el;
+    }
+    function line(text) {
+      const el = doc.createElement('p'); el.textContent = text; return el;
+    }
+    function safeAnchor(text, url) {
+      const a = doc.createElement('a'); a.textContent = text; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
+    }
+    function validCompanyUrl(raw) {
+      try {
+        const u = new URL(raw);
+        return u.origin === 'https://wa.me' && /^\/[1-9][0-9]{7,14}$/.test(u.pathname)
+          && !u.hash && [...u.searchParams.keys()].join(',') === 'text'
+          && /^[A-Za-z0-9_-]{16}$/.test(u.searchParams.get('text') || '');
+      } catch { return false; }
+    }
+    function contactPanel(v) {
+      const key = JSON.stringify([v.telegram_linked,v.whatsapp_opted_in,v.whatsapp_url]);
+      if (contacts?.dataset.mode === key) return;
+      contacts?.remove();
+      contacts = doc.createElement('div');
+      contacts.className = 'aic-lead';
+      contacts.dataset.mode = key;
+      if (v.telegram_linked) contacts.append(line('Telegram підключено до цього запиту.'));
+      else contacts.append(option('Погоджуюсь підключити Telegram', async e => {
+        e.currentTarget.disabled = true;
+        const control = e.currentTarget;
+        try {
+          const x = await request('telegram', {consent:true});
+          if (!/^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}\?start=w[A-Za-z0-9_-]{43}$/.test(x.url)) throw new Error('unsafe link');
+          contacts.querySelector('.aic-tg-start')?.remove();
+          const link = safeAnchor('Відкрити Telegram і натиснути Start', x.url);
+          link.className = 'aic-tg-start'; contacts.append(link);
+        } catch { bubble('assistant', 'Telegram не підключено. Продовжуйте у вебчаті.'); }
+        finally { control.disabled = false; }
+      }));
+      if (whatsappPreference) {
+        if (v.whatsapp_opted_in) {
+          contacts.append(line('WhatsApp дозволено для ручної відповіді менеджера.'), option('Скасувати дозвіл WhatsApp', async () => {
+            try { await request('whatsapp',{consent:false}); await poll(); }
+            catch { bubble('assistant', 'Не вдалося підтвердити скасування дозволу.'); }
+          }));
+        } else {
+          const prefs = doc.createElement('form');
+          prefs.setAttribute('aria-label','Перевага WhatsApp');
+          const label = doc.createElement('label');
+          const consent = doc.createElement('input');
+          consent.type='checkbox'; consent.required=true;
+          label.append(consent,' Погоджуюсь, щоб менеджер вручну написав мені у WhatsApp');
+          const number = doc.createElement('input');
+          number.type='tel'; number.required=true; number.maxLength=32; number.autocomplete='tel';
+          number.placeholder='Міжнародний номер +…'; number.setAttribute('aria-label','Номер WhatsApp');
+          const submit = doc.createElement('button'); submit.textContent='Зберегти дозвіл WhatsApp';
+          prefs.append(label,number,submit);
+          prefs.addEventListener('submit',async ev=>{
+            ev.preventDefault(); submit.disabled=true;
+            try { await request('whatsapp',{consent:consent.checked,phone:number.value.trim()}); await poll(); }
+            catch { bubble('assistant','Дозвіл не збережено. Перевірте міжнародний номер і позначку згоди.'); }
+            finally { submit.disabled=false; }
+          });
+          contacts.append(prefs);
+        }
+      }
+      if (validCompanyUrl(v.whatsapp_url)) contacts.append(safeAnchor('Відкрити WhatsApp ALT-CAM',v.whatsapp_url));
+      log.append(contacts);
+    }
+
+    async function poll() {
+      if (!thread.token || panel.hidden || busyPoll) return;
+      busyPoll = true;
+      try {
+        const v = await request('inbox?after=' + cursor);
+        thread.handed = v.handed_off === true; thread.closed = v.closed === true; saveThread();
+        for (const m of v.messages || []) {
+          if (!/^\d+$/.test(m.id || '') || typeof m.text !== 'string') continue;
+          if (m.role === 'manager') bubble('manager','Менеджер: '+m.text);
+          if (m.role === 'user') bubble('user',m.text);
+          cursor = m.id;
+        }
+        if (thread.handed) { managerButton.hidden = true; if (!thread.closed) contactPanel(v); }
+        if (thread.closed) { contacts?.remove(); contacts = null; input.placeholder = 'Запит закрито'; }
+      } catch (e) {
+        if (e.status === 401) {
+          thread={}; saveThread(); cursor='0'; contacts?.remove(); contacts=null; managerButton.hidden=false;
+          bubble('assistant','Доступ до попереднього чату минув. Можна створити новий запит.');
+        }
+      } finally { busyPoll = false; }
+    }
+
+    async function inviteManager() {
+      humanMode = true;
+      try {
+        await ensureThread();
+        const prior = [...history].reverse().find(entry => entry.role === 'user');
+        if (!input.value && prior) input.value = prior.content.slice(0,1500);
+        bubble('assistant','Ваше наступне повідомлення отримає менеджер. Відповідь з’явиться тут.');
+        input.focus();
+      } catch { leadForm(''); }
+    }
+    async function sendWeb(text) {
+      await ensureThread();
+      if (thread.closed) { bubble('assistant','Цей запит закрито. Для нового запиту відкрийте новий чат.'); return; }
+      if (thread.pending?.text !== text) thread.pending = {text,id:root.crypto.randomUUID()};
+      saveThread();
+      await request('messages',{message:text,request_id:thread.pending.id});
+      thread.handed = true; delete thread.pending; saveThread(); await poll();
+    }
+    if (managerChat) root.setInterval(() => { if (thread.handed && !thread.closed) poll(); }, 6000);
+
     function leadForm(telegramLink) {
       const existing = log.querySelector('.aic-lead');
       if (existing) { existing.scrollIntoView({block: 'nearest'}); return; }
@@ -97,11 +242,12 @@
           if (history.length) history.forEach(m => bubble(m.role, m.content));
           else bubble('assistant', 'Вітаю! Підкажу з вибором камер, реєстратора, домофона чи Ajax. Скільки камер потрібно і де — вулиця чи приміщення?');
         }
+        if (managerChat) ensureThread().then(poll).catch(() => {});
         setTimeout(() => input.focus(), 50); track('ai_chat_open');
       }
     }
     fab.addEventListener('click', () => open(panel.hidden));
-    panel.querySelector('.aic-manager').addEventListener('click', () => leadForm(''));
+    managerButton.addEventListener('click', () => managerChat ? inviteManager() : leadForm(''));
     panel.querySelector('.aic-head button').addEventListener('click', () => open(false));
     input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
     form.addEventListener('submit', async event => {
@@ -109,6 +255,12 @@
       const text = input.value.trim();
       if (!text || form.dataset.busy) return;
       form.dataset.busy = '1'; input.value = '';
+      if (managerChat && (humanMode || thread.handed)) {
+        try { await sendWeb(text); }
+        catch { input.value = text; bubble('assistant','Не вдалося підтвердити збереження. Можна повторити той самий текст.'); }
+        finally { delete form.dataset.busy; }
+        return;
+      }
       history.push({role: 'user', content: text}); save(); bubble('user', text);
       const wait = bubble('assistant', '…');
       const controller = new AbortController();
@@ -122,18 +274,24 @@
         wait.remove(); bubble('assistant', data.reply);
         if (data.cart_url && SAFE_LINK.test(data.cart_url) && !data.reply.includes(data.cart_url)) bubble('assistant', data.cart_url);
         history.push({role: 'assistant', content: data.reply}); save();
-        if (data.handoff) leadForm(data.telegram_link);
+        if (data.handoff && managerChat) bubble('assistant','Натисніть «Покликати менеджера», щоб продовжити тут.');
+        else if (data.handoff) leadForm(data.telegram_link);
         track('ai_chat_reply', {handoff: data.handoff || ''});
       } catch (error) {
         wait.remove();
         bubble('assistant', error.message === 'rate' ? 'Забагато запитань поспіль — зачекайте хвилину, будь ласка.'
           : 'Не вдалося отримати відповідь. Залиште телефон — менеджер зв’яжеться з вами.');
-        if (error.message !== 'rate') leadForm('');
+        if (error.message !== 'rate' && !managerChat) leadForm('');
       } finally { clearTimeout(timer); delete form.dataset.busy; }
     });
   }
 
   async function init() {
+    let status = {};
+    try { status = await (await root.fetch(API + '/api/ai/status', {cache:'no-store'})).json(); } catch {}
+    if (status?.manager_chat === true) {
+      build({managerChat:true,aiEnabled:status.enabled === true,whatsappPreference:status.whatsapp_preference === true}); return;
+    }
     if (root.ALTCAM_CONTACTS?.consultantUrl) {
       css();
       const link = doc.createElement('a');
@@ -176,11 +334,7 @@
       }
       return;
     }
-    try {
-      const response = await root.fetch(API + '/api/ai/status', {cache: 'no-store'});
-      const data = await response.json();
-      if (data && data.enabled === true) build();
-    } catch { /* бекенд недоступний — віджет не показуємо, форми сайту працюють як завжди */ }
+    if (status?.enabled === true) build();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(typeof window !== 'undefined' ? window : globalThis);

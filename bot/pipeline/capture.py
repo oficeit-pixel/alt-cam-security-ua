@@ -19,10 +19,12 @@ logger = logging.getLogger("altcam.pipeline")
 def _lead_summary(payload: dict[str, Any]) -> str:
     client = payload.get("client") if isinstance(payload.get("client"), dict) else {}
     parts = [str(payload.get("type") or "Заявка з сайту")]
-    for key in ("message", "comment"):
-        value = payload.get(key) or client.get(key)
-        if value:
-            parts.append(str(value))
+    message = str(payload.get("message") or client.get("message") or "").strip()
+    comment = str(payload.get("comment") or client.get("comment") or "").strip()
+    if message:
+        parts.append(message)
+    if comment and comment != message and not message.startswith(comment + "\n"):
+        parts.append(comment)
     if payload.get("page"):
         parts.append(f"Сторінка: {payload['page']}")
     return "\n".join(parts)[:3000]

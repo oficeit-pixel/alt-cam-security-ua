@@ -11,12 +11,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from bot.config import get_settings
 from bot.db.models import Inquiry, InquiryEvent, WebOrder
-from bot.pipeline import manager_workflow as mw, order_details, service
+from bot.pipeline import manager_workflow as mw, order_details, service, web_channels
 from bot.pipeline.statuses import PAYMENT_METHODS, STATUSES, TERMINAL, label, next_actions
 from bot.pipeline.texts import TEMPLATES
 
 logger = logging.getLogger("altcam.pipeline")
-SOURCE_LABELS = {"bot": "Telegram-бот", "site_lead": "Заявка з сайту", "site_order": "Кошик на сайті", "business": "Особистий Telegram",
+SOURCE_LABELS = {"bot": "Telegram-бот", "site_lead": "Заявка з сайту", "site_order": "Кошик на сайті", "web_chat": "Чат на сайті", "business": "Особистий Telegram",
                  "telegram_business": "Особистий Telegram (Business)"}
 LEVEL_LABELS = {1: "⏰ Нагадування", 2: "⚠️ Клієнт чекає", 3: "🚨 КЛІЄНТ ЧЕКАЄ ДОВГО"}
 
@@ -30,7 +30,7 @@ def supplier_codes(order: WebOrder | None) -> list[str]:
     return codes
 
 
-def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | None = None, now=None, *, workflow: mw.Workflow | None = None) -> str:
+def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | None = None, now=None, *, workflow: mw.Workflow | None = None, web_thread=None) -> str:
     now = now or service.utcnow()
     lines = [header] if header else []
     lines.append(f"<b>Запит №{inquiry.id}</b> · {escape(SOURCE_LABELS.get(inquiry.source, inquiry.source))}")
@@ -42,6 +42,16 @@ def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | No
     ]))
     if who:
         lines.append(f"Клієнт: {who}")
+    if web_thread:
+        lines.append("💬 Доступна відповідь у вебчаті.")
+        if web_channels.company_whatsapp() and web_thread.whatsapp_reference:
+            lines.append("Код звернення: <code>" + escape(web_thread.whatsapp_reference) + "</code>")
+        if web_channels.whatsapp_recipient(web_thread):
+            lines.append("WhatsApp: клієнт погодився на ручний контакт.")
+    if inquiry.client_chat_id:
+        lines.append("🔗 Telegram підключено.")
+    elif not web_thread:
+        lines.append("☎️ Відповідь телефоном." if inquiry.phone else "Канал відповіді не підключено.")
     if order is not None:
         amount = f"{float(order.subtotal or 0):.2f} ₴"
         if (order.delivery or {}).get("price_breakdown", {}).get("quote_required"):
@@ -82,19 +92,23 @@ def owner_card(inquiry: Inquiry, order: WebOrder | None = None, header: str | No
     return "\n".join(lines)[:4000]
 
 
-def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None, *, workflow: mw.Workflow | None = None) -> InlineKeyboardMarkup:
+def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None, *, workflow: mw.Workflow | None = None, web_thread=None) -> InlineKeyboardMarkup:
     p = f"inq:{inquiry.id}"
     rows: list[list[InlineKeyboardButton]] = []
     first = []
     if inquiry.status == "new":
         first.append(InlineKeyboardButton(text="👤 Взяти в роботу", callback_data=f"{p}:take"))
     assigned = bool(getattr(inquiry, "taken_by", None)) and inquiry.status not in TERMINAL
-    if assigned:
+    if assigned and getattr(inquiry, "phone", None):
         first.append(InlineKeyboardButton(text="📞 Зв’язатися з клієнтом", callback_data=f"{p}:contact"))
+    if assigned and web_thread:
+        first.append(InlineKeyboardButton(text="💬 Надіслати повідомлення", callback_data=f"{p}:webreply"))
     if inquiry.client_chat_id and inquiry.status not in TERMINAL:
         first.append(InlineKeyboardButton(text="✍️ Відкрити діалог" if assigned else "✍️ Відповісти", callback_data=f"{p}:dialogue" if assigned else f"{p}:reply"))
     if first:
         rows.append(first)
+    if assigned and web_thread and web_channels.whatsapp_recipient(web_thread):
+        rows.append([InlineKeyboardButton(text="WhatsApp · приватна чернетка", callback_data=f"{p}:wadraft")])
     if inquiry.client_chat_id and inquiry.status not in {"closed", "rejected"}:
         keys = list(TEMPLATES)
         for start in range(0, len(keys), 2):
@@ -183,7 +197,9 @@ async def send_owner_card(bot, session: AsyncSession, inquiry: Inquiry, *, heade
         return 0
     order = await session.get(WebOrder, inquiry.web_order_id) if inquiry.web_order_id else None
     workflow = await mw.Workflow().load(session, inquiry.id) if inquiry.taken_by and order is not None else None
-    text, keyboard = owner_card(inquiry, order, header, workflow=workflow), owner_keyboard(inquiry, order, workflow=workflow)
+    web_thread = await web_channels.for_inquiry(session, inquiry)
+    text = owner_card(inquiry, order, header, workflow=workflow, web_thread=web_thread)
+    keyboard = owner_keyboard(inquiry, order, workflow=workflow, web_thread=web_thread)
     sent = 0
     for chat_id in targets if targets is not None else escalation_targets(level):
         try:
@@ -201,7 +217,9 @@ async def refresh_order_cards(bot, session: AsyncSession, inquiry: Inquiry, orde
                               header: str | None = None, create_if_missing: bool = False) -> None:
     """Edit one existing manager card per destination. Call with the inquiry locked when creating."""
     workflow = await mw.Workflow().load(session, inquiry.id) if inquiry.taken_by and order is not None else None
-    text, keyboard = owner_card(inquiry, order, header, workflow=workflow), owner_keyboard(inquiry, order, workflow=workflow)
+    web_thread = await web_channels.for_inquiry(session, inquiry)
+    text = owner_card(inquiry, order, header, workflow=workflow, web_thread=web_thread)
+    keyboard = owner_keyboard(inquiry, order, workflow=workflow, web_thread=web_thread)
     for chat_id in escalation_targets(1):
         message_id = await session.scalar(select(InquiryEvent.owner_message_id).where(
             InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "owner_notified",
