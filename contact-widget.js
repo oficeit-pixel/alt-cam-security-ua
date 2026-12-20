@@ -79,13 +79,17 @@
     if(window.AltcamWebChatReady)return window.AltcamWebChatReady;
     if(!webChatLoader)webChatLoader=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/ai-chat.js?v=web-manager-entry-1';
+      script.src='/ai-chat.js?v=web-order-details-1';
       script.onload=()=>resolve(window.AltcamWebChatReady);
       script.onerror=()=>{script.remove();webChatLoader=null;reject(new Error('chat unavailable'));};
       document.head.append(script);
     });
     return webChatLoader;
   }
+  window.AltcamOpenOrderChat=()=>{
+    if(panel.hidden)launch.click();
+    return chatButton.onclick();
+  };
   chatButton.onclick=async()=>{
     if(chatButton.disabled)return;
     chatButton.disabled=true;chatStatus.hidden=false;chatStatus.textContent='Відкриваємо чат…';

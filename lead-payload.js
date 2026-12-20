@@ -34,21 +34,54 @@
   // Coalesce duplicate submissions from different UI handlers. Keep only active
   // requests; failures must remain retryable and completed orders are not cached.
   const pendingPosts = new Map();
-  function post(path, payload) {
+  const WEB_THREAD_KEY = 'altcam-private-web-thread';
+  const validWebToken = token => /^[A-Za-z0-9_-]{43}$/.test(token || '');
+  let checkoutThreadPending;
+  async function checkoutThread() {
+    try {
+      const cached = JSON.parse(root.sessionStorage.getItem(WEB_THREAD_KEY) || '{}') || {};
+      if (validWebToken(cached.token) && !cached.closed && !cached.orderLinked) return cached.token;
+      if (!checkoutThreadPending) {
+        const ctrl = new AbortController();
+        const deadline = setTimeout(() => ctrl.abort(), 4000);
+        const base = (root.ALTCAM_CONTACTS?.apiBase || 'https://alt-cam-crm-api.onrender.com').replace(/\/$/, '');
+        checkoutThreadPending = root.fetch(base + '/api/web-chat/start', {
+          method:'POST', headers:{'Content-Type':'application/json'}, body:'{}',
+          cache:'no-store', signal:ctrl.signal
+        }).then(async response => {
+          const body = await response.json();
+          if (!response.ok || !validWebToken(body.token)) return '';
+          root.sessionStorage.setItem(WEB_THREAD_KEY, JSON.stringify({token:body.token}));
+          return body.token;
+        }).finally(() => { clearTimeout(deadline); checkoutThreadPending=null; });
+      }
+      return await checkoutThreadPending;
+    } catch { return ''; }
+  }
+  function rememberCheckoutThread(token) {
+    try {
+      const local = JSON.parse(root.sessionStorage.getItem(WEB_THREAD_KEY) || '{}') || {};
+      if (validWebToken(token) && local.token === token) {
+        root.sessionStorage.setItem(WEB_THREAD_KEY, JSON.stringify({...local, handed:true, orderLinked:true}));
+      }
+    } catch {}
+  }
+  function post(path, payload, webToken = '') {
+    if (path !== '/api/orders' || !validWebToken(webToken)) webToken = '';
     if (path === '/site-lead' || path === '/api/orders') {
       payload = apiPayload(payload, path === '/api/orders');
       path = '/api/lead';
     }
     const body = JSON.stringify(payload);
-    const key = path + '\n' + body;
+    const key = path + '\n' + body + '\n' + webToken;
     if (pendingPosts.has(key)) return pendingPosts.get(key);
     // Defer transport until the map entry exists, including synchronous errors.
-    const request = Promise.resolve().then(() => sendPost(path, payload, body));
+    const request = Promise.resolve().then(() => sendPost(path, payload, body, webToken));
     const tracked = request.finally(() => pendingPosts.delete(key));
     pendingPosts.set(key, tracked);
     return tracked;
   }
-  async function sendPost(path, payload, body) {
+  async function sendPost(path, payload, body, webToken) {
     let identity;
     if (path === '/api/lead' && root.crypto?.subtle && typeof TextEncoder !== 'undefined') {
       const digest = await root.crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
@@ -65,7 +98,7 @@
       body = JSON.stringify(payload);
     }
     const backup = root.ALTCAM_CONTACTS?.backupWebhook;
-    if (backup) {
+    if (backup && !webToken) {
       try {
         const {consultation, ...safePayload} = payload;
         root.navigator.sendBeacon(backup, JSON.stringify({kind:'lead_backup', ...safePayload}));
@@ -77,7 +110,7 @@
     try {
       const base = (root.ALTCAM_CONTACTS?.apiBase || 'https://alt-cam-crm-api.onrender.com').replace(/\/$/, '');
       const response = await root.fetch(base + path, {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
+        method: 'POST', headers: {'Content-Type': 'application/json', ...(webToken ? {Authorization:'Bearer ' + webToken} : {})},
         body, signal: controller.signal,
       });
       const result = await response.json();
@@ -239,6 +272,6 @@
   }
   if(root.document?.readyState==='loading')root.document.addEventListener('DOMContentLoaded',protectForms);
   else protectForms();
-  root.AltcamLead = {normalizePhone, buildLeadPayload, post, showResult, submit, warmup, telegramContinueLink, apiPayload, attribution};
+  root.AltcamLead = {normalizePhone, buildLeadPayload, post, showResult, submit, warmup, checkoutThread, rememberCheckoutThread, telegramContinueLink, apiPayload, attribution};
   if (typeof module !== 'undefined' && module.exports) module.exports = root.AltcamLead;
 })(typeof window !== 'undefined' ? window : globalThis);

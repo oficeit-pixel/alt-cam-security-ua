@@ -1,5 +1,6 @@
 """Local QA only: real browser + aiohttp + PostgreSQL + aiogram, fake Telegram transport."""
 import asyncio
+import logging
 import os
 import re
 from datetime import datetime, timezone
@@ -23,6 +24,7 @@ from bot.db.models import Inquiry, InquiryEvent
 from bot.handlers import pipeline_owner
 from bot.web.ai_chat import register_ai_chat_routes
 from bot.web.web_channels import register
+from bot.web import site_leads
 
 calls, ids = [], count(100)
 now = lambda: datetime.now(timezone.utc)
@@ -47,12 +49,13 @@ async def main():
     bot, dp = Bot("123:synthetic", session=LocalTelegram()), Dispatcher()
     dp.include_router(pipeline_owner.router)
     app = web.Application()
-    app["bot"], app["rate_limits"] = bot, {}
+    app["bot"], app["rate_limits"], app["logger"] = bot, {}, logging.getLogger("browser-fixture")
+    app.router.add_post("/api/lead", site_leads.api_lead)
     register_ai_chat_routes(app)
     register(app)
 
     async def page(request):
-        return web.Response(content_type="text/html", text='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><script>window.ALTCAM_CONTACTS={apiBase:location.origin}</script><body><script src="/contact-widget.js"></script>')
+        return web.Response(content_type="text/html", text='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><script>window.ALTCAM_CONTACTS={apiBase:location.origin}</script><body><script src="/contact-widget.js"></script><script src="/lead-payload.js"></script>')
     async def widget(request):
         return web.FileResponse(root / "ai-chat.js")
     async def contact_widget(request):
@@ -89,6 +92,7 @@ async def main():
     app.router.add_get("/", page)
     app.router.add_get("/ai-chat.js", widget)
     app.router.add_get("/contact-widget.js", contact_widget)
+    app.router.add_get("/lead-payload.js", lambda request: web.FileResponse(root / "lead-payload.js"))
     app.router.add_post("/__local_qa_manager", manager_fixture)
     runner = web.AppRunner(app)
     await runner.setup()

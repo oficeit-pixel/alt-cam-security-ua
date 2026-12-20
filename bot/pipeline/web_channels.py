@@ -135,3 +135,39 @@ async def linked_for_user(session, user_id):
     return await session.scalar(select(Inquiry).join(WebChatThread, WebChatThread.inquiry_id == Inquiry.id).where(
         Inquiry.source == WEB_SOURCE, Inquiry.status.not_in(TERMINAL), Inquiry.client_chat_id == user_id,
         Inquiry.client_tg_id == user_id, WebChatThread.expires_at > service.utcnow()).limit(1))
+
+
+async def bind_checkout(session, token, order):
+    """Bind this order to one proven browser conversation in the save transaction."""
+    if not enabled() or not token:
+        return None
+    thread = await auth(session, token, lock=True)
+    if not thread:
+        return None
+    q = await session.get(Inquiry, thread.inquiry_id, with_for_update=True) if thread.inquiry_id else None
+    if q and (q.source != WEB_SOURCE or q.status not in {"new", "taken", "stock_checked", "offer_sent", "confirmed"} or q.web_order_id):
+        return None
+    customer = order.customer or {}
+    if q:
+        q.web_order_id = order.id
+        q.client_name = customer.get("name") or q.client_name
+        q.phone = customer.get("phone") or q.phone
+    else:
+        q = await service.create_inquiry(session, source=WEB_SOURCE, web_order_id=order.id,
+            client_name=customer.get("name"), phone=customer.get("phone"))
+        thread.inquiry_id = q.id
+    await service.add_event(session, q.id, "checkout_linked", "client", order.order_number)
+    await service.add_event(session, q.id, "web_checkout", "system",
+        f"Замовлення {order.order_number} отримано. Якщо бракує даних доставки, запитаємо їх тут.")
+    return q
+
+
+def delivery_field(inquiry, order):
+    from bot.pipeline import order_details
+    if not inquiry or not order or not order_details.can_clarify(inquiry, order):
+        return None
+    if inquiry.status in {"supplier_ordered", "supplier_paid"} or order.supplier_order_number:
+        return None
+    if not any(isinstance(item, dict) and item.get("type") == "product" for item in (order.items or [])):
+        return None
+    return next(iter(order_details.needs(order.customer or {}, order.delivery or {})), None)

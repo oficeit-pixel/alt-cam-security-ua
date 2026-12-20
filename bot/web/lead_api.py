@@ -7,7 +7,7 @@ from bot.web.request_identity import request_identity
 SOURCES = {"hero", "quiz", "calculator", "cart", "consultation", "chat_widget"}
 
 
-def normalize_api_lead(data):
+def normalize_api_lead(data, *, allow_cart_clarification=False):
     if not isinstance(data, dict) or len(json.dumps(data, allow_nan=False).encode()) > 32768:
         raise ValueError("invalid_payload")
     request_identity(data)
@@ -28,8 +28,12 @@ def normalize_api_lead(data):
     elif re.fullmatch(r"380\d{9}", phone):
         phone = "+" + phone
     email = field("email", 180)
-    if not name or not re.fullmatch(r"\+380\d{9}", phone):
-        raise ValueError("invalid_contact")
+    full_phone = re.fullmatch(r"\+380\d{9}", phone)
+    if not name or not full_phone:
+        if not (allow_cart_clarification and source == "cart" and re.fullmatch(r"\+?[0-9]*", phone)):
+            raise ValueError("invalid_contact")
+        if not full_phone:
+            phone = ""
     if email and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
         raise ValueError("invalid_email")
     page = field("page_url", 1000)
