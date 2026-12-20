@@ -1,0 +1,785 @@
+From 1d1956fe14566bcfd79ab508f8d6f27ee1876636 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=D0=92=D0=B0=D1=81=D1=8F?= <noreply@openai.com>
+Date: Sun, 20 Dec 2026 10:13:17 +0100
+Subject: [PATCH] Split voice recognition from ALT-CAM intake for closed QA
+
+---
+ bot/config.py                               |   5 +-
+ bot/handlers/pipeline_client.py             |  15 +-
+ bot/middlewares/terms.py                    |   5 +
+ bot/pipeline/voice_cloudflare.py            |  61 +++++
+ bot/pipeline/voice_draft.py                 | 265 ++++++++++++++++++++
+ docs/VOICE_DRAFT_QA.md                      |  48 ++++
+ main.py                                     |   2 +
+ tests/backend/pipeline_dispatch_scenario.py | 108 +++++++-
+ tests/backend/test_voice_cloudflare_qa.py   |  97 +++++++
+ 9 files changed, 598 insertions(+), 8 deletions(-)
+ create mode 100644 bot/pipeline/voice_cloudflare.py
+ create mode 100644 bot/pipeline/voice_draft.py
+ create mode 100644 docs/VOICE_DRAFT_QA.md
+ create mode 100644 tests/backend/test_voice_cloudflare_qa.py
+
+diff --git a/bot/config.py b/bot/config.py
+index 199669a..939b146 100644
+--- a/bot/config.py
++++ b/bot/config.py
+@@ -1,7 +1,7 @@
+ from functools import lru_cache
+ from typing import Any, List
+ 
+-from pydantic import AliasChoices, Field, field_validator
++from pydantic import SecretStr, AliasChoices, Field, field_validator
+ from pydantic_settings import BaseSettings, SettingsConfigDict
+ 
+ 
+@@ -76,6 +76,9 @@ class Settings(BaseSettings):
+     nova_poshta_api_key: str | None = Field(None, alias="NOVA_POSHTA_API_KEY")
+     # Order pipeline (anti-loss): see docs/ORDER_PIPELINE.md
+     pipeline_enabled: bool = Field(True, alias="PIPELINE_ENABLED")
++    voice_qa_chat_id: int | None = Field(None, alias="VOICE_QA_CHAT_ID")
++    voice_qa_cf_account: str | None = Field(None, alias="VOICE_QA_CF_ACCOUNT")
++    voice_qa_cf_token: SecretStr | None = Field(None, alias="VOICE_QA_CF_TOKEN")
+     pipeline_scheduler_enabled: bool | None = Field(None, alias="PIPELINE_SCHEDULER_ENABLED")
+     second_contact_chat_id: int | None = Field(None, alias="SECOND_CONTACT_CHAT_ID")
+     reminder_minutes: str = Field("5,15,60", alias="REMINDER_MINUTES")
+diff --git a/bot/handlers/pipeline_client.py b/bot/handlers/pipeline_client.py
+index 24292da..3f0d78e 100644
+--- a/bot/handlers/pipeline_client.py
++++ b/bot/handlers/pipeline_client.py
+@@ -18,7 +18,7 @@ from bot.config import get_settings
+ from bot.db.base import SessionLocal
+ from bot.db.models import Inquiry, InquiryEvent, SiteLead, WebOrder
+ from bot.handlers.admin import is_admin
+-from bot.pipeline import links, notify, order_details, service, texts
++from bot.pipeline import links, notify, order_details, service, texts, voice_draft
+ from bot.pipeline.statuses import can_transition
+ from bot.states.states import CaptchaState, TermsState
+ 
+@@ -57,7 +57,7 @@ def _message_summary(message: Message) -> str:
+ 
+ 
+ async def _copy_to_owner(message: Message, session, inquiry: Inquiry, header: str | None, force_card: bool = False,
+-                         *, attach_to_card: bool = False) -> int:
++                         *, attach_to_card: bool = False, copied_refs: list[tuple[int, int]] | None = None) -> int:
+     delivered = 0
+     for owner in notify.escalation_targets(1):
+         extra = {}
+@@ -80,6 +80,8 @@ async def _copy_to_owner(message: Message, session, inquiry: Inquiry, header: st
+             copied = await message.bot.copy_message(owner, message.chat.id, message.message_id, **extra)
+             await service.add_event(session, inquiry.id, "owner_copy", "system", None, owner_chat_id=owner,
+                                     owner_message_id=copied.message_id)
++            if copied_refs is not None:
++                copied_refs.append((owner, copied.message_id))
+             delivered += 1
+         except Exception as exc:
+             logger.warning("owner_copy_failed inquiry=%s (%s)", inquiry.id, type(exc).__name__)
+@@ -115,14 +117,21 @@ async def _capture_voice_for_manager(message: Message) -> Inquiry:
+         await service.add_event(session, inquiry.id, "voice_intake", "client", receipt)
+         inquiry_id = inquiry.id
+         await session.commit()
++    copied_refs: list[tuple[int, int]] = []
+     async with SessionLocal() as session:
+         # Distinct notes can arrive at once. Only one may create a missing manager card.
+         inquiry = await session.get(Inquiry, inquiry_id, with_for_update=True)
+         sent = await _copy_to_owner(message, session, inquiry, "🎙️ <b>Голосове для менеджера</b>",
+-                                   attach_to_card=True)
++                                   attach_to_card=True, copied_refs=copied_refs)
+         if not sent:
+             await service.add_event(session, inquiry.id, "voice_delivery_failed", "system")
+         await session.commit()
++    if copied_refs and voice_draft.enabled(message) and voice_draft.eligible(message):
++        try:
++            if await voice_draft.offer(message, inquiry, copied_refs[0]):
++                return inquiry
++        except Exception as exc:
++            logger.warning("voice_qa_offer_failed (%s)", type(exc).__name__)
+     if sent:
+         answer = f"Голосове отримано й передано менеджеру в запиті №{inquiry_id}. Автоматично його не розшифровуємо."
+     else:
+diff --git a/bot/middlewares/terms.py b/bot/middlewares/terms.py
+index 45d7982..3eb48c5 100644
+--- a/bot/middlewares/terms.py
++++ b/bot/middlewares/terms.py
+@@ -38,6 +38,11 @@ def pipeline_bypass(event: TelegramObject, current_state: str | None, user_id: i
+     if current_state and current_state.startswith("OwnerPipelineSG"):
+         return True
+     if isinstance(event, CallbackQuery):
++        if event.data and event.data.startswith("vd:"):
++            return bool(isinstance(event.message, Message) and settings.voice_qa_chat_id
++                        and settings.voice_qa_cf_account and settings.voice_qa_cf_token
++                        and event.message.chat.type == "private"
++                        and event.message.chat.id == settings.voice_qa_chat_id == user_id)
+         return bool(event.data and event.data.startswith(PIPELINE_CALLBACK_PREFIXES))
+     gate_states = {CaptchaState.waiting_for_captcha.state, TermsState.waiting_for_accept.state, None}
+     if isinstance(event, Message) and event.chat.type == "private" and current_state in gate_states:
+diff --git a/bot/pipeline/voice_cloudflare.py b/bot/pipeline/voice_cloudflare.py
+new file mode 100644
+index 0000000..5042113
+--- /dev/null
++++ b/bot/pipeline/voice_cloudflare.py
+@@ -0,0 +1,61 @@
++"""Small HTTP adapter for the isolated ALT-CAM voice QA bot, not a local speech model."""
++from __future__ import annotations
++
++import asyncio
++import base64
++import io
++import json
++import re
++
++import aiohttp
++
++MODEL = "@cf/openai/whisper-large-v3-turbo"
++MAX_AUDIO = 2 * 1024 * 1024
++MAX_RESPONSE = 128 * 1024
++_BUSY = asyncio.Lock()
++
++
++class _BoundedAudio(io.BytesIO):
++    def write(self, data: bytes) -> int:
++        if self.tell() + len(data) > MAX_AUDIO:
++            raise ValueError("qa audio exceeds size limit")
++        return super().write(data)
++
++
++def configured(settings) -> bool:
++    return bool(re.fullmatch(r"[0-9a-f]{32}", settings.voice_qa_cf_account or "") and settings.voice_qa_cf_token)
++
++
++async def transcribe(bot, voice, settings) -> str:
++    if not configured(settings) or _BUSY.locked():
++        return ""
++    async with _BUSY:
++        with _BoundedAudio() as buf:
++            async with asyncio.timeout(10):
++                await bot.download(voice, destination=buf, timeout=9, seek=False)
++            raw = buf.getvalue()
++        if not raw.startswith(b"OggS"):
++            return ""
++        payload = {"audio": base64.b64encode(raw).decode("ascii"), "task": "transcribe", "vad_filter": True,
++                   "condition_on_previous_text": False}
++        url = f"https://api.cloudflare.com/client/v4/accounts/{settings.voice_qa_cf_account}/ai/run/{MODEL}"
++        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10), trust_env=False) as session:
++            async with session.post(url, json=payload,
++                                    headers={"Authorization": f"Bearer {settings.voice_qa_cf_token.get_secret_value()}"},
++                                    allow_redirects=False) as response:
++                if response.status != 200:
++                    return ""
++                data = bytearray()
++                async for chunk in response.content.iter_chunked(16384):
++                    if len(data) + len(chunk) > MAX_RESPONSE:
++                        return ""
++                    data.extend(chunk)
++        try:
++            result = json.loads(data)
++        except (ValueError, UnicodeError):
++            return ""
++        if not isinstance(result, dict) or result.get("success") is not True:
++            return ""
++        value = result.get("result")
++        text = value.get("text") if isinstance(value, dict) else None
++        return text.strip() if isinstance(text, str) else ""
+diff --git a/bot/pipeline/voice_draft.py b/bot/pipeline/voice_draft.py
+new file mode 100644
+index 0000000..51f87ee
+--- /dev/null
++++ b/bot/pipeline/voice_draft.py
+@@ -0,0 +1,265 @@
++"""QA-only, client-confirmed voice drafts. The original always follows the existing intake path."""
++from __future__ import annotations
++
++import json
++import logging
++from datetime import timedelta
++
++from aiogram import F, Router
++from aiogram.exceptions import TelegramAPIError
++from aiogram.types import (
++    CallbackQuery, ForceReply, InlineKeyboardButton, InlineKeyboardMarkup, LinkPreviewOptions, Message, ReplyParameters,
++)
++from sqlalchemy import Integer, cast, func, select, update
++
++from bot.config import get_settings
++from bot.db.base import SessionLocal
++from bot.db.models import Inquiry, InquiryEvent
++from bot.pipeline import service, voice_cloudflare
++
++router = Router(name="voice_draft_qa")
++log = logging.getLogger(__name__)
++KIND = "voice_draft_review"
++MARKER = "✏️ Виправлення голосового #"
++TTL = timedelta(hours=1)
++MAX_TEXT = 1200
++MAX_BYTES = 2 * 1024 * 1024
++MAX_SECONDS = 45
++QA_BOT = "altcam_qa_oficeitbot"
++RESERVED = "voice_qa_seconds"
++QA_SECONDS_PER_UTC_DAY = 600
++NO_PREVIEW = LinkPreviewOptions(is_disabled=True)
++
++
++def enabled(message: Message) -> bool:
++    settings = get_settings()
++    return bool(
++        settings.pipeline_enabled and settings.voice_qa_chat_id and voice_cloudflare.configured(settings)
++        and message.chat.type == "private" and message.chat.id == settings.voice_qa_chat_id
++    )
++
++
++def eligible(message: Message) -> bool:
++    audio = message.voice
++    return bool(audio and 0 < audio.duration <= MAX_SECONDS and audio.file_size is not None
++                and 0 < audio.file_size <= MAX_BYTES)
++
++
++async def is_qa_bot(bot) -> bool:
++    return ((await bot.me()).username or "").lower() == QA_BOT
++
++
++def save(row: InquiryEvent, state: dict) -> None:
++    row.text = json.dumps(state, ensure_ascii=False)
++
++
++def key(row_id: int, rev: int, action: str) -> str:
++    return f"vd:{row_id}:{rev}:{action}"
++
++
++def keyboard(row_id: int, rev: int, *buttons: tuple[str, str]) -> InlineKeyboardMarkup:
++    return InlineKeyboardMarkup(inline_keyboard=[
++        [InlineKeyboardButton(text=title, callback_data=key(row_id, rev, action))]
++        for action, title in buttons
++    ])
++
++
++def normalized(text: str) -> str:
++    return " ".join(text.split())
++
++
++async def offer(message: Message, inquiry: Inquiry, original: tuple[int, int]) -> bool:
++    if not enabled(message) or not eligible(message):
++        return False
++    if not await is_qa_bot(message.bot):
++        return False
++    async with SessionLocal() as session:
++        now = service.utcnow()
++        # Unconfirmed text is never part of the sales history. Remove expired review payloads on intake.
++        await session.execute(update(InquiryEvent).where(
++            InquiryEvent.kind == KIND, InquiryEvent.created_at <= now - TTL, InquiryEvent.text.is_not(None),
++        ).values(text=None))
++        row = await service.add_event(session, inquiry.id, KIND, "system")
++        state = {"bot": message.bot.id, "chat": message.chat.id, "user": message.from_user.id,
++                 "source": message.message_id, "manager": list(original), "rev": 0, "phase": "consent"}
++        prompt = await message.answer(
++            "Голосове передано менеджеру. Хочете отримати чернетку розшифрування? "
++            "Якщо погодитеся, цей запис буде передано Cloudflare Workers AI для розпізнавання. "
++            "Без згоди менеджер отримає лише оригінал.",
++            reply_parameters=ReplyParameters(message_id=message.message_id),
++            reply_markup=keyboard(row.id, 0, ("start", "Погоджуюсь, розшифрувати"), ("skip", "Залишити тільки запис")),
++            parse_mode=None,
++        )
++        state["prompt"] = prompt.message_id
++        save(row, state)
++        await session.commit()
++    return True
++
++
++async def load_review(session, row_id: int, message: Message, user_id: int):
++    row = await session.scalar(select(InquiryEvent).where(
++        InquiryEvent.id == row_id, InquiryEvent.kind == KIND,
++        InquiryEvent.created_at > service.utcnow() - TTL,
++    ).with_for_update())
++    if row is None or row.text is None:
++        return None, None
++    state = json.loads(row.text)
++    if (state["bot"], state["chat"], state["user"]) != (message.bot.id, message.chat.id, user_id):
++        return None, None
++    return row, state
++
++
++async def show_draft(message: Message, row: InquiryEvent, state: dict, text: str) -> None:
++    state["phase"] = "draft"
++    state["text"] = text
++    state["rev"] += 1
++    prompt = await message.answer(
++        f"Чернетка голосового\n\n{text}\n\n"
++        "Звірте артикул, кількість, одиниці та ціну. Лише підтверджений текст отримає менеджер. "
++        "Це не оформлює та не змінює замовлення.",
++        reply_parameters=ReplyParameters(message_id=state["source"], allow_sending_without_reply=True),
++        reply_markup=keyboard(row.id, state["rev"], ("confirm", "Підтвердити текст"),
++                              ("edit", "Виправити"), ("skip", "Лише оригінал")),
++        parse_mode=None, link_preview_options=NO_PREVIEW,
++    )
++    state["prompt"] = prompt.message_id
++    save(row, state)
++
++
++async def _stop(message: Message, text: str) -> None:
++    await message.answer(text, parse_mode=None)
++
++
++async def reserve_qa_seconds(session, inquiry_id: int, duration: int) -> bool:
++    # Shared, fail-closed daily cap, including unsuccessful attempts. Quota never delays order intake.
++    utc_day = service.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
++    await session.execute(select(func.pg_advisory_xact_lock(48392710)))
++    used = await session.scalar(select(func.coalesce(func.sum(cast(InquiryEvent.text, Integer)), 0)).where(
++        InquiryEvent.kind == RESERVED, InquiryEvent.created_at >= utc_day,
++    ))
++    if duration < 1 or duration > MAX_SECONDS or used + duration > QA_SECONDS_PER_UTC_DAY:
++        return False
++    await service.add_event(session, inquiry_id, RESERVED, "system", str(duration))
++    return True
++
++
++@router.callback_query(F.data.startswith("vd:"))
++async def callback_review(callback: CallbackQuery) -> None:
++    message = callback.message
++    if not isinstance(message, Message) or not enabled(message) or not await is_qa_bot(callback.bot):
++        await callback.answer("Розшифрування недоступне.")
++        return
++    parts = (callback.data or "").split(":")
++    if len(parts) != 4 or not all(p.isascii() and p.isdecimal() and len(p) <= 18 for p in parts[1:3]):
++        await callback.answer("Недійсна кнопка.")
++        return
++    _, id_str, rev_str, action = parts
++    row_id, rev = int(id_str), int(rev_str)
++    source, delivery = None, None
++    async with SessionLocal() as session:
++        row, state = await load_review(session, row_id, message, callback.from_user.id)
++        if (row is None or state["rev"] != rev or state["prompt"] != message.message_id
++                or state["phase"] not in {"consent", "draft"}):
++            await callback.answer("Ця дія вже виконана або чернетка застаріла.")
++            return
++        phase = state["phase"]
++        if action == "skip":
++            row.text = None
++            await session.commit()
++            await callback.answer("Без розшифрування. Оригінал уже в менеджера.")
++            return
++        if action == "start" and phase == "consent":
++            source = message.reply_to_message
++            if not (source and source.message_id == state["source"] and eligible(source)
++                    and source.from_user and source.from_user.id == callback.from_user.id):
++                row.text = None
++                await session.commit()
++                await callback.answer("Запис недоступний. Оригінал уже в менеджера.", show_alert=True)
++                return
++            if not await reserve_qa_seconds(session, row.inquiry_id, source.voice.duration):
++                row.text = None
++                await session.commit()
++                await callback.answer("Ліміт тестового розшифрування вичерпано. Оригінал уже в менеджера.",
++                                      show_alert=True)
++                return
++            state["phase"] = "processing"
++            save(row, state)
++        elif action == "edit" and phase == "draft":
++            prompt = await message.answer(
++                f"{MARKER}{row_id}: надішліть повний виправлений текст відповіддю на це повідомлення.",
++                reply_markup=ForceReply(selective=True, input_field_placeholder="Повний виправлений текст"),
++                parse_mode=None,
++            )
++            state["phase"], state["edit"] = "editing", prompt.message_id
++            save(row, state)
++        elif action == "confirm" and phase == "draft":
++            delivery = (*state["manager"], state["text"], row.inquiry_id)
++            # Claim before Telegram send. An ambiguous delivery must never be retried from this button.
++            row.text = None
++            await service.add_event(session, row.inquiry_id, "voice_confirm_attempt", "client", str(row_id))
++        else:
++            await callback.answer("Ця дія недоступна.")
++            return
++        await session.commit()
++    try:
++        await callback.answer("Розпізнаю…" if source else ("Передаю…" if delivery else None))
++    except TelegramAPIError:
++        pass
++    if source:
++        try:
++            raw = await voice_cloudflare.transcribe(callback.bot, source.voice, get_settings())
++            transcript = normalized(raw)
++        except Exception as exc:
++            log.warning("voice_qa_recognition_failed %s", type(exc).__name__)
++            transcript = ""
++        async with SessionLocal() as session:
++            row, state = await load_review(session, row_id, message, callback.from_user.id)
++            if row is None or state["phase"] != "processing":
++                return
++            if transcript and len(transcript) <= MAX_TEXT:
++                await show_draft(message, row, state, transcript)
++            else:
++                row.text = None
++                await _stop(message, "Не вдалося надійно розпізнати голосове. Оригінал уже в менеджера. "
++                                     "За бажанням надішліть текст окремим повідомленням.")
++            await session.commit()
++    elif delivery:
++        owner, owner_copy, text, inquiry_id = delivery
++        try:
++            posted = await message.bot.send_message(
++                owner, f"✅ Текст голосового підтверджено клієнтом · запит №{inquiry_id}\n\n{text}",
++                parse_mode=None, link_preview_options=NO_PREVIEW,
++                reply_parameters=ReplyParameters(message_id=owner_copy),
++            )
++        except Exception as exc:
++            log.warning("voice_qa_delivery_unconfirmed %s", type(exc).__name__)
++            await _stop(message, "Не вдалося підтвердити доставку тексту. Оригінал уже в менеджера.")
++            return
++        async with SessionLocal() as session:
++            await service.add_event(session, inquiry_id, "voice_confirmed", "client", text,
++                                    owner_chat_id=owner, owner_message_id=posted.message_id)
++            await session.commit()
++        await _stop(message, "Підтверджений текст передано менеджеру в тому самому запиті.")
++
++
++@router.message(F.chat.type == "private", F.reply_to_message.text.startswith(MARKER), F.text)
++async def receive_edit(message: Message) -> None:
++    reply = message.reply_to_message
++    user = message.from_user
++    if not (enabled(message) and user and reply and reply.from_user and reply.from_user.id == message.bot.id
++            and await is_qa_bot(message.bot)):
++        return
++    row_str = ((reply.text or "")[len(MARKER):]).split(":", 1)[0]
++    if not row_str.isascii() or not row_str.isdecimal() or len(row_str) > 18:
++        return
++    async with SessionLocal() as session:
++        row, state = await load_review(session, int(row_str), message, user.id)
++        if row is None or state["phase"] != "editing" or state.get("edit") != reply.message_id:
++            await _stop(message, "Це виправлення вже прийняте або прострочене.")
++            return
++        text = normalized(message.text or "")
++        if not text or text.startswith("/") or len(text) > MAX_TEXT:
++            await _stop(message, f"Відповідайте на запит на виправлення текстом до {MAX_TEXT} символів.")
++            return
++        await show_draft(message, row, state, text)
++        await session.commit()
+diff --git a/docs/VOICE_DRAFT_QA.md b/docs/VOICE_DRAFT_QA.md
+new file mode 100644
+index 0000000..a9fe889
+--- /dev/null
++++ b/docs/VOICE_DRAFT_QA.md
+@@ -0,0 +1,48 @@
++# ALT-CAM: розподіл роботи та тест голосових
++
++## Де що працює
++
++| Сервіс | Робота | Що сюди не переносимо |
++| --- | --- | --- |
++| GitHub Pages | Сайт, каталог, статичні сторінки | База заявок, токени та запис клієнта |
++| GitHub Actions | Імпорт каталогу, збірка, перевірки, чинні планувальники публікацій | Розпізнавання голосових та зберігання відеофайлів |
++| Render CRM | API замовлень, Telegram, картки й дії менеджера, правила згоди та підтвердження | Локальне завантаження Whisper, FFmpeg або обробка відео |
++| Cloudflare Workers AI | Лише розпізнавання погодженого голосового | Інструкції консультанта, ціни, доставка й замовлення |
++| PostgreSQL | Стани, заявки, підтверджений текст і запобігання дублям | Сирі аудіофайли |
++| Drive / YouTube | Готові медіаматеріали / опубліковане відео | Дублікати великих файлів у GitHub / CRM |
++
++Локальний Whisper Small зайняв приблизно 681 МіБ для окремого процесу.
++[Render Free](https://render.com/docs/compute-plans) має 512 МБ. У новому
++кандидаті Render використовує наявний HTTP-клієнт aiohttp, а не модель,
++локальний процес декодування чи нові великі залежності.
++[Ліміт Cloudflare](https://developers.cloudflare.com/workers-ai/platform/pricing/)
++спільний для моделей: 10 000 Neurons на добу, скидання о 00:00 UTC.
++
++## QA, не робочий бот
++
++- Дозволений лише `@altcam_qa_oficeitbot` та один приватний тестовий чат;
++  потрібна окрема БД. Обидва налаштування моделі відсутні за замовчуванням.
++- `VOICE_QA_CHAT_ID` — приватний неадміністративний QA-клієнт.
++  `VOICE_QA_CF_ACCOUNT` — ідентифікатор Cloudflare;
++  `VOICE_QA_CF_TOKEN` — окремий секрет, не в Git, чатах чи логах.
++  Токен з попередньої проби відкликаний; не намагатися використовувати його.
++- Оригінал надходить менеджеру першим, у тій самій заявці. Лише після натискання
++  «Погоджуюсь, розшифрувати» в приватному чаті бот завантажує запис і передає
++  його Cloudflare. Без згоди запис не відправляється в Cloudflare.
++- Не більше 45 с та 2 МіБ на запис; запит до Cloudflare до 10 секунд; один
++  запит за раз на процес і без автоматичних повторів. У QA спільний ліміт
++  10 хвилин записів на добу UTC на ізольовану БД, включаючи невдалі спроби.
++- У разі тиші, помилки, тайм-ауту чи вичерпання ліміту оригінал уже в менеджера.
++  Розшифрування не відкриває й не змінює замовлення. Менеджер одержує лише
++  текст, підтверджений клієнтом, один раз, у відповідь на той самий оригінал.
++- Робочий Telegram, тариф, сайт, каталог і шкільний Worker не змінювати в цьому QA.
++
++## Перед виходом
++
++Виконати один прогін у справжньому закритому Telegram: українська й російська
++синтетична проба, тиша, відмова, виправлення артикулу та повторне підтвердження.
++Перевірити, що запити сайту й повідомлення продовжують надходити, якщо Cloudflare
++відповідає помилкою, а повторний клік нічого не дублює. Для роботи з клієнтами
++потрібні окремий погоджений спосіб зберігання ключа й повідомлення про обробку
++аудіо. Спочатку невеликий пілот, можливість вимкнути лише розшифрування і
++перевірка пам’яті Render під паралельним навантаженням.
+diff --git a/main.py b/main.py
+index e3e157a..d82364a 100644
+--- a/main.py
++++ b/main.py
+@@ -11,6 +11,7 @@ from bot.db.base import init_db_with_retry, engine
+ from bot.handlers import (admin, auction, client_quiz, group_guide, installer, pipeline_business, pipeline_client,
+                           pipeline_owner, service, start)
+ from bot.pipeline import contacts as pipeline_contacts
++from bot.pipeline import voice_draft
+ from bot.middlewares import captcha
+ from bot.middlewares.terms import TermsMiddleware
+ from bot.utils.cleanup import setup_cleanup_scheduler
+@@ -92,6 +93,7 @@ def build_dispatcher() -> Dispatcher:
+     dp.include_router(installer.router)
+     dp.include_router(auction.router)
+     dp.include_router(admin.router)
++    dp.include_router(voice_draft.router)
+     dp.include_router(pipeline_client.router)  # catch-all capture must stay last
+ 
+     return dp
+diff --git a/tests/backend/pipeline_dispatch_scenario.py b/tests/backend/pipeline_dispatch_scenario.py
+index f30cc1b..2baec62 100644
+--- a/tests/backend/pipeline_dispatch_scenario.py
++++ b/tests/backend/pipeline_dispatch_scenario.py
+@@ -14,29 +14,36 @@ from aiohttp.test_utils import TestClient, TestServer
+ from aiogram import Bot, Dispatcher  # noqa: E402
+ from aiogram.client.session.base import BaseSession  # noqa: E402
+ from aiogram.fsm.storage.memory import MemoryStorage  # noqa: E402
+-from aiogram.methods import AnswerCallbackQuery, CopyMessage, EditMessageText, GetFile, SendDocument, SendMessage  # noqa: E402
++from aiogram.methods import AnswerCallbackQuery, CopyMessage, EditMessageText, GetFile, GetMe, SendDocument, SendMessage  # noqa: E402
+ from aiogram.types import Audio, CallbackQuery, Chat, Document, File, Message, MessageId, PhotoSize, Update, User, Voice  # noqa: E402
+ from sqlalchemy import select  # noqa: E402
+ 
+ from bot.config import get_settings
++from pydantic import SecretStr
+ from bot.ai.consultant import Consultant
+ from bot.web import ai_chat, site_leads
+ from bot.db.base import SessionLocal, create_db_schema, engine  # noqa: E402
+ from bot.db.models import Inquiry, InquiryEvent, WebOrder
+ from bot.handlers import admin, auction, client_quiz, group_guide, installer, pipeline_client, pipeline_owner, service, start  # noqa: E402
++from bot.pipeline import voice_draft
+ from bot.middlewares import captcha  # noqa: E402
+ from bot.middlewares.terms import TermsMiddleware  # noqa: E402
+ 
+ calls = []
+ message_ids = count(100)
++send_results = {}
+ 
+ 
+ class FakeSession(BaseSession):
+     async def make_request(self, bot, method, timeout=None):
+         calls.append(method)
+         if isinstance(method, SendMessage):
+-            return Message(message_id=next(message_ids), date=datetime.now(timezone.utc),
+-                           chat=Chat(id=method.chat_id, type="private"), text=method.text)
++            result = Message(message_id=next(message_ids), date=datetime.now(timezone.utc),
++                             chat=Chat(id=method.chat_id, type="private"), text=method.text)
++            send_results[id(method)] = result
++            return result
++        if isinstance(method, GetMe):
++            return User(id=bot.id, is_bot=True, first_name="Closed QA", username="altcam_qa_oficeitbot")
+         if isinstance(method, GetFile):
+             return File(file_id=method.file_id, file_unique_id=method.file_id, file_path="synthetic/" + method.file_id)
+         if isinstance(method, SendDocument) and method.document == "ambiguous.pdf":
+@@ -67,7 +74,7 @@ async def main():
+     dp.message.middleware(TermsMiddleware())
+     dp.callback_query.middleware(TermsMiddleware())
+     for router in (captcha.router, group_guide.router, pipeline_owner.router, pipeline_client.deeplink_router, start.router,
+-                   client_quiz.router, service.router, installer.router, auction.router, admin.router, pipeline_client.router):
++                   client_quiz.router, service.router, installer.router, auction.router, admin.router, voice_draft.router, pipeline_client.router):
+         dp.include_router(router)
+     client, chat = User(id=555, is_bot=False, first_name="Клієнт"), Chat(id=555, type="private")
+     owner, owner_chat = User(id=111, is_bot=False, first_name="Owner"), Chat(id=111, type="private")
+@@ -463,6 +470,99 @@ async def main():
+     assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 4401
+                 and "не вдалося підтвердити" in c.text]) == 1
+ 
++    # Editable transcript: explicit per-message opt-in; no AI, order writes or duplicate output.
++    calls.clear()
++    settings = get_settings()
++    qa_user = await bot.me()
++    qa_voice = Voice(file_id="synthetic-review-file", file_unique_id="synthetic-review", duration=6, file_size=6000)
++    qa_input = message(1300, user=voice_user, where=voice_chat, voice=qa_voice)
++
++    def latest_to(chat_id):
++        method = next(c for c in reversed(calls) if isinstance(c, SendMessage) and c.chat_id == chat_id)
++        return method, send_results[id(method)].model_copy(update={"from_user": qa_user})
++
++    async def voice_press(i, data, target, who=voice_user):
++        return await dp.feed_update(bot, Update(update_id=i, callback_query=CallbackQuery(
++            id=str(i), from_user=who, chat_instance="voice-test", data=data, message=target,
++        )))
++
++    def payload(method, action):
++        return next(btn.callback_data for line in method.reply_markup.inline_keyboard for btn in line
++                    if btn.callback_data.endswith(":" + action))
++
++    with patch.object(settings, "voice_qa_chat_id", 4401), patch.object(settings, "voice_qa_cf_account", "a"*32), \
++            patch.object(settings, "voice_qa_cf_token", SecretStr("test-not-a-key")), \
++            patch("bot.pipeline.voice_cloudflare.transcribe", new_callable=AsyncMock) as asr, \
++            patch("bot.ai.runtime.respond", new_callable=AsyncMock) as ai:
++        asr.return_value = "Артикул 4769, дві штуки."
++        await dp.feed_update(bot, qa_input)
++        await dp.feed_update(bot, qa_input)
++        asr.assert_not_awaited()
++        consent, consent_msg = latest_to(4401)
++        assert "передано Cloudflare" in consent.text and consent.reply_parameters.message_id == 1300
++        consent_msg = consent_msg.model_copy(update={"reply_to_message": qa_input.message})
++        accept = payload(consent, "start")
++        assert len([c for c in calls if isinstance(c, CopyMessage)]) == 1
++        await voice_press(1301, accept, consent_msg, who=client)
++        asr.assert_not_awaited()
++        await asyncio.gather(voice_press(1302, accept, consent_msg), voice_press(1303, accept, consent_msg))
++        asr.assert_awaited_once()
++        draft, draft_msg = latest_to(4401)
++        assert "4769" in draft.text and "Чернетка" in draft.text
++        assert not any(isinstance(c, SendMessage) and c.chat_id == 111 for c in calls)
++        await voice_press(1304, payload(draft, "edit"), draft_msg)
++        _, edit_msg = latest_to(4401)
++        assert edit_msg.text.startswith(voice_draft.MARKER)
++        await voice_press(1305, payload(draft, "confirm"), draft_msg)  # disallow old revision while editing
++        edit = message(1306, user=voice_user, where=voice_chat, reply_to_message=edit_msg,
++                       text="Артикул 40769, дві штуки. <не HTML>")
++        await dp.feed_update(bot, edit)
++        corrected, corrected_msg = latest_to(4401)
++        assert "40769" in corrected.text and corrected.parse_mode is None
++        await dp.feed_update(bot, edit)
++        await voice_press(1307, payload(draft, "confirm"), draft_msg)  # stale revision after editing
++        confirm = payload(corrected, "confirm")
++        await asyncio.gather(voice_press(1308, confirm, corrected_msg), voice_press(1309, confirm, corrected_msg))
++        await voice_press(1310, confirm, corrected_msg)
++        result, _ = latest_to(111)
++        assert "Артикул 40769, дві штуки." in result.text and result.parse_mode is None
++        async with SessionLocal() as s:
++            original_id = await s.scalar(select(InquiryEvent.owner_message_id).where(
++                InquiryEvent.inquiry_id == vid, InquiryEvent.kind == "owner_copy",
++            ).order_by(InquiryEvent.id.desc()).limit(1))
++            assert result.reply_parameters.message_id == original_id
++            assert len((await s.scalars(select(InquiryEvent.id).where(
++                InquiryEvent.inquiry_id == vid, InquiryEvent.kind == "voice_confirmed",
++            ))).all()) == 1
++            order = await s.get(WebOrder, oid)
++            assert order.customer == sealed_customer and order.delivery == sealed_delivery
++            assert order.items[0]["quantity"] == 1
++        assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 111]) == 1
++        ai.assert_not_awaited()
++
++        # An unrecognizable clip does not create a draft. A different account gets original-only intake.
++        asr.return_value = ""
++        silent = message(1311, user=voice_user, where=voice_chat, voice=qa_voice)
++        await dp.feed_update(bot, silent)
++        consent, consent_msg = latest_to(4401)
++        consent_msg = consent_msg.model_copy(update={"reply_to_message": silent.message})
++        await voice_press(1312, payload(consent, "start"), consent_msg)
++        fallback, _ = latest_to(4401)
++        assert "Не вдалося надійно" in fallback.text and not fallback.reply_markup
++        await dp.feed_update(bot, message(1313, user=first_user, where=first_chat, voice=qa_voice))
++        fallback, _ = latest_to(4402)
++        assert "не розшифровуємо" in fallback.text
++        assert asr.await_count == 2
++        with patch.object(voice_draft, "QA_SECONDS_PER_UTC_DAY", 12):
++            over = message(1314, user=voice_user, where=voice_chat, voice=qa_voice)
++            await dp.feed_update(bot, over)
++            consent, consent_msg = latest_to(4401)
++            consent_msg = consent_msg.model_copy(update={"reply_to_message": over.message})
++            await voice_press(1315, payload(consent, "start"), consent_msg)
++            assert asr.await_count == 2
++            assert any(isinstance(c, AnswerCallbackQuery) and c.text and "Ліміт" in c.text for c in calls)
++        ai.assert_not_awaited()
++
+     await engine.dispose()
+     print("PIPELINE_DISPATCH_SCENARIO_OK")
+ 
+diff --git a/tests/backend/test_voice_cloudflare_qa.py b/tests/backend/test_voice_cloudflare_qa.py
+new file mode 100644
+index 0000000..998ae06
+--- /dev/null
++++ b/tests/backend/test_voice_cloudflare_qa.py
+@@ -0,0 +1,97 @@
++import asyncio
++import base64
++import json
++from types import SimpleNamespace
++from unittest.mock import AsyncMock
++
++import pytest
++from pydantic import SecretStr
++
++from bot.pipeline import voice_cloudflare as cloud
++
++
++def settings(account="a" * 32, token="dummy"):
++    return SimpleNamespace(voice_qa_cf_account=account, voice_qa_cf_token=SecretStr(token))
++
++
++class StubResponse:
++    def __init__(self, status, data):
++        self.status, self.data, self.content = status, data, self
++
++    async def iter_chunked(self, _size):
++        cut = len(self.data) // 2
++        yield self.data[:cut]
++        yield self.data[cut:]
++
++    async def __aenter__(self):
++        return self
++
++    async def __aexit__(self, *_args):
++        return None
++
++
++def client(monkeypatch, status, data, captures):
++    class StubSession:
++        def __init__(self, **kwargs):
++            assert kwargs["trust_env"] is False
++            assert kwargs["timeout"].total == 10
++
++        async def __aenter__(self):
++            return self
++
++        async def __aexit__(self, *_args):
++            return None
++
++        def post(self, url, **kwargs):
++            captures.append((url, kwargs))
++            return StubResponse(status, data)
++
++    monkeypatch.setattr(cloud.aiohttp, "ClientSession", StubSession)
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize(("status", "body", "expected"), [
++    (200, b'{"success":true,"result":{"text":" 40769 "}}', "40769"),
++    (200, b'{"success":true,"result":{"text":""}}', ""),
++    (200, b'{"success":false}', ""),
++    (200, b'{"success":true,"result":{"text":40769}}', ""),
++    (200, b'not-json', ""),
++    (200, b'a' * (cloud.MAX_RESPONSE+1), ""),
++    (429, b'{"success":false}', ""),
++    (302, b'{"success":false}', ""),
++])
++async def test_bounded_cloudflare_http(monkeypatch, status, body, expected):
++    captures = []
++    client(monkeypatch, status, body, captures)
++    audio = b"OggS" + b"synthetic"
++    async def download(_voice, destination, **_kwargs):
++        destination.write(audio)
++    bot = SimpleNamespace(download=download)
++    assert await cloud.transcribe(bot, object(), settings()) == expected
++    (url, kw), = captures
++    assert url == f"https://api.cloudflare.com/client/v4/accounts/{'a'*32}/ai/run/{cloud.MODEL}"
++    assert kw["allow_redirects"] is False
++    assert kw["headers"] == {"Authorization": "Bearer dummy"}
++    assert kw["json"]["vad_filter"] is True
++    assert base64.b64decode(kw["json"]["audio"]) == audio
++
++
++@pytest.mark.asyncio
++async def test_no_download_if_disabled_or_worker_busy(monkeypatch):
++    bot = SimpleNamespace(download=AsyncMock())
++    assert await cloud.transcribe(bot, object(), settings(account="../unexpected")) == ""
++    monkeypatch.setattr(cloud, "_BUSY", asyncio.Lock())
++    async with cloud._BUSY:
++        assert await cloud.transcribe(bot, object(), settings()) == ""
++    bot.download.assert_not_awaited()
++
++
++@pytest.mark.asyncio
++async def test_size_bound_precedes_cloudflare_request(monkeypatch):
++    captures = []
++    client(monkeypatch, 200, json.dumps({"success": True, "result": {"text": "unexpected"}}).encode(), captures)
++    async def download(_voice, destination, **_kwargs):
++        destination.write(b"OggS" + bytes(cloud.MAX_AUDIO))
++    with pytest.raises(ValueError):
++        await cloud.transcribe(SimpleNamespace(download=download), object(), settings())
++    assert captures == []
+-- 
+2.56.1
+
