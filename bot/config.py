@@ -92,6 +92,8 @@ class Settings(BaseSettings):
     faq_warranty_text: str | None = Field(None, alias="FAQ_WARRANTY_TEXT")
     yugtorg_api_key: str | None = Field(None, alias="YUGTORG_API_KEY")
     yugtorg_api_base: str = Field("https://b2b.yugtorg.com/apiservices/export", alias="YUGTORG_API_BASE")
+    viatec_manager_phone: str | None = Field(None, alias="VIATEC_MANAGER_PHONE")
+    yugtorg_manager_phone: str | None = Field(None, alias="YUGTORG_MANAGER_PHONE")
     supplier_stock_ttl_minutes: int = Field(30, alias="SUPPLIER_STOCK_TTL_MINUTES")
     np_tracking_interval_minutes: int = Field(120, alias="NP_TRACKING_INTERVAL_MINUTES")
     # Auto-registration: these Telegram usernames become owner / second contact when they press /start

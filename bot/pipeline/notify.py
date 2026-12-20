@@ -137,14 +137,16 @@ def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None, *, workflow:
                 rows.append([InlineKeyboardButton(text="🧾 Надіслати рахунок", callback_data=f"{p}:invsend:{flow.invoice['key']}")])
             else:
                 rows.append([InlineKeyboardButton(text="🧾 Підготувати рахунок клієнту", callback_data=f"{p}:invprep")])
-        if inquiry.status in {"taken", "stock_checked", "offer_sent", "confirmed", "paid"}:
+        if inquiry.status in mw.SUPPLIER_ACTION_STATUSES:
             for vendor in supplier_codes(order):
                 if not mw.supplier_draft(order, vendor):
                     continue
                 label_vendor = mw.SUPPLIERS[vendor]
                 state = flow.suppliers.get(vendor)
-                rows.append([InlineKeyboardButton(text=f"🏭 Запит рахунку: {label_vendor}", callback_data=f"{p}:supdraft:{vendor}")])
+                if not state:
+                    rows.append([InlineKeyboardButton(text=f"🏭 Запит рахунку: {label_vendor}", callback_data=f"{p}:supdraft:{vendor}")])
                 if state == "draft":
+                    rows.append([InlineKeyboardButton(text=f"🏭 Чернетка: {label_vendor}", callback_data=f"{p}:supview:{vendor}")])
                     rows.append([InlineKeyboardButton(text=f"✓ Запит надіслано вручну: {label_vendor}", callback_data=f"{p}:supwait:{vendor}")])
                 elif state == "waiting":
                     rows.append([InlineKeyboardButton(text=f"✓ Рахунок отримано: {label_vendor}", callback_data=f"{p}:supgot:{vendor}")])

@@ -5,6 +5,7 @@ import json
 import logging
 import re
 from dataclasses import replace
+from datetime import timedelta
 from io import BytesIO
 from secrets import token_hex
 from html import escape
@@ -22,7 +23,7 @@ from bot.db.models import Inquiry, InquiryEvent, WebOrder
 from bot.handlers.admin import is_admin
 from bot.integrations import nova_poshta_tracking as np
 from bot.integrations.supplier_stock import check_items
-from bot.pipeline import delivery, manager_workflow as mw, notify, service, texts, web_channels
+from bot.pipeline import delivery, manager_workflow as mw, notify, service, supplier_requests as sr, texts, web_channels
 from bot.pipeline.statuses import PAYMENT_METHODS, STATUS_ORDER, STATUSES, TERMINAL, can_transition, label, next_actions
 from bot.states.states import OwnerPipelineSG
 
@@ -31,7 +32,7 @@ router = Router(name="pipeline_owner")
 # Templated reply -> status it implies (applied only when it is a forward move).
 TEMPLATE_STATUS = {"chk": "taken", "yes": "stock_checked", "no": "stock_checked", "cnf": "offer_sent"}
 PAYMENT_FROM = {"confirmed", "offer_sent"}
-NEW_ACTIONS = {"contact", "dialogue", "webreply", "wadraft", "ordconfirm", "invprep", "invsend", "supdraft", "supwait", "supgot"}
+NEW_ACTIONS = {"contact", "dialogue", "webreply", "wadraft", "ordconfirm", "invprep", "invsend", "supdraft", "supview", "supedit", "supwait", "supgot"}
 MAX_INVOICE_PDF_BYTES = 8 * 1024 * 1024
 TTN_FROM = {"paid", "supplier_ordered", "supplier_paid"}
 MANUAL_STATUS_RESULTS = {
@@ -385,16 +386,53 @@ async def _workflow_action(action, arg, callback, state, session, inquiry, owner
     flow = await mw.Workflow().load(session, inquiry.id)
     current = mw.order_snapshot(order)
     if action.startswith("sup"):
-        draft = mw.supplier_draft(order, arg)
-        if not draft or inquiry.status not in {"taken", "stock_checked", "offer_sent", "confirmed", "paid"}:
-            await callback.answer("Для цього постачальника немає підтверджених артикулів і кількості.", show_alert=True)
-            return None
+        original = mw.supplier_items(order, arg)
         previous = flow.suppliers.get(arg)
-        if action == "supdraft":
-            if previous:
-                await callback.answer("Чернетку вже підготовлено. Перевірте картку.", show_alert=True)
+        if (not mw.format_supplier_items(original) or inquiry.status not in mw.SUPPLIER_ACTION_STATUSES
+                or getattr(order, "status", None) in {"canceled", "completed"}):
+            await callback.answer("Для цього постачальника немає доступних артикулів і кількості.", show_alert=True)
+            return None
+        items = sr.current_items(original, flow.supplier_draft_items.get(arg))
+        if action == "supedit":
+            if (previous != "draft" or callback.message.chat.type != "private"
+                    or callback.message.chat.id != owner_id):
+                await callback.answer("Правки доступні лише в приватній чернетці до надсилання запиту.", show_alert=True)
                 return None
-            await callback.message.answer(f"<b>Чернетка для {mw.SUPPLIERS[arg]}:</b>\n\n{escape(draft)}\n\nНічого не надіслано. Перевірте контакт постачальника перед відправленням.")
+            if await state.get_state() is not None:
+                await callback.answer("Завершіть попередню дію або натисніть /cancel.", show_alert=True)
+                return None
+            example = next(iter(items))
+            await callback.message.answer(
+                f"Вкажіть потрібну кількість у форматі <code>{escape(example)}={items[example]}</code>."
+                " Один артикул на рядок. Зазначайте лише позиції з цієї чернетки."
+                " Кількості в замовленні клієнта не зміняться. /cancel — скасувати.")
+            await state.set_state(OwnerPipelineSG.supplier_edit)
+            await state.set_data({"inquiry_id": inquiry.id, "vendor": arg, "base": sr.fingerprint(original),
+                                  "edit_base": sr.fingerprint(items), "preview_id": callback.message.message_id})
+            await callback.answer("Введіть нову кількість у приватному чаті.")
+            return None
+        if action in {"supdraft", "supview"}:
+            if (action == "supdraft" and previous) or (action == "supview" and previous != "draft"):
+                await callback.answer("Чернетку вже підготовлено або запит позначено надісланим.", show_alert=True)
+                return None
+            recent = await session.scalar(select(InquiryEvent.id).where(
+                InquiryEvent.inquiry_id == inquiry.id, InquiryEvent.kind == "mgr_supplier_preview",
+                InquiryEvent.owner_chat_id == owner_id, InquiryEvent.text == arg,
+                InquiryEvent.created_at >= service.utcnow() - timedelta(seconds=20)).limit(1))
+            if recent is not None:
+                await callback.answer("Чернетка вже в приватному чаті з ботом.")
+                return None
+            body, keys = sr.preview(inquiry.id, arg, items)
+            try:
+                await callback.bot.send_message(owner_id, body, reply_markup=keys, disable_web_page_preview=True)
+            except TelegramAPIError:
+                await callback.answer("Відкрийте приватний чат із ботом і натисніть Start.", show_alert=True)
+                return None
+            await service.add_event(session, inquiry.id, "mgr_supplier_preview", "owner", arg, owner_chat_id=owner_id)
+            if action == "supview":
+                await session.commit()
+                await callback.answer("Чернетка в приватному чаті. Лист не надіслано.")
+                return None
             target = "draft"
         elif action == "supwait" and previous == "draft":
             target = "waiting"
@@ -404,6 +442,8 @@ async def _workflow_action(action, arg, callback, state, session, inquiry, owner
             await callback.answer("Дію вже виконано або вона недоступна.", show_alert=True)
             return None
         await service.add_event(session, inquiry.id, "mgr_supplier", "owner", f"{arg}:{target}", owner_chat_id=owner_id)
+        if target == "draft":
+            return f"{mw.SUPPLIERS[arg]}: чернетку надіслано вам у приватний чат. Постачальнику не надсилали."
         return f"{mw.SUPPLIERS[arg]}: {mw.SUPPLIER_STATUS[target]}. Бот нічого не надсилав і не оплачував."
 
     if inquiry.status not in mw.INVOICE_ACTION_STATUSES or not current or flow.attempt:
@@ -475,10 +515,62 @@ async def _workflow_action(action, arg, callback, state, session, inquiry, owner
     return "Рахунок надіслано клієнту. Оплату не позначено."
 
 
-@router.message(Command("cancel"), StateFilter(OwnerPipelineSG.reply_text, OwnerPipelineSG.ttn, OwnerPipelineSG.invoice_pdf, OwnerPipelineSG.web_reply_text))
+@router.message(Command("cancel"), StateFilter(OwnerPipelineSG.reply_text, OwnerPipelineSG.ttn, OwnerPipelineSG.invoice_pdf, OwnerPipelineSG.web_reply_text, OwnerPipelineSG.supplier_edit))
 async def owner_cancel(message: Message, state: FSMContext) -> None:
     await state.clear()
     await message.answer("Скасовано.")
+
+
+@router.message(StateFilter(OwnerPipelineSG.supplier_edit), F.chat.type == "private")
+async def supplier_edit(message: Message, state: FSMContext) -> None:
+    if not message.from_user or not is_admin(message.from_user.id) or message.chat.id != message.from_user.id:
+        return
+    owner_id = message.from_user.id
+    data = await state.get_data()
+    inquiry_id, vendor = data.get("inquiry_id"), data.get("vendor")
+    if not isinstance(inquiry_id, int) or vendor not in mw.SUPPLIERS:
+        await state.clear()
+        return
+    async with SessionLocal() as session:
+        inquiry = await session.get(Inquiry, inquiry_id, with_for_update=True)
+        if not inquiry or inquiry.taken_by != owner_id or inquiry.status not in mw.SUPPLIER_ACTION_STATUSES:
+            await state.clear()
+            await message.answer("Запит недоступний або змінився відповідальний. Зміни не збережено.")
+            return
+        order = await session.get(WebOrder, inquiry.web_order_id, with_for_update=True) if inquiry.web_order_id else None
+        flow = await mw.Workflow().load(session, inquiry_id)
+        original = mw.supplier_items(order, vendor)
+        items = sr.current_items(original, flow.supplier_draft_items.get(vendor))
+        base = sr.fingerprint(original)
+        if (not original or getattr(order, "status", None) in {"canceled", "completed"}
+                or flow.suppliers.get(vendor) != "draft" or base != data.get("base")
+                or sr.fingerprint(items) != data.get("edit_base")):
+            await state.clear()
+            await message.answer("Чернетка або замовлення змінилися. Відкрийте актуальну картку.")
+            return
+        revised = sr.parse_edits(message.text or "", items)
+        if revised is None or not mw.format_supplier_items(revised):
+            await message.answer("Не збережено. Вкажіть наявні артикули як КОД=КІЛЬКІСТЬ або натисніть /cancel.")
+            return
+        if revised == items:
+            await state.clear()
+            await message.answer("Кількість не змінилася. Нічого не надіслано.")
+            return
+        await service.add_event(session, inquiry_id, "mgr_supplier_draft_items", "owner",
+                                json.dumps({"vendor": vendor, "base": base, "items": revised}), owner_chat_id=owner_id)
+        await session.commit()
+    await state.clear()
+    body, keys = sr.preview(inquiry_id, vendor, revised)
+    old_id = data.get("preview_id")
+    if isinstance(old_id, int):
+        try:
+            await message.bot.edit_message_text(body, chat_id=owner_id, message_id=old_id,
+                                                reply_markup=keys, disable_web_page_preview=True)
+            await message.answer("Чернетку скориговано. Замовлення клієнта не змінено, лист не надіслано.")
+            return
+        except TelegramAPIError:
+            pass
+    await message.answer(body, reply_markup=keys, disable_web_page_preview=True)
 
 
 @router.message(StateFilter(OwnerPipelineSG.web_reply_text), F.chat.type == "private")
