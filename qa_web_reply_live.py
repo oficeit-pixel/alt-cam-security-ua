@@ -11,7 +11,8 @@ import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
-from urllib.parse import urlsplit
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 logging.disable(logging.CRITICAL)
 BOT_NAME = "altcam_qa_oficeitbot"
@@ -53,7 +54,7 @@ async def live(token):
             mark("webhook_present_stopped")
             return
         mark("waiting_for_private_test_start")
-        epoch = int(time.time()) - 120
+        epoch = int(time.time()) - 900
         deadline = time.monotonic() + 480
         manager = None
         while time.monotonic() < deadline and manager is None:
@@ -68,12 +69,19 @@ async def live(token):
         if manager is None:
             mark("no_private_test_start")
             return
+    mark("private_test_start_confirmed")
     import pgserver
     with tempfile.TemporaryDirectory(prefix="altcam-web-qa-") as folder:
         db = pgserver.get_server(folder)
         try:
             uri = db.get_uri()
-            assert urlsplit(uri).hostname in {"127.0.0.1", "localhost", "::1"}
+            parsed = urlsplit(uri)
+            options = parse_qs(parsed.query)
+            host_option = options.get("host", [])
+            local_socket = (parsed.hostname in {None, "", "localhost"} and len(host_option) == 1
+                            and Path(host_option[0]).is_absolute() and Path(host_option[0]).is_dir())
+            local_tcp = parsed.hostname in {"127.0.0.1", "localhost", "::1"} and not host_option
+            assert local_socket or local_tcp, "Embedded PostgreSQL must be local"
             await journey(token, manager, uri)
         finally:
             db.cleanup()
