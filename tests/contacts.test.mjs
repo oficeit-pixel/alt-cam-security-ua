@@ -35,7 +35,7 @@ test('single public phone and email are rendered without JavaScript',()=>{
   assert(!output.includes('old@example.com'));
 });
 test('unconfigured messengers are not published',()=>{
-  assert.equal(renderContacts('<a data-contact="whatsapp" hidden>WA</a><a data-contact="viber">Viber</a>'),'');
+  assert.equal(renderContacts('<a data-contact="whatsapp" hidden>WA</a><a data-contact="viber">Viber</a>',{...contacts,whatsapp:'',viber:''}),'');
 });
 test('configured messengers render valid links and remove hidden',()=>{
   const html=renderContacts('<a data-contact="whatsapp" hidden>WA</a><a data-contact="viber">Viber</a>',{...contacts,whatsapp:'+380630607088',viber:'+380630607088'});
