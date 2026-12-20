@@ -73,7 +73,7 @@
     try { thread = JSON.parse(root.sessionStorage.getItem(threadKey) || '{}') || {}; } catch {}
     if (!/^[A-Za-z0-9_-]{43}$/.test(thread.token || '')) thread = {};
     const saveThread = () => { try { root.sessionStorage.setItem(threadKey, JSON.stringify(thread)); } catch {} };
-    let humanMode = managerChat && !aiEnabled, cursor = '0', starter, busyPoll = false, contacts;
+    let humanMode = managerChat && !aiEnabled, cursor = '0', starter, busyPoll = false, contacts, deliveryForm;
     if (managerChat) panel.querySelector('.aic-note').textContent =
       'Натисніть «Покликати менеджера», щоб отримувати відповіді в чаті сайту. Telegram і WhatsApp не підключаються автоматично.';
     if (!aiEnabled) fab.textContent = '💬 Чат із менеджером';
@@ -170,6 +170,36 @@
       log.append(contacts);
     }
 
+    function renderDelivery(question) {
+      const field = question?.field;
+      if (!['name','phone','city','branch','locker','address'].includes(field) || typeof question.label !== 'string') {
+        deliveryForm?.remove(); deliveryForm = null; return;
+      }
+      if (deliveryForm?.dataset.field === field) return;
+      deliveryForm?.remove();
+      const ask = doc.createElement('form'); ask.className = 'aic-lead'; ask.dataset.field = field;
+      ask.setAttribute('aria-label', 'Уточнення доставки');
+      const label = doc.createElement('label'); label.textContent = question.label;
+      const value = doc.createElement('input'); value.required = true; value.maxLength = 200;
+      if (field === 'phone') value.type = 'tel';
+      if (field === 'branch' || field === 'locker') value.inputMode = 'numeric';
+      label.append(value);
+      const save = doc.createElement('button'); save.type = 'submit'; save.textContent = 'Зберегти для доставки';
+      const feedback = line(''); feedback.setAttribute('role','status');
+      ask.append(label, save, feedback);
+      ask.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (save.disabled) return;
+        save.disabled=true;
+        try { await request('delivery', {field, answer:value.value}); value.value=''; await poll(); }
+        catch (e) {
+          if (e.status === 409) await poll();
+          else feedback.textContent = e.status === 422 ? question.label : 'Не вдалося підтвердити збереження. Спробуйте ще раз.';
+        } finally { save.disabled=false; }
+      });
+      deliveryForm=ask; log.append(ask); log.scrollTop=log.scrollHeight;
+    }
+
     async function poll() {
       if (!thread.token || panel.hidden || busyPoll) return;
       busyPoll = true;
@@ -180,13 +210,15 @@
           if (!/^\d+$/.test(m.id || '') || typeof m.text !== 'string') continue;
           if (m.role === 'manager') bubble('manager','Менеджер: '+m.text);
           if (m.role === 'user') bubble('user',m.text);
+          if (m.role === 'system') bubble('manager',m.text);
           cursor = m.id;
         }
         if (thread.handed) { managerButton.hidden = true; if (!thread.closed) contactPanel(v); }
+        renderDelivery(v.delivery_question);
         if (thread.closed) { contacts?.remove(); contacts = null; input.placeholder = 'Запит закрито'; }
       } catch (e) {
         if (e.status === 401) {
-          thread={}; saveThread(); cursor='0'; contacts?.remove(); contacts=null; managerButton.hidden=false;
+          thread={}; saveThread(); cursor='0'; renderDelivery(null); contacts?.remove(); contacts=null; managerButton.hidden=false;
           bubble('assistant','Доступ до попереднього чату минув. Можна створити новий запит.');
         }
       } finally { busyPoll = false; }
@@ -289,6 +321,14 @@
     });
     return managerChat ? { openManager(restore) {
       returnFocus = restore;
+      try {
+        const local = JSON.parse(root.sessionStorage.getItem(threadKey) || '{}') || {};
+        if (/^[A-Za-z0-9_-]{43}$/.test(local.token || '') && local.token !== thread.token && local.orderLinked) {
+          thread=local; cursor='0'; log.replaceChildren(); contacts=null; deliveryForm=null;
+        } else if (local.token === thread.token && local.orderLinked) {
+          thread.orderLinked=true; thread.handed=true;
+        }
+      } catch {}
       open(true);
       if (!thread.handed && !humanMode) void inviteManager();
     } } : null;

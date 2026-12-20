@@ -14,11 +14,12 @@ from aiogram import Bot
 from sqlalchemy import select, text
 
 from bot.db.base import SessionLocal, engine
-from bot.db.models import AdminAuditLog, AnalyticsEvent, PriceOverride, WebOrder
+from bot.db.models import AdminAuditLog, AnalyticsEvent, Inquiry, PriceOverride, WebOrder
 from bot.integrations.order_fulfillment import auto_create_order_drive_folder
 from bot.pipeline.capture import capture_site_lead, capture_site_order
+from bot.pipeline import order_details, web_channels as channels
 from bot.web.ai_chat import register_ai_chat_routes
-from bot.web.web_channels import register as register_web_channels
+from bot.web.web_channels import card as browser_order_card, register as register_web_channels, secret as browser_bearer
 from bot.web.shop_admin import register_shop_admin_routes
 
 from bot.config import get_settings
@@ -294,7 +295,7 @@ async def api_lead(request: web.Request) -> web.Response:
         return web.json_response({"ok": False, "error": "rate_limited"}, status=429, headers=_cors_headers(request))
     try:
         raw = await request.json()
-        payload = normalize_api_lead(raw)
+        payload = normalize_api_lead(raw, allow_cart_clarification=bool(_order_browser_secret(request)))
     except (ValueError, TypeError, RecursionError):
         return web.json_response({"ok": False, "error": "invalid_lead"}, status=400, headers=_cors_headers(request))
     request["validated_lead"] = payload
@@ -411,8 +412,27 @@ async def analytics(request: web.Request) -> web.Response:
     return web.json_response({"ok": True}, headers=_cors_headers())
 
 
+def _order_browser_secret(request):
+    incoming = getattr(request, "headers", {})
+    origin = incoming.get("Origin")
+    if not channels.enabled() or not origin or origin != _cors_headers(request)["Access-Control-Allow-Origin"]:
+        return ""
+    return browser_bearer(request)
+
+
 async def _replayed_order_response(request, order, payload):
     result = {"ok": True, "order_number": order.order_number}
+    async with SessionLocal() as session:
+        bound_id = await session.scalar(select(Inquiry.id).where(
+            Inquiry.source == channels.WEB_SOURCE, Inquiry.web_order_id == order.id).limit(1))
+        if bound_id:
+            token = _order_browser_secret(request)
+            thread = await channels.auth(session, token) if token else None
+            if not thread or thread.inquiry_id != bound_id:
+                return web.json_response({"ok": False, "error": "checkout_thread_required"}, status=409,
+                                         headers=_cors_headers(request))
+            result["web_chat_linked"] = True
+            return web.json_response(result, headers=_cors_headers(request))
     try:
         from bot.pipeline.checkout import verified_context
         context = verified_context(payload.get("consultation"), get_settings().bot_token)
@@ -431,6 +451,10 @@ async def create_order(request: web.Request) -> web.Response:
         payload = request["lead_payload"] if "lead_payload" in request else await request.json()
     except Exception:
         return web.json_response({"ok": False, "error": "invalid_json"}, status=400, headers=_cors_headers())
+    browser_token = _order_browser_secret(request)
+    settings = get_settings()
+    from bot.pipeline.checkout import verified_context
+    context = verified_context(payload.get("consultation"), settings.bot_token)
     raw_customer = payload.get("customer") if isinstance(payload.get("customer"), dict) else {}
     try:
         identity = request_identity(payload)
@@ -448,10 +472,9 @@ async def create_order(request: web.Request) -> web.Response:
     name = _clean(raw_customer.get("name"), "")[:120]
     phone = _clean(raw_customer.get("phone"), "")[:40]
     email = _clean(raw_customer.get("email"), "")[:180]
+    partial_contact = len(name) < 2 or not PHONE_PATTERN.fullmatch(phone) or len(re.sub(r"\D", "", phone)) < 7
     if (
-        len(name) < 2
-        or not PHONE_PATTERN.fullmatch(phone)
-        or len(re.sub(r"\D", "", phone)) < 7
+        (partial_contact and (not browser_token or context or not re.fullmatch(r"\+?[0-9 ()-]*", phone)))
         or (email and not EMAIL_PATTERN.fullmatch(email))
         or not items
         or len(items) > 100
@@ -460,6 +483,9 @@ async def create_order(request: web.Request) -> web.Response:
 
     raw_delivery = payload.get("delivery") if isinstance(payload.get("delivery"), dict) else {}
     telegram_username = _clean(raw_customer.get("telegram"), "").lstrip("@")[:64]
+    if browser_token and not context:
+        phone = order_details.normal_phone(phone) or ""
+        partial_contact = partial_contact or not phone
     customer = {"name": name, "phone": phone, "email": email}
     delivery = {key: _clean(raw_delivery.get(key), "")[:500] for key in ("type", "label", "city", "city_ref", "place", "place_ref", "comment")}
     electrical_installation = raw_delivery.get("electrical_installation_requested") is True
@@ -470,8 +496,12 @@ async def create_order(request: web.Request) -> web.Response:
     delivery_type = str(delivery.get("type", ""))
     if delivery_type not in {"branch", "locker", "courier", "pickup"}:
         return web.json_response({"ok": False, "error": "invalid_delivery"}, status=422, headers=_cors_headers())
-    if delivery_type != "pickup" and (not delivery["city"] or not delivery["place"]):
+    partial_delivery = delivery_type != "pickup" and (not delivery["city"] or not delivery["place"])
+    if partial_delivery and (not browser_token or context):
         return web.json_response({"ok": False, "error": "invalid_delivery"}, status=422, headers=_cors_headers())
+    needs_browser = partial_contact or partial_delivery
+    if needs_browser:
+        order_details.update_label(delivery)
     order_number = f"WEB-{datetime.now(timezone.utc):%Y%m%d}-{token_hex(3).upper()}"
     normalized_items = []
     product_ids = [
@@ -549,9 +579,23 @@ async def create_order(request: web.Request) -> web.Response:
             delivery["_request"] = identity
         order = WebOrder(order_number=order_number, customer=customer, delivery=delivery, items=normalized_items, subtotal=subtotal, status="new", telegram_username=telegram_username or None)
         session.add(order)
+        browser_linked = None
+        if browser_token and not context:
+            await session.flush()
+            browser_linked = await channels.bind_checkout(session, browser_token, order)
+        if needs_browser and (not browser_linked or not channels.delivery_field(browser_linked, order)):
+            await session.rollback()
+            return web.json_response({"ok": False, "error": "delivery_chat_required"}, status=422,
+                                     headers=_cors_headers(request))
         await session.commit()
         await session.refresh(order)
         order_id = order.id
+        if browser_linked:
+            await browser_order_card(request, session, browser_linked, "🛒 <b>Замовлення з вебчату</b>")
+    if needs_browser:
+        # Keep incomplete contact details inside the one CRM card.
+        return web.json_response({"ok": True, "order_number": order_number, "web_chat_linked": True},
+                                 headers=_cors_headers(request))
     drive_task = asyncio.create_task(auto_create_order_drive_folder(order_id))
     drive_task.add_done_callback(lambda task: request.app["logger"].error("drive_folder_auto_create_failed order=%s error=%s", order_number, task.exception()) if not task.cancelled() and task.exception() else None)
     lines = [
@@ -573,9 +617,8 @@ async def create_order(request: web.Request) -> web.Response:
     bot: Bot | None = request.app["bot"]
     telegram_link = None
     try:
-        from bot.pipeline.checkout import verified_context
-        context = verified_context(payload.get("consultation"), settings.bot_token)
-        telegram_link = await asyncio.wait_for(capture_site_order(bot, order, context=context), timeout=15)
+        if not browser_linked:
+            telegram_link = await asyncio.wait_for(capture_site_order(bot, order, context=context), timeout=15)
     except Exception as exc:
         request.app["logger"].warning("order_pipeline_capture_failed order=%s (%s)", order_number, type(exc).__name__)
     targets = [settings.admin_chat_id] if settings.admin_chat_id and not settings.pipeline_enabled else []
@@ -598,6 +641,8 @@ async def create_order(request: web.Request) -> web.Response:
     result = {"ok": True, "order_number": order_number}
     if telegram_link:
         result["telegram_link"] = telegram_link
+    if browser_linked:
+        result["web_chat_linked"] = True
     return web.json_response(result, headers=_cors_headers())
 
 

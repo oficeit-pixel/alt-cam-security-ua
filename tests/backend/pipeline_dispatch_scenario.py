@@ -599,6 +599,74 @@ async def main():
         assert (await (await browser.get("/api/web-chat/inbox", headers=a)).json())["telegram_linked"]
         assert not (await (await browser.get("/api/web-chat/inbox", headers=b)).json())["telegram_linked"]
 
+    # The public checkout keeps the original browser inquiry, and clarifies only missing fields.
+    app = web.Application()
+    app.update(rate_limits={}, logger=logging.getLogger("qa-web-delivery"), bot=bot)
+    app.router.add_post("/api/lead", site_leads.api_lead)
+    register_web_channels(app)
+    with patch.object(site_leads, "_feed_catalog", return_value={"qa-sku": ("Тестова камера", 100)}), \
+         patch.object(site_leads, "_post_order_notifications", AsyncMock()) as emails, \
+         patch.object(site_leads, "auto_create_order_drive_folder", AsyncMock()) as folders:
+        async with TestClient(TestServer(app)) as browser:
+            start_web = await (await browser.post("/api/web-chat/start")).json()
+            another = await (await browser.post("/api/web-chat/start")).json()
+            origin = {"Origin": "https://alt-cam.net.ua"}
+            a = {**origin, "Authorization": "Bearer " + start_web["token"]}
+            b = {**origin, "Authorization": "Bearer " + another["token"]}
+            assert (await browser.post("/api/web-chat/messages", headers=a, json={
+                "message":"Synthetic order conversation", "request_id":"before-web-order-0001"})).status == 200
+            calls.clear()
+            payload = {"name":"Олена","phone":"05012","source_form":"cart",
+                "request_id":"b7"*16,"cart":[{"id":"qa-sku","quantity":2}],
+                "delivery":{"type":"branch","city":"Тестове місто","place":""}}
+            assert (await browser.post("/api/lead", headers=origin, json=payload)).status == 400
+            assert (await browser.post("/api/lead", headers={**a, "Authorization": "Bearer " + "x"*43},
+                                       json=payload)).status == 422
+            response = await browser.post("/api/lead", headers=a, json=payload)
+            order_result = await response.json()
+            assert response.status == 200 and order_result["web_chat_linked"], order_result
+            assert "telegram_link" not in order_result
+            replay = await (await browser.post("/api/lead", headers=a, json=payload)).json()
+            assert replay == order_result
+            assert (await browser.post("/api/lead", headers=b, json={**payload,"request_id":"c8"*16,
+                "phone":"0501234567"})).status == 200  # independent thread may create its own order.
+            assert (await (await browser.get("/api/web-chat/inbox", headers=b)).json())["messages"][0]["role"] == "system"
+            calls.clear()
+            async def ask(headers):
+                return (await (await browser.get("/api/web-chat/inbox",headers=headers)).json())["delivery_question"]
+            async def answer(field,value,headers=a):
+                return (await browser.post("/api/web-chat/delivery",headers=headers,
+                    json={"field":field,"answer":value})).status
+            assert (await ask(a))["field"] == "name"
+            assert (await ask(b))["field"] == "name"
+            assert await answer("phone","0501234567") == 409
+            assert await answer("name","Олена") == 422
+            results=await asyncio.gather(answer("name","Олена Тестова"),answer("name","Інша Особа"))
+            assert sorted(results)==[200,409]
+            assert (await ask(a))["field"] == "phone"
+            assert await answer("phone","05012") == 422
+            assert await answer("phone","0501234567") == 200
+            assert (await ask(a))["field"] == "branch"  # city was supplied already.
+            assert await answer("branch","20706") == 422
+            assert await answer("branch","12") == 200
+            assert await ask(a) is None and (await ask(b))["field"] == "name"
+            history = await (await browser.get("/api/web-chat/inbox",headers=a)).json()
+            assert "Synthetic order conversation" in str(history) and "0501234567" not in str(history)
+            assert "Дані доставки збережено" in history["messages"][-1]["text"]
+            assert not any(isinstance(c, SendMessage) for c in calls), sent()
+            assert len([c for c in calls if isinstance(c, EditMessageText)]) == 3
+            assert not emails.called and not folders.called
+            async with SessionLocal() as db:
+                saved = await db.scalar(select(WebOrder).where(WebOrder.order_number==order_result["order_number"]))
+                assert saved.customer["name"] in {"Олена Тестова","Інша Особа"} and saved.customer["phone"] == "+380501234567"
+                assert saved.delivery["city"] == "Тестове місто" and saved.delivery["place"] == "Відділення №12"
+                assert saved.status == "new" and saved.items[0]["quantity"] == 2 and float(saved.subtotal) == 200
+                inquiries = (await db.scalars(select(Inquiry).where(Inquiry.web_order_id==saved.id))).all()
+                assert len(inquiries)==1 and inquiries[0].source=="web_chat"
+                event_rows = (await db.scalars(select(InquiryEvent).where(InquiryEvent.inquiry_id==inquiries[0].id,
+                    InquiryEvent.kind=="delivery_detail_updated").order_by(InquiryEvent.id))).all()
+                assert [e.text for e in event_rows] == ["name","phone","branch"]
+
     await engine.dispose()
     print("PIPELINE_DISPATCH_SCENARIO_OK")
 

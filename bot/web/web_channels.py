@@ -1,5 +1,6 @@
 """Site handoff API. The anonymous conversation bearer is not a contact identifier."""
 import logging
+import re
 from html import escape
 from time import monotonic
 
@@ -8,8 +9,8 @@ from sqlalchemy import select
 
 from bot.config import get_settings
 from bot.db.base import SessionLocal
-from bot.db.models import Inquiry, InquiryEvent
-from bot.pipeline import notify, service, web_channels as channels
+from bot.db.models import Inquiry, InquiryEvent, WebOrder
+from bot.pipeline import notify, order_details, service, web_channels as channels
 from bot.pipeline.statuses import TERMINAL
 
 log = logging.getLogger(__name__)
@@ -62,7 +63,8 @@ async def card(request, session, inquiry, title):
         return
     try:
         await session.refresh(inquiry, with_for_update=True)
-        await notify.refresh_order_cards(bot, session, inquiry, None, header=title, create_if_missing=True)
+        order = await session.get(WebOrder, inquiry.web_order_id) if inquiry.web_order_id else None
+        await notify.refresh_order_cards(bot, session, inquiry, order, header=title, create_if_missing=True)
         await session.commit()
     except Exception as exc:
         log.warning("web_channel_card_failed (%s)", type(exc).__name__)
@@ -91,13 +93,17 @@ async def inbox(request):
         events = []
         if q:
             rows = await session.scalars(select(InquiryEvent).where(InquiryEvent.inquiry_id == q.id,
-                InquiryEvent.kind.in_(("web_client", "web_owner")), InquiryEvent.id > int(marker))
+                InquiryEvent.kind.in_(("web_client", "web_owner", "web_checkout")), InquiryEvent.id > int(marker))
                 .order_by(InquiryEvent.id).limit(60))
-            events = [{"id": str(e.id), "role": "manager" if e.kind == "web_owner" else "user", "text": e.text} for e in rows]
+            roles = {"web_owner": "manager", "web_client": "user", "web_checkout": "system"}
+            events = [{"id": str(e.id), "role": roles[e.kind], "text": e.text} for e in rows]
+        order = await session.get(WebOrder, q.web_order_id) if q and q.web_order_id else None
+        field = channels.delivery_field(q, order)
         closed = bool(q and q.status in TERMINAL)
         return result(request, handed_off=bool(q), closed=closed, telegram_linked=bool(q and q.client_chat_id),
                       whatsapp_opted_in=bool(q and channels.whatsapp_recipient(t)),
-                      whatsapp_url=channels.company_url(t.whatsapp_reference) if q and not closed else None, messages=events)
+                      whatsapp_url=channels.company_url(t.whatsapp_reference) if q and not closed else None, messages=events,
+                      delivery_question={"field": field, "label": order_details.QUESTIONS[field]} if field else None)
 
 
 async def send(request):
@@ -133,6 +139,41 @@ async def send(request):
         await session.commit()
         await card(request, session, q, "💬 <b>Повідомлення з вебчату</b>\n" + escape(text[:420]))
         return result(request)
+
+
+async def delivery_answer(request):
+    if (blocked := gate(request)) is not None:
+        return blocked
+    data = await payload(request)
+    field, answer = data.get("field"), data.get("answer")
+    if not isinstance(field, str) or field not in order_details.QUESTIONS or not isinstance(answer, str):
+        return result(request, 400, error="invalid_field")
+    if not 0 < len(answer.strip()) <= 200 or (field in {"branch", "locker"} and not re.fullmatch(r"[0-9]+", answer.strip())):
+        return result(request, 422, error="invalid_answer")
+    async with SessionLocal() as session:
+        t = await channels.auth(session, secret(request), lock=True)
+        if not t:
+            return result(request, 401, error="invalid_thread")
+        q = await session.get(Inquiry, t.inquiry_id, with_for_update=True) if t.inquiry_id else None
+        order = await session.get(WebOrder, q.web_order_id, with_for_update=True) if q and q.web_order_id else None
+        if channels.delivery_field(q, order) != field:
+            return result(request, 409, error="question_changed")
+        customer, delivery = dict(order.customer or {}), dict(order.delivery or {})
+        if not order_details.apply_answer(customer, delivery, field, answer):
+            return result(request, 422, error="invalid_answer")
+        order.customer, order.delivery = customer, delivery
+        if field == "name":
+            q.client_name = customer["name"]
+        elif field == "phone":
+            q.phone = customer["phone"]
+        await service.add_event(session, q.id, "delivery_detail_updated", "client", field)
+        next_field = channels.delivery_field(q, order)
+        if not next_field:
+            await service.add_event(session, q.id, "web_checkout", "system",
+                "Дані доставки збережено. Замовлення ще перевіряє менеджер.")
+        await session.commit()
+        await card(request, session, q, "📦 Дані доставки оновлено у вебчаті")
+        return result(request, complete=not next_field)
 
 
 async def contact(request):
@@ -182,5 +223,6 @@ def register(app):
     app.router.add_post("/api/web-chat/start", open_thread)
     app.router.add_get("/api/web-chat/inbox", inbox)
     app.router.add_post("/api/web-chat/messages", send)
+    app.router.add_post("/api/web-chat/delivery", delivery_answer)
     app.router.add_post("/api/web-chat/whatsapp", contact)
     app.router.add_post("/api/web-chat/telegram", telegram)
