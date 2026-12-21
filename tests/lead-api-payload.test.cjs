@@ -27,3 +27,12 @@ test('cart keeps items, delivery and signed consultation context',async()=>{
  assert.equal(p.source_form,'cart');assert.equal(p.cart[0].id,'x');
  assert.equal(p.delivery.type,'pickup');assert.equal(p.consultation.init_data,'test-only');
 });
+
+test('conversion receipt requires a successful order number or numeric saved lead ID',()=>{
+ const {root}=setup(),receipt=root.AltcamLead.leadReceipt;
+ assert.equal(receipt({ok:true,id:11}),'lead:11');
+ assert.equal(receipt({ok:true,lead_id:'42'}),'lead:42');
+ assert.equal(receipt({ok:true,order_number:'WEB-20261221-ABC123'}),'order:WEB-20261221-ABC123');
+ for(const val of [{ok:false,id:11},{ok:true},{ok:true,id:'email@example.test'},{ok:true,order_number:'example'}])
+  assert.equal(receipt(val),'');
+});
