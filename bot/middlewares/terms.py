@@ -38,6 +38,11 @@ def pipeline_bypass(event: TelegramObject, current_state: str | None, user_id: i
     if current_state and current_state.startswith("OwnerPipelineSG"):
         return True
     if isinstance(event, CallbackQuery):
+        if event.data and event.data.startswith("vd:"):
+            return bool(isinstance(event.message, Message) and settings.voice_qa_only and settings.voice_qa_chat_id
+                        and settings.voice_qa_cf_account and settings.voice_qa_cf_token
+                        and event.message.chat.type == "private"
+                        and event.message.chat.id == settings.voice_qa_chat_id == user_id)
         return bool(event.data and event.data.startswith(PIPELINE_CALLBACK_PREFIXES))
     gate_states = {CaptchaState.waiting_for_captcha.state, TermsState.waiting_for_accept.state, None}
     if isinstance(event, Message) and event.chat.type == "private" and current_state in gate_states:

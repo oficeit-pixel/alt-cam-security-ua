@@ -18,7 +18,7 @@ from bot.config import get_settings
 from bot.db.base import SessionLocal
 from bot.db.models import Inquiry, InquiryEvent, SiteLead, WebOrder
 from bot.handlers.admin import is_admin
-from bot.pipeline import links, notify, order_details, service, texts, web_channels
+from bot.pipeline import links, notify, order_details, service, texts, voice_draft, web_channels
 from bot.pipeline.statuses import can_transition
 from bot.states.states import CaptchaState, TermsState
 
@@ -57,7 +57,7 @@ def _message_summary(message: Message) -> str:
 
 
 async def _copy_to_owner(message: Message, session, inquiry: Inquiry, header: str | None, force_card: bool = False,
-                         *, attach_to_card: bool = False) -> int:
+                         *, attach_to_card: bool = False, copied_refs: list[tuple[int, int]] | None = None) -> int:
     delivered = 0
     for owner in notify.escalation_targets(1):
         extra = {}
@@ -80,6 +80,8 @@ async def _copy_to_owner(message: Message, session, inquiry: Inquiry, header: st
             copied = await message.bot.copy_message(owner, message.chat.id, message.message_id, **extra)
             await service.add_event(session, inquiry.id, "owner_copy", "system", None, owner_chat_id=owner,
                                     owner_message_id=copied.message_id)
+            if copied_refs is not None:
+                copied_refs.append((owner, copied.message_id))
             delivered += 1
         except Exception as exc:
             logger.warning("owner_copy_failed inquiry=%s (%s)", inquiry.id, type(exc).__name__)
@@ -115,14 +117,21 @@ async def _capture_voice_for_manager(message: Message) -> Inquiry:
         await service.add_event(session, inquiry.id, "voice_intake", "client", receipt)
         inquiry_id = inquiry.id
         await session.commit()
+    copied_refs: list[tuple[int, int]] = []
     async with SessionLocal() as session:
         # Distinct notes can arrive at once. Only one may create a missing manager card.
         inquiry = await session.get(Inquiry, inquiry_id, with_for_update=True)
         sent = await _copy_to_owner(message, session, inquiry, "🎙️ <b>Голосове для менеджера</b>",
-                                   attach_to_card=True)
+                                   attach_to_card=True, copied_refs=copied_refs)
         if not sent:
             await service.add_event(session, inquiry.id, "voice_delivery_failed", "system")
         await session.commit()
+    if copied_refs and voice_draft.enabled(message) and voice_draft.eligible(message):
+        try:
+            if await voice_draft.offer(message, inquiry, copied_refs[0]):
+                return inquiry
+        except Exception as exc:
+            logger.warning("voice_qa_offer_failed (%s)", type(exc).__name__)
     if sent:
         answer = f"Голосове отримано й передано менеджеру в запиті №{inquiry_id}. Автоматично його не розшифровуємо."
     else:

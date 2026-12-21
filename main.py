@@ -11,6 +11,7 @@ from bot.db.base import init_db_with_retry, engine
 from bot.handlers import (admin, auction, client_quiz, group_guide, installer, pipeline_business, pipeline_client,
                           pipeline_owner, service, start)
 from bot.pipeline import contacts as pipeline_contacts
+from bot.pipeline import voice_draft
 from bot.middlewares import captcha
 from bot.middlewares.terms import TermsMiddleware
 from bot.utils.cleanup import setup_cleanup_scheduler
@@ -92,6 +93,7 @@ def build_dispatcher() -> Dispatcher:
     dp.include_router(installer.router)
     dp.include_router(auction.router)
     dp.include_router(admin.router)
+    dp.include_router(voice_draft.router)
     dp.include_router(pipeline_client.router)  # catch-all capture must stay last
 
     return dp

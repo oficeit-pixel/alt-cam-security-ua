@@ -14,29 +14,36 @@ from aiohttp.test_utils import TestClient, TestServer
 from aiogram import Bot, Dispatcher  # noqa: E402
 from aiogram.client.session.base import BaseSession  # noqa: E402
 from aiogram.fsm.storage.memory import MemoryStorage  # noqa: E402
-from aiogram.methods import AnswerCallbackQuery, CopyMessage, EditMessageText, GetFile, SendDocument, SendMessage  # noqa: E402
+from aiogram.methods import AnswerCallbackQuery, CopyMessage, EditMessageText, GetFile, GetMe, SendDocument, SendMessage  # noqa: E402
 from aiogram.types import Audio, CallbackQuery, Chat, Document, File, Message, MessageId, PhotoSize, Update, User, Voice  # noqa: E402
 from sqlalchemy import select  # noqa: E402
 
 from bot.config import get_settings
+from pydantic import SecretStr
 from bot.ai.consultant import Consultant
 from bot.web import ai_chat, site_leads
 from bot.db.base import SessionLocal, create_db_schema, engine  # noqa: E402
 from bot.db.models import Inquiry, InquiryEvent, WebOrder
 from bot.handlers import admin, auction, client_quiz, group_guide, installer, pipeline_client, pipeline_owner, service, start  # noqa: E402
+from bot.pipeline import voice_draft
 from bot.middlewares import captcha  # noqa: E402
 from bot.middlewares.terms import TermsMiddleware  # noqa: E402
 
 calls = []
 message_ids = count(100)
+send_results = {}
 
 
 class FakeSession(BaseSession):
     async def make_request(self, bot, method, timeout=None):
         calls.append(method)
         if isinstance(method, SendMessage):
-            return Message(message_id=next(message_ids), date=datetime.now(timezone.utc),
-                           chat=Chat(id=method.chat_id, type="private"), text=method.text)
+            result = Message(message_id=next(message_ids), date=datetime.now(timezone.utc),
+                             chat=Chat(id=method.chat_id, type="private"), text=method.text)
+            send_results[id(method)] = result
+            return result
+        if isinstance(method, GetMe):
+            return User(id=bot.id, is_bot=True, first_name="Closed QA", username="altcam_qa_oficeitbot")
         if isinstance(method, GetFile):
             return File(file_id=method.file_id, file_unique_id=method.file_id, file_path="synthetic/" + method.file_id)
         if isinstance(method, SendDocument) and method.document == "ambiguous.pdf":
@@ -67,7 +74,7 @@ async def main():
     dp.message.middleware(TermsMiddleware())
     dp.callback_query.middleware(TermsMiddleware())
     for router in (captcha.router, group_guide.router, pipeline_owner.router, pipeline_client.deeplink_router, start.router,
-                   client_quiz.router, service.router, installer.router, auction.router, admin.router, pipeline_client.router):
+                   client_quiz.router, service.router, installer.router, auction.router, admin.router, voice_draft.router, pipeline_client.router):
         dp.include_router(router)
     client, chat = User(id=555, is_bot=False, first_name="Клієнт"), Chat(id=555, type="private")
     owner, owner_chat = User(id=111, is_bot=False, first_name="Owner"), Chat(id=111, type="private")
@@ -487,6 +494,105 @@ async def main():
     assert len([c for c in calls if isinstance(c, CopyMessage)]) == 1
     assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 4401
                 and "не вдалося підтвердити" in c.text]) == 1
+
+    # A dedicated QA switch is required, even if API settings were populated accidentally.
+    with patch.object(get_settings(), "voice_qa_chat_id", 4401), \
+         patch.object(get_settings(), "voice_qa_cf_account", "a"*32), \
+         patch.object(get_settings(), "voice_qa_cf_token", SecretStr("test-not-a-key")):
+        assert not voice_draft.enabled(incoming.message)
+
+    # Editable transcript: explicit per-message opt-in; no AI, order writes or duplicate output.
+    calls.clear()
+    settings = get_settings()
+    qa_user = await bot.me()
+    qa_voice = Voice(file_id="synthetic-review-file", file_unique_id="synthetic-review", duration=6, file_size=6000)
+    qa_input = message(1300, user=voice_user, where=voice_chat, voice=qa_voice)
+
+    def latest_to(chat_id):
+        method = next(c for c in reversed(calls) if isinstance(c, SendMessage) and c.chat_id == chat_id)
+        return method, send_results[id(method)].model_copy(update={"from_user": qa_user})
+
+    async def voice_press(i, data, target, who=voice_user):
+        return await dp.feed_update(bot, Update(update_id=i, callback_query=CallbackQuery(
+            id=str(i), from_user=who, chat_instance="voice-test", data=data, message=target,
+        )))
+
+    def payload(method, action):
+        return next(btn.callback_data for line in method.reply_markup.inline_keyboard for btn in line
+                    if btn.callback_data.endswith(":" + action))
+
+    with patch.object(settings, "voice_qa_only", True), patch.object(settings, "voice_qa_chat_id", 4401), patch.object(settings, "voice_qa_cf_account", "a"*32), \
+            patch.object(settings, "voice_qa_cf_token", SecretStr("test-not-a-key")), \
+            patch("bot.pipeline.voice_cloudflare.transcribe", new_callable=AsyncMock) as asr, \
+            patch("bot.ai.runtime.respond", new_callable=AsyncMock) as ai:
+        asr.return_value = "Артикул 4769, дві штуки."
+        await dp.feed_update(bot, qa_input)
+        await dp.feed_update(bot, qa_input)
+        asr.assert_not_awaited()
+        consent, consent_msg = latest_to(4401)
+        assert "передано Cloudflare" in consent.text and consent.reply_parameters.message_id == 1300
+        consent_msg = consent_msg.model_copy(update={"reply_to_message": qa_input.message})
+        accept = payload(consent, "start")
+        assert len([c for c in calls if isinstance(c, CopyMessage)]) == 1
+        await voice_press(1301, accept, consent_msg, who=client)
+        asr.assert_not_awaited()
+        await asyncio.gather(voice_press(1302, accept, consent_msg), voice_press(1303, accept, consent_msg))
+        asr.assert_awaited_once()
+        draft, draft_msg = latest_to(4401)
+        assert "4769" in draft.text and "Чернетка" in draft.text
+        assert not any(isinstance(c, SendMessage) and c.chat_id == 111 for c in calls)
+        await voice_press(1304, payload(draft, "edit"), draft_msg)
+        _, edit_msg = latest_to(4401)
+        assert edit_msg.text.startswith(voice_draft.MARKER)
+        await voice_press(1305, payload(draft, "confirm"), draft_msg)  # disallow old revision while editing
+        edit = message(1306, user=voice_user, where=voice_chat, reply_to_message=edit_msg,
+                       text="Артикул 40769, дві штуки. <не HTML>")
+        await dp.feed_update(bot, edit)
+        corrected, corrected_msg = latest_to(4401)
+        assert "40769" in corrected.text and corrected.parse_mode is None
+        await dp.feed_update(bot, edit)
+        await voice_press(1307, payload(draft, "confirm"), draft_msg)  # stale revision after editing
+        confirm = payload(corrected, "confirm")
+        await asyncio.gather(voice_press(1308, confirm, corrected_msg), voice_press(1309, confirm, corrected_msg))
+        await voice_press(1310, confirm, corrected_msg)
+        result, _ = latest_to(111)
+        assert "Артикул 40769, дві штуки." in result.text and result.parse_mode is None
+        async with SessionLocal() as s:
+            original_id = await s.scalar(select(InquiryEvent.owner_message_id).where(
+                InquiryEvent.inquiry_id == vid, InquiryEvent.kind == "owner_copy",
+            ).order_by(InquiryEvent.id.desc()).limit(1))
+            assert result.reply_parameters.message_id == original_id
+            assert len((await s.scalars(select(InquiryEvent.id).where(
+                InquiryEvent.inquiry_id == vid, InquiryEvent.kind == "voice_confirmed",
+            ))).all()) == 1
+            order = await s.get(WebOrder, oid)
+            assert order.customer == sealed_customer and order.delivery == sealed_delivery
+            assert order.items[0]["quantity"] == 1
+        assert len([c for c in calls if isinstance(c, SendMessage) and c.chat_id == 111]) == 1
+        ai.assert_not_awaited()
+
+        # An unrecognizable clip does not create a draft. A different account gets original-only intake.
+        asr.return_value = ""
+        silent = message(1311, user=voice_user, where=voice_chat, voice=qa_voice)
+        await dp.feed_update(bot, silent)
+        consent, consent_msg = latest_to(4401)
+        consent_msg = consent_msg.model_copy(update={"reply_to_message": silent.message})
+        await voice_press(1312, payload(consent, "start"), consent_msg)
+        fallback, _ = latest_to(4401)
+        assert "Не вдалося надійно" in fallback.text and not fallback.reply_markup
+        await dp.feed_update(bot, message(1313, user=first_user, where=first_chat, voice=qa_voice))
+        fallback, _ = latest_to(4402)
+        assert "не розшифровуємо" in fallback.text
+        assert asr.await_count == 2
+        with patch.object(voice_draft, "QA_SECONDS_PER_UTC_DAY", 12):
+            over = message(1314, user=voice_user, where=voice_chat, voice=qa_voice)
+            await dp.feed_update(bot, over)
+            consent, consent_msg = latest_to(4401)
+            consent_msg = consent_msg.model_copy(update={"reply_to_message": over.message})
+            await voice_press(1315, payload(consent, "start"), consent_msg)
+            assert asr.await_count == 2
+            assert any(isinstance(c, AnswerCallbackQuery) and c.text and "Ліміт" in c.text for c in calls)
+        ai.assert_not_awaited()
 
     from bot.web.web_channels import register as register_web_channels
     from bot.pipeline import web_channels

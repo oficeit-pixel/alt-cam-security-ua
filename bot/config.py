@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Any, List
 
-from pydantic import AliasChoices, Field, field_validator
+from pydantic import SecretStr, AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -76,6 +76,11 @@ class Settings(BaseSettings):
     nova_poshta_api_key: str | None = Field(None, alias="NOVA_POSHTA_API_KEY")
     # Order pipeline (anti-loss): see docs/ORDER_PIPELINE.md
     pipeline_enabled: bool = Field(True, alias="PIPELINE_ENABLED")
+    voice_qa_only: bool = Field(False, alias="ALT_CAM_QA_ONLY")
+    voice_qa_simulated: bool = Field(False, alias="VOICE_QA_SIMULATED")
+    voice_qa_chat_id: int | None = Field(None, alias="VOICE_QA_CHAT_ID")
+    voice_qa_cf_account: str | None = Field(None, alias="VOICE_QA_CF_ACCOUNT")
+    voice_qa_cf_token: SecretStr | None = Field(None, alias="VOICE_QA_CF_TOKEN")
     pipeline_scheduler_enabled: bool | None = Field(None, alias="PIPELINE_SCHEDULER_ENABLED")
     second_contact_chat_id: int | None = Field(None, alias="SECOND_CONTACT_CHAT_ID")
     reminder_minutes: str = Field("5,15,60", alias="REMINDER_MINUTES")
