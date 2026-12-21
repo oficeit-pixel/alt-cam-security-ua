@@ -262,8 +262,8 @@
         if (!lead) { bubble('assistant', 'Форма тимчасово недоступна. Напишіть нам у Telegram @AltCamSecurityUaBot.'); return; }
         const payload = lead.buildLeadPayload('ai_chat', {name: box.elements.namedItem('name').value, phone: box.elements.namedItem('phone').value,
           message: 'Запит із чату на сайті\n' + transcript});
-        await lead.submit(box, box.querySelector('button'), payload.message, () => lead.post('/site-lead', payload));
-        track('ai_chat_lead');
+        const result = await lead.submit(box, box.querySelector('button'), payload.message, () => lead.post('/site-lead', payload));
+        if (result) track('ai_chat_lead',{lead_receipt:lead.leadReceipt?.(result)});
       });
       log.append(box); log.scrollTop = log.scrollHeight;
     }

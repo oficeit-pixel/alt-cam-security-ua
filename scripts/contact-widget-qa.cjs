@@ -2,13 +2,13 @@
 const {chromium}=require('playwright'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{gzipSync}=require('node:zlib');
 (async()=>{
  const bytes=gzipSync(await fs.readFile('contact-widget.js')).length;assert(bytes<10240);
- const browser=await chromium.launch({headless:true,channel:process.env.PW_CHANNEL||(process.platform==='win32'?'msedge':undefined)}),errors=[];
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}:{channel:process.env.PW_CHANNEL||(process.platform==='win32'?'msedge':undefined)})}),errors=[];
  try{for(const width of [320,390,768,1366])for(const consent of ['no','yes',null]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});let fail=false,requests=[];
   await context.addInitScript(value=>{if(value!==null)localStorage.setItem('altcam-analytics-consent',value);},consent);
   await context.route('**/*',async route=>{
    const u=new URL(route.request().url());
-   if(u.pathname==='/api/lead'){requests.push(route.request().postDataJSON());return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fail?{ok:false}:{ok:true,lead_id:'test',telegram_url:'https://t.me/AltCamSecurityUaBot'})});}
+   if(u.pathname==='/api/lead'){requests.push(route.request().postDataJSON());return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fail?{ok:false}:{ok:true,lead_id:21001,telegram_url:'https://t.me/AltCamSecurityUaBot'})});}
    if(u.origin!=='http://widget.test')return route.fulfill({status:200,body:'',contentType:u.pathname.endsWith('.css')?'text/css':'application/json'});
    let name=u.pathname==='/'?'/index.html':u.pathname;if(name.endsWith('/'))name+='index.html';
    const file=path.resolve('_site','.'+name);if(!file.startsWith(path.resolve('_site')+path.sep))return route.abort();
@@ -37,13 +37,17 @@ const {chromium}=require('playwright'),fs=require('node:fs/promises'),path=requi
   assert.equal(requests.length,1);assert.equal(requests[0].source_form,'chat_widget');assert.equal(requests[0].utm_source,'widget_test');assert.equal(requests[0].object.topic,'Резервне живлення');assert.equal(requests[0].phone,'+380630000000');
   const events=await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x[0]==='event').map(x=>x[1]));
   assert.equal(events.includes('widget_open'),consent==='yes');assert.equal(events.includes('widget_submit'),consent==='yes');
+  assert.equal(events.filter(x=>x==='generate_lead').length,consent==='yes'?1:0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert(!['hidden','clip'].includes(await page.evaluate(()=>getComputedStyle(document.body).overflowY)));
   if(consent==='yes'){await fs.mkdir('outputs/contact-widget-qa',{recursive:true});await page.locator('.cw-panel').screenshot({path:`outputs/contact-widget-qa/widget-${width}.png`});}
   await page.keyboard.press('Escape');assert(await page.locator('.cw-launch').isVisible());assert(!(await page.locator('.cw-panel').isVisible()));
   await page.reload({waitUntil:'networkidle'});fail=true;await page.locator('.cw-launch').click();await page.locator('#cw-name').fill('Тест');await page.locator('#cw-phone').fill('0630000000');await page.locator('#cw-object').fill('Тест помилки');await page.locator('.cw-submit').click();
   await page.waitForFunction(()=>!document.querySelector('form#contact-widget-form').dataset.leadBusy);assert(await page.locator('#contact-widget-form a[href*="t.me"]').count()>0);
-  const failed=await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x[0]==='event'&&x[1]==='widget_submit').length);assert.equal(failed,0);
+  const failed=await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x[0]==='event'&&['widget_submit','generate_lead'].includes(x[1])).length);assert.equal(failed,0);
+  fail=false;await page.locator('.cw-submit').click();
+  await page.waitForFunction(()=>document.querySelector('.cw-submit').disabled&&document.querySelector('.cw-submit').textContent==='Заявку надіслано');
+  assert.equal(await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x[0]==='event'&&x[1]==='generate_lead').length),0,'Replay of the same saved lead after reload is not counted');
   await page.goto('http://widget.test/dlia-domu/',{waitUntil:'networkidle'});assert.equal(await page.locator('.cw-launch').count(),1);
   await context.close();
  }assert.deepEqual(errors,[]);console.log(`Widget QA passed at 390/768/1366, consent yes/no, success/fallback, focus/Escape, secondary page; gzip ${bytes} bytes.`);}finally{await browser.close();}

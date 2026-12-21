@@ -33,14 +33,31 @@
     const script=document.createElement('script');script.async=true;
     script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
   }
-  const names = {product_details:'view_item',add_to_cart:'add_to_cart',submit_lead:'generate_lead',submit_quiz:'generate_lead',submit_calculator:'generate_lead',checkout_completed:'generate_lead',consultation_sent:'generate_lead',lead_fallback_shown:'lead_fallback_shown',click_phone:'contact_click',click_telegram:'contact_click',click_whatsapp:'contact_click',click_viber:'contact_click',price_request_started:'price_request'};
+  const names = {product_details:'view_item',add_to_cart:'add_to_cart',submit_lead:'generate_lead',submit_quiz:'generate_lead',submit_calculator:'generate_lead',checkout_completed:'generate_lead',consultation_sent:'generate_lead',widget_submit:'generate_lead',ai_chat_lead:'generate_lead',lead_fallback_shown:'lead_fallback_shown',click_phone:'contact_click',click_telegram:'contact_click',click_whatsapp:'contact_click',click_viber:'contact_click',price_request_started:'price_request'};
   const lastClick = new Map();
+  const receiptKey='altcam-conversion-receipts-v1', receiptShape=/^(?:lead:[1-9]\d{0,17}|order:WEB-\d{8}-[A-F0-9]{6})$/;
+  const acceptedReceipts=new Set();
+  function firstReceipt(value) {
+    if (typeof value !== 'string' || !receiptShape.test(value)) return false;
+    try {
+      const stored=JSON.parse(sessionStorage.getItem(receiptKey)||'[]');
+      if (Array.isArray(stored)) for (const item of stored.slice(-200)) {
+        if (typeof item==='string' && receiptShape.test(item)) acceptedReceipts.add(item);
+      }
+    } catch {}
+    if (acceptedReceipts.has(value)) return false;
+    acceptedReceipts.add(value);
+    while(acceptedReceipts.size>200) acceptedReceipts.delete(acceptedReceipts.values().next().value);
+    try { sessionStorage.setItem(receiptKey,JSON.stringify([...acceptedReceipts])); } catch {}
+    return true;
+  }
   window.altcamAnalytics = (event, data={}) => {
     if (!enabled || read() !== 'yes') return;
-    const aliases={submit_lead:'form_submit',submit_quiz:'quiz_complete',submit_calculator:'calc_confirm',checkout_completed:'cart_submit',add_to_cart:'cart_add',consultation_sent:'form_submit'};
+    const aliases={submit_lead:'form_submit',submit_quiz:'quiz_complete',submit_calculator:'calc_confirm',checkout_completed:'cart_submit',add_to_cart:'cart_add',consultation_sent:'form_submit',ai_chat_lead:'form_submit'};
     const direct=new Set(['click_phone','click_telegram','click_whatsapp','quiz_start','quiz_complete','calc_confirm','form_submit','cart_add','cart_submit','widget_open','widget_submit']);
     const canonical=aliases[event]||event;
     if(!names[event]&&!direct.has(canonical))return;
+    if(names[event]==='generate_lead' && !firstReceipt(data.lead_receipt)) return;
     // A link can have both a local handler and the delegated click listener.
     if(canonical.startsWith('click_')){
       const now=Date.now();
@@ -49,7 +66,7 @@
     }
     const params={page_location:location.origin+location.pathname};
     if (event.startsWith('click_')) params.method=event.slice(6);
-    if (names[event]==='generate_lead') params.lead_type=({submit_lead:'contact',submit_quiz:'quiz',submit_calculator:'calculator',checkout_completed:'order',consultation_sent:'consultation'})[event];
+    if (names[event]==='generate_lead') params.lead_type=({submit_lead:'contact',submit_quiz:'quiz',submit_calculator:'calculator',checkout_completed:'order',consultation_sent:'consultation',widget_submit:'widget',ai_chat_lead:'consultation'})[event];
     if (/^(?:yugtorg|viatec)-[\w-]+$/.test(String(data.id||''))) params.items=[{item_id:String(data.id)}];
     const legacy=direct.has(canonical)?canonical:names[event];
     window.gtag('event',legacy,params);

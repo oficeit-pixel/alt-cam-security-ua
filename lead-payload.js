@@ -149,6 +149,14 @@
       ...attribution(),page_url:payload.source||((root.location?.origin||'')+(root.location?.pathname||'')),
       website,delivery:payload.delivery,needs_installation:payload.needs_installation,installation:payload.installation,consultation:payload.consultation};
   }
+  function leadReceipt(result) {
+    if (result?.ok !== true) return '';
+    if (typeof result.order_number === 'string' && /^WEB-\d{8}-[A-F0-9]{6}$/.test(result.order_number)) {
+      return 'order:' + result.order_number;
+    }
+    const value = result.id ?? result.lead_id;
+    return /^(?:[1-9]\d{0,17})$/.test(String(value ?? '')) ? 'lead:' + value : '';
+  }
   function telegramContinueLink(result) {
     const url = result && typeof result.telegram_link === 'string' ? result.telegram_link : '';
     // Accept only our client bot; preserve the signed order/lead start payload.
@@ -272,6 +280,6 @@
   }
   if(root.document?.readyState==='loading')root.document.addEventListener('DOMContentLoaded',protectForms);
   else protectForms();
-  root.AltcamLead = {normalizePhone, buildLeadPayload, post, showResult, submit, warmup, checkoutThread, rememberCheckoutThread, telegramContinueLink, apiPayload, attribution};
+  root.AltcamLead = {normalizePhone, buildLeadPayload, post, showResult, submit, warmup, checkoutThread, rememberCheckoutThread, telegramContinueLink, leadReceipt, apiPayload, attribution};
   if (typeof module !== 'undefined' && module.exports) module.exports = root.AltcamLead;
 })(typeof window !== 'undefined' ? window : globalThis);

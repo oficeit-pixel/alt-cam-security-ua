@@ -398,7 +398,7 @@ leadForm.addEventListener("submit", async (event) => {
     comment: data.get("comment") || "",
     diagnostics
   }));
-  if (sentToTelegram) trackEvent("submit_lead", { form: "contact_form", channel: selectedChannel });
+  if (sentToTelegram) trackEvent("submit_lead", { form: "contact_form", channel: selectedChannel, lead_receipt: window.AltcamLead.leadReceipt?.(sentToTelegram) });
 });
 
 document.querySelectorAll(".js-phone").forEach((phoneLink) => {
@@ -533,7 +533,7 @@ quoteForm?.addEventListener("submit", async (event) => {
     nextStep: "Після підтвердження дати перевірити фото, сформувати картку монтажника, надіслати клієнту email із розрахунком і сумою завдатку на обладнання."
   }));
   if (sentToTelegram) {
-    trackEvent("submit_calculator", { type: activeQuoteState.quote.type, total: activeQuoteState.quote.total });
+    trackEvent("submit_calculator", { type: activeQuoteState.quote.type, total: activeQuoteState.quote.total, lead_receipt: window.AltcamLead.leadReceipt?.(sentToTelegram) });
   }
 });
 
@@ -1088,7 +1088,7 @@ quizNext.addEventListener("click", async () => {
     technicalNote: data.get("quizTech") || "",
     photoReady: data.get("quizPhotoReady") === "on"
   }));
-  if (sent) trackEvent("submit_quiz", { form: "quiz", channel: "telegram" });
+  if (sent) trackEvent("submit_quiz", { form: "quiz", channel: "telegram", lead_receipt: window.AltcamLead.leadReceipt?.(sent) });
 });
 
 quizBack.addEventListener("click", () => {

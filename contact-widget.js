@@ -67,7 +67,7 @@
   link('WhatsApp',c.whatsapp ? (/^https:/.test(c.whatsapp)?c.whatsapp:'https://wa.me/'+c.whatsapp.replace(/\D/g,'')) : '',links);
   link('Менеджер у Telegram','https://t.me/AltCamSupportUA',links); link('Viber',c.viber,links);
   link('Зателефонувати',c.phone ? 'tel:'+c.phone : '',root.querySelector('.cw-quick'));
-  const track=name=>{if(window.altcamAnalyticsAllowed?.())window.altcamAnalytics?.(name);};
+  const track=(name,data)=>{if(window.altcamAnalyticsAllowed?.())window.altcamAnalytics?.(name,data);};
   function close(){panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');document.body.classList.remove('cw-open');launch.focus({preventScroll:true});}
   launch.onclick=()=>{
     if(!panel.hidden){close();return;}panel.hidden=false;panel.scrollTop=0;launch.setAttribute('aria-expanded','true');document.body.classList.add('cw-open');launch.hidden=mobile.matches;
@@ -79,7 +79,7 @@
     if(window.AltcamWebChatReady)return window.AltcamWebChatReady;
     if(!webChatLoader)webChatLoader=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/ai-chat.js?v=web-order-details-1';
+      script.src='/ai-chat.js?v=web-order-details-2';
       script.onload=()=>resolve(window.AltcamWebChatReady);
       script.onerror=()=>{script.remove();webChatLoader=null;reject(new Error('chat unavailable'));};
       document.head.append(script);
@@ -128,6 +128,6 @@
     const message=[topic,form.elements.object.value].filter(Boolean).join('\n');
     const payload=lead.buildLeadPayload('chat_widget',{name:form.elements.name.value,phone:form.elements.phone.value,message,details:{object:form.elements.object.value,topic}},location);
     const result=await lead.submit(form,button,message,()=>lead.post('/site-lead',payload));
-    if(result){form.dataset.sent='true';track('widget_submit');button.disabled=true;button.textContent='Заявку надіслано';}
+    if(result){form.dataset.sent='true';track('widget_submit',{lead_receipt:lead.leadReceipt?.(result)});button.disabled=true;button.textContent='Заявку надіслано';}
   };
 })();
