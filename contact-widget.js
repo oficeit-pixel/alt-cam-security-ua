@@ -76,10 +76,11 @@
   const chatButton=root.querySelector('.cw-web-chat'), chatStatus=root.querySelector('.cw-web-status');
   let webChatLoader;
   function loadWebChat(){
+    if(window.AltcamGetWebChat)return window.AltcamGetWebChat();
     if(window.AltcamWebChatReady)return window.AltcamWebChatReady;
     if(!webChatLoader)webChatLoader=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='/ai-chat.js?v=web-order-details-2';
+      script.src='/ai-chat.js?v=manager-cold-start-1';
       script.onload=()=>resolve(window.AltcamWebChatReady);
       script.onerror=()=>{script.remove();webChatLoader=null;reject(new Error('chat unavailable'));};
       document.head.append(script);
@@ -92,7 +93,7 @@
   };
   chatButton.onclick=async()=>{
     if(chatButton.disabled)return;
-    chatButton.disabled=true;chatStatus.hidden=false;chatStatus.textContent='Відкриваємо чат…';
+    chatButton.disabled=true;chatStatus.hidden=false;chatStatus.textContent='Відкриваємо чат. Після паузи підключення може тривати до хвилини. Можна одразу написати в WhatsApp або Telegram.';
     try{
       const chat=await loadWebChat();
       if(panel.hidden)return;
@@ -101,7 +102,7 @@
       close();
       chat.openManager(()=>launch.focus({preventScroll:true}));
     }catch{
-      chatStatus.textContent='Вебчат зараз недоступний. Напишіть у Telegram чи WhatsApp або залиште заявку.';
+      chatStatus.textContent='Не вдалося відкрити вебчат. Спробуйте ще раз або напишіть у WhatsApp чи Telegram.';
     }finally{chatButton.disabled=false;}
   };
   root.querySelector('.cw-close').onclick=close;
