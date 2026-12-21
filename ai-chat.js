@@ -335,11 +335,15 @@
   }
 
   async function init() {
-    let status = {};
+    let status;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-    try { status = await (await root.fetch(API + '/api/ai/status', {cache:'no-store',signal:controller.signal})).json(); } catch {}
-    finally { clearTimeout(timeout); }
+    // The free backend can take 50+ seconds to wake; do not cache a network failure.
+    const timeout = setTimeout(() => controller.abort(), 65000);
+    try {
+      const response = await root.fetch(API + '/api/ai/status', {cache:'no-store',signal:controller.signal});
+      if (!response.ok) throw new Error('status unavailable');
+      status = await response.json();
+    } finally { clearTimeout(timeout); }
     if (status?.manager_chat === true) {
       return build({managerChat:true,aiEnabled:status.enabled === true,whatsappPreference:status.whatsapp_preference === true});
     }
@@ -387,7 +391,13 @@
     }
     if (status?.enabled === true) build();
   }
-  root.AltcamWebChatReady = doc.readyState === 'loading'
-    ? new Promise(resolve => doc.addEventListener('DOMContentLoaded', () => resolve(init()), {once:true}))
-    : init();
+  const domReady = doc.readyState === 'loading'
+    ? new Promise(resolve => doc.addEventListener('DOMContentLoaded', resolve, {once:true}))
+    : Promise.resolve();
+  let ready;
+  root.AltcamGetWebChat = () => domReady.then(() => {
+    if (!ready) ready = init().catch(() => { ready = null; return null; });
+    return ready;
+  });
+  root.AltcamWebChatReady = root.AltcamGetWebChat();
 })(typeof window !== 'undefined' ? window : globalThis);
