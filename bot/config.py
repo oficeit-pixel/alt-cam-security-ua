@@ -112,6 +112,7 @@ class Settings(BaseSettings):
     llm_api_key: str | None = Field(None, validation_alias=AliasChoices("GEMINI_API_KEY", "LLM_API_KEY"))
     llm_base_url: str = Field("https://generativelanguage.googleapis.com/v1beta/openai/", alias="LLM_BASE_URL")
     llm_model: str = Field("gemini-3.5-flash-lite", alias="LLM_MODEL")
+    ai_voice_enabled: bool = Field(False, alias="GEMINI_VOICE_ENABLED")
     # Master switch (AI_CONSULTANT_ENABLED; legacy alias AI_ENABLED). Off by default: opt-in after GEMINI_API_KEY is set.
     ai_enabled: bool = Field(False, validation_alias=AliasChoices("AI_CONSULTANT_ENABLED", "AI_ENABLED"))
     ai_web_enabled: bool = Field(True, alias="AI_WEB_CHAT_ENABLED")

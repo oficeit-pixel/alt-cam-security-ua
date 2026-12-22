@@ -45,6 +45,8 @@ async def safe_ack(message: Message, text: str, *, compact: bool = False) -> boo
 
 def _message_summary(message: Message) -> str:
     text = message.text or message.caption or ""
+    if getattr(message, "voice", None):
+        return "[голосове повідомлення]"
     if message.photo:
         text = "[фото] " + text
     elif message.document:
@@ -138,7 +140,16 @@ async def capture_client_message(message: Message) -> Inquiry:
     settings = get_settings()
     user = message.from_user
     now = service.utcnow()
-    summary = _message_summary(message)
+    voice = getattr(message, "voice", None)
+    spoken = None
+    if voice and settings.ai_active and settings.ai_voice_enabled:
+        from bot.ai import runtime as ai_runtime
+        from bot.ai.transcription import transcription
+        async with SessionLocal() as check_session:
+            paused = await ai_runtime.is_paused(check_session, user.id)
+        if not paused:
+            spoken = await transcription(message.bot, voice, settings)
+    summary = spoken or _message_summary(message)
     async with SessionLocal() as session:
         inquiry = await web_channels.linked_for_user(session, user.id) or await service.find_open_for_client(session, user.id, now)
         is_new = inquiry is None
@@ -159,11 +170,16 @@ async def capture_client_message(message: Message) -> Inquiry:
         )
         await session.commit()
         ai_state = "disabled"
-        if settings.ai_active:
+        if settings.ai_active and (not voice or spoken):
             from bot.ai import runtime as ai_runtime
 
             ai_state = await ai_runtime.respond(message.bot, session, inquiry, now=now)
-        if ai_state in {"replied", "handoff"}:
+        if voice and not spoken:
+            if await safe_ack(message, "Голосове отримано. Автоматично не вдалося розпізнати. "
+                                       "Можете написати питання текстом або скористатися кнопкою «Покликати менеджера».",
+                              compact=True):
+                inquiry.auto_reply_at = now
+        elif ai_state in {"replied", "handoff"}:
             if need_auto_reply:
                 inquiry.auto_reply_at = now  # the consultant already answered: it counts as the acknowledgement
         elif need_auto_reply:
@@ -178,6 +194,8 @@ async def capture_client_message(message: Message) -> Inquiry:
             except TelegramAPIError as exc:
                 logger.warning("client_ack_failed (%s)", type(exc).__name__)
         header = "🆕 <b>Новий запит у боті</b>" if is_new else f"💬 Нове повідомлення у запиті №{inquiry.id}"
+        if voice and not spoken:
+            header = f"🎙 Голосове без розшифровки · запит №{inquiry.id}"
         if ai_state == "replied":
             header += " · 🤖 AI відповів"
         await _copy_to_owner(message, session, inquiry, None if ai_state == "handoff" else header,
