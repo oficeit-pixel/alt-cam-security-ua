@@ -15,7 +15,7 @@ def complete():
 
 def test_fields_consent_and_lock():
  s=complete();assert s.next_field()=='consent';assert not s.accept('можливо');assert not s.ready();assert s.accept('ТАК');assert s.consent
- assert not s.ready();s.schedule='27.12.2026 10:00 (Київ)';s.selected=5;s.selected_label='Тестовий монтажник';assert s.ready()
+ assert not s.ready();s.schedule='27.12.2026 10:00 (Київ)';s.selected=5;s.selected_chat=555;s.selected_label='Тестовий монтажник';assert s.ready()
  old=s.fingerprint();s.selected=6;assert old!=s.fingerprint();s.attempt=old;assert not s.ready()
  assert Sheet.restore(s.serialize())==s
 
@@ -32,7 +32,7 @@ def test_incomplete_and_bad_values():
 def test_pdf_unicode_and_no_early_render():
  s=complete()
  with pytest.raises(ValueError):create_pdf(999,s)
- s.accept('ТАК');s.selected=1;s.selected_label='Тестовий інженер';s.schedule='27.12.2026 10:00 (Київ)'
+ s.accept('ТАК');s.selected=1;s.selected_chat=111;s.selected_label='Тестовий інженер';s.schedule='27.12.2026 10:00 (Київ)'
  raw=create_pdf(999,s);assert raw.startswith(b'%PDF') and len(raw)>10000
 
 def test_no_feature_default():assert not dispatch_state.enabled()
@@ -65,7 +65,7 @@ async def test_web_answer_stays_in_same_inquiry(monkeypatch):
 async def test_verified_dispatch_single_send_and_stale_block(monkeypatch):
  from bot.handlers import service_dispatch as h
  from unittest.mock import AsyncMock
- s=complete();s.accept('так');s.selected=5;s.selected_label='Перевірений інженер';s.schedule='27.12.2026 10:00 (Київ)'
+ s=complete();s.accept('так');s.selected=5;s.selected_chat=555;s.selected_label='Перевірений інженер';s.schedule='27.12.2026 10:00 (Київ)'
  q=SimpleNamespace(id=999,client_chat_id=123,taken_by=100,status='taken')
  class Session:
   async def __aenter__(self):return self
@@ -80,5 +80,8 @@ async def test_verified_dispatch_single_send_and_stale_block(monkeypatch):
  monkeypatch.setattr(h,'is_admin',lambda uid:uid==100);monkeypatch.setattr(h.ds,'enabled',lambda:True);monkeypatch.setattr(h.ds,'load',load);monkeypatch.setattr(h.ds,'save',save)
  bot=SimpleNamespace(send_document=AsyncMock());cb=SimpleNamespace(data='sd:999:send:bogus',from_user=SimpleNamespace(id=100),message=SimpleNamespace(chat=SimpleNamespace(id=100)),bot=bot,answer=AsyncMock())
  await h.panel(cb);bot.send_document.assert_not_awaited()
- cb.data='sd:999:send:'+s.fingerprint();await h.panel(cb);assert s.sent;assert bot.send_document.await_count==1;assert bot.send_document.await_args.args[0]==555;assert bot.send_document.await_args.kwargs['protect_content'] is True
+ cb.data='sd:999:send:'+s.fingerprint()
+ async def changed_roster(session):return [(5,556,'Перевірений інженер')]
+ monkeypatch.setattr(h,'installers',changed_roster);await h.panel(cb);bot.send_document.assert_not_awaited()
+ monkeypatch.setattr(h,'installers',roster);await h.panel(cb);assert s.sent;assert bot.send_document.await_count==1;assert bot.send_document.await_args.args[0]==555;assert bot.send_document.await_args.kwargs['protect_content'] is True
  await h.panel(cb);assert bot.send_document.await_count==1

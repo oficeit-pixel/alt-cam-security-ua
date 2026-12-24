@@ -52,19 +52,19 @@ async def panel(cb:CallbackQuery):
         choices=await installers(session)
         if action=='choose':
             if not choices:return await cb.answer('Немає перевірених виконавців. Додайте й перевірте контакт у боті.',show_alert=True)
-            rows=[[btn(str(name or f'Виконавець #{uid}')[:50],f'sd:{i}:pick:{uid}')] for uid,_,name in choices]
+            rows=[[btn(f"{str(name or 'Виконавець')[:38]} (#{uid})",f'sd:{i}:pick:{uid}')] for uid,_,name in choices]
             await cb.message.answer('Оберіть одного перевіреного виконавця:',reply_markup=kb(rows));return await cb.answer()
         if action=='pick' and arg.isdigit():
             match=next((x for x in choices if x[0]==int(arg)),None)
             if not match or match[1]==q.client_chat_id:return await cb.answer('Контакт недоступний',show_alert=True)
             if not sheet.schedule:return await cb.answer('Спочатку зафіксуйте погоджений час через /servicewhen',show_alert=True)
-            uid,tg,name=match;sheet.selected=uid;sheet.selected_label=str(name or f'Виконавець #{uid}')[:100];await ds.save(session,q,sheet,'owner');await session.commit()
+            uid,tg,name=match;sheet.selected=uid;sheet.selected_chat=tg;sheet.selected_label=f"{str(name or 'Виконавець')[:85]} (#{uid})";await ds.save(session,q,sheet,'owner');await session.commit()
             raw=create_pdf(i,sheet)
             await cb.bot.send_document(owner,BufferedInputFile(raw,filename=f'ALT-CAM-service-{i}.pdf'),caption='Перевірте повний лист та обраного виконавця. До натискання нічого не надсилаємо.',reply_markup=kb([[btn('Підтвердити надсилання',f'sd:{i}:send:{sheet.fingerprint()}')]]),protect_content=True)
             return await cb.answer('Чернетка PDF готова')
         if action=='send':
             match=next((x for x in choices if x[0]==sheet.selected),None)
-            if not match or match[1]==q.client_chat_id or not sheet.ready() or arg!=sheet.fingerprint():return await cb.answer('Картка застаріла або контакт недоступний',show_alert=True)
+            if not match or match[1]!=sheet.selected_chat or match[1]==q.client_chat_id or not sheet.ready() or arg!=sheet.fingerprint():return await cb.answer('Картка застаріла або контакт недоступний',show_alert=True)
             raw=create_pdf(i,sheet)
             sheet.attempt=arg;await ds.save(session,q,sheet,'owner');await session.commit()  # persist BEFORE network; ambiguous failure is never automatically retried
             try:await cb.bot.send_document(match[1],BufferedInputFile(raw,filename=f'ALT-CAM-service-{i}.pdf'),caption='ALT-CAM: вам призначено погоджений лист виїзду. Дані лише для виконання заявки.',protect_content=True)
@@ -103,7 +103,7 @@ async def when(message:Message,command:CommandObject):
     async with SessionLocal() as session:
         q=await assigned(session,int(i),message.from_user.id);sheet=await ds.load(session,int(i)) if q else None
         if not sheet or not sheet.consent or sheet.attempt:return await message.answer('Спочатку отримайте підтвердження клієнта')
-        sheet.schedule=schedule+' (Київ)';sheet.selected=None;sheet.selected_label='';await ds.save(session,q,sheet,'owner');await session.commit()
+        sheet.schedule=schedule+' (Київ)';sheet.selected=None;sheet.selected_chat=None;sheet.selected_label='';await ds.save(session,q,sheet,'owner');await session.commit()
     await message.answer('Час зафіксовано як погоджений менеджером.',reply_markup=kb([[btn('Обрати виконавця',f'sd:{i}:choose')]]))
 
 @router.message(F.chat.type=='private',F.reply_to_message.text.startswith(MARKER),F.text)

@@ -26,12 +26,12 @@ async def ask(bot,session,q,sheet):
     if q.status in TERMINAL or not enabled():return False
     if sheet.route=='web':
         if not await web_channels.for_inquiry(session,q):return False
-        text=f'{MARKER}{q.id}\n{sheet.prompt()}'
+        text=f'{MARKER}{q.id}\nАвтоматичне уточнення ALT-CAM.\n{sheet.prompt()}'
         await service.add_event(session,q.id,'web_owner','system',text)
         return True
     if sheet.route=='telegram' and await route(session,q)=='telegram' and bot:
         try:
-            msg=await bot.send_message(q.client_chat_id,f'{MARKER}{q.id}\n{sheet.prompt()}',parse_mode=None,
+            msg=await bot.send_message(q.client_chat_id,f'{MARKER}{q.id}\nАвтоматичне уточнення ALT-CAM.\n{sheet.prompt()}',parse_mode=None,
                 reply_markup=ForceReply(input_field_placeholder='Відповідь на це питання') if sheet.next_field() else None)
         except Exception:return False
         sheet.prompt_message=msg.message_id if sheet.next_field() else None

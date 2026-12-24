@@ -73,6 +73,7 @@ class Sheet:
     route: str = ''
     prompt_message: int | None = None
     selected: int | None = None
+    selected_chat: int | None = None
     selected_label: str = ''
     attempt: str = ''
     sent: bool = False
@@ -105,8 +106,8 @@ class Sheet:
         if v is None:return False
         self.values[k]=v;return True
     def fingerprint(self):
-        return hashlib.sha256(json.dumps([self.visit,self.hourly,self.values,self.consent,self.selected,self.selected_label,self.schedule],sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:16]
-    def ready(self):return not self.missing() and self.consent and self.selected is not None and bool(self.schedule) and not self.attempt
+        return hashlib.sha256(json.dumps([self.visit,self.hourly,self.values,self.consent,self.selected,self.selected_chat,self.selected_label,self.schedule],sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:16]
+    def ready(self):return not self.missing() and self.consent and self.selected is not None and self.selected_chat is not None and bool(self.schedule) and not self.attempt
     def serialize(self):
         raw=json.dumps(asdict(self),ensure_ascii=False,separators=(',',':'))
         if len(raw)>3900:raise ValueError('state_too_large')
