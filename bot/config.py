@@ -75,6 +75,7 @@ class Settings(BaseSettings):
     email_relay_secret: str | None = Field(None, alias="EMAIL_RELAY_SECRET")
     nova_poshta_api_key: str | None = Field(None, alias="NOVA_POSHTA_API_KEY")
     # Order pipeline (anti-loss): see docs/ORDER_PIPELINE.md
+    service_dispatch_enabled: bool = Field(False, alias="SERVICE_DISPATCH_ENABLED")
     pipeline_enabled: bool = Field(True, alias="PIPELINE_ENABLED")
     pipeline_scheduler_enabled: bool | None = Field(None, alias="PIPELINE_SCHEDULER_ENABLED")
     second_contact_chat_id: int | None = Field(None, alias="SECOND_CONTACT_CHAT_ID")

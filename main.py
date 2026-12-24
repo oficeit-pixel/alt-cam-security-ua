@@ -9,7 +9,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from bot.config import get_settings
 from bot.db.base import init_db_with_retry, engine
 from bot.handlers import (admin, auction, client_quiz, group_guide, installer, pipeline_business, pipeline_client,
-                          pipeline_owner, service, start)
+                          pipeline_owner, service, service_dispatch, start)
 from bot.pipeline import contacts as pipeline_contacts
 from bot.middlewares import captcha
 from bot.middlewares.terms import TermsMiddleware
@@ -83,6 +83,7 @@ def build_dispatcher() -> Dispatcher:
     dp.callback_query.middleware(TermsMiddleware())
     dp.include_router(captcha.router)
     dp.include_router(group_guide.router)
+    dp.include_router(service_dispatch.router)
     dp.include_router(pipeline_owner.router)
     dp.include_router(pipeline_business.router)  # Telegram Business updates (own observers, no terms middleware)
     dp.include_router(pipeline_client.deeplink_router)
