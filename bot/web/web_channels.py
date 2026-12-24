@@ -136,6 +136,8 @@ async def send(request):
             q.awaiting_since, q.reminder_level = q.last_client_msg_at, 0
         await service.add_event(session, q.id, "web_client", "client", text)
         await service.add_event(session, q.id, "web_client_receipt", "client", receipt)
+        from bot.pipeline import dispatch_state
+        await dispatch_state.web_answer(session, q, text)
         await session.commit()
         await card(request, session, q, "💬 <b>Повідомлення з вебчату</b>\n" + escape(text[:420]))
         return result(request)

@@ -107,6 +107,8 @@ def owner_keyboard(inquiry: Inquiry, order: WebOrder | None = None, *, workflow:
         first.append(InlineKeyboardButton(text="✍️ Відкрити діалог" if assigned else "✍️ Відповісти", callback_data=f"{p}:dialogue" if assigned else f"{p}:reply"))
     if first:
         rows.append(first)
+    if assigned and getattr(get_settings(), "service_dispatch_enabled", False):
+        rows.append([InlineKeyboardButton(text="📋 Лист виїзду інженера", callback_data=f"sd:{inquiry.id}:open")])
     if assigned and web_thread and web_channels.whatsapp_recipient(web_thread):
         rows.append([InlineKeyboardButton(text="WhatsApp · приватна чернетка", callback_data=f"{p}:wadraft")])
     if inquiry.client_chat_id and inquiry.status not in {"closed", "rejected"}:
