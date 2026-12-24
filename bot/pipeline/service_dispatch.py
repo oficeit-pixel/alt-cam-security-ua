@@ -14,7 +14,7 @@ from html import escape
 FIELDS = (
     ('name', 'Ім’я клієнта', 'Як до вас звертатися?'),
     ('phone', 'Телефон', 'Вкажіть повний телефон для зв’язку з інженером, наприклад +380XXXXXXXXX.'),
-    ('address', 'Адреса', 'Вкажіть населений пункт, вулицю, номер будинку/квартири або точний орієнтир, якщо номера немає.'),
+    ('address', 'Точна адреса', 'Вкажіть населений пункт, вулицю, номер будинку/квартири або точний орієнтир, якщо номера немає.'),
     ('object', 'Тип об’єкта', 'Що це за об’єкт: приватний будинок, квартира, офіс чи інше?'),
     ('problem', 'Завдання та симптоми', 'Опишіть, що потрібно зробити та що саме не працює.'),
     ('equipment', 'Обладнання', 'Які марки/моделі обладнання встановлені? Якщо не знаєте, напишіть «не знаю».'),
@@ -147,7 +147,10 @@ def create_pdf(inquiry_id,sheet):
     title=ParagraphStyle('dispatch_title',parent=sub,fontSize=19,leading=23,textColor=colors.HexColor('#F5C400'),spaceAfter=0)
     def p(v):return Paragraph(escape(str(v)),sub)
     banner=Table([[Paragraph('ALT-CAM SECURITY UA',title),Paragraph(f'№ {inquiry_id}',title)]],colWidths=[410,113]);banner.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),colors.HexColor('#1A1A1A')),('TOPPADDING',(0,0),(-1,-1),12),('BOTTOMPADDING',(0,0),(-1,-1),12)]))
-    data=[[p('Лист виїзду інженера'),p(f'Виконавець: {sheet.selected_label}')]]+[[p(LABELS[k]),p(sheet.values[k])] for k,_,_ in FIELDS]
+    data=[[p('Лист виїзду інженера'),p(f'Виконавець: {sheet.selected_label}')]]
+    for k,_,_ in FIELDS:
+        data.append([p(LABELS[k]),p('________________________________________________' if k=='address' and sheet.values[k]==DEFERRED else sheet.values[k])])
+        if k=='address':data.append([p('Зворотний зв’язок'),p('Телефон; _______________________________________')])
     data += [[p('Час виїзду / статус'),p(sheet.schedule)],[p('Виїзд / година роботи'),p(f'{sheet.visit} грн / {sheet.hourly} грн')],[p('Згода клієнта'),p('Підтверджено у вихідному чаті; матеріали за окремим погодженням.')]]
     t=Table(data,colWidths=[126,397],repeatRows=1,hAlign='LEFT');t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(0,-1),colors.HexColor('#F0F0F0')),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#D5D5D5')),('TOPPADDING',(0,0),(-1,-1),4)]))
     pending=', '.join(LABELS[k] for k in sheet.deferred_fields()) or 'Немає позначених; можна доповнити після дзвінка або на місці.'
