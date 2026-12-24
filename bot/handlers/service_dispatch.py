@@ -42,7 +42,7 @@ async def panel(cb:CallbackQuery):
                 text=f'Лист виїзду №{i}. Вкажіть погоджений менеджером тариф: /serviceplan {i} 1000 1000 (виїзд, година; числа — приклад, відредагуйте за заявкою).'
                 rows=[]
             else:
-                text=f'Лист виїзду №{i}. '+('Передано виконавцю.' if sheet.sent else 'Надсилання вже розпочато; повтор заблоковано.' if sheet.attempt else ('Очікуємо: '+', '.join(sheet.missing()) if sheet.missing() else ('Потрібна згода клієнта' if not sheet.consent else f'Дані підтверджено. Укажіть час, погоджений з клієнтом: /servicewhen {i} ДД.ММ.РРРР ГГ:ХХ.')))
+                text=f'Лист виїзду №{i}. '+('Передано виконавцю.' if sheet.sent else 'Надсилання вже розпочато; повтор заблоковано.' if sheet.attempt else ('Очікуємо: '+', '.join(sheet.missing())+f'. Якщо поточне поле не обов’язкове: /servicedefer {i}' if sheet.missing() else ('Потрібна згода клієнта' if not sheet.consent else f'Дані підтверджено. Укажіть час, погоджений з клієнтом: /servicewhen {i} ДД.ММ.РРРР ГГ:ХХ або /servicewhen {i} уточнити.')))
                 rows=[[btn('Оновити стан',f'sd:{i}:open')]]
                 if sheet.consent and not sheet.attempt: rows.append([btn('Обрати виконавця',f'sd:{i}:choose')])
             try:await cb.bot.send_message(owner,text,parse_mode=None,reply_markup=kb(rows) if rows else None,protect_content=True)
@@ -57,7 +57,7 @@ async def panel(cb:CallbackQuery):
         if action=='pick' and arg.isdigit():
             match=next((x for x in choices if x[0]==int(arg)),None)
             if not match or match[1]==q.client_chat_id:return await cb.answer('Контакт недоступний',show_alert=True)
-            if not sheet.schedule:return await cb.answer('Спочатку зафіксуйте погоджений час через /servicewhen',show_alert=True)
+            if not sheet.schedule:return await cb.answer('Спочатку зазначте погоджений час або уточнення через /servicewhen',show_alert=True)
             uid,tg,name=match;sheet.selected=uid;sheet.selected_chat=tg;sheet.selected_label=f"{str(name or 'Виконавець')[:85]} (#{uid})";await ds.save(session,q,sheet,'owner');await session.commit()
             raw=create_pdf(i,sheet)
             await cb.bot.send_document(owner,BufferedInputFile(raw,filename=f'ALT-CAM-service-{i}.pdf'),caption='Перевірте повний лист та обраного виконавця. До натискання нічого не надсилаємо.',reply_markup=kb([[btn('Підтвердити надсилання',f'sd:{i}:send:{sheet.fingerprint()}')]]),protect_content=True)
@@ -92,19 +92,33 @@ async def start_plan(message:Message,command:CommandObject):
         await ds.save(session,q,sheet,'owner');await session.commit()
         await message.answer(f'Питання для заявки №{q.id} надіслано у вихідний чат. Бот послідовно збере й підтвердить поля.',reply_markup=kb([[btn('Статус листа',f'sd:{q.id}:open')]]))
 
+@router.message(Command('servicedefer'),F.chat.type=='private')
+async def defer_field(message:Message,command:CommandObject):
+    if not ds.enabled() or not is_admin(message.from_user.id):return
+    i=(command.args or '').strip()
+    if not i.isdigit():return await message.answer('Формат /servicedefer НОМЕР')
+    async with SessionLocal() as session:
+        q=await assigned(session,int(i),message.from_user.id);sheet=await ds.load(session,int(i)) if q else None
+        if not sheet or sheet.attempt or sheet.consent or not sheet.defer_current():return await message.answer('Це поле обов’язкове або лист уже погоджено. Ім’я, телефон, опис і згоду не пропускаємо.')
+        if not await ds.ask(message.bot,session,q,sheet):return await message.answer('Питання не доставлено; стан не змінено.')
+        await ds.save(session,q,sheet,'owner');await session.commit()
+        await message.answer('Поле позначено для уточнення інженером; клієнту надіслано наступне питання.')
+
 @router.message(Command('servicewhen'),F.chat.type=='private')
 async def when(message:Message,command:CommandObject):
     if not ds.enabled() or not is_admin(message.from_user.id):return
     i,_,raw=(command.args or '').partition(' ');schedule=clean(raw,100)
-    if not i.isdigit() or not schedule or not re.fullmatch(r'\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}',schedule):return await message.answer('Формат /servicewhen НОМЕР ДД.ММ.РРРР ГГ:ХХ (час Києва, погоджений з клієнтом)')
+    if not i.isdigit() or not schedule or not (schedule.casefold()=='уточнити' or re.fullmatch(r'\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}',schedule)):return await message.answer('Формат /servicewhen НОМЕР ДД.ММ.РРРР ГГ:ХХ (погоджений час Києва) або /servicewhen НОМЕР уточнити')
     from datetime import datetime
-    try:datetime.strptime(schedule,'%d.%m.%Y %H:%M')
-    except ValueError:return await message.answer('Некоректна дата або час')
+    deferred=schedule.casefold()=='уточнити'
+    if not deferred:
+        try:datetime.strptime(schedule,'%d.%m.%Y %H:%M')
+        except ValueError:return await message.answer('Некоректна дата або час')
     async with SessionLocal() as session:
         q=await assigned(session,int(i),message.from_user.id);sheet=await ds.load(session,int(i)) if q else None
         if not sheet or not sheet.consent or sheet.attempt:return await message.answer('Спочатку отримайте підтвердження клієнта')
-        sheet.schedule=schedule+' (Київ)';sheet.selected=None;sheet.selected_chat=None;sheet.selected_label='';await ds.save(session,q,sheet,'owner');await session.commit()
-    await message.answer('Час зафіксовано як погоджений менеджером.',reply_markup=kb([[btn('Обрати виконавця',f'sd:{i}:choose')]]))
+        sheet.schedule='Не погоджено. Інженер телефонує до виїзду.' if deferred else schedule+' (Київ)';sheet.selected=None;sheet.selected_chat=None;sheet.selected_label='';await ds.save(session,q,sheet,'owner');await session.commit()
+    await message.answer('Час не погоджено; інженер має зателефонувати.' if deferred else 'Час зафіксовано як погоджений менеджером.',reply_markup=kb([[btn('Обрати виконавця',f'sd:{i}:choose')]]))
 
 @router.message(F.chat.type=='private',F.reply_to_message.text.startswith(MARKER),F.text)
 async def telegram_answer(message:Message):

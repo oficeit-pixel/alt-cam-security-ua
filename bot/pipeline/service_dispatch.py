@@ -24,6 +24,9 @@ FIELDS = (
 LIMITS = {'name':100,'phone':32,'address':200,'object':100,'problem':500,'equipment':250,'access':220,'window':120}
 LABELS = {key:title for key,title,_ in FIELDS}
 QUESTIONS = {key:q for key,_,q in FIELDS}
+DEFERABLE = {'address','object','equipment','access','window'}
+DEFERRED = 'Уточнити інженером'
+DEFER_REPLY = {'не знаю','неизвестно','невідомо','не знаю адресу','уточнити','уточнити інженером','уточнить','уточнить инженером','не знаю модель','не знаю модели'}
 MARKER = 'Лист виїзду №'
 EVENT = 'service_dispatch_v1'
 
@@ -78,19 +81,24 @@ class Sheet:
     attempt: str = ''
     sent: bool = False
     schedule: str = ''
-    def missing(self):return [k for k,_,_ in FIELDS if not validated(k,self.values.get(k))]
+    def missing(self):return [k for k,_,_ in FIELDS if not (k in DEFERABLE and self.values.get(k)==DEFERRED) and not validated(k,self.values.get(k))]
+    def deferred_fields(self):return [k for k,_,_ in FIELDS if k in DEFERABLE and self.values.get(k)==DEFERRED]
+    def defer_current(self):
+        k=self.next_field()
+        if k not in DEFERABLE:return False
+        self.values[k]=DEFERRED;return True
     def next_field(self):
         m=self.missing()
         return m[0] if m else ('consent' if not self.consent else None)
     def prompt(self):
         k=self.next_field()
-        if k in QUESTIONS:return QUESTIONS[k]
+        if k in QUESTIONS:return QUESTIONS[k]+(' Якщо інформація недоступна, напишіть «УТОЧНИТИ», інженер доповнить лист.' if k in DEFERABLE else '')
         if k=='consent':
             details='\n'.join(f'{LABELS[k]}: {self.values[k]}' for k,_,_ in FIELDS)
             return (f'Перевірте дані заявки:\n{details}\n\nВиїзд: {self.visit} грн; робота: {self.hourly} грн/год. '
                     'Матеріали тільки за окремим погодженням. Якщо все правильно, і ви погоджуєтеся передати ці дані '
                     'обраному менеджером перевіреному інженеру для цього виїзду, напишіть «ТАК». '
-                    'Якщо потрібно виправити, напишіть «ВИПРАВИТИ». Час виїзду ще не заброньовано.')
+                    'Якщо потрібно виправити, напишіть «ВИПРАВИТИ». Відкладені поля інженер уточнить; адресу й час потрібно погодити до виїзду.')
         return 'Дякуємо! Дані збережено. Менеджер перевірить заявку та узгодить виїзд.'
     def accept(self,text):
         k=self.next_field()
@@ -102,6 +110,7 @@ class Sheet:
             if t and t.casefold() in ('виправити','исправить'):
                 self.values={};self.consent=False;return True
             return False
+        if (v:=clean(text,80)) and v.casefold() in DEFER_REPLY:return self.defer_current() if k in DEFERABLE else False
         v=validated(k,text)
         if v is None:return False
         self.values[k]=v;return True
@@ -133,11 +142,24 @@ def create_pdf(inquiry_id,sheet):
     if font not in pdfmetrics.getRegisteredFontNames():
         pdfmetrics.registerFont(TTFont(font,str(Path(__file__).resolve().parent.parent/'assets'/'DispatchSans.ttf')))
     b=BytesIO();doc=SimpleDocTemplate(b,pagesize=A4,leftMargin=36,rightMargin=36,topMargin=32,bottomMargin=32,title=f'ALT-CAM · Лист виїзду №{inquiry_id}')
-    sub=ParagraphStyle('dispatch',fontName=font,fontSize=11,leading=13.5,textColor=colors.HexColor('#1A1A1A'),spaceAfter=4,wordWrap='CJK')
+    sub=ParagraphStyle('dispatch',fontName=font,fontSize=10.5,leading=12.6,textColor=colors.HexColor('#1A1A1A'),spaceAfter=3,wordWrap='CJK')
+    fine=ParagraphStyle('dispatch_fine',parent=sub,fontSize=8,leading=9.6,textColor=colors.HexColor('#46505A'),spaceAfter=2)
     title=ParagraphStyle('dispatch_title',parent=sub,fontSize=19,leading=23,textColor=colors.HexColor('#F5C400'),spaceAfter=0)
     def p(v):return Paragraph(escape(str(v)),sub)
     banner=Table([[Paragraph('ALT-CAM SECURITY UA',title),Paragraph(f'№ {inquiry_id}',title)]],colWidths=[410,113]);banner.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),colors.HexColor('#1A1A1A')),('TOPPADDING',(0,0),(-1,-1),12),('BOTTOMPADDING',(0,0),(-1,-1),12)]))
     data=[[p('Лист виїзду інженера'),p(f'Виконавець: {sheet.selected_label}')]]+[[p(LABELS[k]),p(sheet.values[k])] for k,_,_ in FIELDS]
-    data += [[p('Узгоджений час менеджером'),p(sheet.schedule)],[p('Виїзд / година роботи'),p(f'{sheet.visit} грн / {sheet.hourly} грн')],[p('Згода клієнта'),p('Підтверджено у вихідному чаті; матеріали за окремим погодженням.')]]
+    data += [[p('Час виїзду / статус'),p(sheet.schedule)],[p('Виїзд / година роботи'),p(f'{sheet.visit} грн / {sheet.hourly} грн')],[p('Згода клієнта'),p('Підтверджено у вихідному чаті; матеріали за окремим погодженням.')]]
     t=Table(data,colWidths=[126,397],repeatRows=1,hAlign='LEFT');t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(0,-1),colors.HexColor('#F0F0F0')),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#D5D5D5')),('TOPPADDING',(0,0),(-1,-1),4)]))
-    doc.build([banner,Spacer(1,10),t,Spacer(1,10),p('Прибуття: __________  Завершення: __________  Години: _________'),p('Матеріали / сума: __________________________________________________'),p('Діагностика / результат: ___________________________________________'),p('________________________________________________________________'),p('Разом за фактом: __________ грн   Оплата: __________'),Spacer(1,18),p('Підпис інженера: __________________  Підпис клієнта: __________________'),p('Конфіденційно: лише для виконання цього виїзду. Паролі не збираємо.')]);return b.getvalue()
+    pending=', '.join(LABELS[k] for k in sheet.deferred_fields()) or 'Немає позначених; можна доповнити після дзвінка або на місці.'
+    terms=('Гарантія: обладнання — відповідальний продавець, роботи — погоджений виконавець; строк у документах. '
+           'Обмін/повернення товару належної якості можливі протягом 14 днів за законних умов і винятків. '
+           'Належно виконані та прийняті послуги не повертаються автоматично разом із товаром. '
+           'Недоліки та скарги розглядаються згідно із законом. Звернення: altcam.ua@gmail.com, +380 63 060 70 88, № заявки, опис і доступні підтвердження. '
+           'Законні права споживача не обмежуються. Умови: alt-cam.net.ua/terms-of-service.html; alt-cam.net.ua/delivery-and-returns.html.')
+    doc.build([banner,Spacer(1,7),t,Spacer(1,7),p('Уточнення інженера після дзвінка або на об’єкті'),p('Відкладені поля: '+pending),
+        p('Дата / канал / ПІБ: ______________________________________________________'),p('Адреса, доступ, контакт, моделі та інше: ____________________________________'),p('________________________________________________________________________'),
+        p('До виїзду погодити адресу та час; не починати додаткові роботи без згоди.'),
+        p('Прибуття: __________  Завершення: __________  Години: _________'),p('Матеріали / сума: __________________________________________________'),p('Діагностика / результат: ___________________________________________'),p('________________________________________________________________'),
+        p('Фото / акт №: __________  Гарантійний строк робіт: ____________________'),p('Виконавець (ФОП/ТОВ, реквізити): ____________________________________'),
+        p('Разом за фактом: __________ грн   Оплата: __________'),Spacer(1,42),p('Підпис інженера: __________________  Підпис клієнта: __________________'),
+        Paragraph(escape(terms),fine),Paragraph('Конфіденційно: дані лише для виконання заявки. Паролі не збираємо.',fine)]);return b.getvalue()
