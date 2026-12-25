@@ -2,7 +2,6 @@
 import logging
 import re
 from html import escape
-from time import monotonic
 
 from aiohttp import web
 from sqlalchemy import select
@@ -12,6 +11,7 @@ from bot.db.base import SessionLocal
 from bot.db.models import Inquiry, InquiryEvent, WebOrder
 from bot.pipeline import notify, order_details, service, web_channels as channels
 from bot.pipeline.statuses import TERMINAL
+from bot.web.security import rate_limited
 
 log = logging.getLogger(__name__)
 
@@ -34,19 +34,8 @@ def gate(request):
     origin = request.headers.get("Origin")
     if not channels.enabled() or origin and origin != headers(request)["Access-Control-Allow-Origin"]:
         return result(request, 404, error="unavailable")
-    key = f"webchannel:{request.path}:{request.remote}"
-    store = request.app["rate_limits"]
-    now = monotonic()
-    if len(store) > 2048:
-        for item, stamps in list(store.items()):
-            if not stamps or stamps[-1] < now - 60:
-                store.pop(item, None)
-        if key not in store and len(store) > 2048:
-            return result(request, 429, error="rate_limit")
-    last = [x for x in store.get(key, []) if x >= now - 60]
-    if len(last) >= (180 if request.method == "GET" else 60):
+    if rate_limited(request, f"webchannel:{request.path}", 180 if request.method == "GET" else 60):
         return result(request, 429, error="rate_limit")
-    store[key] = last + [now]
 
 
 async def payload(request):

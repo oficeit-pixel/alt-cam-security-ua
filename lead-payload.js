@@ -81,6 +81,78 @@
     pendingPosts.set(key, tracked);
     return tracked;
   }
+  // Turnstile is loaded only when the API explicitly demands a challenge.
+  // The public site key is safe to expose; the verification secret stays on Render.
+  let turnstileScript, challengeQueue = Promise.resolve();
+  function loadTurnstile() {
+    if (root.turnstile?.render) return Promise.resolve(root.turnstile);
+    if (!root.document?.head) return Promise.reject(new Error('challenge_unavailable'));
+    if (!turnstileScript) {
+      turnstileScript = new Promise((resolve, reject) => {
+        const script = root.document.createElement('script');
+        const finish = (error) => {
+          clearTimeout(timer);
+          if (error) { script.remove(); reject(error); }
+          else resolve(root.turnstile);
+        };
+        const timer = setTimeout(() => finish(new Error('challenge_timeout')), 15000);
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.onload = () => root.turnstile?.render ? finish() : finish(new Error('challenge_unavailable'));
+        script.onerror = () => finish(new Error('challenge_unavailable'));
+        root.document.head.append(script);
+      }).catch(error => { turnstileScript = null; throw error; });
+    }
+    return turnstileScript;
+  }
+  async function solveChallenge(sitekey) {
+    if (typeof sitekey !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(sitekey)) throw new Error('challenge_unavailable');
+    const doc = root.document, api = await loadTurnstile();
+    return new Promise((resolve, reject) => {
+      const dialog = doc.createElement('dialog'), label = doc.createElement('h2');
+      const host = doc.createElement('div'), cancel = doc.createElement('button');
+      label.textContent = 'Підтвердьте, що ви людина';
+      cancel.type = 'button'; cancel.textContent = 'Скасувати';
+      dialog.setAttribute('aria-label', label.textContent);
+      dialog.append(label, host, cancel); doc.body.append(dialog);
+      let id, done = false;
+      const finish = (error, token) => {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        if (id !== undefined) api.remove(id);
+        dialog.remove();
+        if (error) reject(error); else resolve(token);
+      };
+      const fail = () => finish(new Error('challenge_not_completed'));
+      const timer = setTimeout(fail, 120000);
+      cancel.addEventListener('click', fail);
+      dialog.addEventListener('cancel', fail);
+      try {
+        dialog.showModal();
+        id = api.render(host, {sitekey, action:'altcam_lead', language:'uk',
+          callback: token => finish(null, token), 'error-callback':fail, 'expired-callback':fail});
+      } catch { fail(); }
+    });
+  }
+  function queuedChallenge(sitekey) {
+    const promise = challengeQueue.then(() => solveChallenge(sitekey));
+    challengeQueue = promise.catch(() => {});
+    return promise;
+  }
+  async function sendJson(path, body, webToken, challenge = '') {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), path === '/api/lead' ? 65000 : 12000);
+    try {
+      const base = (root.ALTCAM_CONTACTS?.apiBase || 'https://alt-cam-crm-api.onrender.com').replace(/\/$/, '');
+      const response = await root.fetch(base + path, {
+        method:'POST', headers:{'Content-Type':'application/json',
+          ...(webToken ? {Authorization:'Bearer ' + webToken} : {}),
+          ...(challenge ? {'X-Altcam-Turnstile':challenge} : {})},
+        body, signal:controller.signal
+      });
+      return {response, result:await response.json()};
+    } finally { clearTimeout(timer); }
+  }
   async function sendPost(path, payload, body, webToken) {
     let identity;
     if (path === '/api/lead' && root.crypto?.subtle && typeof TextEncoder !== 'undefined') {
@@ -97,32 +169,21 @@
       payload = {...payload, request_id:key};
       body = JSON.stringify(payload);
     }
-    const backup = root.ALTCAM_CONTACTS?.backupWebhook;
-    if (backup && !webToken) {
-      try {
-        const {consultation, ...safePayload} = payload;
-        root.navigator.sendBeacon(backup, JSON.stringify({kind:'lead_backup', ...safePayload}));
-      }
-      catch { /* A backup attempt never implies successful primary delivery. */ }
+    // CRM persists first and retries failed Telegram delivery. Do not send a
+    // parallel unauthenticated browser beacon to a Google Apps Script endpoint.
+    let {response, result} = await sendJson(path, body, webToken);
+    if (path === '/api/lead' && response.status === 403 && result?.error === 'challenge_required') {
+      const token = await queuedChallenge(result.sitekey);
+      ({response, result} = await sendJson(path, body, webToken, token));
     }
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), path === '/api/lead' ? 65000 : 12000);
-    try {
-      const base = (root.ALTCAM_CONTACTS?.apiBase || 'https://alt-cam-crm-api.onrender.com').replace(/\/$/, '');
-      const response = await root.fetch(base + path, {
-        method: 'POST', headers: {'Content-Type': 'application/json', ...(webToken ? {Authorization:'Bearer ' + webToken} : {})},
-        body, signal: controller.signal,
-      });
-      const result = await response.json();
-      if (!response.ok || result.ok !== true) throw new Error('lead_not_accepted');
+    if (!response.ok || result?.ok !== true) throw new Error('lead_not_accepted');
       if (identity) {
         try {
           const saved = JSON.parse(root.sessionStorage?.getItem(identity.storageKey) || 'null');
           if (saved?.key === identity.key) root.sessionStorage.removeItem(identity.storageKey);
         } catch {}
       }
-      return result;
-    } finally { clearTimeout(timer); }
+    return result;
   }
   function attribution() {
     const key='altcam-first-touch';

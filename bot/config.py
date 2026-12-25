@@ -22,6 +22,10 @@ class Settings(BaseSettings):
         "https://alt-cam.net.ua",
         alias="SITE_PUBLIC_ORIGIN",
     )
+    trusted_proxy_cidrs: str = Field("", alias="TRUSTED_PROXY_CIDRS")
+    lead_turnstile_required: bool = Field(False, alias="LEAD_TURNSTILE_REQUIRED")
+    lead_turnstile_sitekey: str = Field("", alias="LEAD_TURNSTILE_SITEKEY")
+    lead_turnstile_secret: str = Field("", alias="LEAD_TURNSTILE_SECRET")
     http_host: str = Field("0.0.0.0", alias="HTTP_HOST")
     http_port: int = Field(8000, alias="PORT")
     site_url: str = Field(

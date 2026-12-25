@@ -6,7 +6,6 @@ from html import escape
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from secrets import token_hex
-from time import monotonic
 from typing import Any
 
 from aiohttp import ClientSession, ClientTimeout, web
@@ -27,6 +26,7 @@ from bot.web.lead_store import normalize_lead, save_lead, deliver_lead, pending_
 from bot.web.lead_api import normalize_api_lead
 from bot.web.order_pricing import installation_quote
 from bot.web.request_identity import request_identity, existing_request, RequestConflict
+from bot.web.security import apply_response_headers, client_ip, public_form_gate, rate_limited, valid_website_honeypot
 
 
 SERVICE_CATALOG = {
@@ -74,12 +74,12 @@ def _cors_headers(request: web.Request | None = None) -> dict[str, str]:
         "http://www.alt-cam.net.ua",
         "https://www.alt-cam.net.ua",
     }
-    request_origin = (request.headers.get("Origin") if request else None) or ""
+    request_origin = (request.headers.get("Origin") if request is not None else None) or ""
     response_origin = request_origin.rstrip("/") if request_origin.rstrip("/") in allowed_origins else configured_origin
     return {
         "Access-Control-Allow-Origin": response_origin,
         "Access-Control-Allow-Methods": "GET, POST, PATCH, PUT, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, Authorization",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Altcam-Turnstile",
         "Access-Control-Max-Age": "86400",
         "Vary": "Origin",
     }
@@ -93,19 +93,7 @@ def _clean(value: Any, fallback: str = "Не вказано") -> str:
 
 
 def _rate_limited(request: web.Request, limit: int = 10, window: int = 60) -> bool:
-    key = request.remote or "unknown"
-    now = monotonic()
-    if len(request.app["rate_limits"]) > 10000:
-        request.app["rate_limits"] = {ip: values for ip, values in request.app["rate_limits"].items()
-                                     if values and now - values[-1] < window}
-        if len(request.app["rate_limits"]) > 10000 and key not in request.app["rate_limits"]:
-            return True
-    attempts = [stamp for stamp in request.app["rate_limits"].get(key, []) if now - stamp < window]
-    request.app["rate_limits"][key] = attempts
-    if len(attempts) >= limit:
-        return True
-    attempts.append(now)
-    return False
+    return rate_limited(request, "public-submit" if limit == 10 else "analytics", limit, window)
 
 
 async def _post_order_notifications(
@@ -150,6 +138,8 @@ async def _post_order_notifications(
     ])
     payloads = [
         {
+            "kind": "order_sheet",
+            "secret": settings.email_relay_secret,
             "name": customer["name"],
             "phone": customer["phone"],
             "city": city,
@@ -182,11 +172,9 @@ async def _post_order_notifications(
                         )
             except Exception as exc:
                 sent = False
-                app["logger"].exception(
-                    "order_notification_failed order=%s channel=%s error=%s",
-                    order_number,
-                    channel,
-                    exc,
+                app["logger"].warning(
+                    "order_notification_failed order=%s channel=%s (%s)",
+                    order_number, channel, type(exc).__name__,
                 )
             else:
                 app["logger"].info(
@@ -298,6 +286,8 @@ async def api_lead(request: web.Request) -> web.Response:
         payload = normalize_api_lead(raw, allow_cart_clarification=bool(_order_browser_secret(request)))
     except (ValueError, TypeError, RecursionError):
         return web.json_response({"ok": False, "error": "invalid_lead"}, status=400, headers=_cors_headers(request))
+    if (blocked := await public_form_gate(request, _cors_headers(request))) is not None:
+        return blocked
     request["validated_lead"] = payload
     if payload["source_form"] == "cart":
         # Keep authoritative pricing, checkout authentication and order pipeline.
@@ -327,10 +317,13 @@ async def site_lead(request: web.Request) -> web.Response:
 
     try:
         payload = normalize_lead(payload)
-    except ValueError as exc:
+    except (ValueError, TypeError, RecursionError) as exc:
         return web.json_response({"ok": False, "error": str(exc)}, status=400, headers=_cors_headers(request))
+    if "validated_lead" not in request:
+        if (blocked := await public_form_gate(request, _cors_headers(request))) is not None:
+            return blocked
     try:
-        lead_id = await asyncio.wait_for(save_lead(payload, request.remote), timeout=10)
+        lead_id = await asyncio.wait_for(save_lead(payload, client_ip(request)), timeout=10)
     except RequestConflict:
         return web.json_response({"ok": False, "error": "request_id_conflict"}, status=409, headers=_cors_headers(request))
     except Exception as exc:
@@ -451,6 +444,11 @@ async def create_order(request: web.Request) -> web.Response:
         payload = request["lead_payload"] if "lead_payload" in request else await request.json()
     except Exception:
         return web.json_response({"ok": False, "error": "invalid_json"}, status=400, headers=_cors_headers())
+    if not valid_website_honeypot(payload):
+        return web.json_response({"ok": False, "error": "invalid_order"}, status=400, headers=_cors_headers(request))
+    if "validated_lead" not in request:
+        if (blocked := await public_form_gate(request, _cors_headers(request))) is not None:
+            return blocked
     browser_token = _order_browser_secret(request)
     settings = get_settings()
     from bot.pipeline.checkout import verified_context
@@ -666,17 +664,11 @@ async def cors_middleware(request: web.Request, handler):
         response = error
     if request.path.startswith("/api/") or request.path == "/site-lead":
         for key, value in _cors_headers(request).items():
+            if key == "Vary":
+                previous = response.headers.get("Vary", "")
+                value = ", ".join(dict.fromkeys(v.strip() for v in (previous + "," + value).split(",") if v.strip()))
             response.headers[key] = value
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["X-Frame-Options"] = "DENY"
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
-    if request.secure or request.headers.get("X-Forwarded-Proto") == "https":
-        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-    if request.path.startswith("/api/admin/"):
-        response.headers["Cache-Control"] = "no-store"
-    return response
+    return apply_response_headers(request, response)
 
 
 async def start_site_lead_server(bot: Bot | None, dispatcher=None) -> web.AppRunner:
