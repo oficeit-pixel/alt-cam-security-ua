@@ -27,8 +27,14 @@ function applyPricePolicy(equipment, work, materials = 0) {
   return { original, afterBaseDiscount, highTotalDiscount, total, discount, deposit };
 }
 
+const percent = rate => (rate * 100).toLocaleString('uk-UA', {maximumFractionDigits: 2}) + '%';
+function discountLabel(policy) {
+  const base = `Знижка ${percent(PRICE_POLICY.baseDiscount)}`;
+  return policy.highTotalDiscount > 0
+    ? `${base} + ${percent(PRICE_POLICY.highTotalDiscount)} від залишку`
+    : base;
+}
 function discountLines(policy) {
-  const percent = rate => (rate * 100).toLocaleString('uk-UA', {maximumFractionDigits: 2}) + '%';
   const amount = value => value.toLocaleString('uk-UA') + ' ₴';
   return [
     `Базова знижка ${percent(PRICE_POLICY.baseDiscount)}: ${amount(policy.original - policy.afterBaseDiscount)}`,
@@ -99,5 +105,5 @@ function calculateVideo(data) {
   const policy = applyPricePolicy(cameraPrice + centralPrice, installation, materials);
 return { indoor, outdoor, ptz, videoBrand, videoResolution, videoNightMode, nvrChannels, hddTb, includeInstall, brandProfile, resolutionProfile, nightProfile, cameras, cameraPrice, centralPrice, cableMeters, materials, installation, policy };
 }
-window.ALTCAM_PRICING = Object.freeze({ PRICE_POLICY, roundMoney, priced, applyPricePolicy, discountLines, videoCameraInstallRate, calculateVideo });
+window.ALTCAM_PRICING = Object.freeze({ PRICE_POLICY, roundMoney, priced, applyPricePolicy, discountLabel, discountLines, videoCameraInstallRate, calculateVideo });
 })();

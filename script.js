@@ -7,7 +7,7 @@ const SITE_URL = "https://alt-cam.net.ua/";
 
 const CONTACTS = window.ALTCAM_CONTACTS || {};
 
-const { PRICE_POLICY, roundMoney, priced, applyPricePolicy, discountLines } = window.ALTCAM_PRICING;
+const { PRICE_POLICY, roundMoney, priced, applyPricePolicy, discountLabel, discountLines } = window.ALTCAM_PRICING;
 
 const PDF_RATES = window.ALTCAM_RATES;
 
@@ -567,6 +567,7 @@ function calculateSecuritySystemExact() {
   const data = new FormData(calculator);
   const { indoor, outdoor, ptz, videoBrand, videoResolution, videoNightMode, nvrChannels, hddTb, includeInstall, brandProfile, resolutionProfile, nightProfile, cameras, cameraPrice, centralPrice, cableMeters, materials, installation, policy } = window.ALTCAM_PRICING.calculateVideo(data);
   for (const id of ['send-calculation','download-proposal']) document.getElementById(id).disabled = cameras === 0;
+  document.getElementById('calc-discount-label').textContent = discountLabel(policy);
   if (!cameras) {
     calcState.quote = null;
     calcState.message = '';
@@ -820,6 +821,7 @@ function calculateBackupPowerExact() {
   document.querySelector("#power-dod").textContent = `${Math.round(dod * 100)}%`;
   document.querySelector("#power-loss").textContent = `${Math.round((1 - efficiency) * 100)}%`;
   document.querySelector("#power-service-price").textContent = money(policy.total);
+  document.getElementById("power-discount-label").textContent = discountLabel(policy);
   document.querySelector("#power-discount").textContent = `− ${money(policy.discount)}`;
 }
 
@@ -970,6 +972,7 @@ function calculateAjaxAccessExact() {
   document.querySelector("#access-equipment-price").textContent = money(accessEquipment);
   document.querySelector("#security-materials-price").textContent = money(materials);
   document.querySelector("#security-work-price").textContent = money(work);
+  document.getElementById("ajax-discount-label").textContent = discountLabel(policy);
   document.querySelector("#ajax-discount").textContent = `− ${money(policy.discount)}`;
   document.querySelector("#ajax-deposit").textContent = money(policy.deposit);
 }

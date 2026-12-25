@@ -24,6 +24,13 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|violates the following/i.test(m.text()))errors.push(m.text());});
   await page.goto('http://final.test/',{waitUntil:'networkidle'});
   assert.equal(await page.locator('script[src^="calculator-"]').count(),1,'Atomic calculator bundle');
+  assert.equal(await page.locator('#calc-discount-label').innerText(),'Знижка 5%');
+  await page.locator('[name="videoIndoor"]').fill('64');
+  assert.equal(await page.locator('#calc-discount-label').innerText(),'Знижка 5% + 5% від залишку');
+  await page.locator('[name="videoIndoor"]').fill('2');
+  assert.equal(await page.locator('#calc-discount-label').innerText(),'Знижка 5%');
+  assert.match(await page.locator('#power-discount-label').textContent(),/^Знижка 5%/);
+  assert.match(await page.locator('#ajax-discount-label').textContent(),/^Знижка 5%/);
   await page.locator('#send-calculation').click();
   assert.equal(await page.locator('.cw-launch').isVisible(),false,'Widget cannot cover estimate');
   await page.keyboard.press('Escape');
