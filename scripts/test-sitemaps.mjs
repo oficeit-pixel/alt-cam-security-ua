@@ -33,16 +33,26 @@ assert(productUrls.every(url=>whitelistUrls.has(url)));
 let noindexCount=0;
 const productDirectories=await fs.readdir(path.join(out,'products'),{withFileTypes:true});
 const routes=productDirectories.filter(entry=>entry.isDirectory());
-assert.equal(routes.length,report.total,'all product routes remain present');
+const archived=new Set(report.archivedPaths||[]);
+assert.equal(archived.size,report.archived);
+assert.equal(routes.length,report.total+report.archived,'all current and archived routes remain present');
+let archiveCount=0;
 for(const route of routes){
  const url='https://alt-cam.net.ua/products/'+route.name+'/';
  const html=await fs.readFile(path.join(out,'products',route.name,'index.html'),'utf8');
  assert(html.includes(`rel="canonical" href="${url}"`),url);
+ if(archived.has('/products/'+route.name+'/')){
+  assert(html.includes('data-product-archive="true"'),url);
+  assert(html.includes('content="noindex,follow"'),url);assert(!seen.has(url),url);
+  assert(html.includes('href="/catalog.html"'),url);
+  assert(!html.includes('"@type":"Product"')&&!html.includes('"offers"')&&!html.includes('href="/catalog.html?product='),url);
+  archiveCount++;continue;
+ }
  assert(html.includes('href="/catalog.html?product='),url);
  if(!seen.has(url)){assert(html.includes('content="noindex,follow"'),url);noindexCount++;}
  else assert(!html.includes('content="noindex,follow"'),url);
 }
-assert.equal(noindexCount,report.noindex);
+assert.equal(noindexCount,report.noindex);assert.equal(archiveCount,report.archived);
 for(const url of productUrls){
  const html=await fs.readFile(path.join(out,new URL(url).pathname,'index.html'),'utf8');
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);

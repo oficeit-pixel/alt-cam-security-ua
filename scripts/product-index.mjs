@@ -37,8 +37,10 @@ export function nearSets(a,b){
 }
 export function nearDuplicate(a,b){return nearSets(descriptionShingles(a),descriptionShingles(b));}
 export function contentHash(item,copy){
- // Include user-visible descriptive content, but not a volatile stock/price.
- return sha(JSON.stringify([clean(copy.name),clean(copy.source),clean(item.category),clean(item.brand),clean(item.sku),clean(item.model),copy.features.map(clean),copy.images]));
+ // The primary image and membership of the gallery are substantive; order of
+ // secondary gallery angles is not. Keep the approved identity stable on sync.
+ const images=copy.images.length?[copy.images[0],...copy.images.slice(1).sort()]:[];
+ return sha(JSON.stringify([clean(copy.name),clean(copy.source),clean(item.category),clean(item.brand),clean(item.sku),clean(item.model),copy.features.map(clean),images]));
 }
 export function approvedRecord(item,copy,reason){
  return {id:item.id,url:'https://alt-cam.net.ua'+productPath(item.id),name:copy.name,contentHash:contentHash(item,copy),reason};

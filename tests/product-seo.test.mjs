@@ -23,6 +23,14 @@ test('whitelist is bounded, explicit, stable and fails closed on changed content
  assert.throws(()=>selectIndexedProducts(items,[{...manifest[0],url:'https://unrelated.example/'}]),/Invalid/);
  const production=readWhitelist();assert(production.length>0&&production.length<=INDEX_LIMIT);
 });
+test('gallery angle order is non-substantive; changes to primary image or membership still fail closed',()=>{
+ const a='https://example.test/side.jpg',b='https://example.test/back.jpg',c='https://example.test/new.jpg';
+ const item={...good,images:[a,b]},manifest=rows([item],['camera']);
+ assert.deepEqual(selectIndexedProducts([{...item,images:[b,a],price:99,available:false}],manifest),new Set(['camera']));
+ for(const changed of [{...item,image:a,images:[good.image,b]},{...item,images:[a,c]},{...item,images:[a]},{...item,images:[a,b,c]}]){
+  assert.equal(selectIndexReport([changed],undefined,manifest).withheld[0].reason,'content_changed');
+ }
+});
 test('short, duplicate, mixed Russian and near duplicate descriptions are not indexed',()=>{
  const duplicate={...good,id:'duplicate',name:'Камера DEF-1',model:'DEF-1',description:good.description.replace(/\./g,'!')};
  const short={...good,id:'thin',name:'Камера X-2',model:'X-2',description:'Характеристики уточнюються.'};
@@ -67,5 +75,19 @@ test('only whitelisted products enter sitemap; all routes, canonical and CTA rem
    assert.equal(page.includes('noindex,follow'),item.id!==good.id);
    assert.equal(map.includes(productPath(item.id)),item.id===good.id);
   }
+ }finally{await fs.rm(out,{recursive:true,force:true});}
+});
+
+test('archived product routes are preserved without stale sales claims; returning product takes priority',async()=>{
+ const out=await fs.mkdtemp(path.join(os.tmpdir(),'altcam-archive-'));
+ try{
+  await buildProductPages(out,[good],{whitelist:rows([good],['camera']),archive:['gone',good.id]});await finalizeSeo(out);
+  const old=await fs.readFile(path.join(out,productPath('gone'),'index.html'),'utf8');
+  assert(old.includes('Архівна картка товару'));assert(old.includes('noindex,follow'));assert(old.includes('href="/catalog.html"'));
+  assert(old.includes('rel="canonical" href="https://alt-cam.net.ua'+productPath('gone')+'"'));
+  assert(!old.includes('"@type":"Product"')&&!old.includes('"offers"')&&!old.includes('?product='));
+  const alive=await fs.readFile(path.join(out,productPath(good.id),'index.html'),'utf8');assert(alive.includes('"@type":"Product"'));assert(!alive.includes('data-product-archive'));
+  const map=await fs.readFile(path.join(out,'sitemap-products.xml'),'utf8');assert(!map.includes(productPath('gone')));assert(map.includes(productPath(good.id)));
+  const report=JSON.parse(await fs.readFile(path.join(out,'product-seo-report.json'),'utf8'));assert.equal(report.total,1);assert.equal(report.archived,1);
  }finally{await fs.rm(out,{recursive:true,force:true});}
 });
