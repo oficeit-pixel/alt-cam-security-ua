@@ -77,3 +77,17 @@ test('only whitelisted products enter sitemap; all routes, canonical and CTA rem
   }
  }finally{await fs.rm(out,{recursive:true,force:true});}
 });
+
+test('archived product routes are preserved without stale sales claims; returning product takes priority',async()=>{
+ const out=await fs.mkdtemp(path.join(os.tmpdir(),'altcam-archive-'));
+ try{
+  await buildProductPages(out,[good],{whitelist:rows([good],['camera']),archive:['gone',good.id]});await finalizeSeo(out);
+  const old=await fs.readFile(path.join(out,productPath('gone'),'index.html'),'utf8');
+  assert(old.includes('Архівна картка товару'));assert(old.includes('noindex,follow'));assert(old.includes('href="/catalog.html"'));
+  assert(old.includes('rel="canonical" href="https://alt-cam.net.ua'+productPath('gone')+'"'));
+  assert(!old.includes('"@type":"Product"')&&!old.includes('"offers"')&&!old.includes('?product='));
+  const alive=await fs.readFile(path.join(out,productPath(good.id),'index.html'),'utf8');assert(alive.includes('"@type":"Product"'));assert(!alive.includes('data-product-archive'));
+  const map=await fs.readFile(path.join(out,'sitemap-products.xml'),'utf8');assert(!map.includes(productPath('gone')));assert(map.includes(productPath(good.id)));
+  const report=JSON.parse(await fs.readFile(path.join(out,'product-seo-report.json'),'utf8'));assert.equal(report.total,1);assert.equal(report.archived,1);
+ }finally{await fs.rm(out,{recursive:true,force:true});}
+});
