@@ -19,6 +19,9 @@ const {chromium}=require('playwright');
   const grid=page.locator('#product-grid'),search=page.getByRole('searchbox',{name:'Пошук товарів'}),status=page.locator('#result-count');
   await grid.locator('article').first().waitFor();
   assert.equal(await grid.locator('article').count(),12);
+  const schemas=await grid.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)));
+  assert.equal(schemas.length,12);for(const schema of schemas){assert.equal(schema['@type'],'Product');assert(schema.name&&schema.url);assert(!('offers' in schema)&&!('availability' in schema));}
+  assert(await grid.getByText('Уточнюйте наявність',{exact:false}).count()>0);
   const sample=rows.find(p=>p.altcam_code.length===7);
   assert(sample);
   async function lookup(query,expected){
