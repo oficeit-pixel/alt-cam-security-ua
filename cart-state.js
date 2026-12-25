@@ -5,8 +5,8 @@
  function read(){try{const value=JSON.parse(root.localStorage.getItem(key)||'[]');memory=Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string').map(x=>({...x,quantity:Math.max(1,count(x.quantity||1))})):[];}catch{}return memory;}
  function write(value){memory=value;let saved=true;try{root.localStorage.setItem(key,JSON.stringify(value));}catch{saved=false;}refresh();return saved;}
  function install(config,rates){const v=rates.video,i=count(config.indoor),o=count(config.outdoor);
-  const rate=(n,r)=>n===1?r.one:n===2?r.two:n<=8?r.threeToEight:r.overEight;
-  return i*rate(i,v.indoorCamera)+o*rate(o,v.outdoorCamera)+(i+o?((config.nvr?v.recorderSetup:0)+(config.mobile?v.mobileAppSetup:0)):0);
+  const total=root.ALTCAM_CALC_CORE.cameraInstallTotal;
+  return total(i,v.indoorCamera)+total(o,v.outdoorCamera)+(i+o?((config.nvr?v.recorderSetup:0)+(config.mobile?v.mobileAppSetup:0)):0);
  }
  function refresh(){const n=memory.reduce((sum,x)=>sum+Math.max(1,count(x.quantity||1)),0);for(const node of root.document?.querySelectorAll?.('[data-cart-count]')||[])node.textContent=n;}
  function init(){read();const doc=root.document;if(!doc)return;

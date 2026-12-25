@@ -15,8 +15,8 @@ test('installation metadata qualifies volume prices and stays within 155 charact
   for (const description of descriptions) {
     assert.ok(description.length <= 155, description);
     assert.match(description, /1 100 ₴/);
-    assert.match(description, /від 9 однакових/);
-    assert.match(description, /500 ₴/);
+    assert.match(description, /великих груп/);
+    assert.doesNotMatch(description, /500 ₴/);
   }
 });
 
@@ -31,4 +31,11 @@ test('social titles and descriptions replace stale price promises', () => {
   assert.ok(html.includes('og:title" content="Монтаж | ALT-CAM"'));
   assert.ok(html.includes('twitter:title" content="Монтаж | ALT-CAM"'));
   assert.ok(!html.includes('content="Old"'));
+});
+
+test('published homepage and local price tables explain the nine-camera floor',async()=>{
+ const home=await buildHomepage(await fs.readFile(new URL('../index.html',import.meta.url),'utf8'));
+ assert.match(home,/9 і більше камер одного типу/);
+ assert.match(home,/4[\s ]800 ₴ для внутрішніх/);
+ assert.match(home,/5[\s ]600 ₴ для вуличних/);
 });
