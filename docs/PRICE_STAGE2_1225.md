@@ -16,3 +16,6 @@ The server's existing `bot/web/order_pricing.py` recalculates cart installation 
 
 ## Tests
 Test both camera groups with 8/9/10 counts and mixed groups, 0–64 monotonic work totals, unchanged small examples, price copy, source data travel variations, and unchanged URL.
+
+## Release approval update — 25.12.2026 11:06 CET
+The previous server-parity blocker is resolved by PR #90, merged into this QA branch: the authoritative server formula uses the same independently applied eight-camera floor. Exhaustive browser/Python parity: 40,804 configurations; PostgreSQL 17 CI: 339 passed. Owner approved publishing the combined release. Existing travel terms and all TODO_OWNER fields remain unchanged; no new rates, distances or commitments were supplied. Re-run combined CI before publishing.
