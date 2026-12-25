@@ -10,3 +10,5 @@ aiogoogle==5.13.2
 gspread-asyncio==2.0.0
 
 reportlab==4.4.4
+
+Pillow==13.0.0

@@ -9,12 +9,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from time import monotonic
 from typing import Any
 
 from aiohttp import web
 
 from bot.config import get_settings
+from bot.web.security import rate_limited
 
 logger = logging.getLogger("altcam.ai.web")
 MAX_TURNS = 12
@@ -34,15 +34,7 @@ def _cors(request: web.Request) -> dict[str, str]:
 
 
 def _limited(request: web.Request, limit: int, window: int = 60) -> bool:
-    store = request.app["rate_limits"]
-    key = "ai:" + (request.remote or "unknown")
-    now = monotonic()
-    attempts = [stamp for stamp in store.get(key, []) if now - stamp < window]
-    store[key] = attempts
-    if len(attempts) >= limit:
-        return True
-    attempts.append(now)
-    return False
+    return rate_limited(request, "ai", limit, window)
 
 
 def parse_history(payload: Any) -> list[dict[str, str]]:

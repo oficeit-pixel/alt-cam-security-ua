@@ -3,6 +3,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
 from bot.config import get_settings
+from bot.utils.validated_photo import PHOTO_REJECTED, verify_telegram_photo
 from bot.db.models import User
 from bot.db.requests import create_order, get_or_create_user, publish_order
 from bot.keyboards.common import (
@@ -147,6 +148,9 @@ async def collect_photo(message: Message, state: FSMContext) -> None:
     photos = data.get("photos", [])
     if len(photos) >= 3:
         await message.answer("Достатньо 3 фото. Натисніть «Готово».", reply_markup=photo_upload_keyboard())
+        return
+    if await verify_telegram_photo(message) is not True:
+        await message.answer(PHOTO_REJECTED, reply_markup=photo_upload_keyboard())
         return
     photos.append(message.photo[-1].file_id)
     await state.update_data(photos=photos)

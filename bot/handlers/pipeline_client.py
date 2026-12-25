@@ -15,6 +15,7 @@ from aiogram.types import CallbackQuery, Message, ReplyParameters
 from sqlalchemy import func, select
 
 from bot.config import get_settings
+from bot.utils.validated_photo import PHOTO_REJECTED, verify_telegram_photo
 from bot.db.base import SessionLocal
 from bot.db.models import Inquiry, InquiryEvent, SiteLead, WebOrder
 from bot.handlers.admin import is_admin
@@ -456,5 +457,8 @@ async def client_decision(callback: CallbackQuery) -> None:
 async def capture(message: Message) -> None:
     settings = get_settings()
     if not settings.pipeline_enabled or message.from_user is None or is_admin(message.from_user.id):
+        return
+    if await verify_telegram_photo(message) is False:
+        await safe_ack(message, PHOTO_REJECTED + " Якщо додали опис, надішліть його окремим текстом.", compact=True)
         return
     await capture_client_message(message)

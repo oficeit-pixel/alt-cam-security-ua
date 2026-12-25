@@ -1,18 +1,18 @@
-// Query variants are UI states, not new indexable pages. Keep the cart URL intact.
+// The catalog URL is the canonical for all of its UI states (search, filters,
+// cart, and product preselection). Dedicated static /products/<id>/ pages are
+// separately indexable and self-canonical. Never change the URL or cart state.
 (function(root){
-  function canonicalPath(search,products){
-    const id=new URLSearchParams(search).get('product');
-    const item=id&&(products||[]).find(p=>String(p.id)===id);
-    return item&&/^\/products\/[a-z0-9-]+\/$/.test(item.page_url||'')?item.page_url:'/catalog.html';
-  }
+  function canonicalPath(){return '/catalog.html';}
   if(typeof module!=='undefined')module.exports={canonicalPath};
   if(!root.document)return;
-  root.AltcamUpdateCanonical = function(products){
-    const url='https://alt-cam.net.ua'+canonicalPath(root.location.search,products);
+  // Retain this hook for older cached catalog bundles, but keep server-rendered
+  // and rendered canonicals identical, even when the full catalog is delayed.
+  root.AltcamUpdateCanonical = function(){
+    const url='https://alt-cam.net.ua'+canonicalPath();
     let link=root.document.querySelector('link[rel="canonical"]');
     if(!link){link=root.document.createElement('link');link.rel='canonical';root.document.head.append(link);}
     link.href=url;
     const og=root.document.querySelector('meta[property="og:url"]');if(og)og.content=url;
   };
-  root.AltcamUpdateCanonical(root.ALTCAM_CATALOG||root.ALTCAM_CATALOG_PREVIEW?.featured);
+  root.AltcamUpdateCanonical();
 })(typeof window==='undefined'?globalThis:window);

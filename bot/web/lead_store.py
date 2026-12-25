@@ -10,14 +10,15 @@ from sqlalchemy import select
 
 from bot.db.base import SessionLocal
 from bot.db.models import SiteLead
+from bot.web.security import valid_website_honeypot
 from bot.web.request_identity import request_identity, existing_request
 
 
 def normalize_lead(payload):
-    if not isinstance(payload, dict):
+    if not valid_website_honeypot(payload):
         raise ValueError("invalid_payload")
     request_identity(payload)
-    if len(json.dumps(payload, ensure_ascii=False).encode("utf-8")) > 16384:
+    if len(json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")) > 16384:
         raise ValueError("payload_too_large")
     client = payload.get("client") if isinstance(payload.get("client"), dict) else {}
     def field(key, limit):
@@ -44,7 +45,7 @@ def normalize_lead(payload):
             raise ValueError("invalid_" + key)
         result[key] = value
     result["client"] = {**client, "name": name, "phone": phone, "email": email, "telegram": telegram}
-    if len(json.dumps(result, ensure_ascii=False).encode("utf-8")) > 16384:
+    if len(json.dumps(result, ensure_ascii=False, allow_nan=False).encode("utf-8")) > 16384:
         raise ValueError("payload_too_large")
     return result
 

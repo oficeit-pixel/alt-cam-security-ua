@@ -2,13 +2,23 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {kitPrice,renderKits} from '../scripts/kits.mjs';
+import {kitPrice,kitPresentation,renderKits} from '../scripts/kits.mjs';
 test('owner prices are explicit, placeholders stay private',async()=>{
  const kits=JSON.parse(fs.readFileSync('data/kits.json','utf8'));assert.equal(kits.length,6);assert.equal(new Set(kits.map(k=>k.id)).size,6);
  assert.equal(kitPrice({price_from_with_install_uah:'TODO_OWNER'}),'за розрахунком');
  assert.match(kitPrice({price_from_with_install_uah:12345}),/12.*345 ₴ із монтажем/);
  const html=await renderKits(fs.readFileSync('index.html','utf8'));
  assert(!html.includes('TODO_OWNER'));
+ const ctx=setup({getItem:()=>null,setItem:()=>{}});
+ for(const [id,amount] of [['kit-2cam',2550],['kit-4cam',4350],['kit-8cam',6150],['kit-doorphone',1400],['kit-ajax',900]]){
+  const kit=kits.find(x=>x.id===id),shown=kitPresentation(kit,ctx.ALTCAM_RATES);
+  assert.equal(shown.label,`від ${amount.toLocaleString('uk-UA')} ₴ за базові роботи`);assert.match(shown.note,/Обладнання, кабель, матеріали/);assert(html.includes(shown.label));
+ }
+ assert.equal(kitPresentation(kits.find(x=>x.id==='kit-ups'),ctx.ALTCAM_RATES).label,'Вартість за розрахунком');
+ assert.equal(await renderKits(html),html,'Rebuild is idempotent');
+ assert(html.includes('Запит на обстеження об’єкта'));assert(html.includes('/videosposterezhennia-pidyizd-osbb/'));
+ assert(html.includes('quote-photo-block'));assert(html.includes('data-contact="telegram"'));assert(html.includes('https://wa.me/380680609088'));
+ assert(html.includes('Візуалізація рішення, не фото виконаного об’єкта'));
  assert.equal((html.match(/class="kit-price-note"/g)||[]).length,6);
  assert(!fs.readFileSync('script.js','utf8').includes('price.textContent = `Орієнтовно'));
 });

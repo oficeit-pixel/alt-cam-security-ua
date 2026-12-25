@@ -64,7 +64,7 @@ test('different payloads are not merged and failures can retry',async()=>{
   assert.equal(calls,3);
 });
 
-test('duplicate submissions send only one backup and omit consultation credentials',async()=>{
+test('duplicate submissions never send an unauthenticated browser backup',async()=>{
   let backups=0;
   const transport=setup(async()=>({ok:true,json:async()=>({ok:true,id:1})}),{
     ALTCAM_CONTACTS:{apiBase:'https://test.invalid',backupWebhook:'https://backup.invalid'},
@@ -76,7 +76,7 @@ test('duplicate submissions send only one backup and omit consultation credentia
   });
   const payload={name:'test',consultation:{token:'TEST_ONLY'}};
   await Promise.all([transport.post('/api/lead',payload),transport.post('/api/lead',payload)]);
-  assert.equal(backups,1);
+  assert.equal(backups,0);
 });
 
 test('successful submission does not prevent a subsequent intentional order',async()=>{
@@ -125,4 +125,31 @@ test('different uncertain submissions keep independent retry identities',async()
   for(const name of ['First','Second','First'])await assert.rejects(transport.post('/site-lead',{name}),/offline/);
   assert.equal(sent[0].request_id,sent[2].request_id);
   assert.notEqual(sent[0].request_id,sent[1].request_id);
+});
+
+test('challenge retries the same request with token in header only',async()=>{
+  const store=new Map(),sent=[],removed=[];
+  const element=()=>({append(){},setAttribute(){},addEventListener(){},showModal(){},remove(){removed.push('dialog');}});
+  const document={createElement:element,addEventListener(){},body:{append(){}},head:{},querySelectorAll:()=>[]};
+  const extra={document,crypto:require('node:crypto').webcrypto,TextEncoder,
+    sessionStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
+    turnstile:{render(host,opts){
+      assert.equal(opts.action,'altcam_lead');assert.equal(opts.sitekey,'PUBLIC_TEST_ONLY');
+      queueMicrotask(()=>opts.callback('PRIVATE_CHALLENGE_TOKEN'));return 'widget';
+    },remove(id){removed.push(id);}}};
+  const transport=setup(async(url,options)=>{
+    sent.push(options);
+    return sent.length===1?{ok:false,status:403,json:async()=>({ok:false,error:'challenge_required',sitekey:'PUBLIC_TEST_ONLY'})}
+      :{ok:true,status:200,json:async()=>({ok:true,id:42})};
+  },extra);
+  const result=await transport.post('/site-lead',{name:'Test',phone:'+380630000000'});
+  assert.equal(result.id,42);
+  assert.equal(sent.length,2);
+  assert.equal(sent[0].body,sent[1].body);
+  assert.match(JSON.parse(sent[1].body).request_id,/^[a-f0-9]{32}$/);
+  assert.equal(sent[0].headers['X-Altcam-Turnstile'],undefined);
+  assert.equal(sent[1].headers['X-Altcam-Turnstile'],'PRIVATE_CHALLENGE_TOKEN');
+  assert.ok(!sent[1].body.includes('PRIVATE_CHALLENGE_TOKEN'));
+  assert.ok(!JSON.stringify([...store.values()]).includes('PRIVATE_CHALLENGE_TOKEN'));
+  assert.deepEqual(removed,['widget','dialog']);
 });

@@ -401,24 +401,13 @@ async def admin_change_password(request: web.Request) -> web.Response:
 
 
 def _rate_limit_auth(request: web.Request, action: str, limit: int, window: int) -> bool:
-    now = time.monotonic()
-    key = f"admin-{action}:{request.remote or 'unknown'}"
-    attempts = [stamp for stamp in request.app["rate_limits"].get(key, []) if now - stamp < window]
-    request.app["rate_limits"][key] = attempts
-    if len(attempts) >= limit:
-        return True
-    attempts.append(now)
-    return False
+    from bot.web.security import rate_limited
+    return rate_limited(request, f"admin-{action}", limit, window)
 
 
 async def admin_login(request: web.Request) -> web.Response:
-    now = time.monotonic()
-    key = f"admin-login:{request.remote or 'unknown'}"
-    attempts = [stamp for stamp in request.app["rate_limits"].get(key, []) if now - stamp < 300]
-    if len(attempts) >= 8:
+    if _rate_limit_auth(request, "login", 8, 300):
         return web.json_response({"ok": False, "error": "rate_limited"}, status=429)
-    attempts.append(now)
-    request.app["rate_limits"][key] = attempts
     payload = await request.json()
     email, password = str(payload.get("email", "")).strip().casefold(), str(payload.get("password", ""))
     settings = get_settings()
