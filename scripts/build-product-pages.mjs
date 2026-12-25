@@ -1,15 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {createHash} from 'node:crypto';
 import {productCopies,cleanProductText} from './product-copy.mjs';
-import {selectIndexedProducts, productPrice, loadInstallationRates, installationBlock} from './product-seo.mjs';
-export const productPath=id=>'/products/'+createHash('sha256').update(String(id)).digest('hex').slice(0,16)+'/';
+import {productPrice, loadInstallationRates, installationBlock} from './product-seo.mjs';
+import {INDEX_LIMIT,productPath,selectIndexReport} from './product-index.mjs';
+export {productPath};
 const text=cleanProductText;
 const esc=value=>text(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export async function buildProductPages(out,products){
- const urls=[],seen=new Set(),indexed=selectIndexedProducts(products),rates=await loadInstallationRates();
- const copies=productCopies(products);
+export async function buildProductPages(out,products,{whitelist}={}){
+ const urls=[],seen=new Set(),rates=await loadInstallationRates();
+ const copies=productCopies(products),review=selectIndexReport(products,copies,whitelist),indexed=review.indexed;
  await fs.mkdir('outputs/product-seo-audit',{recursive:true});
+ await fs.writeFile('outputs/product-seo-audit/index-review.json',JSON.stringify({approved:review.accepted,withheld:review.withheld,screening:review.exclusions,eligible:review.eligible,limit:INDEX_LIMIT},null,2));
  await fs.writeFile('outputs/product-seo-audit/manual-review.json',JSON.stringify(products.flatMap(item=>{
   const reasons=copies.get(item.id).reasons;
   return reasons.length?[{id:item.id,sku:item.sku,name:item.name,reasons}]:[];
@@ -30,5 +31,5 @@ export async function buildProductPages(out,products){
   const dir=path.join(out,route);await fs.mkdir(dir,{recursive:true});await fs.writeFile(path.join(dir,'index.html'),html);urls.push(url);
  }
  console.log('Product pages:',urls.length,'indexed:',indexed.size);
- await fs.writeFile(path.join(out,'product-seo-report.json'),JSON.stringify({total:urls.length,indexed:indexed.size,indexable:indexed.size,limit:null,note:'Indexing permitted; Google index status is not measured here.',paths:products.filter(p=>indexed.has(p.id)).map(p=>p.page_url)},null,2));
+ await fs.writeFile(path.join(out,'product-seo-report.json'),JSON.stringify({total:urls.length,indexed:indexed.size,indexable:indexed.size,noindex:urls.length-indexed.size,limit:INDEX_LIMIT,whitelistCount:review.whitelistCount,note:'Indexing permitted for reviewed whitelist only; Google index status is not measured here.',paths:products.filter(p=>indexed.has(p.id)).map(p=>p.page_url)},null,2));
 }

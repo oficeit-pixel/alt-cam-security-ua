@@ -1,11 +1,11 @@
 // Shared estimate model, extracted without changing existing rates or discounts.
 (() => {
-const PRICE_POLICY = {
+const PRICE_POLICY = Object.freeze({
   baseDiscount: 0.05,
   highTotalThreshold: 50000,
   highTotalDiscount: 0.05,
   equipmentDepositRate: 0.3
-};
+});
 const PDF_RATES = window.ALTCAM_RATES;
 function roundMoney(value) {
   return Math.round(value / 10) * 10;
@@ -27,6 +27,14 @@ function applyPricePolicy(equipment, work, materials = 0) {
   return { original, afterBaseDiscount, highTotalDiscount, total, discount, deposit };
 }
 
+function discountLines(policy) {
+  const percent = rate => (rate * 100).toLocaleString('uk-UA', {maximumFractionDigits: 2}) + '%';
+  const amount = value => value.toLocaleString('uk-UA') + ' ₴';
+  return [
+    `Базова знижка ${percent(PRICE_POLICY.baseDiscount)}: ${amount(policy.original - policy.afterBaseDiscount)}`,
+    `Додаткова знижка ${percent(PRICE_POLICY.highTotalDiscount)} (сума після базової знижки понад ${amount(PRICE_POLICY.highTotalThreshold)}): ${policy.highTotalDiscount ? amount(policy.highTotalDiscount) : 'не застосовується'}`
+  ];
+}
 function videoCameraInstallRate(count, isOutdoor) {
   if (count <= 0) return 0;
   const table = isOutdoor ? PDF_RATES.video.outdoorCamera : PDF_RATES.video.indoorCamera;
@@ -83,13 +91,13 @@ function calculateVideo(data) {
     ptz * (PDF_RATES.video.junctionBox + PDF_RATES.video.bracket) +
     indoor * PDF_RATES.video.bracket;
   const installation = includeInstall
-    ? indoor * videoCameraInstallRate(indoor, false) +
-      outdoor * videoCameraInstallRate(outdoor, true) +
+    ? window.ALTCAM_CALC_CORE.cameraInstallTotal(indoor, PDF_RATES.video.indoorCamera) +
+      window.ALTCAM_CALC_CORE.cameraInstallTotal(outdoor, PDF_RATES.video.outdoorCamera) +
       ptz * PDF_RATES.video.speedDomeMin +
       (cameras ? PDF_RATES.video.recorderSetup + PDF_RATES.video.mobileAppSetup : 0)
     : 0;
   const policy = applyPricePolicy(cameraPrice + centralPrice, installation, materials);
 return { indoor, outdoor, ptz, videoBrand, videoResolution, videoNightMode, nvrChannels, hddTb, includeInstall, brandProfile, resolutionProfile, nightProfile, cameras, cameraPrice, centralPrice, cableMeters, materials, installation, policy };
 }
-window.ALTCAM_PRICING = Object.freeze({ PRICE_POLICY, roundMoney, priced, applyPricePolicy, videoCameraInstallRate, calculateVideo });
+window.ALTCAM_PRICING = Object.freeze({ PRICE_POLICY, roundMoney, priced, applyPricePolicy, discountLines, videoCameraInstallRate, calculateVideo });
 })();

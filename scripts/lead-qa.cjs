@@ -1,12 +1,10 @@
-// Network-isolated browser checks against working-tree pages; no real leads.
+// Network-isolated browser checks against the built public site; no real leads.
 const {chromium}=require('playwright');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const {default:AxeBuilder}=require('@axe-core/playwright');
-const root=path.resolve(__dirname,'..');
+const root=path.resolve(__dirname,'../_site');
 (async()=>{
-  const {buildHomepage}=await import('./build-homepage.mjs');
-  const homepage=await buildHomepage(await require('node:fs/promises').readFile(path.join(root,'index.html'),'utf8'));
   const browser=await chromium.launch({headless:true,timeout:20000,...(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{})});
   try{
     for(const pageName of ['index.html','catalog.html']){
@@ -19,26 +17,27 @@ const root=path.resolve(__dirname,'..');
         page.on('popup',()=>popups++);
         await page.route('**/*',async route=>{
           const url=new URL(route.request().url());
-          if(url.hostname==='alt-cam-crm-api.onrender.com'&&url.pathname==='/api/orders'){
-            orders++;
-            assert.equal(route.request().postDataJSON().customer.phone,'+380630607088');
-            return success?route.fulfill({json:{ok:true,order_number:'QA-TEST'},headers:{'Access-Control-Allow-Origin':'*'}}):route.abort();
+          if(url.hostname==='alt-cam-crm-api.onrender.com'&&url.pathname==='/api/lead'){
+            const payload=route.request().postDataJSON();
+            assert.equal(payload.phone,'+380630000000');
+            if(payload.source_form==='cart'){
+              orders++;
+              assert(payload.cart.length>0);
+              return success?route.fulfill({json:{ok:true,order_number:'WEB-20261225-ABCDEF'},headers:{'Access-Control-Allow-Origin':'*'}}):route.abort();
+            }
+            posted++;
+            assert.equal(payload.source_form,pageName==='index.html'?'hero':'consultation');
+            return success?route.fulfill({json:{ok:true,id:101},headers:{'Access-Control-Allow-Origin':'*'}}):route.abort();
           }
           if(url.hostname==='alt-cam-crm-api.onrender.com'&&url.pathname==='/health'){
             health++;return route.fulfill({json:{ok:true},headers:{'Access-Control-Allow-Origin':'*'}});
           }
-          if(url.hostname==='alt-cam-crm-api.onrender.com'&&url.pathname==='/site-lead'){
-            posted++;
-            if(success)return route.fulfill({json:{ok:true,id:1},headers:{'Access-Control-Allow-Origin':'*'}});
-            return route.abort();
-          }
           if(url.origin!=='http://localhost:4173')return route.abort();
           const name=path.resolve(root,'.'+decodeURIComponent(url.pathname));
-          if(!name.startsWith(root+path.sep)||! /\.(html|js|css|png|jpg|jpeg|svg|webp|ico|woff2)$/i.test(name))return route.abort();
-          try{if(name===path.join(root,'index.html'))return await route.fulfill({body:homepage,contentType:'text/html'});return await route.fulfill({path:name});}catch{return route.abort();}
+          if(!name.startsWith(root+path.sep)||! /\.(html|js|css|json|png|jpg|jpeg|svg|webp|ico|woff2)$/i.test(name))return route.abort();
+          try{return await route.fulfill({path:name});}catch{return route.abort();}
         });
         await page.goto('http://localhost:4173/'+pageName+'?debug_mode=1',{waitUntil:'domcontentloaded'});
-        await page.addScriptTag({url:'http://localhost:4173/analytics.js'});
         assert.equal(await page.evaluate(()=>!!window.gtag),false,'Analytics remains off without consent');
         await page.locator('[data-yes]').click();
         assert.equal(await page.evaluate(()=>window.dataLayer.some(x=>x[0]==='config'&&x[2]?.debug_mode===true)),true);
@@ -78,11 +77,14 @@ const root=path.resolve(__dirname,'..');
             const link=page.locator(`[data-package="${id}"]`);
             const price=await link.locator('..').locator('.package-price').innerText();
             await link.click();
+            assert.match(price,/за базові роботи/,`${id}: card must label work-only estimate`);
+            const installation=await page.locator('#calc-install-price').innerText();
             const total=await page.locator('#calc-total').innerText();
-            assert.equal(price.replace(/\D/g,''),total.replace(/\D/g,''),`${id}: card/calculator mismatch`);
+            assert.equal(price.replace(/\D/g,''),installation.replace(/\D/g,''),`${id}: card/installation mismatch`);
+            assert(Number(total.replace(/\D/g,''))>Number(installation.replace(/\D/g,'')),`${id}: full estimate includes equipment/materials`);
             assert.equal(await page.locator('[name="videoInstall"]').isChecked(),true);
           }
-          console.log('Camera packages: card/calculator equality PASS');
+          console.log('Camera packages: card/work estimate equality PASS');
         }
         if(pageName==='catalog.html') {
           await page.locator('[data-add]').first().click();
@@ -93,9 +95,10 @@ const root=path.resolve(__dirname,'..');
           await page.locator('[name="delivery"][value="pickup"]').check();
           await page.locator('#order-phone').fill('123');
           await page.locator('#cart-order').click();
+          await page.waitForFunction(()=>!document.querySelector('#checkout-form').dataset.leadBusy);
           assert.equal(orders,0);
           assert.equal(await page.locator('#order-phone').getAttribute('aria-invalid'),'true');
-          await page.locator('#order-phone').fill('0630607088');
+          await page.locator('#order-phone').fill('0630000000');
           await page.locator('#cart-order').click();
           await page.waitForFunction(()=>!document.querySelector('#cart-order').disabled);
           assert.equal(orders,1);
@@ -110,13 +113,13 @@ const root=path.resolve(__dirname,'..');
         assert.deepEqual(accessibility.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],'Fields have accessible names');
         assert.equal(health,1);
         await form.locator('[name="name"]').fill('Тест QA');
-        await form.locator('[name="phone"]').fill('0630607088');
+        await form.locator('[name="phone"]').fill('0630000000');
         assert.equal(health,1);
         await form.locator('[name="phone"]').fill('123');
         await form.evaluate(form=>form.requestSubmit(form.querySelector('button[type="submit"],button:not([type])')));
         assert.equal(posted,0);
         assert.match(await form.locator('[data-phone-error]').innerText(),/Перевірте телефон/);
-        await form.locator('[name="phone"]').fill('0630607088');
+        await form.locator('[name="phone"]').fill('0630000000');
         // Submit through the actual handler; preserve validation on the main form.
         await form.evaluate(form=>form.requestSubmit(form.querySelector('button[type="submit"],button:not([type])')));
         await form.locator('[data-lead-result]').waitFor();
@@ -133,12 +136,18 @@ const root=path.resolve(__dirname,'..');
         const analytics=await page.evaluate(()=>window.dataLayer.filter(x=>x[0]==='event').map(x=>({name:x[1],params:x[2]})));
         assert.equal(analytics.filter(x=>x.name==='generate_lead').length,success?1:0);
         assert.equal(analytics.filter(x=>x.name==='lead_fallback_shown').length,success?0:1);
-        assert.ok(!JSON.stringify(analytics).includes('0630607088'));
+        assert.ok(!JSON.stringify(analytics).includes('0630000000'));
         assert.ok(!JSON.stringify(analytics).includes('Тест QA'));
         if(pageName==='index.html'&&success){
           const mapping=await page.evaluate(()=>{
             window.dataLayer.length=0;
-            for(const name of ['submit_lead','submit_quiz','submit_calculator','checkout_completed','consultation_sent','click_whatsapp','click_viber'])window.altcamAnalytics(name,{phone:'private-phone',name:'private-name',message:'private-text'});
+            const conversions=['submit_lead','submit_quiz','submit_calculator','checkout_completed','consultation_sent'];
+            for(const [i,name] of conversions.entries()) {
+              const data={phone:'private-phone',name:'private-name',message:'private-text',lead_receipt:`lead:${9001+i}`};
+              window.altcamAnalytics(name,data); window.altcamAnalytics(name,data); // replay isn't a conversion
+            }
+            window.altcamAnalytics('submit_lead',{}); // unconfirmed request isn't a conversion
+            for(const name of ['click_whatsapp','click_viber'])window.altcamAnalytics(name,{});
             return window.dataLayer.filter(x=>x[0]==='event').map(x=>({name:x[1],params:x[2]}));
           });
           assert.equal(mapping.filter(x=>x.name==='generate_lead').length,5);

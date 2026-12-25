@@ -20,7 +20,13 @@ def installation_quote(config):
     total = 0
     for key, count in counts.items():
         tier = "one" if count == 1 else "two" if count == 2 else "threeToEight" if count <= 8 else "overEight"
-        total += count * rates[key + "Camera"][tier]
+        camera_rates = rates[key + "Camera"]
+        camera_total = count * camera_rates[tier]
+        # Same volume floor as data/calc-core.js: apply it to each camera
+        # type separately, without changing the published per-unit rates.
+        if count > 8:
+            camera_total = max(camera_total, 8 * camera_rates["threeToEight"])
+        total += camera_total
     if sum(counts.values()):
         total += rates["recorderSetup"] if config.get("nvr") else 0
         total += rates["mobileAppSetup"] if config.get("mobile") else 0
