@@ -23,6 +23,14 @@ test('whitelist is bounded, explicit, stable and fails closed on changed content
  assert.throws(()=>selectIndexedProducts(items,[{...manifest[0],url:'https://unrelated.example/'}]),/Invalid/);
  const production=readWhitelist();assert(production.length>0&&production.length<=INDEX_LIMIT);
 });
+test('gallery angle order is non-substantive; changes to primary image or membership still fail closed',()=>{
+ const a='https://example.test/side.jpg',b='https://example.test/back.jpg',c='https://example.test/new.jpg';
+ const item={...good,images:[a,b]},manifest=rows([item],['camera']);
+ assert.deepEqual(selectIndexedProducts([{...item,images:[b,a],price:99,available:false}],manifest),new Set(['camera']));
+ for(const changed of [{...item,image:a,images:[good.image,b]},{...item,images:[a,c]},{...item,images:[a]},{...item,images:[a,b,c]}]){
+  assert.equal(selectIndexReport([changed],undefined,manifest).withheld[0].reason,'content_changed');
+ }
+});
 test('short, duplicate, mixed Russian and near duplicate descriptions are not indexed',()=>{
  const duplicate={...good,id:'duplicate',name:'Камера DEF-1',model:'DEF-1',description:good.description.replace(/\./g,'!')};
  const short={...good,id:'thin',name:'Камера X-2',model:'X-2',description:'Характеристики уточнюються.'};
