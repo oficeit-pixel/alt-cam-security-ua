@@ -57,12 +57,19 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.goto('http://final.test/catalog.html',{waitUntil:'networkidle'});
   assert.equal(descriptionRequests,0,'Initial listing does not download full descriptions');
-  searchProductId=await page.locator('[data-product-id]').first().getAttribute('data-product-id');
+  const cards=page.locator('#product-grid [data-product-id]');
+  const schemas=await cards.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent)));
+  assert.equal(schemas.length,await cards.count());
+  for(const schema of schemas){assert.equal(schema['@type'],'Product');assert(schema.name&&schema.url);assert(!('offers' in schema)&&!('availability' in schema));}
+  searchProductId=await cards.first().getAttribute('data-product-id');
+  const initialCode=(await cards.first().locator('.product-code').innerText()).replace('Код ALT-CAM: ','');
   await page.locator('#catalog-search').fill('qa-tail-characteristic');
   await page.locator('#result-count button').waitFor();
   await page.locator('#result-count button').click();
   await page.waitForFunction(()=>document.querySelector('#result-count').textContent==='Знайдено: 1 товар');
   assert.equal(descriptionRequests,2,'Failed fetch is retried and full-text search works');
+  await page.locator('#catalog-search').fill(initialCode);
+  await page.waitForFunction(id=>{const rows=[...document.querySelectorAll('#product-grid [data-product-id]')];return rows.length===1&&rows[0].dataset.productId===id;},searchProductId);
   await page.locator('#catalog-search').fill('');
   assert(await page.locator('.catalog-header nav').isVisible(),'Catalog navigation stays available on mobile');
   const selectedId=await page.locator('[data-add]').first().getAttribute('data-add');
