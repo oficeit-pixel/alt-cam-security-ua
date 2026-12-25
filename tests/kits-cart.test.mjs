@@ -62,6 +62,8 @@ test('discount labels are based on actual two-stage policy and strict threshold'
  const pricing=w.ALTCAM_PRICING;
  const low=pricing.applyPricePolicy(40000,0),high=pricing.applyPricePolicy(60000,0);
  assert.equal(low.highTotalDiscount,0);assert(high.highTotalDiscount>0);
+ assert.equal(pricing.discountLabel(low),'Знижка 5%');
+ assert.equal(pricing.discountLabel(high),'Знижка 5% + 5% від залишку');
  assert.match(pricing.discountLines(low)[0],/5%.*2[\s ]000/);
  assert.match(pricing.discountLines(low)[1],/5%.*понад.*не застосовується/);
  assert.match(pricing.discountLines(high)[1],/5%.*понад.*2[\s ]850/);
