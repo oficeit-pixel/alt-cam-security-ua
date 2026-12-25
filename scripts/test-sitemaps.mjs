@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {INDEX_LIMIT,readWhitelist} from './product-index.mjs';
 const out=path.resolve('_site'), seen=new Set();
 for(const name of ['pages','products']){
  const map=await fs.readFile(path.join(out,`sitemap-${name}.xml`),'utf8');
@@ -23,8 +24,25 @@ assert(seen.size>10);
 const report=JSON.parse(await fs.readFile(path.join(out,'product-seo-report.json'),'utf8'));
 const productUrls=[...seen].filter(url=>new URL(url).pathname.startsWith('/products/'));
 assert.equal(productUrls.length,report.indexed);
-assert.equal(report.indexed,report.total);
-assert.equal(report.limit,null);
+assert.equal(report.indexed+report.noindex,report.total);
+assert.equal(report.limit,INDEX_LIMIT);
+assert(report.indexed<=INDEX_LIMIT&&report.indexed<=report.whitelistCount);
+assert.deepEqual(new Set(productUrls),new Set(report.paths.map(route=>'https://alt-cam.net.ua'+route)));
+const whitelistUrls=new Set(readWhitelist().map(row=>row.url));
+assert(productUrls.every(url=>whitelistUrls.has(url)));
+let noindexCount=0;
+const productDirectories=await fs.readdir(path.join(out,'products'),{withFileTypes:true});
+const routes=productDirectories.filter(entry=>entry.isDirectory());
+assert.equal(routes.length,report.total,'all product routes remain present');
+for(const route of routes){
+ const url='https://alt-cam.net.ua/products/'+route.name+'/';
+ const html=await fs.readFile(path.join(out,'products',route.name,'index.html'),'utf8');
+ assert(html.includes(`rel="canonical" href="${url}"`),url);
+ assert(html.includes('href="/catalog.html?product='),url);
+ if(!seen.has(url)){assert(html.includes('content="noindex,follow"'),url);noindexCount++;}
+ else assert(!html.includes('content="noindex,follow"'),url);
+}
+assert.equal(noindexCount,report.noindex);
 for(const url of productUrls){
  const html=await fs.readFile(path.join(out,new URL(url).pathname,'index.html'),'utf8');
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
