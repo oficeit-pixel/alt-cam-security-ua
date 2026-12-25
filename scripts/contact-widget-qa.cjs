@@ -17,13 +17,24 @@ const {chromium}=require('playwright'),fs=require('node:fs/promises'),path=requi
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto('http://widget.test/?utm_source=widget_test',{waitUntil:'networkidle'});
   assert.equal(await page.locator('.cw-launch').count(),1);assert.equal(await page.locator('.messenger-dock,.aic-fab').count(),0);
+  if(consent===null){
+   const banner=page.locator('.ga-consent');
+   const assertConsent=async()=>{
+    assert(await banner.isVisible());
+    for(const element of await page.locator('.ga-settings,.cw-launch,.cw-panel,.calc-fab,.mobile-call,.messenger-dock,.aic-panel,.aic-fab,.aic-offer').all())assert.equal(await element.isVisible(),false,'Consent must suppress floating controls');
+   };
+   await assertConsent();await fs.mkdir('outputs/contact-widget-qa',{recursive:true});
+   await page.screenshot({path:`outputs/contact-widget-qa/first-consent-${width}.png`});
+   await banner.locator('[data-no]').click();assert(await page.locator('.cw-launch').isVisible());
+   await page.locator('.ga-settings').click();await assertConsent();
+   await banner.locator('[data-no]').click();assert(await page.locator('.cw-launch').isVisible());
+  }
   const beforeScroll=await page.evaluate(()=>scrollY);
   await page.locator('.cw-launch').click();assert(await page.locator('.cw-panel').isVisible());
   if(width<=700){
    assert.equal(await page.evaluate(()=>scrollY),beforeScroll,'Opening chat must not jump to footer');
    const panel=await page.locator('.cw-panel').boundingBox(),tg=await page.locator('.cw-links').boundingBox();
    assert(tg.y>=panel.y&&tg.y+tg.height<=panel.y+panel.height,'Telegram visible immediately');
-   if(consent===null){const cookie=await page.locator('.ga-consent').boundingBox();assert(panel.y+panel.height<=cookie.y,'Consent must not cover chat');}
    if(consent===null){await fs.mkdir('outputs/contact-widget-qa',{recursive:true});await page.screenshot({path:`outputs/contact-widget-qa/first-open-${width}.png`});}
   }
   await page.keyboard.press('Shift+Tab');assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Надіслати заявку');
@@ -50,5 +61,5 @@ const {chromium}=require('playwright'),fs=require('node:fs/promises'),path=requi
   assert.equal(await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x[0]==='event'&&x[1]==='generate_lead').length),0,'Replay of the same saved lead after reload is not counted');
   await page.goto('http://widget.test/dlia-domu/',{waitUntil:'networkidle'});assert.equal(await page.locator('.cw-launch').count(),1);
   await context.close();
- }assert.deepEqual(errors,[]);console.log(`Widget QA passed at 390/768/1366, consent yes/no, success/fallback, focus/Escape, secondary page; gzip ${bytes} bytes.`);}finally{await browser.close();}
+ }assert.deepEqual(errors,[]);console.log(`Widget QA passed at 320/390/768/1366, consent pending/yes/no, success/fallback, focus/Escape, secondary page; gzip ${bytes} bytes.`);}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
