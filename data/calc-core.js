@@ -19,5 +19,14 @@
     const effectiveWh = capacityAh * voltage * batteryCount * dod * efficiency;
     return {load, capacityAh, batteryCount, effectiveWh, runtimeHours: effectiveWh / load};
   }
-  window.ALTCAM_CALC_CORE = Object.freeze({clampNumber, clampForm, powerRuntime});
+  // Volume rates apply separately to groups of the same camera type.
+  // Keep the published per-unit tariff, but never drop below the eight-unit total.
+  function cameraInstallTotal(count, rates) {
+    if (count <= 0) return 0;
+    if (count === 1) return rates.one;
+    if (count === 2) return 2 * rates.two;
+    if (count <= 8) return count * rates.threeToEight;
+    return Math.max(8 * rates.threeToEight, count * rates.overEight);
+  }
+  window.ALTCAM_CALC_CORE = Object.freeze({clampNumber, clampForm, powerRuntime, cameraInstallTotal});
 })();

@@ -7,7 +7,7 @@ const SITE_URL = "https://alt-cam.net.ua/";
 
 const CONTACTS = window.ALTCAM_CONTACTS || {};
 
-const { PRICE_POLICY, roundMoney, priced, applyPricePolicy, videoCameraInstallRate } = window.ALTCAM_PRICING;
+const { PRICE_POLICY, roundMoney, priced, applyPricePolicy, discountLines } = window.ALTCAM_PRICING;
 
 const PDF_RATES = window.ALTCAM_RATES;
 
@@ -600,8 +600,7 @@ function calculateSecuritySystemExact() {
     `Центральний вузол: ${money(centralPrice)}`,
     `Витратні матеріали за прайсом: ${money(materials)}`,
     `Монтаж і налаштування за прайсом: ${money(installation)}`,
-    `Знижка 5%: застосовано`,
-    policy.highTotalDiscount ? `Додаткова знижка 5% від 50 000 грн: ${money(policy.highTotalDiscount)}` : "Додаткова знижка від 50 000 грн: не застосовується",
+    ...discountLines(policy),
     `Загальна вартість після знижок: ${money(policy.total)}`,
     `Рекомендований завдаток на обладнання: ${money(policy.deposit)}`,
     channelWarning.trim(),
@@ -787,8 +786,7 @@ function calculateBackupPowerExact() {
     `Доступна енергія: ${Math.round(effectiveWh)} Вт·год`,
     `Час автономної роботи: ${runtimeText}`,
     `Монтаж і налаштування за прайсом: ${money(serviceBase)}`,
-    `Знижка 5%: застосовано`,
-    policy.highTotalDiscount ? `Додаткова знижка 5% від 50 000 грн: ${money(policy.highTotalDiscount)}` : "Додаткова знижка від 50 000 грн: не застосовується",
+    ...discountLines(policy),
     `Орієнтовна вартість робіт після знижок: ${money(policy.total)}`,
     "",
     "Потрібен підбір сумісного інвертора та акумуляторів."
@@ -939,8 +937,7 @@ function calculateAjaxAccessExact() {
     `СКУД, домофонія та ББЖ: ${money(accessEquipment)}`,
     `Витратні матеріали: ${money(materials)}`,
     `Монтаж і програмування за прайсом: ${money(work)}`,
-    `Знижка 5%: застосовано`,
-    policy.highTotalDiscount ? `Додаткова знижка 5% від 50 000 грн: ${money(policy.highTotalDiscount)}` : "Додаткова знижка від 50 000 грн: не застосовується",
+    ...discountLines(policy),
     `Загальна вартість після знижок: ${money(policy.total)}`,
     `Рекомендований завдаток на обладнання: ${money(policy.deposit)}`,
     "",
