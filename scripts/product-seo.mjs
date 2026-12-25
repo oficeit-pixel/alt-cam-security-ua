@@ -2,11 +2,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 export const plainText=value=>String(value??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 export const productPrice=item=>typeof item.price==='number'&&Number.isFinite(item.price)&&item.price>0?Math.round(item.price*100)/100:null;
-export function selectIndexedProducts(products){
- // Owner requested the entire public catalog, superseding the initial 300-page rollout.
- // Eligibility is not a claim that Google has actually indexed these URLs.
- return new Set(products.filter(item=>item.id&&item.name).map(item=>item.id));
-}
+export {selectIndexedProducts} from './product-index.mjs';
 export function productOffer(){
  // Imported prices are estimates, and supplier availability is NOT a confirmed
  // ALT-CAM stock/sale offer. Do not publish an Offer (including PreOrder)
