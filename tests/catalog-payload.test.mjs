@@ -29,3 +29,17 @@ test('the independently versioned preview stays small, diverse and keeps IDs/pri
  assert.equal(catalogPayload([...products,hidden]).previewFile,p.previewFile);
  assert.notEqual(catalogPayload(products).fullFile,p.fullFile);
 });
+
+import {legacyProductCode,productCodeMap} from '../scripts/product-public-code.mjs';
+test('public codes are unique and deterministic across supplier order and removed products',()=>{
+ const a={id:'yugtorg-47339',name:'Панель'},b={id:'yugtorg-45786',name:'Генератор'},c={id:'yugtorg-47401',name:'Камера'};
+ assert.equal(legacyProductCode(a.id),'669-101');assert.equal(legacyProductCode(b.id),'669-101');
+ const map=productCodeMap([a,b,c]);assert.equal(new Set(map.values()).size,3);
+ assert.equal(map.get(c.id),legacyProductCode(c.id));
+ assert(map.get(a.id).startsWith('669-101-'));assert(map.get(b.id).startsWith('669-101-'));
+ const reordered=productCodeMap([c,b,a]);for(const [id,code] of map)assert.equal(reordered.get(id),code);
+ const archived=productCodeMap([a,c],[b.id]);assert.equal(archived.get(a.id),map.get(a.id));
+ assert.throws(()=>productCodeMap([a,a]),/Duplicate product ID/);
+ const payload=catalogPayload([a,b,c].map(p=>({...p,altcam_code:map.get(p.id)})));
+ assert.equal(new Set(payload.listing.map(p=>p.altcam_code)).size,3);
+});
