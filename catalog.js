@@ -102,7 +102,7 @@ function productSchema(item,amount){if(!Number.isFinite(amount)||amount<=0)retur
 function productImages(item){return[...new Set([item.image,...(Array.isArray(item.images)?item.images:[])].map(clean).filter(Boolean))];}
 function productGallery(item,title,modal=false){const images=productImages(item);if(!images.length)return'<div class="product-placeholder"><span>▣</span>Фото незабаром</div>';const thumbs=images.length>1?`<div class="product-thumbs">${images.map((url,index)=>`<button type="button" data-gallery-image="${url}" aria-label="Фото ${index+1}" class="${index?'':'is-active'}"><img src="${url}" alt="" loading="lazy"></button>`).join('')}</div>`:'';return`<div class="${modal?'product-modal-gallery':'product-card-gallery'}"><img class="product-main-image" src="${images[0]}" alt="${title}" loading="lazy">${thumbs}</div>`;}
 function shortDescription(item){const text=clean(item.description),name=clean(`${item.name||''} ${item.model||''}`).toLowerCase();let fragments=text.split(/[;●\n]/).map(clean).filter(Boolean).filter((value,index,list)=>list.findIndex(other=>other.toLowerCase()===value.toLowerCase())===index).filter(value=>!name.includes(value.toLowerCase()));const result=fragments.slice(0,2).join(' · ')||clean(featuresOf(item).slice(0,3).join(' · '))||'Характеристики уточнюйте в інженера ALT-CAM.';return result.length>150?`${result.slice(0,147).replace(/\s+\S*$/,'')}…`:result;}
-function internalCode(item){let hash=2166136261;for(const char of String(item.id||item.sku||item.name)){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619);}const digits=String(100000+(hash>>>0)%900000);return`${digits.slice(0,3)}-${digits.slice(3)}`;}
+function internalCode(item){if(/^\d{3}-\d{3}(?:-[A-F0-9]{6,64})?$/.test(item.altcam_code||''))return item.altcam_code;let hash=2166136261;for(const char of String(item.id||item.sku||item.name)){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619);}const digits=String(100000+(hash>>>0)%900000);return`${digits.slice(0,3)}-${digits.slice(3)}`;}
 function hoverFeatures(item){const values=[...featuresOf(item)];if(values.length<4)values.push(...clean(item.description).split(/[;●.]/));return[...new Set(values.map(clean).filter(value=>value.length>2&&value.length<90))].slice(0,6);}
 // Supplier snapshots are not a real-time stock guarantee; match static product pages.
 function availability(item){return{label:'Уточнюйте наявність',schema:'https://schema.org/PreOrder',className:'is-order'};}
@@ -178,9 +178,14 @@ function renderProducts(){
   grid.hidden=false;grid.removeAttribute('aria-busy');
   renderCategoryIntro();
   const query=search.value.trim().toLowerCase();
-  const codeQuery=/^(\d{3})[-–— ]?(\d{3})$/.exec(query);
-  const publicCode=codeQuery?codeQuery[1]+'-'+codeQuery[2]:'';
-  let list=fullCatalogReady?products.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||(publicCode&&internalCode(item)===publicCode)||textOf(item).includes(query))&&matchesAdvanced(item)):products;
+  const codeQuery=/^(\d{3})[-–— ]?(\d{3})(?:[-–— ]?([a-f0-9]{6,64}))?$/.exec(query);
+  const publicCode=codeQuery?codeQuery[1]+'-'+codeQuery[2]+(codeQuery[3]?'-'+codeQuery[3].toUpperCase():''):'';
+  // Exact full code takes precedence; a legacy shared code deliberately shows
+  // all matching current products instead of guessing which one was intended.
+  const codeMatches=fullCatalogReady&&publicCode?allProducts.filter(item=>codeQuery[3]?internalCode(item)===publicCode:internalCode(item).slice(0,7)===publicCode):[];
+  for(const item of codeMatches){item.publicCategory=publicCategory(item);item.recommendationOrder??=99999;}
+  const candidates=codeMatches.length?codeMatches:products;
+  let list=fullCatalogReady?candidates.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||codeMatches.length>0||textOf(item).includes(query))&&matchesAdvanced(item)):products;
   if(sort.value==='name')list.sort((a,b)=>compareUkrainian(clean(`${a.name} ${a.model||''}`),clean(`${b.name} ${b.model||''}`)));
   else if(sort.value==='price-asc')list.sort((a,b)=>(Number(publicPrices[a.id]||a.price)||Infinity)-(Number(publicPrices[b.id]||b.price)||Infinity));
   else if(sort.value==='price-desc')list.sort((a,b)=>(Number(publicPrices[b.id]||b.price)||0)-(Number(publicPrices[a.id]||a.price)||0));

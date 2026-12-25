@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import {INDEX_LIMIT,readWhitelist} from './product-index.mjs';
 const out=path.resolve('_site'), seen=new Set();
 for(const name of ['pages','products']){
@@ -22,6 +23,13 @@ for(const name of ['pages','products']){
 }
 assert(seen.size>10);
 const report=JSON.parse(await fs.readFile(path.join(out,'product-seo-report.json'),'utf8'));
+const catalogContext={window:{}};
+vm.runInNewContext(await fs.readFile(path.join(out,'catalog-data.js'),'utf8'),catalogContext);
+const catalogRows=catalogContext.window.ALTCAM_CATALOG;
+const codesByRoute=new Map(catalogRows.map(row=>[row.page_url,row.altcam_code]));
+assert.equal(catalogRows.length,codesByRoute.size);
+assert.equal(new Set(codesByRoute.values()).size,catalogRows.length,'all ALT-CAM codes unique');
+assert([...codesByRoute.values()].every(code=>/^\d{3}-\d{3}(?:-[A-F0-9]{6,64})?$/.test(code)));
 const productUrls=[...seen].filter(url=>new URL(url).pathname.startsWith('/products/'));
 assert.equal(productUrls.length,report.indexed);
 assert.equal(report.indexed+report.noindex,report.total);
@@ -48,6 +56,7 @@ for(const route of routes){
   assert(!html.includes('"@type":"Product"')&&!html.includes('"offers"')&&!html.includes('href="/catalog.html?product='),url);
   archiveCount++;continue;
  }
+ const code=codesByRoute.get('/products/'+route.name+'/');assert(code&&html.includes('Код ALT-CAM: '+code),url);
  assert(html.includes('href="/catalog.html?product='),url);
  if(!seen.has(url)){assert(html.includes('content="noindex,follow"'),url);noindexCount++;}
  else assert(!html.includes('content="noindex,follow"'),url);
