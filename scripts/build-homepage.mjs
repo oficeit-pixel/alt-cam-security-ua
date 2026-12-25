@@ -7,7 +7,7 @@ import {loadInstallationRates} from './product-seo.mjs';
 const origin='https://alt-cam.net.ua';
 const strip=value=>value.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
 export function organizationSchema(c=contacts,t=trust,reviewsVisible=false){
- const business={'@context':'https://schema.org','@type':'HomeAndConstructionBusiness','@id':origin+'/#business',name:c.brandName||'ALT-CAM',url:origin+'/',logo:origin+'/assets/alt-cam-mark.png',telephone:c.phone,email:c.email,areaServed:['Київ','Вишгород','Київська область'],sameAs:[c.facebook,c.instagram,c.threads].filter(x=>typeof x==='string'&&/^https:\/\//.test(x))};
+ const business={'@context':'https://schema.org','@type':'HomeAndConstructionBusiness','@id':origin+'/#business',name:c.brandName&&c.brandName!=='ALT-CAM'?c.brandName:'ALT-CAM Security UA',url:origin+'/',logo:origin+'/assets/alt-cam-mark.png',telephone:c.phone,email:c.email,areaServed:[{'@type':'City',name:'Київ'},{'@type':'City',name:'Вишгород'},{'@type':'AdministrativeArea',name:'Київська область'}],sameAs:[c.facebook,c.instagram,c.threads].filter(x=>typeof x==='string'&&/^https:\/\//.test(x))};
  delete business.sameAs;
  Object.assign(business,trustSchema(t,{reviewsVisible}));
  // A service-area business has no invented public office or postal address.
@@ -48,6 +48,6 @@ export async function buildHomepage(html,{values=contacts,trustData=trust}={}){
  html=html.replace('<div class="faq-list">','<div class="faq-list">'+entries.map(q=>`<details class="faq-item"><summary>${escape(q.question)}<span></span></summary><p>${escape(q.answer.replace('Telegram або Viber','Telegram'))}</p></details>`).join(''));
  html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
  html=renderTrust(html,trustData);
- const schemas=[organizationSchema(values,trustData,true),{'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:values.brandName||'ALT-CAM',publisher:{'@id':origin+'/#business'}},visibleFaqSchema(html)];
+ const schemas=[organizationSchema(values,trustData,true),{'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:values.brandName&&values.brandName!=='ALT-CAM'?values.brandName:'ALT-CAM Security UA',inLanguage:'uk',publisher:{'@id':origin+'/#business'}},visibleFaqSchema(html)].filter(s=>s['@type']!=='FAQPage'||s.mainEntity.length);
  return html.replace('</head>',`<link rel="stylesheet" href="/homepage.css"><script type="application/ld+json">${JSON.stringify(schemas).replace(/</g,'\\u003c')}</script></head>`);
 }

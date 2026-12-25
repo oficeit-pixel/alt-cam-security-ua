@@ -54,11 +54,20 @@ function setupAltCamSheet() {
 }
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
+  let lock;
 
   try {
-    lock.waitLock(10000);
+    // Authorize all writes before taking a lock or touching Drive/Sheets.
     const data = parsePayload_(e);
+    const expected = PropertiesService.getScriptProperties().getProperty('ALT_CAM_MAIL_RELAY_SECRET');
+    if (!expected || typeof data.secret !== 'string' || !secureEquals_(data.secret, expected)) {
+      return jsonResponse_({ status: 'error', message: 'unauthorized' });
+    }
+    if (!['email', 'drive_folder', 'order_sheet', 'lead_backup'].includes(data.kind)) {
+      return jsonResponse_({ status: 'error', message: 'unsupported_kind' });
+    }
+    lock = LockService.getScriptLock();
+    lock.waitLock(10000);
 
     if (data.kind === 'email') {
       return sendEmail_(data);
@@ -97,7 +106,7 @@ function doPost(e) {
   } catch (error) {
     return jsonResponse_({ status: 'error' });
   } finally {
-    lock.releaseLock();
+    if (lock && lock.hasLock()) lock.releaseLock();
   }
 }
 
@@ -223,8 +232,8 @@ function parsePayload_(e) {
   if (!e || !e.postData || !e.postData.contents) {
     throw new Error('Порожній запит');
   }
-  const data = JSON.parse(e.postData.contents);
   if (e.postData.contents.length > 32768) throw new Error('Завеликий запит');
+  const data = JSON.parse(e.postData.contents);
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     throw new Error('Некоректний JSON');
   }

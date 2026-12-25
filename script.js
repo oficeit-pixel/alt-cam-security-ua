@@ -684,9 +684,10 @@ document.querySelector("#download-proposal").addEventListener("click", () => {
   </table>
   <div class="total"><span>Загальна вартість</span><strong>${money(quote.total)}</strong></div>
   <footer>Цей документ є попереднім автоматичним розрахунком і не є публічною офертою. Точна конфігурація та вартість визначаються після уточнення зон огляду й умов монтажу.</footer>
-  <button class="print" onclick="window.print()">Зберегти як PDF / Друкувати</button>
+  <button class="print">Зберегти як PDF / Друкувати</button>
   </body></html>`);
   proposalWindow.document.close();
+  proposalWindow.document.querySelector(".print").addEventListener("click", () => proposalWindow.print());
   trackEvent("proposal_open", { cameras: quote.cameras });
 });
 calculateSecuritySystem();

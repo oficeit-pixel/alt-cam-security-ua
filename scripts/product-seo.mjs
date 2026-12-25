@@ -7,11 +7,11 @@ export function selectIndexedProducts(products){
  // Eligibility is not a claim that Google has actually indexed these URLs.
  return new Set(products.filter(item=>item.id&&item.name).map(item=>item.id));
 }
-export function productOffer(item,url){
- const price=productPrice(item);if(!price)return null;
- // The manager selects the actual seller after a request. Do not attribute
- // every offer or unconfirmed shipping/return policies to the site operator.
- return {'@type':'Offer',price,priceCurrency:'UAH',availability:'https://schema.org/PreOrder',url};
+export function productOffer(){
+ // Imported prices are estimates, and supplier availability is NOT a confirmed
+ // ALT-CAM stock/sale offer. Do not publish an Offer (including PreOrder)
+ // until an actual seller, price and order conditions are verified.
+ return null;
 }
 export async function loadInstallationRates(){
  const context={window:{}};

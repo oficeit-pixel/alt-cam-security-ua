@@ -6,6 +6,7 @@ from aiogram.types import CallbackQuery, Message
 from sqlalchemy import select
 
 from bot.config import get_settings
+from bot.utils.validated_photo import PHOTO_REJECTED, verify_telegram_photo
 from bot.db.models import InstallerProfile, User, UserRole
 from bot.db.requests import get_or_create_user, upsert_installer_profile
 from bot.keyboards.common import (
@@ -218,6 +219,9 @@ async def portfolio_photo(message: Message, state: FSMContext) -> None:
     photos = data.get("portfolio_photos", [])
     if len(photos) >= 3:
         await message.answer("Вже є 3 фото. Напишіть «готово».")
+        return
+    if await verify_telegram_photo(message) is not True:
+        await message.answer(PHOTO_REJECTED, reply_markup=back_keyboard("installer:back:docs"))
         return
     photos.append(message.photo[-1].file_id)
     await state.update_data(portfolio_photos=photos)

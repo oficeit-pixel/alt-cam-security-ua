@@ -11,6 +11,7 @@ import { buildLegalPages } from './build-legal-pages.mjs';
 import { buildBlog } from './build-blog.mjs';
 import { buildTravelPages } from './build-travel-pages.mjs';
 import { catalogPayload } from './catalog-payload.mjs';
+import { finalizeStaticSecurity } from './static-security.mjs';
 
 const root = process.cwd();
 const out = path.join(root, '_site');
@@ -148,4 +149,5 @@ for (const name of paintCss) {
   catalogFirstPaint = catalogFirstPaint.replace(tag, () => `<style data-catalog-css="${name}">${css}</style>`);
 }
 await fs.writeFile(catalogPage, catalogFirstPaint);
+await finalizeStaticSecurity(out);
 console.log(`Catalog: ${Buffer.byteLength(source)} → ${Buffer.byteLength(compact)} bytes; ${data.length} products preserved`);

@@ -19,12 +19,16 @@ export function enhanceHead(html) {
   const description = html.match(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"/i)?.[1];
   const safe = s => s.replace(/"/g, '&quot;');
   // Social previews must use the same current price conditions as search metadata.
-  html = html.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:title|og:description|twitter:title|twitter:description)["'][^>]*>/gi, '');
+  html = html.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:title|og:description|og:url|twitter:title|twitter:description|twitter:image)["'][^>]*>/gi, '');
   if (title) additions.push(`<meta name="twitter:title" content="${safe(title)}">`);
   if (description) additions.push(`<meta name="twitter:description" content="${safe(description)}">`);
   for (const [key, value] of Object.entries({'og:site_name':'ALT-CAM Security UA','og:locale':'uk_UA','og:type':'website','og:title':title,'og:description':description,'og:url':canonical,'og:image':'https://alt-cam.net.ua/assets/alt-cam-mark.png'})) {
     if (value && !html.includes(`property="${key}"`)) additions.push(`<meta property="${key}" content="${safe(value)}">`);
   }
+  const image = html.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/i)?.[1] || 'https://alt-cam.net.ua/assets/alt-cam-mark.png';
+  html = html.replace(/<meta\b[^>]*property="og:image"[^>]*content=""/gi, '');
+  if (!html.includes('property="og:image"') && !additions.some(x=>x.includes('property="og:image"'))) additions.push(`<meta property="og:image" content="${safe(image)}">`);
+  additions.push(`<meta name="twitter:image" content="${safe(image)}">`);
   if (!html.includes('name="twitter:card"')) additions.push('<meta name="twitter:card" content="summary">');
   return html.replace(/<\/head>/i, additions.join('\n') + '\n</head>');
 }
@@ -46,7 +50,7 @@ export async function finalizeSeo(directory) {
       if(!dates.has(key)){
         let date='';
         try{date=execFileSync('git',['log','-1','--format=%cI','--','data/areas.json','data/travel-fee.mjs','scripts/build-travel-pages.mjs'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{}
-        dates.set(key,date||new Date().toISOString());
+        dates.set(key,date);
       }
       return dates.get(key);
     }
@@ -54,9 +58,9 @@ export async function finalizeSeo(directory) {
     if (!dates.has(source)) {
       let date = '';
       const legalSource={'privacy-policy.html':'legal-privacy-uk.md','terms-of-service.html':'legal-terms-uk.md','data-deletion.html':'legal-data-deletion-uk.md'}[relative];
-      const sources = relative.startsWith('dlia-') ? ['content/audience-segments.mjs','scripts/audience-landings.mjs','scripts/build-local-pages.mjs','data/kits.json'] : relative==='index.html' ? ['index.html','content/homepage.md','scripts/build-homepage.mjs','contacts.js','data/service-rates.js','data/kits.json'] : legalSource ? [relative,'content/'+legalSource,'scripts/build-legal-pages.mjs','contacts.js'] : [source];
+      const sources = relative.startsWith('dlia-') ? ['content/audience-segments.mjs','scripts/audience-landings.mjs','scripts/build-local-pages.mjs','data/kits.json'] : relative==='index.html' ? ['index.html','content/homepage.md','scripts/build-homepage.mjs','contacts.js','data/service-rates.js','data/kits.json'] : legalSource ? [relative,'content/'+legalSource,'scripts/build-legal-pages.mjs','contacts.js'] : relative.startsWith('products/') ? [source,'scripts/build-product-pages.mjs','scripts/product-seo.mjs','scripts/product-copy.mjs','scripts/localize-catalog.mjs'] : [source];
       try { date = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sources], {encoding:'utf8', stdio:['ignore','pipe','ignore']}).trim(); } catch {}
-      dates.set(source, date || new Date().toISOString());
+      dates.set(source, date);
     }
     return dates.get(source);
   }
@@ -64,13 +68,13 @@ export async function finalizeSeo(directory) {
     for (const entry of await fs.readdir(folder, {withFileTypes:true})) {
       const file = path.join(folder, entry.name);
       if (entry.isDirectory()) {
-        if (!['assets','social-posts'].includes(entry.name)) await walk(file);
+        if (entry.name !== 'assets') await walk(file);
       } else if (entry.name.endsWith('.html')) {
         const relative = path.relative(directory, file).replaceAll('\\', '/');
         const route = '/' + relative.replace(/(^|\/)index\.html$/, '$1');
         const url = origin + route;
         let html = await fs.readFile(file, 'utf8');
-        const privatePage = /^(admin(?:\/|\.html$)|blanks\/|.*oauth.*\.html$)/i.test(relative);
+        const privatePage = /^(admin(?:\/|\.html$)|blanks\/|social-posts\/|.*oauth.*\.html$)/i.test(relative);
         const redirect = /http-equiv=["']refresh["']/i.test(html);
         if (!privatePage && !redirect) html = regionalLinks(html);
         if (!privatePage && !redirect && !html.includes('"@type":"BreadcrumbList"') && relative.startsWith('products/')) {
@@ -111,7 +115,7 @@ export async function finalizeSeo(directory) {
   await walk(directory);
   for (const [name, entries] of Object.entries(maps)) {
     entries.sort((a,b) => a.url.localeCompare(b.url));
-    await fs.writeFile(path.join(directory, `sitemap-${name}.xml`), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries.map(({url,date})=>`<url><loc>${xml(url)}</loc><lastmod>${date}</lastmod></url>`).join('') + '</urlset>');
+    await fs.writeFile(path.join(directory, `sitemap-${name}.xml`), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries.map(({url,date})=>`<url><loc>${xml(url)}</loc>${date?`<lastmod>${date}</lastmod>`:""}</url>`).join('') + '</urlset>');
   }
   await fs.writeFile(path.join(directory, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + Object.keys(maps).map(name=>`<sitemap><loc>${origin}/sitemap-${name}.xml</loc></sitemap>`).join('') + '</sitemapindex>');
   console.log(`Sitemap: ${maps.pages.length} pages, ${maps.products.length} products`);

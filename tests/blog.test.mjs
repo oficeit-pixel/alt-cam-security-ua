@@ -15,7 +15,9 @@ test('query canonical leaves UI and cart states intact',()=>{
  const p=[{id:'viatec-1',page_url:'/products/abc123/'}];
  assert.equal(canonicalPath('?group=video',p),'/catalog.html');
  assert.equal(canonicalPath('?cart=123',p),'/catalog.html');
- assert.equal(canonicalPath('?product=viatec-1',p),'/products/abc123/');
+ assert.equal(canonicalPath('?product=viatec-1',p),'/catalog.html');
+ assert.equal(canonicalPath('?cart=123&product=viatec-1',p),'/catalog.html');
+ assert.equal(canonicalPath('?brand=Ajax&product=viatec-1',p),'/catalog.html');
  assert.equal(canonicalPath('?product=unknown',p),'/catalog.html');
 });
 test('price article examples are consistent with current canonical rates',async()=>{

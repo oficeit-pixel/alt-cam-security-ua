@@ -4,6 +4,7 @@ import logging
 import os
 from datetime import datetime, timezone
 from itertools import count
+from io import BytesIO
 from unittest.mock import AsyncMock, PropertyMock, patch
 from urllib.parse import parse_qs, urlsplit
 
@@ -17,6 +18,7 @@ from aiogram.fsm.storage.memory import MemoryStorage  # noqa: E402
 from aiogram.methods import AnswerCallbackQuery, CopyMessage, EditMessageText, GetFile, SendDocument, SendMessage  # noqa: E402
 from aiogram.types import Audio, CallbackQuery, Chat, Document, File, Message, MessageId, PhotoSize, Update, User, Voice  # noqa: E402
 from sqlalchemy import select  # noqa: E402
+from PIL import Image  # noqa: E402
 
 from bot.config import get_settings
 from bot.ai.consultant import Consultant
@@ -48,7 +50,15 @@ class FakeSession(BaseSession):
         return True
 
     async def stream_content(self, *args, **kwargs):
-        yield b"%PDF-1.4\n%%EOF" if str(args[0] if args else kwargs.get("url", "")).endswith(".pdf") else b"not a PDF"
+        url = str(args[0] if args else kwargs.get("url", ""))
+        if url.endswith("/synthetic/f"):
+            with BytesIO() as image:
+                Image.new("RGB", (1, 1), "white").save(image, format="JPEG")
+                yield image.getvalue()
+        elif url.endswith(".pdf"):
+            yield b"%PDF-1.4\n%%EOF"
+        else:
+            yield b"not a PDF"
 
     async def close(self):
         pass
@@ -92,6 +102,12 @@ async def main():
     # Photo without text is captured too
     await dp.feed_update(bot, message(3, photo=[PhotoSize(file_id="f", file_unique_id="u", width=1, height=1)]))
     assert ("CopyMessage", 111, "") in sent()
+
+    # Invalid bytes advertised as a photo must never reach the manager.
+    await dp.feed_update(bot, message(3030, photo=[PhotoSize(file_id="invalid-photo", file_unique_id="bad", width=1, height=1)]))
+    out = sent()
+    assert ("CopyMessage", 111, "") not in out, out
+    assert any(k == "SendMessage" and c == 555 and "Не вдалося безпечно перевірити фото" in t for k, c, t in out), out
 
     # A returning customer stays in the same consultation, not the legacy menu.
     await dp.feed_update(bot, message(4, text="/start"))
