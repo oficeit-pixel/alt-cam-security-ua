@@ -18,7 +18,7 @@
   @media(max-width:760px){.aic-panel{bottom:max(12px,env(safe-area-inset-bottom))!important;height:min(560px,calc(100dvh - 24px))!important}}
   body.modal-open .cw,body:has(#cart.is-open) .cw{display:none!important}
   body.modal-open .ga-settings,body:has(#cart.is-open) .ga-settings{display:none!important}
-  @media(max-width:700px){body.cw-ready{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.cw-launch{right:12px;bottom:calc(22px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.cw-panel{position:fixed;left:12px;right:12px;top:auto;bottom:var(--cw-bottom,calc(12px + env(safe-area-inset-bottom)));max-height:calc(100dvh - 90px - var(--cw-bottom,12px));width:auto;margin:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}body.cw-open .calc-fab{display:none!important}.ga-consent{box-sizing:border-box;max-width:calc(100vw - 32px)!important}}
+  @media(max-width:700px){body:has(.mobile-call:not(.is-hidden)) .cw-launch{bottom:calc(68px + env(safe-area-inset-bottom))}body:has(.mobile-call:not(.is-hidden)) .ga-settings{bottom:calc(64px + env(safe-area-inset-bottom))}body.cw-ready{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.cw-launch{right:12px;bottom:calc(22px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.cw-panel{position:fixed;left:12px;right:12px;top:auto;bottom:var(--cw-bottom,calc(12px + env(safe-area-inset-bottom)));max-height:calc(100dvh - 90px - var(--cw-bottom,12px));width:auto;margin:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}body.cw-open .calc-fab{display:none!important}.ga-consent{box-sizing:border-box;max-width:calc(100vw - 32px)!important}}
   `;
   document.head.append(style);
   const root = document.createElement('section'); root.id='contact-widget'; root.className='cw';
@@ -40,20 +40,8 @@
     </form>
   </div>`;
   document.body.append(root); document.body.classList.add('cw-ready');
-  // Keep the entry point above consent controls on the first visit as well.
-  const consent=document.querySelector('.ga-consent');
-  if(consent){
-    const position=()=>{
-      const box=consent.getBoundingClientRect();
-      const overlap=!consent.hidden && box.right>innerWidth-200;
-      root.querySelector('.cw-launch').style.bottom=overlap?`${innerHeight-box.top+12}px`:'';
-      const panelOverlap=!consent.hidden&&box.right>innerWidth-Math.min(390,innerWidth-32)-16;
-      root.style.setProperty('--cw-bottom',panelOverlap?`${Math.max(12,innerHeight-box.top+12)}px`:'12px');
-    };
-    new MutationObserver(position).observe(consent,{attributes:true,attributeFilter:['hidden']});
-    new ResizeObserver(position).observe(consent);
-    window.addEventListener('resize',position);position();
-  }
+  // The consent panel suppresses floating controls until the user chooses.
+  // No position recalculation is needed when cookies are dismissed/reopened.
   const panel=root.querySelector('.cw-panel'), launch=root.querySelector('.cw-launch'), form=root.querySelector('form');
   const mobile=matchMedia('(max-width:700px)'); let topic='';
   function link(label,url,target){
