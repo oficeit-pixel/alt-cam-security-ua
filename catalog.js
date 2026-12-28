@@ -191,7 +191,8 @@ function renderProducts(){
   const publicCode=codeQuery?codeQuery[1]+'-'+codeQuery[2]+(codeQuery[3]?'-'+codeQuery[3].toUpperCase():''):'';
   // Exact full code takes precedence; a legacy shared code deliberately shows
   // all matching current products instead of guessing which one was intended.
-  const codeMatches=fullCatalogReady&&publicCode?allProducts.filter(item=>codeQuery[3]?internalCode(item)===publicCode:internalCode(item).slice(0,7)===publicCode):[];
+  const exactCodeMatches=fullCatalogReady&&publicCode?allProducts.filter(item=>internalCode(item)===publicCode||(item.altcam_code_aliases||[]).includes(publicCode)):[];
+  const codeMatches=exactCodeMatches.length?exactCodeMatches:fullCatalogReady&&publicCode&&!codeQuery[3]?allProducts.filter(item=>internalCode(item).slice(0,7)===publicCode):[];
   for(const item of codeMatches){item.publicCategory=publicCategory(item);item.recommendationOrder??=99999;}
   const candidates=codeMatches.length?codeMatches:products;
   let list=fullCatalogReady?candidates.filter(item=>(!activeGroup||(CATEGORY_GROUPS[activeGroup]||[]).includes(item.publicCategory))&&(!category.value||item.publicCategory===category.value)&&(!brand.value||item.brand===brand.value)&&(!query||codeMatches.length>0||textOf(item).includes(query))&&matchesAdvanced(item)):products;
