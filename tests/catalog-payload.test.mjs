@@ -35,11 +35,33 @@ test('public codes are unique and deterministic across supplier order and remove
  const a={id:'yugtorg-47339',name:'Панель'},b={id:'yugtorg-45786',name:'Генератор'},c={id:'yugtorg-47401',name:'Камера'};
  assert.equal(legacyProductCode(a.id),'669-101');assert.equal(legacyProductCode(b.id),'669-101');
  const map=productCodeMap([a,b,c]);assert.equal(new Set(map.values()).size,3);
- assert.equal(map.get(c.id),legacyProductCode(c.id));
+ assert.match(map.get(c.id),/^\d{3}-\d{3}-[A-F0-9]{12}$/);
  assert(map.get(a.id).startsWith('669-101-'));assert(map.get(b.id).startsWith('669-101-'));
  const reordered=productCodeMap([c,b,a]);for(const [id,code] of map)assert.equal(reordered.get(id),code);
  const archived=productCodeMap([a,c],[b.id]);assert.equal(archived.get(a.id),map.get(a.id));
  assert.throws(()=>productCodeMap([a,a]),/Duplicate product ID/);
  const payload=catalogPayload([a,b,c].map(p=>({...p,altcam_code:map.get(p.id)})));
  assert.equal(new Set(payload.listing.map(p=>p.altcam_code)).size,3);
+});
+
+test('published short codes and aliases survive added colliding IDs, removal and return',()=>{
+ const a={id:'yugtorg-47339',name:'Panel'},b={id:'yugtorg-45786',name:'Generator'};
+ const registry={codes:{[a.id]:'669-101'},aliases:{[a.id]:['669-101-ABCDEF']}};
+ const first=productCodeMap([a],[],registry),next=productCodeMap([a,b],[],registry);
+ assert.equal(first.get(a.id),next.get(a.id));assert.equal(next.get(a.id),'669-101');
+ assert.match(next.get(b.id),/^669-101-[A-F0-9]{12}$/);
+ assert.equal(productCodeMap([b],[a.id],registry).get(b.id),next.get(b.id));
+ assert.equal(productCodeMap([b,a],[],registry).get(b.id),next.get(b.id));
+ assert.throws(()=>productCodeMap([b],[],{codes:{[a.id]:'669-101',[b.id]:'669-101'},aliases:{}}),/Duplicate reserved/);
+});
+
+test('release registry restores the two changed public codes and reserves their live aliases',async()=>{
+ const {readPublicCodeRegistry}=await import('../scripts/product-public-code.mjs');
+ const registry=await readPublicCodeRegistry();
+ const fixtures=[{id:'viatec-21242',name:'Camera'},{id:'yugtorg-11463',name:'Bracket'}];
+ const map=productCodeMap(fixtures,[],registry);
+ assert.equal(map.get(fixtures[0].id),'454-607');
+ assert.equal(map.get(fixtures[1].id),'674-910');
+ assert.deepEqual(registry.aliases[fixtures[0].id],['454-607-1120B6']);
+ assert.deepEqual(registry.aliases[fixtures[1].id],['674-910-945597']);
 });

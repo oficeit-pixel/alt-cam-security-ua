@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
  const rows=c.window.ALTCAM_CATALOG.filter(p=>!/^(?:viatec|югторг|yugtorg|nadzor)$/i.test(p.brand||''));
  const groups=new Map();
  for(const row of rows){const key=row.altcam_code.slice(0,7);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}
- const shared=[...groups].find(([,group])=>group.length>1);
+ const shared=[...groups].find(([,group])=>group.length>1&&group.every(p=>p.altcam_code.length>7));
  assert(shared,'expected at least one current collision fixture');
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
  try{
@@ -33,6 +33,9 @@ const {chromium}=require('playwright');
   for(const q of [sample.altcam_code,sample.altcam_code.replaceAll('-','')])await lookup(q,[sample]);
   await lookup(shared[0],shared[1]);await lookup(shared[0].replaceAll('-',''),shared[1]);
   for(const row of shared[1])for(const q of [row.altcam_code,row.altcam_code.replaceAll('-','').toLowerCase()])await lookup(q,[row]);
+  for(const row of rows.filter(p=>p.altcam_code_aliases?.length)){
+   await lookup(row.altcam_code,[row]);for(const alias of row.altcam_code_aliases)await lookup(alias,[row]);
+  }
   await search.fill('Ajax Doorbell graphite');
   const target=rows.find(p=>p.id==='viatec-16852');
   if(target)await grid.locator('article[data-product-id="viatec-16852"]').waitFor();

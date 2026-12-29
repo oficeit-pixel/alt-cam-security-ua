@@ -3,7 +3,7 @@ import path from 'node:path';
 import { buildSeoPages } from './build-seo-pages.mjs';
 import { buildProductPages } from './build-product-pages.mjs';
 import { readRouteArchive } from './product-route-archive.mjs';
-import { productCodeMap } from './product-public-code.mjs';
+import { productCodeMap, readPublicCodeRegistry } from './product-public-code.mjs';
 import { buildLocalPages } from './build-local-pages.mjs';
 import { finalizeSeo } from './finalize-seo.mjs';
 import { localizeCatalog } from './localize-catalog.mjs';
@@ -81,8 +81,13 @@ const match = source.match(/^\s*window\.ALTCAM_CATALOG\s*=\s*([\s\S]*?);?\s*$/);
 if (!match) throw new Error('Unexpected catalog format');
 const data = localizeCatalog(JSON.parse(match[1].replace(/;\s*$/, '')));
 const archive=await readRouteArchive();
-const productCodes=productCodeMap(data,archive);
-for(const item of data)if(productCodes.has(item.id))item.altcam_code=productCodes.get(item.id);
+const codeRegistry=await readPublicCodeRegistry();
+const productCodes=productCodeMap(data,archive,codeRegistry);
+for(const item of data){
+ if(productCodes.has(item.id))item.altcam_code=productCodes.get(item.id);
+ delete item.altcam_code_aliases;
+ if(Object.hasOwn(codeRegistry.aliases,item.id))item.altcam_code_aliases=codeRegistry.aliases[item.id];
+}
 await buildSeoPages(out, data);
 await buildLocalPages(out);
 await buildBlog(out);
