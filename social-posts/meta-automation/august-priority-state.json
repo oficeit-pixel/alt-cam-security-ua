@@ -34148,6 +34148,80 @@
           "id": "122147990073226993",
           "post_id": "962902993572061_122147990091226993"
         }
+      },
+      "telegram": {
+        "published_at": "2026-12-29T11:31:37.773809+00:00",
+        "result": {
+          "photo": {
+            "ok": true,
+            "result": {
+              "message_id": 407,
+              "sender_chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "chat": {
+                "id": -1004320686994,
+                "title": "Alt-Cam Security UA",
+                "username": "altcam_security_ua",
+                "type": "channel"
+              },
+              "date": 1798543897,
+              "photo": [
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAZdrM5oZqRb72LKDFvfZ2CC8Ufi-DwACuCJrG44dmEl0v2UeOKgC1AEAAwIAA3MAAz0E",
+                  "file_unique_id": "AQADuCJrG44dmEl4",
+                  "file_size": 1611,
+                  "width": 72,
+                  "height": 90
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAZdrM5oZqRb72LKDFvfZ2CC8Ufi-DwACuCJrG44dmEl0v2UeOKgC1AEAAwIAA20AAz0E",
+                  "file_unique_id": "AQADuCJrG44dmEly",
+                  "file_size": 26652,
+                  "width": 256,
+                  "height": 320
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAZdrM5oZqRb72LKDFvfZ2CC8Ufi-DwACuCJrG44dmEl0v2UeOKgC1AEAAwIAA3gAAz0E",
+                  "file_unique_id": "AQADuCJrG44dmEl9",
+                  "file_size": 122315,
+                  "width": 640,
+                  "height": 800
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAZdrM5oZqRb72LKDFvfZ2CC8Ufi-DwACuCJrG44dmEl0v2UeOKgC1AEAAwIAA3kAAz0E",
+                  "file_unique_id": "AQADuCJrG44dmEl-",
+                  "file_size": 254369,
+                  "width": 1024,
+                  "height": 1280
+                },
+                {
+                  "file_id": "AgACAgIAAyEGAAMBAYhzkgACAZdrM5oZqRb72LKDFvfZ2CC8Ufi-DwACuCJrG44dmEl0v2UeOKgC1AEAAwIAA3cAAz0E",
+                  "file_unique_id": "AQADuCJrG44dmEl8",
+                  "file_size": 268666,
+                  "width": 1080,
+                  "height": 1350
+                }
+              ],
+              "caption": "🏡 Відеодомофон під ключ — безпека та контроль доступу для вашого дому\n\nХочете бачити, хто прийшов, відчиняти хвіртку або двері дистанційно та почуватися спокійно щодня?\nALT-CAM Security UA виконує підбір, монтаж і налаштування відеодомофонів під ключ для приватних будинків, дач і котеджів.\n\n🔧 Що входить у рішення:\n\nмонтаж викличної панелі на вході\nвстановлення електромеханічного замка\nмонтаж внутрішнього відеодомофона\nпідключення, перевірка та налаштування системи\n\n✅ Що ви отримуєте:\n\nзручний контроль входу на територію\nвідеозв’язок із відвідувачами\nвідкриття дверей або хвіртки без зайвих дій\nпрофесійний монтаж і акуратне підключення\nготове рішення для щоденного комфорту та безпеки\n\nІдеально для:\n🏠 приватних будинків\n🏡 дач\n🚪 котеджів\n🏘 об’єктів із хвірткою, воротами або окремим входом\n\nЗамовляйте встановлення відеодомофона під ключ від ALT-CAM Security UA\n📩 Пишіть у Direct / повідомлення\n🌐 https://alt-cam.net.ua\n\n🤖 https://t.me/AltCamSecurityUaBot",
+              "caption_entities": [
+                {
+                  "offset": 911,
+                  "length": 22,
+                  "type": "url"
+                },
+                {
+                  "offset": 938,
+                  "length": 32,
+                  "type": "url"
+                }
+              ]
+            }
+          }
+        }
       }
     }
   }
