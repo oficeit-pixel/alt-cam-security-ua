@@ -87,7 +87,9 @@ function calculate(data){
  if(discount>work+additional+visit)errors.push('Знижка перевищує погоджену суму.');
  if(work+additional+visit>1e11)errors.push('Перевірте загальну вартість.');
  const total=work+additional+visit-discount;
- return {rows,extras,errors:[...new Set(errors)],work,additional,weightTotal:weightTotal/100,total:errors.length?null:total,balance:errors.length?null:total-paid};
+ // Empty templates/zero quantities may be previewed, but are not recorded work.
+ const recordedWork=data.mode==='repair'||(data.rows||[]).some((r,i)=>!rows[i]?.empty&&!rows[i]?.error&&number(r.quantity,1e6,3)>0);
+ return {rows,extras,errors:[...new Set(errors)],recordedWork,work,additional,weightTotal:weightTotal/100,total:errors.length?null:total,balance:errors.length?null:total-paid};
 }
 function rowsFor(direction,mode){
  const t=templates[direction];if(!t||!modeLabels[mode])return [];

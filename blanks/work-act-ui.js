@@ -113,7 +113,7 @@ function render(){
  dialog.append(body);refresh();
 }
 function finalized(calc){
- return !calc.errors.length&&state.confirmed&&['reference','name','phone','address','executor','date','approval','result'].every(k=>String(state[k]||'').trim());
+ return !calc.errors.length&&calc.recordedWork&&state.confirmed&&['reference','name','phone','address','executor','date','approval','result'].every(k=>String(state[k]||'').trim());
 }
 function refresh(){
  if(!state||!dialog)return;
@@ -126,7 +126,7 @@ function refresh(){
  work.textContent='Роботи за фактом: '+(calc.errors.length?'—':money(calc.work))+(state.mode==='repair'?' · Вага етапів: '+calc.weightTotal+'%':'');
  $(dialog,'#wa-additional').textContent=calc.errors.length?'—':money(calc.additional);
  $(dialog,'#wa-total').textContent=money(calc.total);$(dialog,'#wa-balance').textContent=money(calc.balance);
- $(dialog,'#wa-errors').textContent=calc.errors.join(' ')||(!finalized(calc)?'Розрахунок готовий. Заповніть дані, погодження й результат, підтвердьте перед друком акта.':'Розрахунок та обов’язкові поля заповнені.');
+ $(dialog,'#wa-errors').textContent=calc.errors.join(' ')||(!calc.recordedWork?'Додайте фактично виконану роботу: кількість більша за 0 та погоджена ставка (0, якщо безоплатно).':!finalized(calc)?'Розрахунок готовий. Заповніть дані, погодження й результат, підтвердьте перед друком акта.':'Розрахунок та обов’язкові поля заповнені.');
  $(dialog,'#wa-print-button').textContent=finalized(calc)?'Друк акта / PDF':'Друк чернетки / PDF';
 }
 function printTable(rows,results,repair=false){

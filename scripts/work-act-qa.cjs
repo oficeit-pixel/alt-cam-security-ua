@@ -46,6 +46,23 @@ const leads=[{id:121,type:'chat_widget',name:'QA Клієнт',phone:'+380000000
   assert.equal(await dialog.getByLabel('№ заявки / замовлення',{exact:true}).inputValue(),'QA-SERVICE');
   assert.equal(await dialog.getByLabel('Замовник / ПІБ',{exact:true}).inputValue(),'QA Замовник');
   assert.equal(await dialog.getByLabel('Точна адреса (уточнити на об’єкті)',{exact:true}).inputValue(),'');
+  // A travel-only amount is valid arithmetic, but cannot print as a final work act.
+  const fillHeader=async()=>{
+   for(const [label,value] of [['Точна адреса (уточнити на об’єкті)','QA адреса'],['Виконавець / інженер','QA інженер'],['Дата виконання','2026-12-30'],['Погодження ціни та обсягу (дата / ким / №)','QA погоджено'],['Фактичний результат / перевірки','QA діагностика']])await dialog.getByLabel(label,{exact:true}).fill(value);
+   await dialog.getByLabel('Виїзд, грн (0, якщо не застосовується)').fill('1000');
+   await dialog.getByLabel('Знижка, грн (0, якщо немає)').fill('0');
+   await dialog.getByLabel('Аванс / сплачено, грн (0, якщо немає)').fill('0');
+   await dialog.locator('#wa-confirm input').check();
+  };
+  const verifyDraft=async()=>{
+   assert.equal(await dialog.locator('#wa-print-button').innerText(),'Друк чернетки / PDF');
+   assert.match(await dialog.locator('#wa-errors').innerText(),/Додайте фактично виконану роботу/);
+   await dialog.locator('#wa-print-button').click();
+   assert.match(await page.locator('#work-act-print').textContent(),/ЧЕРНЕТКА/);
+   if(process.env.WORK_ACT_PDF&&width===1440)await page.pdf({path:process.env.WORK_ACT_PDF.replace(/\.pdf$/,'-draft.pdf'),format:'A4',printBackground:true});
+   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  };
+  await fillHeader();await verifyDraft();
   await dialog.getByLabel('Вид робіт',{exact:true}).selectOption('repair');
   await dialog.getByLabel('Погоджена повна ціна РОБІТ без обладнання, грн').fill('10000');
   for(let i=1;i<=7;i++){await dialog.getByLabel('Справне до нас, % '+i,{exact:true}).fill([2,3].includes(i)?'100':'0');await dialog.getByLabel('Виконано нами, % '+i,{exact:true}).fill([2,3].includes(i)?'0':'100');}
@@ -77,6 +94,16 @@ const leads=[{id:121,type:'chat_widget',name:'QA Клієнт',phone:'+380000000
   await dialog.getByLabel('Напрям робіт',{exact:true}).selectOption('intercom');
   await dialog.getByLabel('Вид робіт',{exact:true}).selectOption('service');
   await dialog.getByLabel('Режим оплати сервісу',{exact:true}).selectOption('hourly');
+  await fillHeader();await verifyDraft();
+  await dialog.getByLabel('Кількість 1',{exact:true}).first().fill('0');
+  await dialog.getByLabel('Ціна / од., грн 1',{exact:true}).first().fill('0');
+  await dialog.locator('#wa-confirm input').check();await verifyDraft();
+  await dialog.getByLabel('Кількість 1',{exact:true}).first().fill('1');
+  await dialog.locator('#wa-confirm input').check();
+  assert.equal(await dialog.locator('#wa-print-button').innerText(),'Друк акта / PDF');
+  await dialog.locator('#wa-print-button').click();assert.doesNotMatch(await page.locator('#work-act-print').textContent(),/ЧЕРНЕТКА/);
+  if(process.env.WORK_ACT_PDF&&width===1440)await page.pdf({path:process.env.WORK_ACT_PDF.replace(/\.pdf$/,'-free.pdf'),format:'A4',printBackground:true});
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
   await dialog.getByLabel('Кількість 1',{exact:true}).first().fill('1.5');
   await dialog.getByLabel('Ціна / од., грн 1',{exact:true}).first().fill('1000');
   await dialog.getByLabel('Виїзд, грн (0, якщо не застосовується)').fill('1000');await dialog.getByLabel('Знижка, грн (0, якщо немає)').fill('0');await dialog.getByLabel('Аванс / сплачено, грн (0, якщо немає)').fill('0');
