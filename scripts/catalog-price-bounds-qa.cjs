@@ -18,6 +18,7 @@ const path = require('node:path');
         return route.fulfill({path:file}).catch(() => route.fulfill({status:404,body:''}));
       });
       await page.goto(origin+'/catalog.html');
+      if(width<=700)await page.locator('#mobile-filter-toggle').click();
       const min=page.locator('#price-from'), max=page.locator('#price-to');
       const slider=page.locator('#price-to-range');
       const status=page.locator('#result-count');

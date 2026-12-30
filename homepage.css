@@ -8,3 +8,23 @@
 .business-survey p a{color:inherit;text-decoration:underline}
 .business-survey .hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
 .business-survey .hero-actions a{max-width:100%;white-space:normal}
+
+/* Mobile first screen: directly usable actions before the longer trust section. */
+@media(max-width:600px){
+ .hero-layout{padding-top:92px;padding-bottom:28px;gap:22px}
+ .hero-content{display:flex;flex-direction:column}
+ .hero .eyebrow{margin-bottom:14px;font-size:11px;letter-spacing:.08em}
+ .hero h1{margin-bottom:12px}
+ .hero .hero-phone{margin-bottom:10px}
+ .hero-content>p{font-size:15px;line-height:1.5;margin-bottom:14px;color:#d9d9df}
+ .hero-content>.hero-actions{order:1;gap:8px}
+ .hero-content>.hero-actions .btn{min-height:48px;padding:10px 12px;font-size:14px;box-shadow:none}
+ .hero-content>.hero-benefits{order:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:16px 0 10px}
+ .hero-benefits li{font-size:12px;line-height:1.35}
+ .hero-content>.hero-trust{order:3;margin-top:12px;gap:10px}
+ .hero-visual{margin-top:0}
+ .calculator-form,.calculator-result{padding:18px}
+ .calculator-form :is(input,select),.request-form :is(input,textarea,select),.quote-confirm-form :is(input,textarea,select){font-size:16px}
+ html{scroll-padding-bottom:72px}
+}
+@media(prefers-reduced-motion:reduce){.hero .pulse,.camera-led,.scan-cone{animation:none!important}}

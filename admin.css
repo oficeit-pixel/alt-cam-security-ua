@@ -107,3 +107,22 @@ nav{overflow:auto}
 .current-user{margin-left:auto!important;padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-align:right}.current-user small{color:var(--muted);letter-spacing:0}.current-user+button{margin-left:0}.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dashboard-order{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border:0;border-bottom:1px solid #38383e;border-radius:0;background:transparent;color:#fff;text-align:left}.dashboard-order>span:first-child{display:grid;gap:4px}.dashboard-order small,.popular-row small,.price-row small{display:block;color:var(--muted);font-weight:400}.customer-comment{margin-top:14px;padding:13px;border-left:3px solid var(--accent);background:#202024}.customer-comment p{margin:6px 0 0;white-space:pre-wrap;color:#ddd}.price-form label{display:grid;gap:6px;color:#bbb}.price-form button{align-self:end}.price-table-head,.price-row{display:grid;grid-template-columns:minmax(260px,1fr) 130px 130px 210px;gap:12px;align-items:center}.price-table-head{padding:10px 12px;color:var(--muted);border-bottom:1px solid var(--line)}.price-row{grid-template-columns:minmax(260px,1fr) 130px 130px 210px}.price-actions{display:flex;gap:7px}.price-actions button{padding:8px 10px}.price-row strong{color:var(--accent);font-size:16px}
 @media(max-width:760px){.current-user{padding:5px 7px;max-width:125px}.current-user b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.current-user small{display:none}.dashboard-grid{grid-template-columns:1fr}.price-table-head{display:none}.price-row{grid-template-columns:1fr 1fr}.price-row>span:first-child{grid-column:1/-1}.price-actions{grid-column:1/-1}.price-actions button{flex:1}}
 .integration-panel p{color:var(--muted);line-height:1.55}.integration-panel span,.integration-status{display:inline-block;margin-left:10px;color:#ddd;letter-spacing:0;font-weight:600}.integration-status{display:block;min-height:20px;margin:10px 0 0}
+
+/* Compact, bounded product chooser (unchanged admin permissions and API). */
+.product-search{display:grid;gap:6px;min-width:0}
+.price-search-results{display:grid;max-height:240px;overflow:auto;gap:5px;border:1px solid #51515b;border-radius:7px;padding:6px;background:#19191c}
+.price-search-results button{text-align:left;line-height:1.35;font-weight:600;overflow-wrap:anywhere;min-height:42px}
+.price-search-results p{margin:5px}
+@media(max-width:760px){
+ .admin-shell{padding:12px}
+ .login{min-height:65dvh;align-items:start;padding-top:32px}
+ .login form{padding:20px}
+ .login form button[type="submit"],.login form>button:not([type]){min-height:48px;width:100%}
+ .admin-shell :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){font-size:16px}
+ .admin-shell nav{gap:6px;margin:15px 0;overscroll-behavior-x:contain;scrollbar-width:thin}
+ .admin-shell nav button,.admin-shell nav .nav-link{flex:0 0 auto;min-height:44px;white-space:nowrap;padding:10px 12px}
+ .drawer-panel{padding:12px;max-height:100dvh;overscroll-behavior:contain}
+ .drawer-head{padding:8px 0 10px}
+ .drawer-actions{padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+ .order-toolbar,.order-customer,.detail-grid,.price-row,.dashboard-order{min-width:0;overflow-wrap:anywhere}
+}

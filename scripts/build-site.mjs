@@ -99,7 +99,7 @@ const payload = catalogPayload(data);
 const compact = payload.script;
 await fs.writeFile(path.join(out,'data',payload.file),payload.descriptions);
 await fs.writeFile(path.join(out, 'catalog-data.js'), compact);
-await fs.writeFile(path.join(out,'data',payload.fullFile),compact);
+await fs.writeFile(path.join(out,'data',payload.fullFile),payload.fullScript);
 await fs.writeFile(path.join(out,'data',payload.previewFile),payload.preview);
 const catalogPage=path.join(out,'catalog.html');
 const catalogHtml=await fs.readFile(catalogPage,'utf8');
@@ -110,7 +110,11 @@ await fs.writeFile(catalogPage,catalogHtml
   .replace(/src="catalog-data\.js\?[^"]+"/,`src="data/${payload.previewFile}"`)
   .replace(/src="catalog\.js\?[^"]+"/,`src="${storefrontName}"`));
 await fs.mkdir(path.join(out, 'admin'), { recursive: true });
-const admin = await fs.readFile('admin.html', 'utf8');
+const adminIndex = JSON.stringify(data.map(p=>({id:p.id,name:p.name,model:p.model||'',brand:p.brand||'',price:p.price,code:p.altcam_code||'',aliases:p.altcam_code_aliases||[]})));
+const adminIndexName = 'admin-catalog-'+createHash('sha256').update(adminIndex).digest('hex').slice(0,12)+'.json';
+await fs.writeFile(path.join(out,'data',adminIndexName),adminIndex);
+const admin = (await fs.readFile('admin.html','utf8')).replace('content="data/admin-catalog.json"', 'content="data/'+adminIndexName+'"');
+await fs.writeFile(path.join(out,'admin.html'),admin);
 await fs.writeFile(path.join(out, 'admin/index.html'), admin.replace('<head>', '<head><base href="../">'));
 await finalizeSeo(out);
 const widgetSource = await fs.readFile(path.join(out,'contact-widget.js'));
@@ -133,6 +137,7 @@ async function finalizeContacts(directory) {
       // Logo mark repeats the adjacent visible brand text; keep it decorative.
       updated=updated.replace(/<img\b(?=[^>]*src="\/?assets\/alt-cam-mark\.png")(?=[^>]*alt="")[^>]*>/g,
         tag=>tag.includes('aria-hidden=')?tag:tag.replace('<img','<img aria-hidden="true"'));
+      updated=updated.replace(/<img\b[^>]*src="(?:\/)?assets\/alt-cam-mark\.png"[^>]*>/g,tag=>tag.replace('alt-cam-mark.png','alt-cam-mark-102.webp'));
       if(!internal){
         updated=updated.replace(/<script\b[^>]*src="(?:\/)?ai-chat\.js[^\"]*"[^>]*><\/script>/g,'');
         for(const name of ['contacts.js','lead-payload.js','contact-widget.js']){
@@ -146,7 +151,7 @@ async function finalizeContacts(directory) {
   }
 }
 await finalizeContacts(out);
-// This 24 KB stylesheet group is specific to the catalog entry. Inlining
+// This <28 KB stylesheet group is specific to the catalog entry. Inlining
 // removes three render-blocking requests without a flash of unstyled content.
 const paintCss = ['catalog.css', 'service-prices.css', 'regional-links.css'];
 let catalogFirstPaint = await fs.readFile(catalogPage, 'utf8');
@@ -160,4 +165,4 @@ for (const name of paintCss) {
 }
 await fs.writeFile(catalogPage, catalogFirstPaint);
 await finalizeStaticSecurity(out);
-console.log(`Catalog: ${Buffer.byteLength(source)} → ${Buffer.byteLength(compact)} bytes; ${data.length} products preserved`);
+console.log(`Catalog: ${Buffer.byteLength(source)} → ${Buffer.byteLength(payload.fullScript)} bytes interactive listing (${Buffer.byteLength(compact)} bytes legacy); ${data.length} products preserved`);

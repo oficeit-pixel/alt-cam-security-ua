@@ -8,7 +8,12 @@ export function catalogPayload(products) {
   const file=`catalog-descriptions-${createHash('sha256').update(descriptions).digest('hex').slice(0,12)}.json`;
   const listing=products.map(p=>({...p,description:String(p.description||'').slice(0,500)}));
   const script=`window.ALTCAM_CATALOG=${JSON.stringify(listing)};\nwindow.ALTCAM_CATALOG_DESCRIPTIONS=${JSON.stringify('/data/'+file)};`;
-  const fullFile=`catalog-listing-${fingerprint(script)}.js`;
+  // The legacy catalog-data.js URL remains byte-compatible; the interactive listing
+  // uses a smaller card summary. Dedicated product pages and full search retain the
+  // original descriptions. Preview remains unchanged.
+  const compactListing=listing.map(p=>({...p,description:String(p.description||'').slice(0,240)}));
+  const fullScript=`window.ALTCAM_CATALOG=${JSON.stringify(compactListing)};\nwindow.ALTCAM_CATALOG_DESCRIPTIONS=${JSON.stringify('/data/'+file)};`;
+  const fullFile=`catalog-listing-${fingerprint(fullScript)}.js`;
   const eligible=listing.filter(p=>!/^(?:viatec|югторг|yugtorg|nadzor)$/i.test(p.brand||''));
   const seen=new Set(), featured=[];
   for(const category of preferredGroups){
@@ -32,5 +37,5 @@ export function catalogPayload(products) {
   }
   const preview=`window.ALTCAM_CATALOG_PREVIEW=${JSON.stringify({featured,counts,count:listing.length,
     maxPrice:eligible.reduce((max,p)=>Math.max(max,Number(p.price)||0),0),src:'/data/'+fullFile})};`;
-  return {file,descriptions,listing,script,fullFile,preview,previewFile:`catalog-preview-${fingerprint(preview)}.js`};
+  return {file,descriptions,listing,script,fullScript,fullFile,preview,previewFile:`catalog-preview-${fingerprint(preview)}.js`};
 }

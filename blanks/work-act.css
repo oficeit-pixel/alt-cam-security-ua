@@ -34,3 +34,4 @@
  .wa-print p{margin:3px 0;line-height:1.3}.wa-print-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px}.wa-print table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;margin:6px 0}
  .wa-print th,.wa-print td{border:1px solid #aaa;padding:4px;word-break:break-word;vertical-align:top}.wa-print th:first-child{width:28%}.wa-print th:last-child{width:20%}.wa-print th{background:#eee;text-align:left}.wa-print tr{break-inside:avoid}.wa-print thead{display:table-header-group}.wa-print small{display:block;margin-top:10px}
 }
+@media(max-width:670px){.wa-field input,.wa-field select,.wa-field textarea{font-size:16px}.wa-table td{gap:6px}.wa-table input{min-height:44px}}

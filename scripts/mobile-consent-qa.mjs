@@ -62,8 +62,8 @@ try {
     const shown=async()=>{
       assert(await page.locator('.cw-launch').isVisible(),'Contact launcher did not return');
       assert(await page.locator('.ga-settings').isVisible(),'Cookie settings did not return');
-      const call=await page.locator('.mobile-call').boundingBox(), launch=await page.locator('.cw-launch').boundingBox();
-      if(call && launch) assert(launch.y+launch.height<=call.y+1,'Contact launcher covers phone action');
+      const call=await page.locator('.cw-mobile-action[href^="tel:"]').boundingBox(), launch=await page.locator('.cw-launch').boundingBox();
+      if(call && launch) assert(call.x+call.width<=launch.x+1,'Phone and chat dock buttons overlap');
       await checkLayout();
     };
     const capture=async suffix=>{
