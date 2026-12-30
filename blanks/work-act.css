@@ -1,0 +1,36 @@
+.wa-dialog{width:min(1060px,calc(100% - 24px));max-width:none;max-height:94dvh;padding:0;color:#f5f5f7;background:#202024;border:1px solid #595960;border-radius:14px;overflow:auto;overscroll-behavior:contain}
+.wa-dialog::backdrop{background:#000b}
+.wa-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#17171a;border-bottom:1px solid #4a4a50}
+.wa-head h2{font-size:21px;margin:0}
+.wa-body{padding:18px 20px;display:grid;gap:14px;min-width:0}
+.wa-body h3{margin:8px 0 0;color:#ffdc55;font-size:17px}
+.wa-note{margin:0;line-height:1.5;color:#d6d6dc;overflow-wrap:anywhere}
+.wa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.wa-field{display:grid;gap:5px;min-width:0}
+.wa-field span,.wa-check span,.wa-totals span{font-size:12px;letter-spacing:0;color:#e6e6ec;font-weight:600;line-height:1.35}
+.wa-field input,.wa-field select,.wa-field textarea{width:100%;min-width:0;padding:9px;border:1px solid #686873;border-radius:6px;background:#151518;color:#fff;font:inherit}
+.wa-field textarea{min-height:72px;resize:vertical}
+.wa-field input:focus-visible,.wa-field select:focus-visible,.wa-field textarea:focus-visible,.wa-dialog button:focus-visible{outline:2px solid #ffdc55;outline-offset:2px}
+.wa-table-wrap{overflow-x:auto;max-width:100%}
+.wa-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.wa-table td,.wa-table th{padding:6px;border-bottom:1px solid #42424a;vertical-align:middle;overflow-wrap:anywhere}
+.wa-table th{font-size:12px;color:#eaeaf0;text-align:left;background:#33333a}
+.wa-table th:first-child{width:26%}.wa-table th:last-child{width:19%}
+.wa-table .wa-field span{display:none}.wa-table input{padding:8px 6px}
+.wa-table .wa-value{color:#ffdc55;font-weight:bold;font-variant-numeric:tabular-nums}
+.wa-subtotal{font-weight:bold;color:#ffdc55;margin:0}.wa-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wa-totals>div{display:grid;gap:7px;padding:12px;border:1px solid #51515b;border-radius:8px;background:#17171a}
+.wa-totals strong{font-size:21px;color:#ffdc55;overflow-wrap:anywhere}.wa-errors{margin:0;color:#ffe29b;line-height:1.5}
+.wa-check{display:flex;align-items:flex-start;gap:10px}.wa-check input{width:19px;height:19px;flex:none}
+.wa-actions{display:flex;gap:10px;flex-wrap:wrap}.wa-actions button{flex:1}
+.wa-open{margin-top:10px}.wa-print{display:none}
+@media(max-width:670px){.wa-dialog{width:calc(100% - 10px);max-height:96dvh}.wa-body,.wa-head{padding:12px}.wa-grid,.wa-totals{grid-template-columns:1fr}.wa-head h2{font-size:17px}.wa-table,.wa-table tbody,.wa-table tr,.wa-table td{display:block;width:100%}.wa-table thead{display:none}.wa-table tr{border:1px solid #54545f;border-radius:8px;padding:9px;margin-bottom:10px}.wa-table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:8px;padding:4px 0;border:0}.wa-table td::before{content:attr(data-label);font-size:12px;color:#ccc;overflow-wrap:anywhere}.wa-table td:first-child{grid-template-columns:1fr}.wa-table td:first-child::before{display:none}.wa-table td:last-child button{grid-column:2}.wa-table .wa-field{width:100%}.wa-table input{min-height:40px}}
+@media print{
+ @page{size:A4;margin:10mm}
+ body.wa-printing{background:white!important;color:black!important;margin:0}
+ body.wa-printing>:not(#work-act-print){display:none!important}
+ body.wa-printing #work-act-print{display:block!important;color:#222;font:10pt Arial,sans-serif;overflow-wrap:anywhere}
+ .wa-print h1{margin:0 0 4px;padding:8px 0;border-bottom:3px solid #d5a900;font-size:16pt}.wa-print h2{font-size:13pt;margin:8px 0}.wa-print h3{font-size:10pt;margin:9px 0 4px}
+ .wa-print p{margin:3px 0;line-height:1.3}.wa-print-fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 9px}.wa-print table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;margin:6px 0}
+ .wa-print th,.wa-print td{border:1px solid #aaa;padding:4px;word-break:break-word;vertical-align:top}.wa-print th:first-child{width:28%}.wa-print th:last-child{width:20%}.wa-print th{background:#eee;text-align:left}.wa-print tr{break-inside:avoid}.wa-print thead{display:table-header-group}.wa-print small{display:block;margin-top:10px}
+}

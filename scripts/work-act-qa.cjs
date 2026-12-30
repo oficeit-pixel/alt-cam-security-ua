@@ -1,0 +1,94 @@
+// Authenticated admin entry-point tests with a synthetic CRM, no external mutations.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+const root=path.resolve('_site');
+const hardware={id:'viatec-123',type:'product',name:'QA camera',price:1000,quantity:1};
+const orders=[
+ {id:1,order_number:'QA-SERVICE',customer:{name:'QA Замовник',phone:'+380000000000'},delivery:{city:'QA',comment:'Монтаж камери'},items:[hardware,{id:'service-video',type:'service',name:'Монтаж камер',quantity:1,price:0}],status:'new',subtotal:1000,status_history:[]},
+ {id:2,order_number:'QA-HARDWARE',customer:{name:'QA Товар',phone:'+380000000001'},delivery:{city:'QA'},items:[hardware],status:'new',subtotal:1000,status_history:[]}
+];
+const leads=[{id:121,type:'chat_widget',name:'QA Клієнт',phone:'+380000000002',email:'',telegram:'',message:'Уже установленные камеры подключить к телефону и отремонтировать видеодомофон COMMAX.',telegram_sent:true,created_at:'2026-12-29T10:00:00Z'},{id:122,type:'catalog_consultation',name:'QA Товар',phone:'+380000000003',message:'Ціна камери?',created_at:'2026-12-29T10:00:00Z'}];
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}:{channel:process.env.PW_CHANNEL||undefined})});
+ try {for(const width of [390,1440]){
+  const context=await browser.newContext({viewport:{width,height:844}}),errors=[],requests=[],writes=[];
+  await context.addInitScript(()=>{sessionStorage.setItem('altcam-admin-token','QA-TOKEN');window.print=()=>{window.__qaPrinted=true;};});
+  await context.route('**/*',async route=>{
+   const r=route.request(),u=new URL(r.url());
+   if(u.hostname==='alt-cam-crm-api.onrender.com'){
+    const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,content-type','Access-Control-Allow-Methods':'GET,OPTIONS'};
+    if(r.method()==='OPTIONS')return route.fulfill({status:204,headers});
+    requests.push(u.pathname);
+    if(r.method()!=='GET'){writes.push([r.method(),u.pathname]);return route.abort();}
+    const data={
+     '/api/admin/me':{user:{id:1,name:'QA Менеджер',role:'chief'}},
+     '/api/admin/dashboard':{orders:2,new_orders:2,revenue:2000,events_30d:0,popular:[],attention_orders:[],recent_orders:[]},
+     '/api/admin/orders':{orders,total:2},'/api/admin/orders/1':{order:orders[0]},'/api/admin/orders/2':{order:orders[1]},
+     '/api/admin/assignees':{admins:[]},'/api/admin/leads':{leads}
+    }[u.pathname];
+    return route.fulfill({status:data?200:404,headers,json:data||{error:'mock_missing'}});
+   }
+   if(u.origin!=='http://work-act.test')return route.abort();
+   const name=decodeURIComponent(u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname),file=path.resolve(root,'.'+name);
+   if(!file.startsWith(root+path.sep))return route.abort();
+   try{return await route.fulfill({path:file});}catch{return route.abort();}
+  });
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|violates the following/i.test(m.text()))errors.push(m.text());});
+  await page.goto('http://work-act.test/'+(width===390?'admin/':'admin.html'),{waitUntil:'domcontentloaded'});
+  await page.locator('#app').waitFor({state:'visible'});
+  await page.locator('[data-view="orders"]').click();
+  await page.locator('[data-id="2"]').click();await page.locator('#order-drawer').waitFor({state:'visible'});
+  assert.equal(await page.locator('#order-details .wa-open').count(),0);
+  await page.locator('[data-close-order]').last().click();
+  await page.locator('[data-id="1"]').click();await page.locator('#order-details .wa-open').click();
+  const dialog=page.locator('#work-act-dialog');
+  assert.equal(await dialog.getByLabel('Напрям робіт',{exact:true}).inputValue(),'cctv');
+  assert.equal(await dialog.getByLabel('Вид робіт',{exact:true}).inputValue(),'new');
+  assert.equal(await dialog.getByLabel('№ заявки / замовлення',{exact:true}).inputValue(),'QA-SERVICE');
+  assert.equal(await dialog.getByLabel('Замовник / ПІБ',{exact:true}).inputValue(),'QA Замовник');
+  assert.equal(await dialog.getByLabel('Точна адреса (уточнити на об’єкті)',{exact:true}).inputValue(),'');
+  await dialog.getByLabel('Вид робіт',{exact:true}).selectOption('repair');
+  await dialog.getByLabel('Погоджена повна ціна РОБІТ без обладнання, грн').fill('10000');
+  for(let i=1;i<=7;i++){await dialog.getByLabel('Справне до нас, % '+i,{exact:true}).fill([2,3].includes(i)?'100':'0');await dialog.getByLabel('Виконано нами, % '+i,{exact:true}).fill([2,3].includes(i)?'0':'100');}
+  await dialog.getByLabel('Виїзд, грн (0, якщо не застосовується)').fill('1000');
+  await dialog.getByLabel('Знижка, грн (0, якщо немає)').fill('0');
+  await dialog.getByLabel('Аванс / сплачено, грн (0, якщо немає)').fill('2000');
+  assert.match(await dialog.locator('#wa-total').innerText(),/7\s*000,00/);assert.match(await dialog.locator('#wa-balance').innerText(),/5\s*000,00/);
+  assert.equal(await dialog.locator('#wa-print-button').innerText(),'Друк чернетки / PDF');
+  await dialog.getByLabel('Точна адреса (уточнити на об’єкті)',{exact:true}).fill('QA адреса');
+  await dialog.getByLabel('Виконавець / інженер',{exact:true}).fill('QA інженер');
+  await dialog.getByLabel('Дата виконання',{exact:true}).fill('2026-12-30');
+  await dialog.getByLabel('Погодження ціни та обсягу (дата / ким / №)',{exact:true}).fill('QA погоджено');
+  await dialog.getByLabel('Фактичний результат / перевірки',{exact:true}).fill('QA результат');
+  await dialog.locator('#wa-confirm input').check();
+  assert.equal(await dialog.locator('#wa-print-button').innerText(),'Друк акта / PDF');
+  assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+2),'dialog fits viewport');
+  await dialog.locator('#wa-print-button').click();assert.equal(await page.evaluate(()=>window.__qaPrinted),true);
+  assert.match(await page.locator('#work-act-print').textContent(),/QA-SERVICE/);assert.doesNotMatch(await page.locator('#work-act-print').textContent(),/ЧЕРНЕТКА/);
+  if(process.env.WORK_ACT_PDF&&width===1440)await page.pdf({path:process.env.WORK_ACT_PDF,format:'A4',printBackground:true});
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  assert.equal(await page.locator('#work-act-print').textContent(),'');
+  await dialog.getByRole('button',{name:'Закрити',exact:true}).first().click();await dialog.waitFor({state:'hidden'});assert.equal(await dialog.textContent(),'');
+  await page.locator('[data-close-order]').last().click();
+  await page.locator('[data-view="site-leads"]').click();await page.locator('#site-leads-list article').first().waitFor();
+  assert.equal(await page.locator('#site-leads-list .wa-open').count(),1);
+  await page.locator('#site-leads-list .wa-open').click();
+  assert.equal(await dialog.getByLabel('Напрям робіт',{exact:true}).inputValue(),'');
+  assert.equal(await dialog.getByLabel('№ заявки / замовлення',{exact:true}).inputValue(),'Заявка №121');
+  await dialog.getByLabel('Напрям робіт',{exact:true}).selectOption('intercom');
+  await dialog.getByLabel('Вид робіт',{exact:true}).selectOption('service');
+  await dialog.getByLabel('Режим оплати сервісу',{exact:true}).selectOption('hourly');
+  await dialog.getByLabel('Кількість 1',{exact:true}).first().fill('1.5');
+  await dialog.getByLabel('Ціна / од., грн 1',{exact:true}).first().fill('1000');
+  await dialog.getByLabel('Виїзд, грн (0, якщо не застосовується)').fill('1000');await dialog.getByLabel('Знижка, грн (0, якщо немає)').fill('0');await dialog.getByLabel('Аванс / сплачено, грн (0, якщо немає)').fill('0');
+  assert.match(await dialog.locator('#wa-total').innerText(),/2\s*500,00/);
+  await page.keyboard.press('Escape');assert.equal(await dialog.textContent(),'');
+  await page.locator('[data-view="dashboard"]').click();await page.getByRole('button',{name:'Новий бланк акта'}).click();
+  assert.equal(await dialog.getByLabel('Замовник / ПІБ',{exact:true}).inputValue(),'');
+  await page.keyboard.press('Escape');
+  await page.locator('#logout').click();assert.equal(await page.locator('#app').isHidden(),true);
+  assert.equal(await page.locator('#site-leads-list').textContent(),'');
+  assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
+  assert.ok(requests.includes('/api/admin/leads'));console.log('Work act authenticated flows, calculation, print, cleanup PASS',width);
+  await context.close();
+ }}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
