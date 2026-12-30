@@ -145,6 +145,8 @@ function ensureFullCatalog(){
 // Warm the HTTP cache only on a fast connection, without parsing the full listing on first paint.
 function prefetchCatalog(){
   const net=navigator.connection;
+  // Do not silently download the full listing on a phone, even on 4G.
+  if(matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches)return;
   if(!catalogPreview?.src||fullCatalogReady||fullCatalogRequest||document.hidden||!net||net.saveData||net.effectiveType!=='4g')return;
   const link=document.createElement('link');link.rel='prefetch';link.as='script';link.href=catalogPreview.src;document.head.append(link);
 }
@@ -166,17 +168,47 @@ function loadDescriptions(){
   })().finally(()=>{descriptionsRequest=null;});
   return descriptionsRequest;
 }
+const mobileCatalog=matchMedia('(max-width:700px)'), catalogSection=$('#products'), heroSection=$('.catalog-hero');
+const desktopCatalogAnchor=document.createComment('catalog desktop position');catalogSection.before(desktopCatalogAnchor);
+const filterPane=$('#catalog-filters'),filterToggle=$('#mobile-filter-toggle'),filterApply=$('#mobile-filter-apply');
+function syncMobileCatalog(){
+  // Reorder the actual DOM, not only CSS, so reading and keyboard order agree.
+  if(mobileCatalog.matches)heroSection.after(catalogSection);else desktopCatalogAnchor.after(catalogSection);
+  $('#category-details').open=!mobileCatalog.matches;
+}
+function setFiltersOpen(open){filterPane.classList.toggle('mobile-open',open);filterToggle.setAttribute('aria-expanded',String(open));}
+function countActiveFilters(){const count=[category,brand,type,resolution,connection,placement,capability].filter(x=>x.value).length+Number(priceBound(priceFrom,0)>0||priceBound(priceTo,catalogMaxPrice)<catalogMaxPrice);filterToggle.textContent='Фільтри'+(count?' ('+count+')':'');}
+filterToggle.addEventListener('click',()=>setFiltersOpen(filterToggle.getAttribute('aria-expanded')!=='true'));
+filterApply.addEventListener('click',()=>{setFiltersOpen(false);filterToggle.focus({preventScroll:true});});
+mobileCatalog.addEventListener('change',syncMobileCatalog);syncMobileCatalog();
 let pendingCatalogRender=false;
+function codeInfo(value){
+ const match=/^(\d{3})[-–— ]?(\d{3})(?:[-–— ]?([a-f0-9]{6,64}))?$/i.exec(value);
+ if(!match)return null;
+ const code=match[1]+'-'+match[2]+(match[3]?'-'+match[3].toUpperCase():'');
+ return {code,suffixed:!!match[3]};
+}
+function hasCodeMatch(info){
+ if(!info||!fullCatalogReady)return false;
+ return allProducts.some(p=>internalCode(p)===info.code||(p.altcam_code_aliases||[]).includes(info.code)||(!info.suffixed&&internalCode(p).slice(0,7)===info.code));
+}
+function requiresDescriptions(){
+ if(type.value||resolution.value||connection.value||placement.value||capability.value)return true;
+ const q=search.value.trim();if(!q)return false;
+ const info=codeInfo(q);
+ return !info||(fullCatalogReady&&!hasCodeMatch(info));
+}
 function renderProducts(){
-  const needsDescriptions=search.value.trim()||type.value||resolution.value||connection.value||placement.value||capability.value;
+  countActiveFilters();
+  const needsDescriptions=requiresDescriptions();
   const hasPriceFilter=priceBound(priceFrom,0)>0||priceBound(priceTo,catalogMaxPrice)<catalogMaxPrice;
-  const needsFull=needsDescriptions||hasPriceFilter||activeGroup||category.value||brand.value||sort.value!=='featured'||visibleCount>12||!catalogPreview;
+  const needsFull=!!search.value.trim()||needsDescriptions||hasPriceFilter||activeGroup||category.value||brand.value||sort.value!=='featured'||visibleCount>12||!catalogPreview;
   if((!fullCatalogReady&&needsFull)||(fullCatalogReady&&!descriptionsLoaded&&needsDescriptions)){
     if(pendingCatalogRender)return;
     pendingCatalogRender=true;grid.setAttribute('aria-busy','true');
     const status=$('#result-count');
     status.textContent='Завантажуємо повний каталог…';
-    ensureFullCatalog().then(()=>needsDescriptions?loadDescriptions():undefined).then(()=>{
+    ensureFullCatalog().then(()=>requiresDescriptions()?loadDescriptions():undefined).then(()=>{
       pendingCatalogRender=false;renderProducts();
     }).catch(()=>{
       pendingCatalogRender=false;grid.removeAttribute('aria-busy');
@@ -299,8 +331,10 @@ function openProduct(item){const amount=Number(publicPrices[item.id]||item.price
 function closeProduct(){const modal=$('#product-modal');modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
 function resetPrice(){priceFrom.value=0;priceFromRange.value=0;priceTo.value=catalogMaxPrice;priceToRange.value=catalogMaxPrice;}
 function resetDependentFilters(){[brand,type,resolution,connection,placement,capability].forEach(el=>el.value='');type.dataset.profile='';connection.dataset.profile='';capability.dataset.profile='';resetPrice();}
-function reset(){search.value='';category.value='';sort.value='featured';activeGroup='';resetDependentFilters();document.querySelectorAll('[data-group]').forEach(button=>button.classList.toggle('is-active',button.dataset.group===''));visibleCount=12;renderProducts();}
-[search,brand,sort,type,resolution,connection,placement,capability].forEach(el=>el.addEventListener(el===search?'input':'change',()=>{visibleCount=12;renderProducts();}));
+function reset(){clearTimeout(searchDebounce);search.value='';category.value='';sort.value='featured';activeGroup='';resetDependentFilters();document.querySelectorAll('[data-group]').forEach(button=>button.classList.toggle('is-active',button.dataset.group===''));visibleCount=12;renderProducts();}
+let searchDebounce;search.addEventListener('input',()=>{visibleCount=12;clearTimeout(searchDebounce);if(!search.value.trim())renderProducts();else searchDebounce=setTimeout(renderProducts,220);});
+search.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();clearTimeout(searchDebounce);renderProducts();}});
+[brand,sort,type,resolution,connection,placement,capability].forEach(el=>el.addEventListener('change',()=>{visibleCount=12;renderProducts();}));
 category.addEventListener('change',()=>{activeGroup='';resetDependentFilters();document.querySelectorAll('[data-group]').forEach(button=>button.classList.toggle('is-active',button.dataset.group===''));visibleCount=12;renderProducts();});
 function updatePrice(source){let min=priceBound(source===priceFromRange?priceFromRange:priceFrom,0),max=priceBound(source===priceToRange?priceToRange:priceTo,catalogMaxPrice);if(min>max){if(source===priceFrom||source===priceFromRange)max=min;else min=max;}priceFrom.value=priceFromRange.value=min;priceTo.value=priceToRange.value=max;visibleCount=12;renderProducts();}
 [priceFrom,priceTo].forEach(el=>el.addEventListener('change',()=>updatePrice(el)));[priceFromRange,priceToRange].forEach(el=>el.addEventListener('input',()=>updatePrice(el)));

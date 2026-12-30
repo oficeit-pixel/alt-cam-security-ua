@@ -25,3 +25,29 @@ test('catalog preserves the static hero and does not block paint on JavaScript',
   assert(statSync(new URL('../'+out+'/assets/alt-cam-mark-102.webp',import.meta.url)).size<15000);
   assert(statSync(new URL('../'+out+'/assets/alt-cam-mark.png',import.meta.url)).isFile());
 });
+
+test('mobile listing and admin index preserve public identity, price and image; no eager admin catalog',()=>{
+ const jsonFromScript=src=>JSON.parse(src.slice(src.indexOf('=')+1,src.indexOf(';\nwindow.ALTCAM_CATALOG_DESCRIPTIONS=')));
+ const previewFile=html.match(/src="(data\/catalog-preview-[a-f0-9]{12}\.js)"/)[1];
+ const preview=JSON.parse(read(previewFile).replace(/^window\.ALTCAM_CATALOG_PREVIEW=/,'').replace(/;$/,''));
+ const raw=read('catalog-data.js'),compressed=read(preview.src.slice(1));
+ const legacy=jsonFromScript(raw),listing=jsonFromScript(compressed);
+ assert.equal(legacy.length,listing.length);assert.equal(listing.length,preview.count);
+ assert(Buffer.byteLength(compressed)<Buffer.byteLength(raw));
+ for(let i=0;i<listing.length;i++){
+  const {description:short,...item}=listing[i],{description:long,...old}=legacy[i];
+  assert.deepEqual(item,old);assert.equal(short,String(long||'').slice(0,240));
+ }
+ const admin=read('admin.html'),adminDir=read('admin/index.html');
+ for(const markup of [admin,adminDir]){
+  assert.doesNotMatch(markup,/<script[^>]+src="(?:\/)?catalog-data\.js/);
+  assert.match(markup,/<meta name="altcam-admin-catalog" content="data\/admin-catalog-[a-f0-9]{12}\.json">/);
+ }
+ const indexPath=admin.match(/name="altcam-admin-catalog" content="([^"]+)"/)[1];
+ const indexText=read(indexPath),index=JSON.parse(indexText);
+ assert(indexText.length<raw.length*.35);
+ assert.equal(index.length,legacy.length);assert.equal(new Set(index.map(p=>p.id)).size,index.length);
+ for(let i=0;i<index.length;i++){
+  assert.equal(index[i].id,legacy[i].id);assert.equal(index[i].price,legacy[i].price);assert.equal(index[i].code,legacy[i].altcam_code);
+ }
+});

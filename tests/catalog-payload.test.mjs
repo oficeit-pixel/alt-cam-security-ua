@@ -7,6 +7,9 @@ test('listing preserves identity, prices, images and full descriptions separatel
  const original=JSON.stringify(rows),payload=catalogPayload(rows);
  assert.equal(JSON.stringify(rows),original);
  assert.equal(payload.listing[0].description.length,500);
+ const compact={window:{}};vm.runInNewContext(payload.fullScript,compact);
+ assert.equal(compact.window.ALTCAM_CATALOG[0].description.length,240);
+ assert.equal(compact.window.ALTCAM_CATALOG[0].id,'one');assert.equal(compact.window.ALTCAM_CATALOG[0].price,1100);
  assert.equal(payload.listing[0].id,'one');assert.equal(payload.listing[0].price,1100);
  assert.deepEqual(payload.listing[0].images,rows[0].images);
  assert.equal(new Map(JSON.parse(payload.descriptions)).get('one'),rows[0].description);

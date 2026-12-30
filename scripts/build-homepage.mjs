@@ -49,5 +49,5 @@ export async function buildHomepage(html,{values=contacts,trustData=trust}={}){
  html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
  html=renderTrust(html,trustData);
  const schemas=[organizationSchema(values,trustData,true),{'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:values.brandName&&values.brandName!=='ALT-CAM'?values.brandName:'ALT-CAM Security UA',inLanguage:'uk',publisher:{'@id':origin+'/#business'}},visibleFaqSchema(html)].filter(s=>s['@type']!=='FAQPage'||s.mainEntity.length);
- return html.replace('</head>',`<link rel="stylesheet" href="/homepage.css"><script type="application/ld+json">${JSON.stringify(schemas).replace(/</g,'\\u003c')}</script></head>`);
+ return html.replace('</head>',`<link rel="stylesheet" href="/homepage.css?v=mobile-light-2"><script type="application/ld+json">${JSON.stringify(schemas).replace(/</g,'\\u003c')}</script></head>`);
 }

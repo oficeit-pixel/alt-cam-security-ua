@@ -18,11 +18,22 @@
   @media(max-width:760px){.aic-panel{bottom:max(12px,env(safe-area-inset-bottom))!important;height:min(560px,calc(100dvh - 24px))!important}}
   body.modal-open .cw,body:has(#cart.is-open) .cw{display:none!important}
   body.modal-open .ga-settings,body:has(#cart.is-open) .ga-settings{display:none!important}
-  @media(max-width:700px){body:has(.mobile-call:not(.is-hidden)) .cw-launch{bottom:calc(68px + env(safe-area-inset-bottom))}body:has(.mobile-call:not(.is-hidden)) .ga-settings{bottom:calc(64px + env(safe-area-inset-bottom))}body.cw-ready{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.cw-launch{right:12px;bottom:calc(22px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}.cw-panel{position:fixed;left:12px;right:12px;top:auto;bottom:var(--cw-bottom,calc(12px + env(safe-area-inset-bottom)));max-height:calc(100dvh - 90px - var(--cw-bottom,12px));width:auto;margin:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}body.cw-open .calc-fab{display:none!important}.ga-consent{box-sizing:border-box;max-width:calc(100vw - 32px)!important}}
+  .cw-mobile-bar{display:contents}.cw-mobile-action{display:none}
+  @media(max-width:780px){
+    body.cw-ready{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+    body.cw-ready :is(.mobile-call,.calc-fab){display:none!important}
+    body.cw-ready .ga-settings{position:static;display:block;margin:14px auto;padding:8px 10px;border-radius:6px;border:1px solid #777;background:#27272b;color:#eee;font:12px Arial}
+    .cw-mobile-bar{position:fixed;z-index:9000;bottom:0;left:0;right:0;display:flex;gap:4px;padding:6px 7px calc(6px + env(safe-area-inset-bottom));background:#17171a;border-top:1px solid #555;box-shadow:0 -4px 14px #0003}
+    .cw-mobile-bar .cw-launch,.cw-mobile-bar .cw-mobile-action{position:static;display:flex;flex:1;min-width:0;min-height:48px;max-width:none;padding:8px 4px;align-items:center;justify-content:center;text-align:center;font:700 13px/1.2 Arial,sans-serif;overflow-wrap:anywhere;border-radius:8px}
+    .cw-mobile-action{border:1px solid #777;color:#eee;text-decoration:none;background:#303034}
+    body.cw-open .cw-mobile-bar,body:has(.aic-panel:not([hidden])) .cw-mobile-bar{display:none!important}
+    .cw-panel{position:fixed;left:12px;right:12px;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));width:auto;margin:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+    .cw input,.cw textarea{font-size:16px}.ga-consent{box-sizing:border-box;max-width:calc(100vw - 32px)!important}
+  }
   `;
   document.head.append(style);
   const root = document.createElement('section'); root.id='contact-widget'; root.className='cw';
-  root.innerHTML=`<button class="cw-launch" type="button" aria-expanded="false" aria-controls="cw-panel">Напишіть нам</button>
+  root.innerHTML=`<div class="cw-mobile-bar"><button class="cw-launch" type="button" aria-expanded="false" aria-controls="cw-panel">Напишіть нам</button></div>
   <div class="cw-panel" id="cw-panel" role="dialog" aria-modal="false" aria-labelledby="cw-title" hidden>
     <div class="cw-head"><h2 id="cw-title">Напишіть нам</h2><button type="button" class="cw-close" aria-label="Закрити контакти">×</button></div>
     <p>ШІ допоможе підібрати рішення. За потреби долучиться менеджер. Діалог приватний.</p>
@@ -43,7 +54,15 @@
   // The consent panel suppresses floating controls until the user chooses.
   // No position recalculation is needed when cookies are dismissed/reopened.
   const panel=root.querySelector('.cw-panel'), launch=root.querySelector('.cw-launch'), form=root.querySelector('form');
-  const mobile=matchMedia('(max-width:700px)'); let topic='';
+  const mobile=matchMedia('(max-width:780px)'); let topic='';
+  const bar=root.querySelector('.cw-mobile-bar');
+  // Preserve direct telephone/calculator access without stacking floating controls.
+  if(/^\+[0-9]{10,15}$/.test(c.phone||'')){
+    const phone=document.createElement('a');phone.className='cw-mobile-action';phone.href='tel:'+c.phone;phone.textContent='Телефон';phone.setAttribute('aria-label','Зателефонувати');bar.prepend(phone);
+  }
+  if(document.getElementById('calculator')){
+    const calc=document.createElement('a');calc.className='cw-mobile-action';calc.href='#calculator';calc.textContent='Розрахунок';calc.setAttribute('aria-label','Відкрити калькулятор вартості');bar.append(calc);
+  }
   function link(label,url,target){
     if(!url)return;
     try{const u=new URL(url);if(!['https:','tel:','viber:'].includes(u.protocol))return;}catch{return;}
