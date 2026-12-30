@@ -54,6 +54,14 @@ try {
       assert(result.rects[0].left>=0 && result.rects[0].right<=width,`H1 word outside viewport at ${width}px`);
       assert.equal(result.overflow,false,`Horizontal overflow at ${width}px`);
     };
+    // The runner and mobile devices can use different Cyrillic fallback fonts.
+    // Exercise several actual family stacks without depending on a network font.
+    await checkLayout();
+    for(const family of ['Arial, sans-serif','system-ui, sans-serif','DejaVu Sans, sans-serif']){
+      await page.locator('h1').evaluate((el,f)=>{el.style.fontFamily=f;},family);
+      await checkLayout();
+    }
+    await page.locator('h1').evaluate(el=>el.style.removeProperty('font-family'));
     const hidden=async()=>{
       await checkLayout();
       for(const selector of selectors)for(const item of await page.locator(selector).all())
