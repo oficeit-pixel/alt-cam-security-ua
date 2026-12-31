@@ -6,7 +6,7 @@ const $=(root,sel)=>root.querySelector(sel);
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
 const formatter=new Intl.NumberFormat('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money=c=>c===null||c===undefined?'—':formatter.format(c/100)+' ₴';
-let dialog,printRoot,state,opener;
+let dialog,printRoot,state,opener,initialState;
 function button(label,action,secondary=false){const b=el('button',label,secondary?'secondary':'');b.type='button';b.addEventListener('click',action);return b;}
 function field(label,value,fn,{textarea=false,number=false,percent=false,required=false,max=4000,type='text'}={}){
  const wrapper=el('label',undefined,'wa-field'),caption=el('span',label),input=el(textarea?'textarea':'input');
@@ -27,18 +27,19 @@ function make(){
  dialog=el('dialog',undefined,'wa-dialog');dialog.id='work-act-dialog';dialog.setAttribute('aria-labelledby','work-act-title');
  printRoot=el('section',undefined,'wa-print');printRoot.id='work-act-print';printRoot.hidden=true;document.body.append(dialog,printRoot);
  dialog.addEventListener('close',()=>{if(!dialog.open)clear();});
- dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+ dialog.addEventListener('cancel',e=>{e.preventDefault();requestClose();});
  window.addEventListener('afterprint',clearPrint);
 }
 function clearPrint(){document.body.classList.remove('wa-printing');if(printRoot){printRoot.replaceChildren();printRoot.hidden=true;}}
-function clear(){clearPrint();if(dialog)dialog.replaceChildren();state=null;if(opener?.isConnected)opener.focus();opener=null;}
+function clear(){clearPrint();if(dialog)dialog.replaceChildren();state=null;initialState=null;if(opener?.isConnected)opener.focus();opener=null;}
 function close(){if(dialog?.open)dialog.close();clear();}
+function requestClose(){if(state&&JSON.stringify(state)!==initialState&&!window.confirm('Внесені зміни буде втрачено. Закрити акт без збереження чернетки?'))return false;close();return true;}
 function open(context){
  if(!dialog)make();
- if(dialog.open)close();
+ if(dialog.open&&!requestClose())return;
  const c=context||{};opener=document.activeElement;
  state={direction:c.suggested||'',mode:c.mode||'',reference:c.reference||'',name:c.name||'',phone:c.phone||'',description:c.description||'',operator:c.operator||'',address:'',executor:'',date:'',approval:'',result:'',remaining:'',warranty:'',visit:'',discount:'',paid:'',base:'',servicePricing:'',distinct:false,confirmed:false,rows:[],extras:[{label:'Демонтаж / додаткові роботи',unit:'послуга',quantity:'',rate:'',note:''},{label:'Матеріали / обладнання',unit:'',quantity:'',rate:'',note:''},{label:'Інші погоджені витрати',unit:'',quantity:'',rate:'',note:''}],suggestions:c.directions||[]};
- state.rows=core.rowsFor(state.direction,state.mode);render();dialog.showModal();
+ state.rows=core.rowsFor(state.direction,state.mode);render();initialState=JSON.stringify(state);dialog.showModal();
 }
 function changed(){return state.rows.some(r=>['prior','done','quantity','rate','note'].some(k=>String(r[k]??'').trim()!=='')||r.initialLabel!==undefined&&r.initialLabel!==r.label);}
 function changeTemplate(key,value,input){
@@ -76,7 +77,7 @@ function render(){
  if(!state)return;
  dialog.replaceChildren();
  const head=el('div',undefined,'wa-head'),title=el('h2','Акт виконаних робіт');title.id='work-act-title';
- head.append(title,button('Закрити',close,true));dialog.append(head);
+ head.append(title,button('Закрити',requestClose,true));dialog.append(head);
  const body=el('div',undefined,'wa-body'),controls=el('div',undefined,'wa-grid');
  body.append(el('p','Чернетка прив’язана до вибраної заявки або замовлення. Дані не надсилаються, не зберігаються на сервері та не змінюють статус замовлення. Збережіть PDF перед закриттям.','wa-note'));
  if(state.suggestions.length>1)body.append(el('p','У заявці кілька напрямів: '+state.suggestions.map(k=>core.templates[k]?.label).filter(Boolean).join(', ')+'. Оберіть напрям цього акта. Для іншого напряму зробіть окремий акт. Не дублюйте витрати.','wa-note'));
@@ -109,11 +110,11 @@ function render(){
  const errors=el('p','', 'wa-errors');errors.id='wa-errors';errors.setAttribute('role','status');body.append(errors);
  body.append(el('p','Контроль результату: '+t.check,'wa-note'),field('Фактичний результат / перевірки',state.result,set('result'),{textarea:true}),field('Що залишилось / зауваження замовника',state.remaining,set('remaining'),{textarea:true}),field('Гарантія — погоджений строк та умови (не вигадувати)',state.warranty,set('warranty'),{textarea:true}));
  const ack=checked('Перевірив фактичні обсяги, згоди та відсутність подвійної оплати.',state.confirmed,set('confirmed'));ack.id='wa-confirm';body.append(ack);
- const actions=el('div',undefined,'wa-actions');const print=button('Друк / PDF',()=>preparePrint());print.id='wa-print-button';actions.append(print,button('Закрити',close,true));body.append(actions,el('p','Підпис замовника та виконавця — на друкованому бланку. Незавершений розрахунок друкується як чернетка.','wa-note'));
+ const actions=el('div',undefined,'wa-actions');const print=button('Друк / PDF',()=>preparePrint());print.id='wa-print-button';actions.append(print,button('Закрити',requestClose,true));body.append(actions,el('p','Підпис замовника та виконавця — на друкованому бланку. Незавершений розрахунок друкується як чернетка.','wa-note'));
  dialog.append(body);refresh();
 }
 function finalized(calc){
- return !calc.errors.length&&state.confirmed&&['reference','name','phone','address','executor','date','approval','result'].every(k=>String(state[k]||'').trim());
+ return !calc.errors.length&&calc.recordedWork&&state.confirmed&&['reference','name','phone','address','executor','date','approval','result'].every(k=>String(state[k]||'').trim());
 }
 function refresh(){
  if(!state||!dialog)return;
@@ -126,7 +127,7 @@ function refresh(){
  work.textContent='Роботи за фактом: '+(calc.errors.length?'—':money(calc.work))+(state.mode==='repair'?' · Вага етапів: '+calc.weightTotal+'%':'');
  $(dialog,'#wa-additional').textContent=calc.errors.length?'—':money(calc.additional);
  $(dialog,'#wa-total').textContent=money(calc.total);$(dialog,'#wa-balance').textContent=money(calc.balance);
- $(dialog,'#wa-errors').textContent=calc.errors.join(' ')||(!finalized(calc)?'Розрахунок готовий. Заповніть дані, погодження й результат, підтвердьте перед друком акта.':'Розрахунок та обов’язкові поля заповнені.');
+ $(dialog,'#wa-errors').textContent=calc.errors.join(' ')||(!calc.recordedWork?'Додайте фактично виконану роботу: кількість більша за 0 та погоджена ставка (0, якщо безоплатно).':!finalized(calc)?'Розрахунок готовий. Заповніть дані, погодження й результат, підтвердьте перед друком акта.':'Розрахунок та обов’язкові поля заповнені.');
  $(dialog,'#wa-print-button').textContent=finalized(calc)?'Друк акта / PDF':'Друк чернетки / PDF';
 }
 function printTable(rows,results,repair=false){
