@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),path=require('node:path');
 const {chromium}=require('playwright');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
- const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}:{})});
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}:{channel:process.env.PW_CHANNEL||undefined})});
  try{
   for(const width of [390,1440]){
    const root=path.resolve('_site'), origin='http://catalog-delivery.test',ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
