@@ -14,8 +14,30 @@ const wholeWords=(s,n)=>{
  const cut=s.slice(0,n-1).replace(/\s+\S*$/,'').replace(/[;,:.\s]+$/,'');
  return cut?cut+'…':'';
 };
+const normalizedCategoryAbsent=(name,category)=>!name.toLocaleLowerCase('uk').includes(category.toLocaleLowerCase('uk'));
 const generic=/^(?:IP\s*)?(?:відеокамера|камера|відеодомофон|домофон|реєстратор|відеореєстратор|акумулятор|ДБЖ|інвертор)$/i;
-const productCta='Монтаж у Києві та Вишгороді, консультація безкоштовно.';
+const productCta='Ціну та наявність уточнюйте.';
+const categoryLabel={
+ 'Ajax та охоронна сигналізація':'Охоронна сигналізація',
+ 'Інструменти':'Інструмент',
+ 'Аварійне електроживлення':'Резервне живлення',
+ 'Адаптери та блоки живлення':'Адаптер / блок живлення',
+ 'Аксесуари для енергосистем':'Аксесуар енергосистеми',
+ 'Аксесуари та витратні матеріали для монтажу':'Монтажний аксесуар',
+ 'Акумулятори та елементи живлення':'Акумулятор / елемент живлення',
+ 'Альтернативна енергетика':'Енергообладнання',
+ 'Відеореєстратори та накопичувачі':'Відеореєстратор / накопичувач',
+ 'Домофони та викличні панелі':'Домофон / виклична панель',
+ 'Електрика':'Електрообладнання',
+ 'Зарядні пристрої':'Зарядний пристрій',
+ 'Кабельна продукція':'Кабель',
+ 'Камери відеоспостереження':'Камера відеоспостереження',
+ 'Комплекти домофонії':'Комплект домофонії',
+ 'Кронштейни та монтажні коробки':'Кронштейн / монтажна коробка',
+ 'Літієві акумулятори':'Літієвий акумулятор',
+ 'Мережеве обладнання':'Мережеве обладнання',
+ 'Системи контролю доступу':'Контроль доступу'
+};
 // Disambiguate only colliding labels using existing catalog identifiers.
 // An internal ID is explicitly a catalog code, never an invented model/SKU.
 export function productCopies(items){
@@ -67,14 +89,20 @@ export function productCopy(item){
  const reasons=[];
  if(!model)reasons.push('TODO_OWNER: потрібна ручна перевірка моделі; model порожнє, загальне або лише числовий код');
  if(!identity&&general)reasons.push('TODO_OWNER: недостатньо даних для унікальної назви');
- const suffix=' — ціна, монтаж у Києві | ALT-CAM';
- // Keep a full model where possible; long names use a shorter truthful suffix.
- const compact=model?identity:name;
- const title=name.length+suffix.length<=65?name+suffix:compact.length+suffix.length<=65?compact+suffix:shorten(compact,55)+' | ALT-CAM';
+ // Product intent differs from a service landing: identify the item and
+ // its type rather than repeating claims of installation on accessories.
+ const suffix=' | ALT-CAM';
+ const category=categoryLabel[cleanProductText(item.category)]||cleanProductText(item.category);
+ const budget=65-suffix.length;
+ const compact=identity&&category&&normalizedCategoryAbsent(identity,category)
+   ? identity+' — '+category : identity||name;
+ const modelOnly=!!model&&[identity,model,rawModel].some(value=>value&&name.toLocaleLowerCase('uk')===value.toLocaleLowerCase('uk'));
+ const title=(name.length<=budget&&!modelOnly?name:compact.length<=budget?compact:
+   identity&&identity.length<=budget?identity:shorten(compact,budget))+suffix;
  const cta=productCta;
  const useful=[...new Set(features.filter(f=>/матриц|роздільн|фокус|живлення|захист|підсвіч|IP\d|PoE|Мп|МП|ємність|напруг/i.test(f)))];
  const summary=useful.length?useful.slice(0,3).join('; '):source||'Характеристики та сумісність уточнюйте перед замовленням';
- const intro=wholeWords(name,65);
+ const intro=name.length<=88?name:(identity&&category&&compact.length<=88?compact:wholeWords(name,88));
  const detail=wholeWords(summary,Math.max(0,155-cta.length-intro.length-4));
  const description=intro+(detail?': '+detail:'')+(detail.endsWith('…')||(!detail&&intro.endsWith('…'))?' ':'. ')+cta;
  const images=[...new Set([item.image,...(Array.isArray(item.images)?item.images:[])])].filter(u=>{

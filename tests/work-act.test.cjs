@@ -50,3 +50,24 @@ test('multidirection lead is a choice, not a guessed price or mode; purchase-onl
  assert.equal(c.makeContext('lead',{type:'quote_confirmation',message:'Кошторис'}).eligible,true);
  assert.equal(c.makeContext('lead',{message:'Налаштування розумного дому'}).suggested,'smart');
 });
+
+test('new and service drafts need actual positive quantity; explicit zero rate is valid',()=>{
+ for(const mode of ['new','service']){
+  const s=data('cctv',mode),i=mode==='service'?1:0;
+  s.visit='1000';
+  assert.equal(c.calculate(s).total,100000);
+  assert.equal(c.calculate(s).recordedWork,false);
+  s.extras=[{label:'Матеріали',unit:'шт.',quantity:'1',rate:'200'}];
+  assert.equal(c.calculate(s).recordedWork,false);
+  Object.assign(s.rows[i],{quantity:'0',rate:'1000'});
+  assert.equal(c.calculate(s).recordedWork,false);
+  Object.assign(s.rows[i],{quantity:'1',rate:''});
+  assert.equal(c.calculate(s).recordedWork,false);
+  assert.equal(c.calculate(s).total,null);
+  s.rows[i].rate='0';
+  assert.equal(c.calculate(s).recordedWork,true);
+  assert.equal(c.calculate(s).total,120000);
+  s.rows[i].label='';
+  assert.equal(c.calculate(s).recordedWork,false);
+ }
+});

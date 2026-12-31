@@ -35,6 +35,39 @@ export function enhanceHead(html) {
 
 const origin = 'https://alt-cam.net.ua';
 const xml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const escapeHtml=value=>String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Keep approved product routes crawlable by ordinary HTML links, not only
+// search/filter JS or the XML sitemap. Catalog layout and first paint stay
+// unchanged: the human-visible disclosure sits after the existing catalog.
+export async function addIndexedProductLinks(directory) {
+  const reportPath=path.join(directory,'product-seo-report.json');
+  const file=path.join(directory,'catalog.html');
+  const optionalRead=async source=>fs.readFile(source,'utf8').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+  const [reportText,html]=await Promise.all([optionalRead(reportPath),optionalRead(file)]);
+  // Some generator tests build one page family only; the full website build
+  // is additionally checked by test-sitemaps.mjs.
+  if(reportText===null||html===null)return;
+  const report=JSON.parse(reportText);
+  if(!Array.isArray(report.paths)||report.paths.length>300||new Set(report.paths).size!==report.paths.length)throw Error('Invalid indexed product routes');
+  if(!report.paths.length)return;
+  const groups=new Map();
+  for(const route of report.paths){
+    if(!/^\/products\/[a-f0-9]{16}\/$/.test(route))throw Error('Invalid indexed product route');
+    const page=await fs.readFile(path.join(directory,route.slice(1),'index.html'),'utf8');
+    if(/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(page))throw Error('Non-indexable route in browse list');
+    const ld=page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    const product=JSON.parse(ld?.[1]||'{}');
+    if(product['@type']!=='Product'||!product.name||product.url!==origin+route)throw Error('Missing product metadata for browse list');
+    const category=product.category||'Інше обладнання';
+    const rows=groups.get(category)||[];rows.push({route,name:product.name});groups.set(category,rows);
+  }
+  const sorted=[...groups].sort(([a],[b])=>a.localeCompare(b,'uk'));
+  const links=sorted.map(([category,rows])=>`<h3>${escapeHtml(category)}</h3><ul>${rows.sort((a,b)=>a.name.localeCompare(b.name,'uk')).map(({route,name})=>`<li><a href="${route}">${escapeHtml(name)}</a></li>`).join('')}</ul>`).join('');
+  const section=`<section id="product-model-index" style="max-width:1280px;margin:auto;padding:24px;overflow-wrap:anywhere"><h2>Характеристики та моделі обладнання</h2><p>Перегляньте окремі картки з описом та орієнтовною ціною, згруповані за категоріями.</p><details><summary>Перелік моделей з докладними описами</summary>${links}</details></section>`;
+  if(!html.includes('</main>'))throw Error('Catalog main section missing');
+  await fs.writeFile(file,html.replace('</main>',section+'</main>'));
+}
 export async function finalizeSeo(directory) {
   const maps = {pages: [], products: []}, dates = new Map();
   const landingSources = new Map();
@@ -103,6 +136,9 @@ export async function finalizeSeo(directory) {
           html = html.replace(/<\/head>/i, `<link rel="canonical" href="${url}"></head>`);
         }
         html = html.replace(/href=(["'])(?:\.\/)?index\.html#/g, 'href=$1/#');
+        // The root document remains accessible at /index.html, but internal
+        // root navigation should consistently point to its canonical URL.
+        if (!relative.includes('/')) html = html.replace(/href=(["'])(?:\.\/|\/)?index\.html(?=["'])/g,'href=$1/');
         html = enhanceHead(html);
         await fs.writeFile(file, html);
         if (!privatePage && !redirect && !/<meta[^>]+content=["'][^"']*noindex/i.test(html)) {
@@ -112,6 +148,7 @@ export async function finalizeSeo(directory) {
       }
     }
   }
+  await addIndexedProductLinks(directory);
   await walk(directory);
   for (const [name, entries] of Object.entries(maps)) {
     entries.sort((a,b) => a.url.localeCompare(b.url));
