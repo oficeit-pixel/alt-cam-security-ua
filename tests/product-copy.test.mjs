@@ -19,3 +19,14 @@ test('numeric generic labels retain actual supplied UPS models',()=>{
  assert.match(a.name,/EP-UPS-1205\(P\)/);assert.match(b.name,/EP-UPS-1203\(M\)/);
  assert(a.title.length<=65);assert(b.title.length<=65);
 });
+
+test('long equipment titles retain model and category, not unrelated installation boilerplate',()=>{
+ const c=productCopy({name:'Тестер для акумуляторних батарей 6V / 12V (MF, WET, AGM, GEL) HBV-200, крокоділи в комплекті',brand:'Voltronic',model:'HBV-200',category:'Інструменти',description:'Тестер вимірює напругу акумулятора.'});
+ assert.match(c.title,/HBV-200/);assert.match(c.title,/Інструмент/);assert.doesNotMatch(c.title,/монтаж/iu);
+ assert.match(c.description,/HBV-200/);assert.match(c.description,/Ціну та наявність уточнюйте/);
+});
+
+test('short model-only name includes a factual category when available',()=>{
+ const c=productCopy({name:'Dahua DH-PFA111',brand:'Dahua',model:'DH-PFA111',category:'Кронштейни та монтажні коробки'});
+ assert.match(c.title,/DH-PFA111/);assert.match(c.title,/Кронштейн/);
+});
