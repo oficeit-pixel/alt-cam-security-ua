@@ -11368,44 +11368,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-15651",
-    "sku": "99-00023376",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "Bosch",
-    "name": "Набір інструментів",
-    "model": "Bosch Mobility (1600A02BY2)",
-    "description": "● Набір Bosch Mobility з 26 інструментів призначається для використання в побуті, дасть змогу вирішити різноманітні завдання з ремонту, технічного обслуговування та оздоблення;● Йдуть у м'якому пеналі з нетканого матеріалу, в якому для кожного інструменту передбачено окреме місце;● Високоякісні матеріали виготовлення і точність обробки для тривалої роботи;● Відмінна ергономіка для оптимального контролю та комфорту.",
-    "features": [
-      "Матеріал: хром-ванадієва сталь"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-11/1600A02BY2.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-11/1600A02BY2.webp"
-    ],
-    "available": true,
-    "price": 2352.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-15652",
-    "sku": "99-00023377",
-    "category": "Інструменти",
-    "subcategory": "",
-    "brand": "Bosch",
-    "name": "Набір інструментів",
-    "model": "Bosch Easy Starter (1600A02BY3) 14 шт",
-    "description": "● До набору інструментів Bosch Easy Starter входять комбіновані плоскогубці, універсальна викрутка, молоток 300 г, висувний ніж, 10 біт PH1/2, PZ1/2, S4/5, Torx20/25, H4/5;● Йдуть у м'якому пеналі з нетканого матеріалу, в якому для кожного інструменту передбачено окреме місце;● Призначається для використання в побуті, дасть змогу вирішити різноманітні завдання з ремонту, технічного обслуговування та оздоблення;● Високоякісні матеріали виготовлення і точність обробки для тривалої роботи;● Відмінна ергономіка для оптимального контролю та комфорту.",
-    "features": [],
-    "image": "https://viatec.ua/upload/images/prod/2024-11/1600A02BY3.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-11/1600A02BY3.webp"
-    ],
-    "available": true,
-    "price": 2278.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-10371",
     "sku": "99-00014637",
     "category": "Інструменти",
@@ -49190,27 +49152,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-16987",
-    "sku": "99-10024761",
-    "category": "Аксесуари та витратні матеріали для монтажу",
-    "subcategory": "",
-    "brand": "UEA",
-    "name": "Труба гофрована",
-    "model": "750Н 40/32мм бухта 25м гнучка з протяжкою негорюча UF-стійка",
-    "description": "● Міцність при стисканні, Н 750;● Стійкість до УФ-випромінювання так;● Внутрішній діаметр, мм 32;● Зовнішній діаметр, мм 40;● Наявність протяжки з протяжкою",
-    "features": [
-      "Довжина: 25 м",
-      "32мм"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2025-03/faber_black222.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2025-03/faber_black222.webp"
-    ],
-    "available": true,
-    "price": 1167.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-16988",
     "sku": "99-10024762",
     "category": "Аксесуари та витратні матеріали для монтажу",
@@ -70219,7 +70160,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/48110_1.png"
     ],
     "available": true,
-    "price": 15500.0,
+    "price": 14693.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -70272,7 +70213,7 @@ window.ALTCAM_CATALOG = [
       "https://b2b.yugtorg.com/image/data/48120_3.png"
     ],
     "available": true,
-    "price": 20213.0,
+    "price": 14693.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -73309,31 +73250,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "viatec"
   },
   {
-    "id": "viatec-22936",
-    "sku": "99-10040530",
-    "category": "Відеореєстратори та накопичувачі",
-    "subcategory": "",
-    "brand": "Ajax",
-    "name": "Мережевий відеореєстратор",
-    "model": "Ajax NVR HDC (16ch) (8EU) ASP white",
-    "description": "● Відеовхід &nbsp;16 каналів;● Роздільна здатність запису 8 Мп, 6 Мп, 5 Мп, 4 Мп, 3 Мп;● Роздільна здатність HDMI 1920 &times; 1080, 1600 &times; 1200;● Роздільна здатність відео наживо / відтворення записів 8 Мп, 6 Мп, 5 Мп, 4 Мп;● Декодування 16 &times; 1024 &times; 576 пікселів;● Відеоаналітика: виявлення руху &nbsp;камера Ajax: 16 каналів, NVR: 16 каналів;● Виявлення обʼєктів за допомогою ШІ камера Ajax: 16 каналів●&nbsp;1 &times; SATA до 16 Тб",
-    "features": [
-      "Роздільна здатність відеовиходу: 1920 × 1080, 1600 × 1200, 1280 × 1024, 1280 × 720",
-      "Живлення: 8–16 В⎓, до 4 А",
-      "8 Мп",
-      "6 Мп",
-      "5 Мп",
-      "4 Мп"
-    ],
-    "image": "https://viatec.ua/upload/2/NVRHDC16-chw.webp",
-    "images": [
-      "https://viatec.ua/upload/2/NVRHDC16-chw.webp"
-    ],
-    "available": true,
-    "price": 13199.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "viatec-22937",
     "sku": "99-10040531",
     "category": "Відеореєстратори та накопичувачі",
@@ -75942,6 +75858,31 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 43128.0,
+    "source_supplier": "yugtorg"
+  },
+  {
+    "id": "yugtorg-40464",
+    "sku": "DS-7632NXI-K2(D)",
+    "category": "Відеореєстратори та накопичувачі",
+    "subcategory": "",
+    "brand": "HIKVISION",
+    "name": "32-канальний 4K AcuSense мережевий відеореєстратор Hikvision DS-7632NXI-K2(D)",
+    "model": "DS-7632NXI-K2(D)",
+    "description": "Захист периметра (канали) 2-канальний, 4 МП (мережева HD-камера, H.264 / H.265); всі канали з камерою Розпізнавання осіб (канали) 1 канал, 8 МП Режим розпізнавання облич порівняння по 4 каналам IP камери 32 Вхідний потік 256 Мбіт / с Аудіо інтерфейси 1вх / 1вих (RCA) Інтерфейси відео виходу 1× VGA, 1× HDMI Роздільна здатність відеовиходу 4K (3840 × 2160), 2K (2560 × 1440), 1920 × 1080, 1600 × 1200, 1280 × 1024 Відео компресія H.265 / H.265+ / H.264+ / H.264 Підтримка дозволів 12 MP / 8 MP / 6 MP / 5 MP / 4 MP / 3 MP / 1080p / UXGA / 720p / VGA / 4CIF / DCIF / 2CIF / CIF / QCIF Частота кадрів (головний потік) 1-канал 12МП 25 к / с; 2-канал 8MP 25 к / с; 4-канал 4MP 25 к / с; 8-канал 1080p 25 к / с Тривожні входи 4 Релейні виходи 1 Ethernet 1 (10 / 100 / 1000 Мбіт / с RJ-45) Сумісність ONVIF (profile S / G); SDK; ISAPI Макс. кількість користувачів 128 Внутрішні HDD 2 SATA до 10 Тб USB 2 × USB 2.0 Живлення 12 В DC, 3.3 A Потужність споживання 15 Вт Робоча температура -10 °C - 55 °C Розміри 385×315×52 мм Вага 1 кг Розмір упаковки (Ш х В х Г) 390 x 130 x 440 мм Вага брутто 2.78 кг",
+    "features": [
+      "4 МП",
+      "8 МП",
+      "12 MP",
+      "8 MP",
+      "6 MP",
+      "5 MP"
+    ],
+    "image": "https://b2b.yugtorg.com/image/data/40464.png",
+    "images": [
+      "https://b2b.yugtorg.com/image/data/40464.png"
+    ],
+    "available": true,
+    "price": 18847.0,
     "source_supplier": "yugtorg"
   },
   {
@@ -146954,30 +146895,6 @@ window.ALTCAM_CATALOG = [
     "source_supplier": "yugtorg"
   },
   {
-    "id": "viatec-20357",
-    "sku": "99-10035149",
-    "category": "Літієві акумулятори",
-    "subcategory": "",
-    "brand": "Renon",
-    "name": "Літієва акумуляторна батарея",
-    "model": "Renon EBrick 51.2V 100AH (R-EB005161-H) з підігрівом",
-    "description": "● Тип акумулятора: LiFePo4 &ndash; літій-залізо-фосфат;● Вихідна напруга: 51,2 В;● Місткість: 100 А●г;● Максимальний струм заряду: 95А;● Підігрів;● Інтерфейси: RS485, CAN, WiFi;● Розміри: 440 х 420 х 132 мм;● Вага: 45 кг",
-    "features": [
-      "Вихідна напруга: 51.2В",
-      "Ємність: 100 А•г",
-      "WiFi",
-      "132 мм",
-      "100AH"
-    ],
-    "image": "https://viatec.ua/upload/2/brick1155.webp",
-    "images": [
-      "https://viatec.ua/upload/2/brick1155.webp"
-    ],
-    "available": true,
-    "price": 46838.0,
-    "source_supplier": "viatec"
-  },
-  {
     "id": "yugtorg-38098",
     "sku": "R-LFP 12.8V 24Ah",
     "category": "Літієві акумулятори",
@@ -154655,26 +154572,6 @@ window.ALTCAM_CATALOG = [
     "name": "Медіаконвертор",
     "model": "ALISTAR X5S 100M 10/100BASE-T RJ-45 - 100BASE-FX 1SM WDM SC 20KM TX1550/RX1310nm LFP",
     "description": "● Тип Роз'єму &nbsp; &nbsp; SC;● Макс. швидкість передачі даних &nbsp; &nbsp; 100М;● Тип перетворення &nbsp; &nbsp; SFP to JR45;● Напруга живлення &nbsp; &nbsp; DC5В;● Дальність передачі &nbsp; &nbsp; 20км;● Убудований трансивер; ● Довжина хвилі Tx &nbsp; &nbsp; 1550 nm;● Довжина хвилі Rx &nbsp; &nbsp; 1310 nm;● Протокол &nbsp; &nbsp; IEEE802.3 10base-T, IEEE802.3u 100 base-TX/FX, IEEE802.3z, IEEE802.1a&nbsp;",
-    "features": [
-      "Живлення: DC5V"
-    ],
-    "image": "https://viatec.ua/upload/images/prod/2024-07/ALISTARX3S100M.webp",
-    "images": [
-      "https://viatec.ua/upload/images/prod/2024-07/ALISTARX3S100M.webp"
-    ],
-    "available": true,
-    "price": 420.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-18688",
-    "sku": "99-10027927",
-    "category": "Мережеве обладнання",
-    "subcategory": "",
-    "brand": "Alistar",
-    "name": "Медіаконвертор",
-    "model": "ALISTAR X3S 100M 10/100BASE-T RJ-45 - 100BASE-FX 1SM WDM SC 20KM TX1310/RX1550nm LFP",
-    "description": "● Тип Роз'єму &nbsp; &nbsp; SC;● Макс. швидкість передачі даних &nbsp; &nbsp; 100М;● Тип перетворення &nbsp; &nbsp; SFP to JR45;● Напруга живлення &nbsp; &nbsp; DC5В;● Дальність передачі &nbsp; &nbsp; 20км;● Убудований трансивер; ● Довжина хвилі Tx &nbsp; &nbsp; 1310 nm;● Довжина хвилі Rx &nbsp; &nbsp; 1550 nm;● Протокол &nbsp; &nbsp; IEEE802.3 10base-T, IEEE802.3u 100 base-TX/FX, IEEE802.3z, IEEE802.1a&nbsp;",
     "features": [
       "Живлення: DC5V"
     ],
@@ -177136,31 +177033,6 @@ window.ALTCAM_CATALOG = [
     ],
     "available": true,
     "price": 24910.0,
-    "source_supplier": "viatec"
-  },
-  {
-    "id": "viatec-18597",
-    "sku": "99-10027713",
-    "category": "Системи контролю доступу",
-    "subcategory": "",
-    "brand": "Hikvision",
-    "name": "Термінал розпізнавання обличчя Hikvision",
-    "model": "DS-K1T323MBWX-QRE1",
-    "description": "● 2.4 - дюйми, сенсорний 240 &times; 320;● Камера 2МП;● Розблокування по обличчю, карті, QR код;;● Картки доступу Mifare;● 1000 користувачів\\1000облич\\150 000 подій;● Wiegand;● Wi-Fi, Bluetooth;● IP65",
-    "features": [
-      "Живлення: 12 VDC, 1 A, standard PoE",
-      "2МП",
-      "IP65",
-      "Wi-Fi",
-      "PoE",
-      "26 мм"
-    ],
-    "image": "https://viatec.ua/upload/2/DS-K1T323MBWX-QRE1_image_1.webp",
-    "images": [
-      "https://viatec.ua/upload/2/DS-K1T323MBWX-QRE1_image_1.webp"
-    ],
-    "available": true,
-    "price": 8648.0,
     "source_supplier": "viatec"
   },
   {
