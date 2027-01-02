@@ -360,6 +360,10 @@ document.addEventListener("keydown", (event) => {
 });
 
 const leadForm = document.querySelector("#lead-form");
+const entryParams = new URLSearchParams(window.location.search);
+if (entryParams.get("service") === "analog-intercom" && window.location.hash === "#request" && !leadForm.elements.comment.value) {
+  leadForm.elements.comment.value = "Цікавить аналоговий відеодомофон.";
+}
 let selectedChannel = "telegram";
 
 leadForm.querySelectorAll("[data-channel]").forEach((button) => {
@@ -695,17 +699,20 @@ calculateSecuritySystem();
 const calculatorTabs = [...document.querySelectorAll("[data-calc-tab]")];
 const calculatorPanels = [...document.querySelectorAll("[data-calc-panel]")];
 
+function selectCalculatorPanel(target) {
+  calculatorTabs.forEach((tab) => {
+    const isActive = tab.dataset.calcTab === target;
+    tab.classList.toggle("active", isActive);
+    tab.setAttribute("aria-selected", String(isActive));
+  });
+  calculatorPanels.forEach((panel) => {
+    panel.classList.toggle("active", panel.dataset.calcPanel === target);
+  });
+}
 calculatorTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     const target = tab.dataset.calcTab;
-    calculatorTabs.forEach((item) => {
-      const isActive = item === tab;
-      item.classList.toggle("active", isActive);
-      item.setAttribute("aria-selected", String(isActive));
-    });
-    calculatorPanels.forEach((panel) => {
-      panel.classList.toggle("active", panel.dataset.calcPanel === target);
-    });
+    selectCalculatorPanel(target);
     trackEvent("calculator_mode", { mode: target });
   });
 });
@@ -983,6 +990,15 @@ document.querySelector("#send-ajax-calculation").addEventListener("click", () =>
   trackEvent("calculator_confirm_open", { mode: "ajax_security", total: ajaxState.quote.total });
   openQuoteModal(ajaxState);
 });
+// Explicit landing entry only. The ordinary calculator keeps its existing defaults.
+if (entryParams.get("calc") === "intercom" && window.location.hash === "#calculator") {
+  ajaxCalculator.elements.ajaxHub.checked = false;
+  for (const field of ["ajaxMotion", "ajaxDoor", "ajaxLeaks"]) {
+    ajaxCalculator.elements[field].value = "0";
+  }
+  ajaxCalculator.elements.accessIntercom.checked = true;
+  selectCalculatorPanel("ajax");
+}
 calculateAjaxSystem();
 
 const quiz = document.querySelector("#security-quiz");
